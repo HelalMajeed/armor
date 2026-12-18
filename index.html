@@ -715,7 +715,7 @@ a.chipbtn{text-decoration:none;color:inherit}
 :lang(en) .closing h2{font:400 clamp(2.4rem,6vw,4.8rem)/.98 var(--display);text-transform:uppercase}
 .site-foot{border-top:1.5px solid var(--ink);padding-block:20px}
 .site-foot .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;align-items:center}
-.site-foot .say{font:900 1rem/1.4 var(--body)}
+.site-foot .say{font:900 1rem/1.4 var(--body)} #build{opacity:.55;flex-basis:100%}
 </style>
 <section class="paper sheet faq-sec" id="faq">
   <div class="wrap">
@@ -741,6 +741,7 @@ a.chipbtn{text-decoration:none;color:inherit}
   <div class="wrap">
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.3">build 2026-12-19.3</span>
   </div>
 </footer>
 </div>
@@ -818,7 +819,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
 .term-msg{flex-basis:100%;font:700 .9rem/1.5 var(--body);color:var(--lime);margin:0} .term-msg:empty{display:none} .term-msg[data-bad]{color:#fff;background:var(--redink);padding:4px 10px;justify-self:start}
 .term-note{font:500 .8rem/1.6 var(--body);opacity:.7;margin:0}
-#r-ai{font:700 .92rem/1.5 var(--body)} #r-ai-b[data-s=busy] #r-ai{opacity:.6} #r-ai-b[data-s=raised]{background:var(--ink);color:var(--paper)}
+#r-ai{font:700 .92rem/1.5 var(--body)} #r-ai-b[data-s=busy] #r-ai,#r-ai-b[data-s=none] #r-ai{opacity:.6} #r-ai-b[data-s=raised]{background:var(--ink);color:var(--paper)}
 #dom-fix{display:grid;gap:14px} .fix-say{margin:0;font-size:.98rem;line-height:1.6}
 .fix-pick{display:flex;gap:8px;flex-wrap:wrap} .fix-pick .chipbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .fix-one{display:grid;gap:6px} .fix-rec{border:1.5px solid var(--ink);background:#fff;display:grid;min-width:0}
@@ -1464,14 +1465,14 @@ function runCheck(ask){const text=$('#msg').value;state.msg=text;const r=Engine.
   $('#ai-out').textContent='';box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 /* ---------- checker: an AI second reading, and reading a screenshot of a message ---------- */
 const RANK={empty:0,clear:1,warn:2,danger:3},AIX={key:null,phase:'off',res:null},MP={phase:'idle',err:''};
-const AI_SAY={busy:['الذكاء الاصطناعي يقرأها قراءة ثانية…','The AI is giving it a second reading…'],raised:['القراءة الثانية بالذكاء الاصطناعي رفعت التحذير.','The AI second reading raised the warning.'],same:['القراءة الثانية بالذكاء الاصطناعي ما أضافت شي.','The AI second reading added nothing.']};
-function renderAi(mine,raised){const b=$('#r-ai-b'),s=!mine?'':AIX.phase==='busy'?'busy':AIX.phase==='done'?(raised?'raised':'same'):'';b.hidden=!s;b.dataset.s=s;$('#r-ai').textContent=s?L(...AI_SAY[s]):''}
+const AI_SAY={busy:['الذكاء الاصطناعي يقرأها قراءة ثانية…','The AI is giving it a second reading…'],raised:['القراءة الثانية بالذكاء الاصطناعي رفعت التحذير.','The AI second reading raised the warning.'],none:['القراءة الثانية بالذكاء الاصطناعي ما جاوبت هسه. النتيجة فوق من فحص القواعد.','The AI second reading did not answer just now. The verdict above comes from the rules.'],same:['القراءة الثانية بالذكاء الاصطناعي ما أضافت شي.','The AI second reading added nothing.']};
+function renderAi(mine,raised){const b=$('#r-ai-b'),s=!mine?'':AIX.phase==='busy'?'busy':AIX.phase==='none'?'none':AIX.phase==='done'?(raised?'raised':'same'):'';b.hidden=!s;b.dataset.s=s;$('#r-ai').textContent=s?L(...AI_SAY[s]):''}
 async function aiSecond(text,r){AIX.key=text;AIX.res=null;
   if(!API||!PT.on||!PT.on.ai||r.level==='danger'||r.level==='empty'||text.trim().length<25){AIX.phase='off';renderAi(true);return}
   AIX.phase='busy';renderAi(true);let j=null;
   try{j=await api('POST','/api/checkup/message',{text})}catch(e){}
   if(AIX.key!==text)return;
-  if(j&&j.ai){AIX.res=j;AIX.phase='done';runCheck()}else{AIX.phase='off';renderAi(true)}}
+  if(j&&j.ai){AIX.res=j;AIX.phase='done';runCheck()}else{AIX.phase='none';renderAi(true)}}
 function renderMp(){const m=$('#mp-msg'),bad=MP.phase==='err';$('#mp-pick').disabled=MP.phase==='busy';if(bad)m.dataset.bad='';else delete m.dataset.bad;
   m.textContent=MP.phase==='busy'?L('نقرأ الصورة…','Reading the picture…'):MP.phase==='done'?L('قرينا النص من الصورة. الصورة ما انحفظت.','We read the text from the picture. The picture was not kept.'):bad?(MP.err==='ai_off'?L('قراءة الصور بعدها ما مفعّلة.','Picture reading is not switched on yet.'):errText(MP.err)):''}
 async function runMsgPicture(file){if(!file)return;MP.phase='busy';renderMp();let blob;
@@ -2037,7 +2038,14 @@ function route(){if(VP.slug){$('#site').hidden=$('#app').hidden=$('#team').hidde
   if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});scrollTo(0,0);liveEnter()}
   else{redraw();const target=name&&document.getElementById(name);if(target)target.scrollIntoView();else if(!name)scrollTo(0,0)}}
 
+/* A browser may keep showing an old copy of this page for ten minutes after a release. Ask which build is current
+   (never from the cache) and, when it is not this one, load a fresh copy once. */
+function freshCopy(){const b0=$('#build'),mine=b0&&b0.dataset.build;if(!mine||!/^https?:$/.test(location.protocol))return;
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const b=j&&typeof j.build==='string'&&/^[\w.-]{1,40}$/.test(j.build)?j.build:null;
+    if(!b||b===mine)return;let seen;try{seen=sessionStorage.getItem('armor_build');sessionStorage.setItem('armor_build',b)}catch(e){return}
+    if(seen===b)return;const u=new URL(location.href);u.searchParams.set('b',b);location.replace(u.href)}).catch(()=>{})}
 function start(saved){
+  freshCopy();
   if(saved&&typeof saved==='object')for(const k of['lang','checks','revoked','wires','msg','regq','dom'])if(saved[k]!=null)state[k]=saved[k];
   state.wires=state.wires.filter(w=>WTYPE[w.type]);
   if(state.msg==null)state.msg=EX[0];$('#msg').value=state.msg;$('#rg-q').value=state.regq;
