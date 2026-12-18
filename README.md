@@ -4,15 +4,25 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the demo console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
 - `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
 
+## The console and the API
+
+The console (`#console`) talks to the Armor API, a separate backend. The page reads the API address from `<meta name="armor-api">` in `index.html`.
+
+- When the API answers and nobody is signed in, the console shows a sign-in screen (phone number and a one-time code), with a link to a labelled example.
+- When signed in, every console page shows the business's real data: score, checklist, alerts, site scan, access list, tripwires and registry entries.
+- When the API cannot be reached, the console shows the example with invented data, as before.
+
+On `localhost` the page uses `http://localhost:3100` so the console can be tried against a local API.
+
 ## Status
 
-Prototype. These run for real in the browser: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback), the message checker, the loss calculator, the security score and the registry lookup. The attack story is a staged simulation of an invented shop. Everything in the console is invented sample data. Scanning, alerts and revoking access need a backend that is not built yet.
+These run in the browser with no backend: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback; a subdomain is checked at its main domain), the message checker and the loss calculator. The attack story is a staged simulation of an invented shop. The console is real when the Armor API is deployed and reachable, and an example with invented data otherwise.
 
 Subscribe and contact buttons open WhatsApp. The number is the `WA` constant in `index.html`, and the prefilled messages are in `WA_MSG` beside it.
 
