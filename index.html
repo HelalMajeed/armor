@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor security platform</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok and in Armor's registry), work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -387,6 +387,92 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
     </div>
   </div>
 </section>
+
+<section class="paper check-sec sheet" id="pagetest">
+  <div class="wrap">
+    <div class="sheet-head">
+      <h2 class="h2" data-en="Now test your page.">وهسه افحص صفحتك.</h2>
+      <p class="lead" data-en="Three real tests for an Instagram, Facebook or TikTok page. No sign-up, and we never ask for a password.">ثلاث فحوصات حقيقية لصفحتك على انستغرام أو فيسبوك أو تيك توك. بدون تسجيل، وما نطلب كلمة سر أبداً.</p>
+    </div>
+    <div class="tabs2" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-pt="leak" data-en="Leaks">التسريب</button>
+      <button type="button" role="tab" aria-selected="false" data-pt="dev" data-en="Devices">الأجهزة</button>
+      <button type="button" role="tab" aria-selected="false" data-pt="copy" data-en="Copycats">المنتحلين</button>
+    </div>
+    <div class="check-grid" id="pt-leak">
+      <form class="term" id="lk-form" novalidate>
+        <label for="lk-email" data-en="The email you sign in to your page with">الإيميل اللي تدخل بيه لصفحتك</label>
+        <div class="dom-row">
+          <input class="term-in" id="lk-email" type="email" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com">
+          <button class="btn lime" type="submit" data-en="Test">افحص</button>
+        </div>
+        <p class="term-note" data-en="We ask a public breach database (XposedOrNot) about this address and show you its answer. We do not keep the address, and nobody here ever sees a password.">نسأل قاعدة تسريبات عامة (XposedOrNot) عن هذا الإيميل ونعرض لك جوابها. ما نحتفظ بالإيميل، وماكو أحد هنا يشوف أي كلمة سر.</p>
+      </form>
+      <div class="result" id="lk-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pt-dev" hidden>
+      <form class="term" id="dv-form">
+        <label for="dv-pick" data-en="A screenshot of the devices in your account">لقطة شاشة لأجهزة حسابك</label>
+        <ul class="pt-steps">
+          <li><b dir="ltr">Instagram / Facebook</b><span data-en="Profile &gt; menu &gt; Accounts Center &gt; Password and security &gt; Where you're logged in">الملف الشخصي ← القائمة ← مركز الحسابات ← كلمة السر والأمان ← أين سجّلت الدخول</span></li>
+          <li><b dir="ltr">TikTok</b><span data-en="Profile &gt; menu &gt; Settings and privacy &gt; Security &amp; permissions &gt; Manage devices">الملف الشخصي ← القائمة ← الإعدادات والخصوصية ← الأمان والأذونات ← إدارة الأجهزة</span></li>
+        </ul>
+        <div class="term-row">
+          <button class="btn lime" type="button" id="dv-pick" data-en="Upload the screenshot">ارفع لقطة الشاشة</button>
+          <input id="dv-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <p class="term-note" data-en="The picture is read by an AI service run by another company, and Armor does not save it. That screen shows device names and cities, never your password.">الصورة تنقرأ بخدمة ذكاء اصطناعي عند شركة ثانية، و Armor ما يحفظها. هذي الشاشة بيها أسماء أجهزة ومدن، وما بيها كلمة سرك.</p>
+      </form>
+      <div class="result" id="dv-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pt-copy" hidden>
+      <form class="term" id="cc-form" novalidate>
+        <label for="cc-handle" data-en="Your page name">اسم صفحتك</label>
+        <div class="dom-row">
+          <input class="term-in" id="cc-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="@yourshop">
+          <button class="btn lime" type="submit" data-en="Search">ابحث</button>
+        </div>
+        <p class="term-note" data-en="We work out the names an imitator would pick, then check them on TikTok and in Armor's registry. Instagram and Facebook let no outside tool search, so for those you get the names to open yourself.">نطلّع الأسماء اللي يختارها المنتحل، ونفحصها على تيك توك وبسجل Armor. انستغرام وفيسبوك ما يسمحون لأي أداة خارجية تبحث، فهناك نعطيك الأسماء تفتحها بنفسك.</p>
+      </form>
+      <div class="result" id="cc-result" data-level="idle" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.term-in{flex:1 1 200px;min-width:0;background:transparent;border:0;border-bottom:2px solid var(--lime);outline:0;color:var(--lime);font:700 clamp(1.1rem,2.3vw,1.5rem)/1.5 var(--mono);padding:.2em 0;text-shadow:0 0 10px rgba(196,255,0,.35)}
+.term-in::placeholder{color:rgba(196,255,0,.4)}
+.pt-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:.93rem;line-height:1.7}
+.pt-steps li{display:grid;gap:2px}
+.pt-steps b{font:700 .78rem/1.5 var(--mono);color:var(--lime);text-align:start}
+:lang(ar) .pt-steps b{text-align:right}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pt-list{margin:0;padding:0;list-style:none;display:grid}
+.r-block .pt-list{gap:0}
+.r-block .pt-list li{grid-template-columns:1fr;gap:5px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.3)}
+.r-block .pt-list li:first-child{padding-top:2px}
+.r-block .pt-list li:last-child{border-bottom:0;padding-bottom:2px}
+.pt-list b{font-weight:900;font-size:1.02rem;overflow-wrap:anywhere}
+.pt-list small{font-size:.86rem;opacity:.78}
+.pt-list b,.pt-list small{text-align:left} :lang(ar) .pt-list b,:lang(ar) .pt-list small{text-align:right}
+.pt-list b.pt-h{font:700 .95rem/1.6 var(--mono)}
+.pt-list li[data-flag]{border-inline-start:5px solid var(--amber);padding-inline-start:10px}
+.pt-list li[data-flag=bad]{border-inline-start-color:var(--signal)}
+.pt-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pt-tag{font:700 .76rem/1.75 var(--body);padding:0 8px;border:1.5px solid var(--ink);background:#fff}
+.pt-tag.bad{background:var(--amber)} .pt-tag.me{background:var(--lime)} .pt-tag.red{background:var(--signal);color:#fff}
+.pt-names{display:flex;flex-wrap:wrap;gap:6px}
+.pt-names a{font:500 .8rem/1.9 var(--mono);border:1px solid var(--ink);padding:0 8px;direction:ltr;color:var(--ink);text-decoration:none;background:#fff;overflow-wrap:anywhere}
+.pt-open{font:700 .84rem/1.9 var(--body);border:1.5px solid var(--ink);padding:0 12px;color:var(--ink);text-decoration:none;background:#fff;white-space:nowrap}
+.pt-names a:hover,.pt-open:hover,.pt-names a:focus-visible,.pt-open:focus-visible{background:var(--ink);color:var(--lime)}
+.pt-row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pt-do{counter-reset:s} .pt-do li{counter-increment:s} .pt-do li::before{content:counter(s);font:700 .74rem/1.9 var(--mono);width:1.9em;height:1.9em;text-align:center;border:1.5px solid var(--ink);margin-top:.1em}
+.pt-foot{font-size:.84rem;opacity:.72}
+#pagetest .verdict h3{font-size:clamp(1.15rem,2vw,1.5rem)}
+/* Page names must show every letter as typed: the mono face would otherwise join "fi" into one shape. Kept after the font rules above, which reset it. */
+.pt-list b.pt-h,.pt-names a,.term-in{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+@media (max-width:480px){#pagetest .tabs2{width:100%} #pagetest .tabs2 button{flex:1;padding-inline:.4em}}
+</style>
 
 <style>
 .people{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -1233,6 +1319,17 @@ const ERR={
   bad_request:['كمّل الحقول المطلوبة.','Fill in the required fields.'],
   bad_name:['اكتب اسم المشروع.','Type the business name.'],
   signed_out:['انتهت الجلسة. سجّل دخول من جديد.','Your session ended. Sign in again.'],
+  bad_email:['اكتب إيميل صحيح، مثل you@gmail.com','Type a valid email, like you@gmail.com'],
+  leak_busy:['قاعدة التسريبات مشغولة هسه. جرّب بعد ساعة.','The breach database is busy right now. Try again in an hour.'],
+  leak_unavailable:['قاعدة التسريبات ما جاوبت، فما عدنا نتيجة. جرّب بعد شوي.','The breach database did not answer, so there is no result. Try again shortly.'],
+  leak_off:['هذا الفحص متوقف حالياً.','This test is switched off for now.'],
+  ai_off:['فحص الأجهزة بعده ما مفعّل على الخادم.','The device test is not switched on yet.'],
+  ai_busy:['فحص الأجهزة وصل حدّه لليوم. جرّب غداً.','The device test has reached its limit for today. Try tomorrow.'],
+  ai_unavailable:['قارئ الصور ما جاوب. جرّب بعد شوي.','The picture reader did not answer. Try again shortly.'],
+  ai_unreadable:['ما كدرنا نقرأ هذي الصورة. جرّب لقطة أوضح.','We could not read this picture. Try a clearer screenshot.'],
+  bad_image:['ارفع صورة: لقطة شاشة PNG أو JPG.','Upload a picture: a PNG or JPG screenshot.'],
+  too_large:['الصورة كبيرة. ارفع لقطة شاشة عادية.','The picture is too large. Upload an ordinary screenshot.'],
+  bad_handle:['اكتب اسم الصفحة بهذا الشكل: @yourshop','Type the page name like this: @yourshop'],
   server_error:['صار خطأ عدنا. جرّب بعد شوي.','Something went wrong on our side. Try again shortly.']
 };
 const errText=c=>L(...(ERR[c]||ERR.server_error));
@@ -1447,7 +1544,110 @@ async function submitWire(){if(live.mode!=='in')return plantWire();const m=$('#t
   try{await api('POST','/api/tripwires',{kind:$('#tw-type').value,label:$('#tw-label').value});$('#tw-label').value='';await loadAll()}catch(x){m.textContent=errText(x.code)}}
 async function submitLookup(){if(live.mode!=='in'){state.regq=$('#rg-q').value;return renderRegistry()}
   live.reported=false;try{live.reg=await api('GET','/api/registry/lookup?q='+encodeURIComponent($('#rg-q').value))}catch(x){live.reg=null}liveRegistry()}
-function renderAll(){story.build();renderDomain();renderCalc();renderWa();runCheck();renderConsole()}
+/* ---------- page tests: leak, devices, copycats. Real answers from the Armor API, with no sign-in. Nothing typed here is saved in the page. ---------- */
+const PT={leak:{phase:'idle'},dev:{phase:'idle'},copy:{phase:'idle'},on:null};
+const PK={passwords:['كلمات سر','Passwords'],phones:['أرقام هواتف','Phone numbers'],emails:['إيميلات','Email addresses'],money:['بيانات دفع','Payment details'],addresses:['عناوين سكن','Home addresses'],
+  birthdays:['تواريخ ميلاد','Dates of birth'],names:['أسماء','Names'],usernames:['أسماء مستخدمين','Usernames'],ips:['عناوين IP','IP addresses'],other:['بيانات ثانية','Other data']};
+const PW={plain:['كلمات السر بهذا التسريب كانت مكشوفة بدون أي حماية.','The passwords in this leak were stored with no protection at all.'],weak:['كلمات السر كانت بحماية ضعيفة تنكسر بسهولة.','The passwords were weakly protected and easy to crack.'],
+  strong:['كلمات السر كانت محمية زين، بس بدّلها احتياطاً.','The passwords were well protected. Change yours anyway.'],unknown:['','']};
+const arN=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many;
+const vd=(ico,title)=>el('div',{class:'verdict'},el('div',{class:'vd-ico',text:ico}),el('h3',{text:title}));
+const rb=(h,...kids)=>el('div',{class:'r-block'},h?el('h4',{text:h}):null,...kids);
+const doList=items=>el('ol',{class:'pt-do'},items.map(t=>el('li',{},el('span',{text:t}))));
+const ptBox=(id,level,...kids)=>{const b=$(id);b.dataset.level=level;b.replaceChildren(...kids.filter(Boolean))};
+const ptPop=id=>{const b=$(id);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+const ptWait=(id,s,idle,busy)=>s.phase==='idle'?(ptBox(id,'idle',vd('?',idle)),true):s.phase==='busy'?(ptBox(id,'idle',vd('…',busy)),true):s.phase==='err'?(ptBox(id,'idle',vd('×',errText(s.err))),true):false;
+
+function renderLeak(){const s=PT.leak;
+  if(ptWait('#lk-result',s,L('اكتب الإيميل ونشوف إذا كلمة سره طلعت بتسريب.','Type the email and see whether its password has been in a leak.'),L('نسأل قاعدة التسريبات…','Asking the breach database…')))return;
+  const r=s.res,n=r.total,p=r.withPasswords,more=n-r.breaches.length;
+  const title=r.level==='danger'?L('كلمة سر هذا الإيميل طلعت بـ'+arN(p,'تسريب واحد','تسريبين','تسريبات','تسريب')+'. بدّلها هسه.','The password of this email was in '+p+(p===1?' leak':' leaks')+'. Change it now.')
+    :r.level==='warn'?L('هذا الإيميل موجود بـ'+arN(n,'تسريب واحد','تسريبين','تسريبات','تسريب')+'، بدون كلمات سر.','This email is in '+n+(n===1?' leak':' leaks')+', with no passwords.')
+    :L('ما لقينا هذا الإيميل بأي تسريب معروف.','This email is not in any known leak.');
+  const rows=r.breaches.map(b=>el('li',b.password?{'data-flag':'bad'}:{},el('b',{dir:'ltr',text:b.name+(b.year?' / '+b.year:'')}),
+    el('div',{class:'pt-tags'},b.data.map(k=>el('span',{class:'pt-tag'+(k==='passwords'?' bad':''),text:L(...(PK[k]||PK.other))}))),
+    b.password&&PW[b.password][0]?el('small',{text:L(...PW[b.password])}):null));
+  const todo=r.level==='danger'?[L('بدّل كلمة سر الصفحة وكلمة سر الإيميل هسه.','Change the password of the page and of the email now.'),L('لا تستخدم نفس كلمة السر بمكانين.','Never use one password in two places.'),L('فعّل التحقق بخطوتين على الصفحة.','Turn on two-step verification for the page.')]
+    :r.level==='warn'?[L('بياناتك صارت عند المحتالين، فتوقّع رسائل احتيال تذكر اسمك أو رقمك.','Scammers have your details, so expect scam messages that use your name or number.'),L('فعّل التحقق بخطوتين على الصفحة.','Turn on two-step verification for the page.')]:null;
+  ptBox('#lk-result',r.level,vd(r.level==='clear'?'✓':'!',title),
+    n?rb(L('وين تسرّب وشنو تسرّب','Where it leaked and what leaked'),el('ul',{class:'pt-list'},rows),more>0?el('p',{class:'pt-foot',text:L('و'+more+' تسريبات ثانية.','And '+more+' more.')}):null):null,
+    todo?rb(L('شنو تسوي','What to do'),doList(todo)):null,
+    rb(null,el('p',{class:'pt-foot',text:L('المصدر: قاعدة XposedOrNot. تغطي التسريبات العامة المعروفة فقط، مو كل اختراق صار.','Source: the XposedOrNot database. It covers known public leaks only, not every breach that ever happened.')})))}
+async function runLeak(){const v=$('#lk-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){PT.leak={phase:'err',err:'bad_email'};return renderLeak()}
+  PT.leak={phase:'busy'};renderLeak();
+  try{PT.leak={phase:'done',res:await api('POST','/api/checkup/leak',{email:v})}}catch(x){PT.leak={phase:'err',err:x.code}}
+  renderLeak();ptPop('#lk-result')}
+
+const DKIND={phone:['هاتف','Phone'],tablet:['تابلت','Tablet'],computer:['حاسبة','Computer'],unknown:['جهاز','Device']};
+const DFLAG={other_country:['دولة غير دولتك','A different country'],stale:['ما انفتح من شهر أو أكثر','Unused for a month or more']};
+function renderDev(){const s=PT.dev,off=PT.on&&PT.on.devices===false;$('#dv-pick').disabled=off||s.phase==='busy';
+  if(off&&s.phase==='idle')return ptBox('#dv-result','idle',vd('×',errText('ai_off')));
+  if(ptWait('#dv-result',s,L('ارفع لقطة الشاشة و Armor يقرأها إلك.','Upload the screenshot and Armor reads it for you.'),L('نقرأ الصورة… تاخذ ثواني.','Reading the picture… it takes a few seconds.')))return;
+  const r=s.res,n=r.devices.length,f=r.flagged;
+  if(r.level==='wrong')return ptBox('#dv-result','idle',vd('?',L('هذي مو شاشة الأجهزة. ارفع لقطة للشاشة اللي تعرض أجهزة حسابك.','This is not the devices screen. Upload a screenshot of the screen that lists the devices in your account.')));
+  const title=f?L(arN(n,'جهاز واحد','جهازين','أجهزة','جهاز')+' بحسابك. '+arN(f,'واحد منها لازم تشوفه','اثنين منها لازم تشوفهم','منها لازم تشوفها','منها لازم تشوفها')+'.',n+(n===1?' device':' devices')+' in your account. '+f+(f===1?' deserves':' deserve')+' a look.')
+    :L(arN(n,'جهاز واحد','جهازين','أجهزة','جهاز')+' بحسابك، وماكو شي يلفت النظر.',n+(n===1?' device':' devices')+' in your account, and nothing stands out.');
+  const rows=r.devices.map(d=>el('li',d.flags.length?{'data-flag':d.flags.includes('other_country')?'bad':'old'}:{},
+    el('b',{dir:'auto',text:d.name||L(...DKIND[d.kind]||DKIND.unknown)}),
+    (d.place||d.when)?el('small',{dir:'auto',text:[d.place,d.when].filter(Boolean).join(' / ')}):null,
+    (d.thisDevice||d.flags.length)?el('div',{class:'pt-tags'},d.thisDevice?el('span',{class:'pt-tag me',text:L('هذا جهازك','This device')}):null,d.flags.map(k=>el('span',{class:'pt-tag '+(k==='other_country'?'red':'bad'),text:L(...(DFLAG[k]||['','']))}))):null));
+  const todo=[L('أي جهاز ما تعرفه: اضغط عليه بنفس الشاشة واختر تسجيل الخروج.','Any device you do not recognise: tap it on that same screen and choose Log out.'),L('بعدها بدّل كلمة السر، حتى ما يرجع يدخل.','Then change the password, so it cannot get back in.'),L('فعّل التحقق بخطوتين.','Turn on two-step verification.')];
+  ptBox('#dv-result',r.level,vd(f?'!':'✓',title),rb(L('الأجهزة اللي بالصورة','The devices in the picture'),el('ul',{class:'pt-list'},rows)),
+    r.many?rb(null,el('p',{text:L('عندك أجهزة هواية. كل جهاز ما تستخدمه باب مفتوح، فسجّل خروجه.','That is a lot of devices. Every one you do not use is an open door, so log it out.')})):null,
+    rb(L('شنو تسوي','What to do'),doList(f||r.many?todo:todo.slice(2))),
+    rb(null,el('p',{class:'pt-foot',text:L('بس أنت تعرف أي أجهزة إلك. Armor يقرأ اللي بالصورة فقط، وما يدخل لحسابك.','Only you know which devices are yours. Armor reads what is in the picture and never enters your account.')})))}
+async function shrinkPicture(file){const bmp=await createImageBitmap(file),w=bmp.width,h=bmp.height;if(!w||!h)throw 0;
+  for(const[side,q]of[[2000,.85],[2000,.7],[1600,.6]]){const k=Math.max(Math.min(1,side/h),Math.min(1,720/w)),c=document.createElement('canvas');c.width=Math.round(w*Math.min(1,k));c.height=Math.round(h*Math.min(1,k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=900*1024)return b}
+  throw 0}
+async function sendPicture(path,blob){let r;
+  try{r=await fetch(API+path,{method:'POST',credentials:'include',headers:{'content-type':blob.type||'image/jpeg'},body:blob})}catch(e){throw{code:'network'}}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw{code:(j&&j.error)||(r.status===413?'too_large':'server_error')};return j}
+async function runDevices(file){if(!file)return;PT.dev={phase:'busy'};renderDev();let blob;
+  try{blob=await shrinkPicture(file)}catch(e){blob=/^image\/(png|jpeg|webp)$/.test(file.type)&&file.size<=1400*1024?file:null}
+  if(!blob)PT.dev={phase:'err',err:file.size>1400*1024&&/^image\//.test(file.type)?'too_large':'bad_image'};
+  else try{PT.dev={phase:'done',res:await sendPicture('/api/checkup/devices',blob)}}catch(x){PT.dev={phase:'err',err:x.code}}
+  renderDev();ptPop('#dv-result')}
+
+const CWHY={addon:['كلمة زايدة','Added word'],lookalike:['حرف يشبه حرف','Look-alike letter'],separator:['نقطة أو شرطة','Dot or underscore'],typo:['غلطة إملائية','Misspelling']};
+const profile=(site,name)=>'https://www.'+site+'/'+(site==='tiktok.com'?'@':'')+encodeURIComponent(name)+(site==='instagram.com'?'/':'');
+const openLink=(href,text)=>el('a',{class:'pt-open',href,target:'_blank',rel:'noopener noreferrer',text});
+function renderCopy(){const s=PT.copy;
+  if(ptWait('#cc-result',s,L('اكتب اسم صفحتك ونبحث عن اللي ينتحلها.','Type your page name and we look for pages imitating it.'),L('نفحص الأسماء المشابهة…','Checking the look-alike names…')))return;
+  const r=s.res,t=r.tiktok,found=t.checked?t.found:[],sim=r.registry.similar,bad=sim.filter(x=>x.status==='reported'),hits=found.length+bad.length;
+  const title=hits?L('لقينا '+arN(hits,'اسم واحد يشبه','اسمين يشبهون','أسماء تشبه','اسم يشبه')+' اسمك. افتحها وشوف منو وراها.','We found '+hits+(hits===1?' name that looks':' names that look')+' like yours. Open '+(hits===1?'it':'them')+' and see who is behind '+(hits===1?'it':'them')+'.')
+    :t.checked?L('ماكو اسم مشابه محجوز على تيك توك. انستغرام افحصه بنفسك من القائمة.','No look-alike name is taken on TikTok. Check Instagram yourself from the list below.')
+    :L('تيك توك ما جاوبنا هسه، فما انفحص. هذي الأسماء افتحها بنفسك.','TikTok did not answer just now, so it was not checked. Open these names yourself.');
+  const name=v=>el('b',{class:'pt-h',dir:'ltr',text:'@'+v}),SITES={instagram:'instagram.com',tiktok:'tiktok.com',facebook:'facebook.com'};
+  const tik=t.checked?rb(L('على تيك توك (انفحص تلقائياً)','On TikTok (checked automatically)'),
+      found.length?el('ul',{class:'pt-list'},found.map(x=>el('li',{'data-flag':'old'},el('div',{class:'pt-row'},name(x.value),openLink(profile('tiktok.com',x.value),L('افتح','Open'))),
+        el('div',{class:'pt-tags'},el('span',{class:'pt-tag bad',text:L(...(CWHY[x.why]||CWHY.addon))})),x.name?el('small',{dir:'auto',text:x.name}):null))):null,
+      el('p',{class:'pt-foot',text:L('فحصنا '+t.looked+' اسم مشابه.','We checked '+t.looked+' look-alike names.')+(t.unclear?' '+L(t.unclear+' منها تيك توك ما أعطى بيها جواب واضح.','For '+t.unclear+' of them TikTok gave no clear answer.'):'')+' '+L('الاسم المحجوز مو دليل إنه مزيف: افتحه وشوف.','A taken name is not proof of a fake: open it and look.')})):null;
+  const reg=sim.length?rb(L('بسجل Armor','In the Armor registry'),el('ul',{class:'pt-list'},sim.map(x=>el('li',{'data-flag':x.status==='reported'?'bad':'old'},el('div',{class:'pt-row'},name(x.value),SITES[x.platform]?openLink(profile(SITES[x.platform],x.value),L('افتح','Open')):null),
+      el('div',{class:'pt-tags'},el('span',{class:'pt-tag '+(x.status==='reported'?'red':'me'),text:x.status==='reported'?L('انبلّغ عنه كصفحة مزيفة','Reported as a fake page'):L('صفحة موثقة باسم قريب من اسمك','A verified page with a name close to yours')})))))):null;
+  ptBox('#cc-result',hits?'warn':t.checked?'clear':'idle',vd(hits?'!':t.checked?'✓':'?',title),tik,reg,
+    rb(L('على انستغرام وفيسبوك: افتحها بنفسك','On Instagram and Facebook: open them yourself'),el('div',{class:'pt-names'},r.candidates.map(c=>el('a',{href:profile('instagram.com',c.value),target:'_blank',rel:'noopener noreferrer',title:L(...(CWHY[c.why]||CWHY.addon)),text:'@'+c.value}))),
+      el('p',{class:'pt-foot',text:L('كل اسم يفتح على انستغرام. إذا طلعت صفحة تنتحل اسمك: النقاط الثلاث ← إبلاغ ← انتحال شخصية.','Each name opens on Instagram. If a page is pretending to be you: the three dots > Report > It is pretending to be someone else.')})),
+    rb(null,r.registry.verified?el('p',{class:'pt-foot',text:L('اسمك موثّق بسجل Armor، فزبائنك يكدرون يتأكدون منه.','Your name is verified in the Armor registry, so your customers can check it.')})
+      :el('a',{class:'btn solid',href:'#registry',style:'justify-self:start',text:L('وثّق اسمك بسجل Armor','Verify your name in the Armor registry')})))}
+async function runCopycat(){const v=$('#cc-handle').value.trim();if(!v){PT.copy={phase:'err',err:'bad_handle'};return renderCopy()}
+  PT.copy={phase:'busy'};renderCopy();
+  try{PT.copy={phase:'done',res:await api('POST','/api/checkup/copycat',{handle:v})}}catch(x){PT.copy={phase:'err',err:x.code}}
+  renderCopy();ptPop('#cc-result')}
+function renderPageTests(){renderLeak();renderDev();renderCopy()}
+function pageTestsStart(){
+  $$('[data-pt]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['leak','dev','copy'])$('#pt-'+k).hidden=b.dataset.pt!==k}));
+  $('#lk-form').addEventListener('submit',e=>{e.preventDefault();runLeak()});
+  $('#dv-form').addEventListener('submit',e=>e.preventDefault());
+  $('#dv-pick').addEventListener('click',()=>$('#dv-file').click());
+  $('#dv-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runDevices(f)});
+  $('#cc-form').addEventListener('submit',e=>{e.preventDefault();runCopycat()});
+  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev()}).catch(()=>{})}
+
+function renderAll(){story.build();renderDomain();renderPageTests();renderCalc();renderWa();runCheck();renderConsole()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
 const TABS=['console','shield','access','tripwires','registry'];
@@ -1474,7 +1674,7 @@ function start(saved){
   $$('[data-rq]').forEach(b=>b.addEventListener('click',()=>{$('#rg-q').value=state.regq=b.dataset.rq;renderRegistry()}));
   addEventListener('hashchange',route);addEventListener('resize',redraw);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
-  liveStart();applyLang();route();reveals();
+  pageTestsStart();liveStart();applyLang();route();reveals();
   window.claude?.use?.('sample').then(s=>{if(s){sample=s;$('#ai-b').hidden=false}}).catch(()=>{});
 }
 window.claude?.hot?.snapshot?.(()=>state);
