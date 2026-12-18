@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor security platform</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors paste a suspicious message or link to see whether it looks like a scam, read the tools and prices, and open a demo console with a security score, access controls, tripwires and a verified-page registry. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see prices and questions, subscribe over WhatsApp, and open a demo console. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://armor.radiant-iraq.com/">
@@ -82,6 +82,10 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .wordmark{font:400 clamp(4.8rem,16vw,14.6rem)/.84 var(--display);letter-spacing:-.012em;direction:ltr;width:max-content;margin-bottom:.08em;user-select:none}
 .hero-side{display:grid;gap:14px;justify-items:start;padding-bottom:30px}
 .hero-side .lede{font-size:1.1rem;line-height:1.65;max-width:38ch;font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.trust-line{list-style:none;margin:0;padding:0;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+.trust-line li{display:flex;gap:7px;align-items:center}
+.trust-line li::before{content:"";width:9px;height:9px;background:var(--ink);flex:none}
 .tagrow,.wordmark,.hero-side>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
 .wordmark{animation-delay:.08s} .hero-side>*{animation-delay:.2s} .hero-side>*:nth-child(2){animation-delay:.28s} .hero-side>*:nth-child(3){animation-delay:.36s}
 @media (max-width:860px){
@@ -99,8 +103,9 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
     <nav class="top" aria-label="Armor">
       <span class="mono">armor.radiant-iraq.com</span>
       <span class="grow"></span>
-      <a class="lnk hide-s" href="#check" data-en="Checker">الفاحص</a>
+      <a class="lnk hide-s" href="#check" data-en="Check">افحص</a>
       <a class="lnk hide-s" href="#pricing" data-en="Pricing">الأسعار</a>
+      <a class="lnk hide-s" href="#faq" data-en="Questions">الأسئلة</a>
       <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
       <a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a>
     </nav>
@@ -114,94 +119,206 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
       </div>
       <div class="hero-side">
         <p class="lede" data-en="We scan your site and pages, watch them, and act the moment something happens.">نفحص موقعك وصفحاتك، نراقبها، ونتحرك أول ما يصير شي.</p>
-        <span class="mono">// Websites // Apps // Instagram // TikTok</span>
-        <a class="btn solid" href="#check" data-en="Check a suspicious message">افحص رسالة مشبوهة</a>
+                <div class="cta"><a class="btn solid" href="#story" data-en="Watch what happens">شوف شنو يصير</a><a class="btn" href="#check" data-en="Check your business">افحص مشروعك</a></div>
+        <ul class="trust-line"><li data-en="A human on WhatsApp">إنسان يرد على واتساب</li><li data-en="We never ask for your password">ما نطلب كلمة سرّك</li><li data-en="Cancel anytime">إلغاء بأي وقت</li></ul>
       </div>
     </div>
   </div>
 </header>
 
 <style>
-.mods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}
-.mod{background:var(--paper) var(--grain);padding:18px;display:flex;flex-direction:column;gap:10px;grid-column:span 3;min-height:206px;transition:background-color .3s}
-.mod:hover{background-color:var(--lime)}
-.mod.big{grid-column:span 6;grid-row:span 2;background:var(--lime);gap:14px;padding:22px}
-.mod-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.chip{background:var(--ink);color:var(--paper);padding:3px 7px}
-.st{font:700 .8rem/1.4 var(--body);text-underline-offset:4px}
-.mod h3{font:900 1.2rem/1.3 var(--body)}
-.mod.big h3{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.2}
-.mod p{font-size:.97rem;line-height:1.6;max-width:44ch}
-.mod.big p{font-size:1.08rem}
-.mod canvas{width:100%;height:40px;display:block;margin-top:auto}
-.mod.big canvas{height:104px}
-.mod .btn{align-self:flex-start}
-.mod.next ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-weight:700}
-.mod.next li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
-.mod.next li::before{content:"";width:9px;height:9px;border:1.5px dashed var(--ink)}
-@media (max-width:1020px){.mod{grid-column:span 6}.mod.big{grid-column:span 12;grid-row:auto}}
-@media (max-width:560px){.mod{grid-column:span 12;min-height:0}}
+.promises{padding-block:clamp(22px,3.4vw,38px);border-bottom:1.5px solid var(--ink)}
+.prom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,30px)}
+.prom li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start}
+.prom svg{width:38px;height:38px;grid-row:1/span 2;background:var(--lime);border:1.5px solid var(--ink);padding:6px}
+.prom h3{font:900 1.02rem/1.4 var(--body)} .prom p{font-size:.9rem;line-height:1.55;grid-column:2}
+@media (max-width:900px){.prom{grid-template-columns:1fr 1fr}} @media (max-width:480px){.prom{grid-template-columns:1fr}}
 </style>
-<section class="paper sheet" id="modules">
+<section class="paper promises" aria-label="Promises">
+  <div class="wrap"><ul class="prom">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      <h3 data-en="A human answers you">إنسان يرد عليك</h3><p data-en="Support on WhatsApp from a real person, not a bot.">دعم على واتساب من شخص حقيقي، مو روبوت.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M3 3l18 18"/></svg>
+      <h3 data-en="We never ask for your password">ما نطلب كلمة سرّك أبداً</h3><p data-en="We do not ask for it and we do not store it.">ما نطلبها ولا نخزنها.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M14 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></svg>
+      <h3 data-en="Cancel anytime">إلغاء بأي وقت</h3><p data-en="No long contract and no questions.">بدون عقد طويل وبدون أسئلة.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>
+      <h3 data-en="Based in Iraq">مقرّنا العراق</h3><p data-en="A Radiant service, in your own dialect.">خدمة من Radiant، وبلهجتك.</p></li>
+  </ul></div>
+</section>
+
+<style>
+/* Story: two phones play the same attack side by side. One has Armor. Phone internals are sized in em so they scale with the phone. */
+.story-head{display:flex;justify-content:space-between;align-items:end;gap:10px 32px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.stage{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,44px);align-items:start}
+.mid{align-self:center;display:grid;justify-items:center;gap:8px;text-align:center;min-width:150px}
+.mid::before,.mid::after{content:"";width:1.5px;height:clamp(40px,7vw,96px);background:var(--ink)}
+.mid .clockv{font:400 clamp(2.6rem,5vw,4.2rem)/1 var(--display);direction:ltr;font-variant-numeric:tabular-nums}
+.mid .clockv.day{font:900 clamp(1.9rem,3.6vw,2.8rem)/1.2 var(--body);direction:inherit;color:var(--redink)}
+.mid .cap{font:900 1.05rem/1.35 var(--body);max-width:11ch;min-height:2.7em}
+.side{display:grid;gap:14px;justify-items:center}
+.side-tag{font:900 clamp(.95rem,2vw,1.25rem)/1.2 var(--body);display:flex;gap:10px;align-items:center}
+.side-tag i{width:13px;height:13px;background:var(--signal);border:1.5px solid var(--ink)} .safe .side-tag i{background:var(--lime)}
+.phone-wrap{width:min(100%,318px);container-type:inline-size}
+.phone{font-size:5cqw;aspect-ratio:9/17;border:.14em solid #000;border-radius:2.2em;background:#fff;position:relative;overflow:hidden;box-shadow:.55em .55em 0 #000;line-height:1.5;transition:background-color .5s}
+.ph-top{display:flex;justify-content:space-between;padding:.9em 1.4em .2em;font:700 .68em var(--mono);direction:ltr}
+.ph-prof{display:flex;gap:.8em;align-items:center;padding:.5em 1.1em}
+.ph-av{width:3.1em;height:3.1em;border-radius:50%;background:var(--lime);border:.12em solid #000;display:grid;place-content:center;font:900 1.25em/1 var(--body);flex:none;transition:background-color .4s,color .4s}
+.ph-name{display:block;font-weight:900;font-size:1.02em;line-height:1.3;transition:color .3s} .ph-handle{font:500 .66em var(--mono);opacity:.7}
+.ph-stats{display:grid;grid-template-columns:1fr 1fr;border-block:.1em solid #000;margin:.3em 1.1em;text-align:center}
+.ph-stats div{padding:.4em 0} .ph-stats div+div{border-inline-start:.1em solid #000}
+.ph-stats b{display:block;font:400 1.5em/1.15 var(--display);direction:ltr;font-variant-numeric:tabular-nums} .ph-stats span{font-size:.66em;display:block}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em;padding:.5em 1.1em}
+.ph-grid i{aspect-ratio:1;background:var(--paper);border:.1em solid #000;transition:background-color .4s} .ph-grid i:nth-child(2n){background:var(--lime)}
+.ph-dm{position:absolute;inset-inline:.7em;bottom:.7em;background:#fff;border:.12em solid #000;padding:.65em .8em;display:grid;gap:.35em;box-shadow:.3em .3em 0 #000;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph-dm b{font-size:.8em} .ph-dm p{font-size:.78em;line-height:1.5} .ph-dm .go{justify-self:start;background:#000;color:#fff;padding:.3em .9em;font-weight:700;font-size:.78em}
+.stage[data-step="1"] .ph-dm,.stage[data-step="2"] .risk .ph-dm{transform:none}
+.stage[data-step="2"] .risk .ph-dm .go{animation:tap .5s .25s}
+@keyframes tap{50%{transform:scale(.86);background:var(--signal)}}
+.ph-stamp{position:absolute;inset-inline:1.6em;bottom:2.6em;background:var(--signal);border:.14em solid #000;padding:.35em .5em;font-weight:900;font-size:1.05em;text-align:center;opacity:0;transform:rotate(-7deg) scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.stage[data-step="1"] .safe .ph-stamp{opacity:1;transform:rotate(-7deg) scale(1);transition-delay:.95s}
+.ph-login{position:absolute;inset:auto 0 0 0;background:#fff;border-top:.14em solid #000;padding:.9em 1.1em 1.1em;display:grid;gap:.45em;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stage[data-step="2"] .risk .ph-login{transform:none;transition-delay:.85s}
+.ph-login span{border:.1em solid #000;padding:.3em .6em;font:500 .72em var(--mono);direction:ltr;text-align:left}
+.ph-login b{background:#000;color:#fff;text-align:center;padding:.4em;font-size:.82em}
+.risk.hacked .phone{background:#FFD3D7;animation:shake .5s}
+.risk.hacked .ph-av{background:#000;color:var(--signal)} .risk.hacked .ph-name{color:var(--redink)}
+.risk.hacked .ph-grid i{background:var(--signal)} .risk.hacked .ph-grid i:nth-child(2n){background:#000}
+@keyframes shake{20%{transform:translate(-.3em,.1em)}40%{transform:translate(.3em,-.1em)}60%{transform:translate(-.2em,0)}80%{transform:translate(.2em,0)}}
+.ph-toasts{position:absolute;inset-inline:.7em;bottom:.7em;display:grid;gap:.35em}
+.ph-toasts p{background:#fff;border:.12em solid #000;border-inline-start:.5em solid var(--signal);padding:.4em .6em;font-size:.78em;font-weight:700;line-height:1.45;opacity:0;transform:translateY(120%);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.safe .ph-toasts p{border-inline-start-color:#000;background:var(--lime)}
+.ph-toasts p.show{opacity:1;transform:none}
+.ph-lock{position:absolute;inset:0;background:rgba(0,0,0,.9);color:#fff;display:grid;place-content:center;justify-items:center;gap:.35em;text-align:center;padding:1em;opacity:0;pointer-events:none;transition:opacity .5s}
+.risk.locked .ph-lock{opacity:1}
+.ph-lock svg{width:3.4em;height:3.4em} .ph-lock b{font-size:1.05em;line-height:1.4}
+.ph-lock .big{font:400 3.2em/1 var(--display);color:var(--signal);direction:ltr;font-variant-numeric:tabular-nums} .ph-lock small{font-size:.78em;opacity:.85}
+.ph-ok{position:absolute;inset:auto 0 0 0;background:var(--lime);border-top:.14em solid #000;padding:.8em 1em;font-weight:900;text-align:center;font-size:.95em;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.safe.done .ph-ok{transform:none} .safe.done .ph-toasts{opacity:0;transition:opacity .3s}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:clamp(22px,3vw,34px);padding:0;list-style:none}
+.steps button{display:flex;gap:9px;align-items:center;border:1.5px solid var(--ink);background:transparent;padding:.45em .9em;font:700 .92rem/1.3 var(--body);transition:background-color .25s,color .25s}
+.steps button b{font:700 .72rem var(--mono)}
+.steps button[aria-current=step]{background:var(--ink);color:var(--lime)}
+@media (max-width:760px){.stage{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1;grid-auto-flow:column;align-items:baseline;gap:14px;min-width:0}.mid::before,.mid::after{display:none}.mid .cap{max-width:none;min-height:0}}
+@media (max-width:560px){.steps button{padding:.35em .6em;font-size:.8rem}.stage{gap:14px}}
+</style>
+<section class="paper sheet" id="story">
   <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Four tools you can try today.">أربع أدوات تجرّبها اليوم.</h2>
+    <div class="story-head">
+      <h2 class="h2" data-en="Watch a page get taken.">شوف شلون تروح صفحة.</h2>
+      <span class="mono">Simulation / invented shop</span>
     </div>
-    <div class="mods">
-      <article class="mod big">
-        <div class="mod-top"><span class="mono chip">CHK</span></div>
-        <h3 data-en="Message checker">فاحص الرسائل</h3>
-        <p data-en="Paste a link or a message and know in seconds whether it is a scam.">الصق رابط أو رسالة واعرف بثواني إذا هي احتيال.</p>
-        <a class="btn solid" href="#check" data-en="Try the checker">جرّب الفاحص</a>
-        <canvas data-dither="3" aria-hidden="true"></canvas>
-      </article>
-      <article class="mod">
-        <div class="mod-top"><span class="mono chip">REG</span><a class="st" href="#registry" data-en="Open demo">افتح التجربة</a></div>
-        <h3 data-en="Verified pages registry">سجل الصفحات الموثّقة</h3>
-        <p data-en="Customers confirm a page is yours before they pay.">زبونك يتأكد إن الصفحة إلك قبل لا يدفع.</p>
-        <canvas data-dither="11" aria-hidden="true"></canvas>
-      </article>
-      <article class="mod">
-        <div class="mod-top"><span class="mono chip">KSW</span><a class="st" href="#access" data-en="Open demo">افتح التجربة</a></div>
-        <h3 data-en="Access kill switch">مفتاح قطع الوصول</h3>
-        <p data-en="One tap removes a person from every account.">ضغطة وحدة تشيل أي شخص من كل الحسابات.</p>
-        <canvas data-dither="23" aria-hidden="true"></canvas>
-      </article>
-      <article class="mod">
-        <div class="mod-top"><span class="mono chip">TRP</span><a class="st" href="#tripwires" data-en="Open demo">افتح التجربة</a></div>
-        <h3 data-en="Tripwires">الفخاخ</h3>
-        <p data-en="Decoy keys and pages that only an intruder touches.">مفاتيح وصفحات وهمية ما يلمسها غير المتسلل.</p>
-        <canvas data-dither="37" aria-hidden="true"></canvas>
-      </article>
-      <article class="mod next">
-        <div class="mod-top"><span class="mono chip">Next</span></div>
-        <h3 data-en="Planned">بالخطة</h3>
-        <ul>
-          <li><span data-en="AI attacker">المهاجم الآلي</span></li>
-          <li><span data-en="Shield Box">صندوق الدرع</span></li>
-          <li><span data-en="Merchant shield">درع التجّار</span></li>
-        </ul>
-      </article>
+    <div class="stage" id="stage" data-step="0"></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}
+.how li{background:var(--card);padding:22px 20px 24px;display:grid;gap:8px;align-content:start}
+.how b{font:400 2.6rem/1 var(--display);direction:ltr;justify-self:start;background:var(--lime);border:1.5px solid var(--ink);padding:4px 14px 2px}
+.how h3{font:900 1.2rem/1.3 var(--body)} .how p{font-size:.97rem;line-height:1.6;max-width:40ch}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.tools-sec{padding-top:0}
+.show{border:1.5px solid var(--ink);background:var(--card)}
+.show-tabs{display:flex;border-bottom:1.5px solid var(--ink);overflow-x:auto}
+.show-tabs button{border:0;border-inline-end:1.5px solid var(--ink);background:transparent;padding:.7em 1.3em;font:700 1rem/1.3 var(--body);white-space:nowrap;transition:background-color .22s,color .22s}
+.show-tabs button[aria-selected=true]{background:var(--ink);color:var(--lime)}
+.show-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(18px,3vw,34px);align-items:center}
+.show-pane h3{font:900 clamp(1.4rem,2.6vw,2rem)/1.25 var(--body)}
+.show-pane ul{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:7px}
+.show-pane li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.show-pane li::before{content:"";width:9px;height:9px;background:var(--lime);border:1.5px solid var(--ink);margin-top:.55em}
+.mock{border:1.5px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.m-band{padding:12px 16px;font-weight:900;font-size:1.1rem;border-bottom:1.5px solid var(--ink)} .m-band.red{background:var(--signal)} .m-band.lime{background:var(--lime)}
+.m-line{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.2);display:flex;justify-content:space-between;gap:8px 12px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.m-line:last-child{border-bottom:0}
+.m-pill{background:#000;color:var(--lime);padding:.25em .8em;font-weight:700;font-size:.85rem}
+.m-code{font:500 .8rem/1.7 var(--mono);background:var(--lime);padding:2px 6px;direction:ltr;overflow-wrap:anywhere}
+.m-bad{color:var(--redink);font-weight:700}
+@media (max-width:760px){.show-pane{grid-template-columns:1fr}}
+@media (max-width:560px){.show-tabs button{flex:1;padding:.6em .5em;font-size:.92rem}.show-tabs button:last-child{border-inline-end:0}}
+</style>
+<section class="paper sheet" id="how">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Three steps and you are covered.">ثلاث خطوات وتصير محمي.</h2></div>
+    <ol class="how">
+      <li><b>1</b><h3 data-en="Message us on WhatsApp">راسلنا على واتساب</h3><p data-en="We ask about your site and your pages. We never ask for a password.">نسألك عن موقعك وصفحاتك. وما نطلب أي كلمة سر.</p></li>
+      <li><b>2</b><h3 data-en="We check every door">نفحص كل أبوابك</h3><p data-en="You get a clear report: where the gaps are and how each one gets closed.">يوصلك تقرير واضح: وين الثغرات وشلون تنسد وحدة وحدة.</p></li>
+      <li><b>3</b><h3 data-en="We guard and alert you">نحرس ونبلّغك</h3><p data-en="Ongoing watch, and a WhatsApp alert the moment something happens.">مراقبة مستمرة، وتنبيه على واتساب أول ما يصير شي.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="paper sheet tools-sec" id="tools">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Four tools working for you.">أربع أدوات تشتغل لصالحك.</h2></div>
+    <div class="show">
+      <div class="show-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-show="msg" data-en="Messages">الرسائل</button>
+        <button type="button" role="tab" aria-selected="false" data-show="reg" data-en="Registry">السجل</button>
+        <button type="button" role="tab" aria-selected="false" data-show="acc" data-en="Access">الصلاحيات</button>
+        <button type="button" role="tab" aria-selected="false" data-show="trp" data-en="Tripwires">الفخاخ</button>
+      </div>
+      <div class="show-pane" id="show-msg">
+        <div><h3 data-en="Know a scam before you tap">اعرف الاحتيال قبل لا تضغط</h3>
+          <ul><li><span data-en="Paste any link or message and get the verdict in seconds">الصق أي رابط أو رسالة وخذ الحكم بثواني</span></li><li><span data-en="See where a link really goes">شوف وين يودّي الرابط فعلاً</span></li></ul>
+          <a class="btn" href="#check" data-en="Try it now">جرّبه هسه</a></div>
+        <div class="mock" aria-hidden="true"><div class="m-band red" data-en="Danger. Do not tap and do not reply.">خطر. لا تضغط ولا ترد.</div>
+          <div class="m-line"><span class="m-code">→ appeal-center.example</span></div>
+          <div class="m-line"><span data-en="Uses the Instagram name on a domain that is not official.">يستخدم اسم Instagram على دومين مو رسمي.</span></div></div>
+      </div>
+      <div class="show-pane" id="show-reg" hidden>
+        <div><h3 data-en="Customers know the real page is yours">زبونك يعرف إن الصفحة الحقيقية إلك</h3>
+          <ul><li><span data-en="One lookup confirms a page or a number">بحث واحد يأكد الصفحة أو الرقم</span></li><li><span data-en="Copycat pages are caught by their near-identical names">الصفحات المنتحلة تنكشف من أسمائها المتشابهة</span></li></ul>
+          <a class="btn" href="#registry" data-en="Open the demo">افتح التجربة</a></div>
+        <div class="mock" aria-hidden="true"><div class="m-band lime" data-en="Verified. This is the real page.">موثّق. هذي الصفحة الحقيقية.</div>
+          <div class="m-line"><span data-en="Dijla Coffee (example)">قهوة دجلة (مثال)</span><span class="m-code">@dijlacoffee_demo</span></div>
+          <div class="m-line"><span class="m-bad" data-en="Copycat caught">منتحل انكشف</span><span class="m-code">@dijlacofee_demo</span></div></div>
+      </div>
+      <div class="show-pane" id="show-acc" hidden>
+        <div><h3 data-en="One tap removes anyone">ضغطة وحدة تشيل أي شخص</h3>
+          <ul><li><span data-en="See who still has access to your pages">شوف منو بعده عنده وصول لصفحاتك</span></li><li><span data-en="Cut off a former employee or an old agency at once">اقطع موظف سابق أو وكالة قديمة بلحظة</span></li></ul>
+          <a class="btn" href="#access" data-en="Open the demo">افتح التجربة</a></div>
+        <div class="mock" aria-hidden="true">
+          <div class="m-line"><span><b data-en="Laith">ليث</b> <span class="m-bad" data-en="former employee, access still open">موظف سابق، بعده عنده وصول</span></span><span class="m-pill" data-en="Revoke access">اقطع الوصول</span></div>
+          <div class="m-line"><span><b data-en="Sarah">سارة</b> <span data-en="active today">نشطة اليوم</span></span><span class="m-code">IG TT FB</span></div></div>
+      </div>
+      <div class="show-pane" id="show-trp" hidden>
+        <div><h3 data-en="Traps that only an intruder touches">فخاخ ما يلمسها غير المتسلل</h3>
+          <ul><li><span data-en="Decoy keys and pages planted in your system">مفاتيح وصفحات وهمية نزرعها بنظامك</span></li><li><span data-en="A touch means someone is inside, with no false alarms">أي لمسة تعني أكو أحد جوّه، بدون إنذارات كاذبة</span></li></ul>
+          <a class="btn" href="#tripwires" data-en="Open the demo">افتح التجربة</a></div>
+        <div class="mock" aria-hidden="true">
+          <div class="m-line"><span class="m-code">armor_decoy_9f2c41d7a0b3</span><span data-en="Untouched">ما انلمس</span></div>
+          <div class="m-line"><span class="m-code">VIP-0000</span><span class="m-bad" data-en="Touched 2 days ago">انلمس قبل يومين</span></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.check-sec{padding-top:0}
+.check-sec,#people,#pricing{border-top:1.5px solid var(--ink)}
+.tabs2{display:flex;gap:0;margin-bottom:18px;border:1.5px solid var(--ink);width:max-content;max-width:100%}
+.tabs2 button{border:0;background:transparent;padding:.55em 1.2em;font:700 1rem/1.3 var(--body);transition:background-color .22s,color .22s}
+.tabs2 button[aria-selected=true]{background:var(--ink);color:var(--lime)}
 .check-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
 .term{background:#000;color:var(--fog);padding:18px;display:grid;gap:12px;color-scheme:dark}
 .term:focus-within{outline:3px solid var(--lime);outline-offset:-3px}
 .term label{font:700 .92rem/1.3 var(--body);color:var(--lime)}
 #msg{width:100%;min-height:190px;background:transparent;border:0;outline:0;resize:vertical;color:var(--lime);font:500 1.04rem/1.8 var(--body);text-shadow:0 0 10px rgba(196,255,0,.35);padding:0}
+.dom-row{display:flex;gap:10px;flex-wrap:wrap}
+#dom{flex:1 1 200px;min-width:0;background:transparent;border:0;border-bottom:2px solid var(--lime);outline:0;color:var(--lime);font:700 clamp(1.2rem,2.6vw,1.7rem)/1.5 var(--mono);padding:.2em 0;text-shadow:0 0 10px rgba(196,255,0,.35)}
+#dom::placeholder{color:rgba(196,255,0,.4)}
+.term-note{font-size:.84rem;opacity:.7}
 .term-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
 .term-row .ex{font-size:.88rem;opacity:.75;margin-inline-start:6px}
 .term .btn.lime{border-color:var(--lime);color:#000} .term .btn.lime:hover{background:transparent;color:var(--lime)}
 .term .chipbtn{border-color:rgba(255,255,255,.45)} .term .chipbtn:hover{background:var(--lime);color:#000;border-color:var(--lime)}
 .result{border:1.5px solid var(--ink);background:var(--card);--lv:var(--lime)}
 .result.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
-.result[data-level=danger]{--lv:var(--signal)} .result[data-level=warn]{--lv:var(--amber)}
+.result[data-level=danger]{--lv:var(--signal)} .result[data-level=warn]{--lv:var(--amber)} .result[data-level=idle]{--lv:var(--card)}
 .verdict{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:12px 18px;background:var(--lv);border-bottom:1.5px solid var(--ink)}
 .verdict h3{font:900 clamp(1.3rem,2.4vw,1.85rem)/1.25 var(--body)}
+.vd-ico{width:54px;height:54px;border:2px solid #000;display:grid;place-content:center;font:400 2rem/1 var(--display);background:#fff}
 .r-block{padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.25);display:grid;gap:8px}
 .r-block:last-child{border-bottom:0}
 .r-block h4{font:700 .86rem/1.3 var(--body);opacity:.65}
@@ -215,16 +332,36 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 #r-links .dest{font:700 1rem/1.6 var(--mono);overflow-wrap:anywhere}
 #r-links .dest b{background:var(--lv);padding:1px 6px}
 #r-links .dest small{font:500 .82rem/1.4 var(--body);margin-inline-start:8px}
+#dom-rows li{align-items:start} #dom-rows .chip{background:var(--ink);color:var(--paper);padding:3px 7px;margin-top:3px;min-width:58px;text-align:center}
+#dom-rows li[data-bad]::after{content:""}
 #ai-out{font-size:1rem;line-height:1.75;white-space:pre-wrap}
 @media (max-width:900px){.check-grid{grid-template-columns:1fr}}
 </style>
-<section class="paper sheet check-sec" id="check">
+<section class="paper check-sec sheet" id="check">
   <div class="wrap">
     <div class="sheet-head">
-      <h2 class="h2" data-en="Paste the message and find out if it's a scam.">الصق الرسالة واعرف إذا هي احتيال.</h2>
-      <p class="lead" data-en="It runs in your browser and never opens the link. It reads the text only, so it is no guarantee.">يشتغل داخل متصفحك وما يفتح الرابط. يقرأ النص فقط، فهو مو ضمان.</p>
+      <h2 class="h2" data-en="Your turn. Check your own business.">هسه دورك. افحص مشروعك.</h2>
     </div>
-    <div class="check-grid">
+    <div class="tabs2" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-pane="dom" data-en="Your domain">دومينك</button>
+      <button type="button" role="tab" aria-selected="false" data-pane="msg" data-en="A suspicious message">رسالة مشبوهة</button>
+    </div>
+    <div class="check-grid" id="pane-dom">
+      <form class="term" id="dom-form">
+        <label for="dom" data-en="Your business domain">دومين مشروعك</label>
+        <div class="dom-row">
+          <input id="dom" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourshop.iq">
+          <button class="btn lime" type="submit" data-en="Check">افحص</button>
+        </div>
+        <p class="term-note" data-en="We only ask public DNS for your email records. Your site is not touched.">نسأل DNS عام عن سجلات الإيميل فقط. ما نلمس موقعك.</p>
+      </form>
+      <div class="result" id="dom-result" data-level="idle" aria-live="polite">
+        <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
+        <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
+        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#pricing" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+      </div>
+    </div>
+    <div class="check-grid" id="pane-msg" hidden>
       <form class="term" id="chk-form">
         <label for="msg" data-en="Message or link">الرسالة أو الرابط</label>
         <textarea id="msg" dir="auto" spellcheck="false" autocomplete="off"></textarea>
@@ -251,58 +388,150 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 </section>
 
 <style>
-.price{background:var(--lime)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1.5px solid var(--ink)}
-.plan{padding:20px 22px 24px;border-inline-start:1px solid var(--ink);display:grid;gap:10px;align-content:start}
-.plan:first-child{border-inline-start:0;padding-inline-start:0}
-.plan h3{font:900 1.3rem/1.3 var(--body)}
-.amt{font:400 clamp(3.4rem,7vw,5.6rem)/.92 var(--display);display:flex;align-items:baseline;gap:10px}
-.amt small{font:700 1rem/1 var(--body)}
-.amt.txt{font:900 clamp(2rem,4vw,3rem)/1.3 var(--body)}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.plan li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-weight:500}
-.plan li::before{content:"";width:8px;height:8px;background:var(--ink);margin-top:.65em}
-.foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px 28px;flex-wrap:wrap;margin-top:clamp(36px,6vw,72px)}
-.foot .say{font:900 clamp(1.2rem,2.2vw,1.6rem)/1.4 var(--body);max-width:34ch}
-@media (max-width:860px){.plans{grid-template-columns:1fr}.plan{border-inline-start:0;border-top:1px solid var(--ink);padding-inline:0}.plan:first-child{border-top:0}}
+.people{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slot{margin:0;aspect-ratio:4/5;border:1.5px dashed var(--ink);background:rgba(0,0,0,.05);display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:12px;font-weight:700;font-size:.9rem;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot:has(img){border-style:solid;padding:0;box-shadow:8px 8px 0 var(--ink);background:#fff}
+.shots .slot:nth-child(2){margin-top:28px}
+.people-copy{display:grid;gap:14px;justify-items:start}
+.wa-num{font:700 1.15rem/1.4 var(--mono);direction:ltr;unicode-bidi:isolate}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.logos .slot{aspect-ratio:3/2;font-size:.8rem}
+.trust-sec{padding-top:0}
+@media (max-width:820px){.people{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<section class="price sheet" id="pricing">
-  <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Pricing">الأسعار</h2>
+<section class="paper sheet" id="people">
+  <div class="wrap people">
+    <div class="shots">
+      <figure class="slot" data-slot="support"><span class="mono">Photo slot</span><span data-en="Support team photo">صورة فريق الدعم</span></figure>
+      <figure class="slot" data-slot="founder"><span class="mono">Photo slot</span><span data-en="Founder photo">صورة المؤسس</span></figure>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <h3 data-en="Starter">البداية</h3>
-        <div class="amt"><span dir="ltr">$20</span><small data-en="/ month">/ شهر</small></div>
-        <ul>
-          <li><span data-en="Continuous scans of your site and pages">فحص مستمر للموقع والصفحات</span></li>
-          <li><span data-en="Alerts on WhatsApp and Telegram">تنبيهات على واتساب وتيليغرام</span></li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3 data-en="Growth">النمو</h3>
-        <div class="amt"><span dir="ltr">$80</span><small data-en="/ month">/ شهر</small></div>
-        <ul>
-          <li><span data-en="Everything in Starter">كل اللي بباقة البداية</span></li>
-          <li><span data-en="Website firewall and a weekly attack test">جدار حماية للموقع واختبار هجوم أسبوعي</span></li>
-          <li><span data-en="Priority incident response">أولوية بالاستجابة للحوادث</span></li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3 data-en="Partners">الشركاء</h3>
-        <div class="amt txt" data-en="By volume">حسب العدد</div>
-        <ul>
-          <li><span data-en="A bulk rate for incubators and payment companies">سعر جملة للحاضنات وشركات الدفع</span></li>
-        </ul>
-      </div>
+    <div class="people-copy">
+      <h2 class="h2" data-en="You talk to a person, not a bot.">تتكلم ويّا إنسان، مو روبوت.</h2>
+      <p class="lead" data-en="Armor is a Radiant service based in Iraq. If something happens to your page, a real person answers you on WhatsApp, in your own dialect.">Armor خدمة من Radiant ومقرها العراق. إذا صار شي بصفحتك، يرد عليك شخص حقيقي على واتساب وبلهجتك.</p>
+      <a class="btn solid" data-wa="hello" href="https://wa.me/9647817647634" data-en="Message us on WhatsApp">راسلنا على واتساب</a>
+      <span class="wa-num">+964 781 764 7634</span>
     </div>
-    <footer class="foot">
-      <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
-      <span class="mono">armor.radiant-iraq.com / a Radiant tool / demo, draft prices</span>
-    </footer>
   </div>
 </section>
+<section class="paper sheet trust-sec" id="trust">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Partners and verifications">شركاء وتوثيقات</h2></div>
+    <div class="logos">
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Partner logo">شعار شريك</span></figure>
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Partner logo">شعار شريك</span></figure>
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Partner logo">شعار شريك</span></figure>
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Partner logo">شعار شريك</span></figure>
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Verification">توثيق</span></figure>
+      <figure class="slot"><span class="mono">Slot</span><span data-en="Verification">توثيق</span></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.deal{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:start}
+.calc{border:1.5px solid var(--ink);background:var(--card);padding:clamp(18px,2.6vw,28px);display:grid;gap:16px;align-content:start}
+.calc h3{font:900 1.3rem/1.3 var(--body)}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:700;align-items:baseline}
+.calc output{font:400 1.6rem/1 var(--display);direction:ltr}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:#000;height:28px}
+.calc-out{border-top:1.5px solid var(--ink);padding-top:14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.calc-out b{font:400 clamp(4rem,11vw,8rem)/.9 var(--display);color:var(--redink);direction:ltr;font-variant-numeric:tabular-nums}
+.calc-out span{font:900 1.3rem/1.2 var(--body)}
+.plans{display:grid;gap:14px;align-content:start}
+.plan{border:1.5px solid var(--ink);background:var(--lime);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.plan:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.plan.alt{background:var(--card)}
+.plan h3{font:900 1.2rem/1.3 var(--body)} .plan p{font-size:.95rem;grid-column:1}
+.amt{font:400 clamp(2.8rem,6vw,4.4rem)/.92 var(--display);display:flex;align-items:baseline;gap:8px;grid-column:1}
+.amt small{font:700 .95rem/1 var(--body)}
+.plan .btn{grid-column:2;grid-row:1/span 3}
+.pay{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;font-weight:700}
+.pay i{font-style:normal;border:1.5px solid var(--ink);background:#fff;padding:.15em .7em;direction:ltr}
+.bulk{font-size:.95rem;font-weight:500}
+.foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px 28px;flex-wrap:wrap;margin-top:clamp(36px,6vw,64px);border-top:1.5px solid var(--ink);padding-top:16px}
+.foot .say{font:900 1.05rem/1.4 var(--body)}
+@media (max-width:860px){.deal{grid-template-columns:1fr}}
+@media (max-width:420px){.plan{grid-template-columns:1fr}.plan .btn{grid-column:1;grid-row:auto;justify-self:start}}
+</style>
+<section class="paper sheet" id="pricing">
+  <div class="wrap">
+    <div class="sheet-head">
+      <h2 class="h2" data-en="Do the math.">احسبها.</h2>
+    </div>
+    <div class="deal">
+      <div class="calc">
+        <h3 data-en="If your page goes down">إذا راحت صفحتك</h3>
+        <label for="c-o"><span data-en="Your orders per day">طلباتك باليوم</span><output id="c-o-out" for="c-o">25</output>
+          <input type="range" id="c-o" min="1" max="200" value="25"></label>
+        <label for="c-d"><span data-en="Days without the page">أيام بدون صفحة</span><output id="c-d-out" for="c-d">7</output>
+          <input type="range" id="c-d" min="1" max="30" value="7"></label>
+        <div class="calc-out"><b id="c-lost">175</b><span data-en="orders lost">طلب يروح</span></div>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-en="Starter">البداية</h3>
+          <div class="amt"><span dir="ltr">$20</span><small data-en="/ month">/ شهر</small></div>
+          <p data-en="Scans, alerts, and your pages guarded.">فحص، تنبيهات، وحماية صفحاتك.</p>
+          <a class="btn solid" data-wa="starter" href="https://wa.me/9647817647634" data-en="Subscribe on WhatsApp">اشترك عبر واتساب</a>
+        </div>
+        <div class="plan alt">
+          <h3 data-en="Growth">النمو</h3>
+          <div class="amt"><span dir="ltr">$80</span><small data-en="/ month">/ شهر</small></div>
+          <p data-en="Adds a website firewall, weekly attack tests and priority response.">يضيف جدار حماية للموقع، اختبار هجوم أسبوعي، وأولوية بالاستجابة.</p>
+          <a class="btn" data-wa="growth" href="https://wa.me/9647817647634" data-en="Subscribe on WhatsApp">اشترك عبر واتساب</a>
+        </div>
+        <p class="pay"><span data-en="Pay with">ادفع بـ</span><i>ZainCash</i><i>FIB</i><i>SuperQi</i><i>Visa / Mastercard</i></p>
+        <p class="bulk"><span data-en="Cancel anytime, no long contract. Incubator or payment company?">إلغاء بأي وقت وبدون عقد طويل. حاضنة أو شركة دفع؟</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="Ask for a bulk rate">اطلب سعر جملة</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-sec{padding-top:0}
+.faq{border-top:1.5px solid var(--ink);max-width:880px}
+.faq details{border-bottom:1.5px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font:900 1.12rem/1.45 var(--body);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.9rem/1 var(--display);transition:transform .25s cubic-bezier(.2,.7,.2,1);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{background:rgba(196,255,0,.4)}
+.faq p{padding:0 0 18px;max-width:66ch}
+.closing{background:var(--lime);border-top:1.5px solid var(--ink);padding-block:clamp(44px,7vw,84px)}
+.closing .wrap{display:grid;gap:18px;justify-items:start}
+.closing h2{font:900 clamp(2rem,5vw,3.8rem)/1.15 var(--body);max-width:17ch}
+:lang(en) .closing h2{font:400 clamp(2.4rem,6vw,4.8rem)/.98 var(--display);text-transform:uppercase}
+.site-foot{border-top:1.5px solid var(--ink);padding-block:20px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;align-items:center}
+.site-foot .say{font:900 1rem/1.4 var(--body)}
+</style>
+<section class="paper sheet faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Questions people ask">أسئلة يسألوها الناس</h2></div>
+    <div class="faq">
+      <details><summary data-en="Do you need my page password?">تحتاجون كلمة سر صفحتي؟</summary><p data-en="No. We never ask for it and never store it. We work through the access you grant to your accounts, and you can withdraw it at any time.">لا. ما نطلبها ولا نخزنها. نشتغل عبر الصلاحيات اللي تنطيها إنت لحساباتك، وتكدر تسحبها بأي وقت.</p></details>
+      <details><summary data-en="What happens if I get hacked while subscribed?">شنو يصير إذا انخترقت وأنا مشترك؟</summary><p data-en="We alert you at once and work with you on recovery, step by step. Nobody can honestly promise 100% protection. Our job is to make a break-in hard and to catch it fast.">نبلّغك فوراً ونشتغل وياك على الاسترجاع خطوة بخطوة. ماكو أحد يكدر يوعدك بصدق بحماية ١٠٠٪. شغلنا نخلي الاختراق صعب ونكشفه بسرعة.</p></details>
+      <details><summary data-en="I have no website, only an Instagram page. Is this for me?">ما عندي موقع، بس صفحة إنستغرام. يفيدني؟</summary><p data-en="Yes. Pages are covered without a website: an access audit, scam-message checks, and tracking of copycat pages.">إي. الصفحات تنحمي حتى بدون موقع: تدقيق الصلاحيات، فحص الرسائل الاحتيالية، ورصد الصفحات المنتحلة.</p></details>
+      <details><summary data-en="How do I pay?">شلون أدفع؟</summary><p data-en="ZainCash, FIB, SuperQi, or a Visa or Mastercard card.">زين كاش، FIB، سوبر كي، أو بطاقة فيزا أو ماستركارد.</p></details>
+      <details><summary data-en="Can I cancel?">أكدر ألغي الاشتراك؟</summary><p data-en="Yes, at any time. There is no long contract.">إي، بأي وقت. ماكو عقد طويل.</p></details>
+      <details><summary data-en="Who is behind Armor?">منو ورا Armor؟</summary><p><span data-en="Armor is a service from Radiant (radiant-iraq.com), based in Iraq. You can reach us on WhatsApp:">Armor خدمة من Radiant (radiant-iraq.com) ومقرها العراق. تكدر توصل إلنا على واتساب:</span> <span class="wa-num">+964 781 764 7634</span></p></details>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <div class="wrap">
+    <h2 data-en="Your page is your hard work. Put a guard on it.">صفحتك تعبك. خلّي عليها حارس.</h2>
+    <div class="cta"><a class="btn solid" data-wa="hello" href="https://wa.me/9647817647634" data-en="Start on WhatsApp">ابدأ على واتساب</a><a class="btn" href="#check" data-en="Check your business first">افحص مشروعك أول</a></div>
+    <ul class="trust-line"><li data-en="A human on WhatsApp">إنسان يرد على واتساب</li><li data-en="We never ask for your password">ما نطلب كلمة سرّك</li><li data-en="Cancel anytime">إلغاء بأي وقت</li></ul>
+  </div>
+</section>
+<footer class="paper site-foot">
+  <div class="wrap">
+    <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
+    <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
+  </div>
+</footer>
 </div>
 
 <style>
@@ -571,7 +800,17 @@ const Engine=(()=>{
     return like?{level:'like',entry:like}:{level:'none'};
   }
   const score=(checks,items)=>items.reduce((s,i)=>s+(checks[i.id]?i.w:0),0);
-  return{analyze,checkLink,lookup,score,say,lev};
+
+  /* Email spoofing: read a domain's SPF and DMARC from its TXT records. */
+  function cleanDomain(v){v=String(v||'').trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^[^@\/]*@/,'').replace(/[\/?#:].*$/,'').replace(/^www\./,'').replace(/\.$/,'');
+    if(!v||/\s/.test(v))return null;try{v=new URL('http://'+v).hostname}catch(e){return null}
+    return /^([a-z0-9-]+\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(v)&&!/^\d+(\.\d+){3}$/.test(v)?v:null}
+  function mailAuth(txt,dmarcTxt){
+    const spf=(txt||[]).map(x=>x.trim()).find(x=>/^v=spf1(\s|$)/i.test(x)),dm=(dmarcTxt||[]).map(x=>x.trim()).find(x=>/^v=dmarc1\s*(;|$)/i.test(x));
+    const sp=!spf?'missing':/\s\+?all\b/i.test(spf)?'open':/\s\?all\b/i.test(spf)?'neutral':'ok';
+    const pol=dm&&(/;\s*p\s*=\s*(none|quarantine|reject)/i.exec(dm)||[])[1],dp=!dm?'missing':!pol||pol.toLowerCase()==='none'?'none':'enforced';
+    return{level:sp==='missing'||sp==='open'||dp==='missing'?'danger':dp==='none'||sp==='neutral'?'warn':'clear',spf:sp,dmarc:dp}}
+  return{analyze,checkLink,lookup,score,say,lev,cleanDomain,mailAuth};
 })();
 /*ENGINE-END*/
 </script>
@@ -581,7 +820,7 @@ const Engine=(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const x in a){const v=a[x];if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const k of kids.flat())if(k!=null)e.append(k);return e};
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const state={lang:'ar',checks:{c1:true,c4:true,c5:true},revoked:{},wires:[],msg:null,regq:'@dijlacofee_demo'};
+const state={lang:'ar',checks:{c1:true,c4:true,c5:true},revoked:{},wires:[],msg:null,regq:'@dijlacofee_demo',dom:''};
 const L=(ar,en)=>state.lang==='en'?en:ar;
 const C={danger:'#FF2B3A',warn:'#FFB300',clear:'#C4FF00',empty:'#C4FF00'};
 
@@ -638,8 +877,6 @@ function ring(v,col,size){const r=44,c=2*Math.PI*r;
   return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${v} / 100" direction="ltr"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="5"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}" transform="rotate(-90 60 60)"/><path d="M60 0v13M60 107v13M0 60h13M107 60h13" stroke="currentColor" stroke-opacity=".6" stroke-width=".8"/><path d="M26 26l5 5M94 26l-5 5M26 94l5-5M94 94l-5-5" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/><text x="60" y="62" text-anchor="middle" dominant-baseline="middle" font-family="Anton,Impact,sans-serif" font-size="36" fill="${col}">${v}</text></svg>`}
 const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
 function fit(cv){const r=cv.getBoundingClientRect();if(!r.width)return null;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,r.width,r.height);return{c,W:r.width,H:r.height}}
-function dither(cv){const f=fit(cv);if(!f)return;const{c,W,H}=f,s=6,seed=+cv.dataset.dither,rtl=root.dir==='rtl',nx=Math.ceil(W/s),ny=Math.ceil(H/s);c.fillStyle='#000';
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=x/nx,k=Math.pow(rtl?p:1-p,2.2),h=hash(x+seed*31,y+seed*17);if(((x+y)%2===0&&h<k*1.7)||h<k*.3)c.fillRect(x*s,y*s,s,s)}}
 
 /* ---------- hero: a solid object drawn in characters, lit from the top corner, turning on its own.
    It cycles shield, ring wall, padlock; a scan line sweeps it, and named threats floating around it are stopped at its surface. ---------- */
@@ -727,18 +964,94 @@ function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=
   $$('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
   $$('[data-lang-toggle]').forEach(b=>b.textContent=en?'عربي':'EN');
   renderAll();redraw()}
-function redraw(){requestAnimationFrame(()=>{banner.size();$$('canvas[data-dither]').forEach(dither)})}
+function redraw(){requestAnimationFrame(()=>banner.size())}
 
 /* ---------- soft scroll-in: only what starts below the fold is held back; anything at or above the viewport is shown, so a jump never leaves a gap ---------- */
 function countUp(x){const num=x.querySelector('.amt span[dir=ltr]');if(!num)return;const to=+num.textContent.replace(/\D/g,''),t0=performance.now();
   (function step(now){const p=Math.min(1,(now-t0)/800);num.textContent='$'+Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0)}
 function reveals(){if(still)return;
-  const held=$$('#site .sheet-head>*,#site .mod,#site .term,#site .result,#site .plan,#site .foot').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
+  const held=$$('#site .sheet-head>*,#site .prom li,#site .how li,#site .show,#site .tabs2,#site .term,#site .result,#site .shots,#site .people-copy,#site .logos,#site .calc,#site .plan,#site .faq details,#site .closing .wrap>*').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
   held.forEach(x=>{x.style.setProperty('--d',Math.min([...x.parentElement.children].indexOf(x),5)*70+'ms');x.classList.add('rv')});
   let queued=false;const show=()=>{queued=false;if($('#site').hidden)return;
     for(let i=held.length-1;i>=0;i--){const x=held[i];if(x.getBoundingClientRect().top<innerHeight*.92){held.splice(i,1);x.classList.add('on');countUp(x);setTimeout(()=>x.classList.remove('rv','on'),1300)}}
     if(!held.length)removeEventListener('scroll',onScroll)},onScroll=()=>{if(!queued){queued=true;requestAnimationFrame(show)}};
   addEventListener('scroll',onScroll,{passive:true})}
+
+/* ---------- story: the same attack on two phones, one with Armor. Plays by itself while on screen; the step buttons jump to a moment. ---------- */
+const story=(()=>{
+  const stage=$('#stage'),list=$('#steps'),DUR=[1500,3000,3000,3400,3800,4600];let step=0,timer=null,pend=[],inView=false;
+  const STEPS=[['رسالة توصل','A message arrives'],['ضغطة وحدة','One tap'],['الصفحة تنخطف','The page is hijacked'],['الزبائن ينخدعون','Customers get scammed'],['أيام بدون صفحة','Days locked out']];
+  const RT=[['حوّلت ٧٥ ألف وما وصلني شي!','I paid 75,000 and got nothing!'],['هذا إنتو لو صفحة ثانية؟','Is this really you?'],['راح أبلّغ على الصفحة.','I am reporting this page.']];
+  const ST=[['Armor: محاولة انتحال انصدّت','Armor: takeover attempt blocked'],['طلب جديد ✓','New order ✓'],['طلب جديد ✓','New order ✓']];
+  const fmt=v=>Math.round(v).toLocaleString('en-US');
+  function tween(node,to,ms){const from=+node.dataset.v||0,t0=performance.now();node.dataset.v=to;if(still||!ms||from===to){node.textContent=fmt(to);return}
+    (function f(now){if(+node.dataset.v!==to)return;const p=Math.min(1,(now-t0)/ms);node.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  function phone(kind){const risk=kind==='risk',lock=el('span');
+    lock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    return el('div',{class:'side '+kind},
+      el('div',{class:'side-tag'},el('i'),el('span',{text:risk?L('بدون Armor','Without Armor'):L('ويّا Armor','With Armor')})),
+      el('div',{class:'phone-wrap'},el('div',{class:'phone','aria-hidden':'true'},
+        el('div',{class:'ph-top'},el('span',{text:'9:41'}),el('span',{text:'● ● ●'})),
+        el('div',{class:'ph-prof'},el('div',{class:'ph-av',text:L('د','D')}),el('div',{},el('b',{class:'ph-name',text:L('قهوة دجلة','Dijla Coffee')}),el('span',{class:'ph-handle',dir:'ltr',text:'@dijlacoffee_demo'}))),
+        el('div',{class:'ph-stats'},el('div',{},el('b',{class:'n-fol','data-v':12480,text:'12,480'}),el('span',{text:L('متابع','followers')})),el('div',{},el('b',{class:'n-ord','data-v':0,text:'0'}),el('span',{text:L('طلب اليوم','orders today')}))),
+        el('div',{class:'ph-grid'},[1,2,3,4,5,6].map(()=>el('i'))),
+        el('div',{class:'ph-toasts'},(risk?RT:ST).map(x=>el('p',{text:L(...x)}))),
+        el('div',{class:'ph-dm'},el('b',{text:L('فريق الدعم','Support Team')}),el('p',{text:L('صفحتك راح تنحذف خلال ٢٤ ساعة. وثّقها من هنا.','Your page will be deleted in 24 hours. Verify it here.')}),el('span',{class:'go',text:L('وثّق الآن','Verify now')})),
+        risk?el('div',{class:'ph-login'},el('span',{text:'dijlacoffee_demo'}),el('span',{text:'••••••••••'}),el('b',{text:L('دخول','Log in')})):el('div',{class:'ph-stamp',text:L('احتيال. انحظر.','Scam. Blocked.')}),
+        risk?el('div',{class:'ph-lock'},lock,el('b',{text:L('الصفحة مو إلك بعد.','The page is no longer yours.')}),el('span',{class:'big n-lost','data-v':0,text:'0'}),el('small',{text:L('طلب ضاع','orders lost')})):el('div',{class:'ph-ok',text:L('الصفحة بأمان. الشغل مستمر.','Page safe. Business as usual.')}))))}
+  const lost=()=>(+$('#c-o').value||25)*(+$('#c-d').value||7);
+  function set(n){step=n;stage.dataset.step=n;pend.forEach(clearTimeout);pend=[];const risk=$('.risk',stage),safe=$('.safe',stage);if(!risk)return;
+    risk.classList.toggle('hacked',n>=3);risk.classList.toggle('locked',n===5);safe.classList.toggle('done',n===5);
+    $('.ph-name',risk).textContent=n>=3?'FREE iPh0ne GIVEAWAY':L('قهوة دجلة','Dijla Coffee');
+    tween($('.n-fol',risk),[12480,12480,12480,9113,6204,2037][n],900);tween($('.n-fol',safe),[12480,12480,12480,12496,12531,12602][n],900);
+    tween($('.n-ord',safe),[0,0,1,4,9,14][n],700);tween($('.n-lost',risk),n===5?lost():0,n===5?1800:0);
+    const show=(p,on,wait)=>{if(!on)p.classList.remove('show');else if(!p.classList.contains('show'))pend.push(setTimeout(()=>p.classList.add('show'),still?0:wait))};
+    $$('.ph-toasts p',risk).forEach((p,i)=>show(p,n===4,350+i*750));
+    $$('.ph-toasts p',safe).forEach((p,i)=>show(p,i===0?n===2:n===3||n===4,i===0?700:300+(i-1)*900));
+    const ck=$('.clockv',stage),days=+$('#c-d').value||7;ck.classList.toggle('day',n===5);ck.textContent=n===5?L('اليوم '+days,'Day '+days):['10:01','10:02','10:02','10:03','10:20'][n];
+    $('.cap',stage).textContent=n?L(...STEPS[n-1]):L('يوم عادي','An ordinary day');
+    $$('button',list).forEach((b,i)=>{if(i+1===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+  function play(wait){clearTimeout(timer);if(still||!inView||$('#site').hidden)return;timer=setTimeout(()=>{set((step+1)%6);play()},wait||DUR[step])}
+  function build(){stage.replaceChildren(phone('risk'),el('div',{class:'mid'},el('span',{class:'mono',text:'Time'}),el('b',{class:'clockv'}),el('span',{class:'cap'})),phone('safe'));
+    list.replaceChildren(...STEPS.map((s,i)=>el('li',{},el('button',{type:'button',onclick:()=>{set(i+1);play(9000)}},el('b',{text:'0'+(i+1)}),el('span',{text:L(...s)})))));set(still?5:step)}
+  if('IntersectionObserver'in window)new IntersectionObserver(x=>{inView=x[0].isIntersecting;if(inView)play();else clearTimeout(timer)},{threshold:.35}).observe(stage);else inView=true;
+  return{build,refresh:()=>{if(step===5)set(5)}};
+})();
+
+/* ---------- self-check: who can send email in the name of a domain (real lookup over public DNS) ---------- */
+const DM={
+  title:{idle:['منو يكدر يرسل إيميل باسمك؟ اكتب دومينك واعرف.','Who can send email in your name? Type your domain and find out.'],busy:['نفحص…','Checking…'],
+    danger:['أي أحد يكدر يرسل إيميل باسم دومينك.',"Anyone can send email in your domain's name."],warn:['حمايتك ناقصة. الإيميل المزوّر بعده يوصل.','Your protection is partial. Forged mail still gets through.'],
+    clear:['دومينك محمي من انتحال الإيميل.','Your domain is protected against email spoofing.'],bad:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
+    none:['ما لقينا هذا الدومين.','We could not find this domain.'],net:['ما كدرنا نوصل لخدمة DNS من هذي الصفحة. الفحص يشتغل على الموقع المباشر.','Could not reach the DNS service from this page. The check works on the live site.']},
+  ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',net:'×'},
+  spf:{missing:['ماكو سجل SPF: أي خادم يكدر يدّعي إنه يرسل باسمك.','No SPF record: any server can claim to send for you.'],open:['SPF يسمح للكل (+all)، يعني ما يحمي شي.','SPF allows everyone (+all), so it protects nothing.'],
+    neutral:['SPF محايد (?all): ما يرفض المزوّر.','SPF is neutral (?all): it does not reject forgers.'],ok:['SPF موجود: محدّد منو مسموح له يرسل.','SPF is set: it lists who may send.']},
+  dmarc:{missing:['ماكو DMARC: الإيميل المزوّر باسمك يوصل للناس عادي.','No DMARC: forged mail in your name is delivered as normal.'],none:['DMARC للمراقبة فقط (p=none): المزوّر بعده يوصل.','DMARC only monitors (p=none): forged mail still arrives.'],
+    enforced:['DMARC مفعّل: الإيميل المزوّر ينرفض أو ينعزل.','DMARC is enforced: forged mail is rejected or quarantined.']}
+};
+const domState={phase:'idle',res:null};
+async function dnsTxt(name){let err;const q=encodeURIComponent(name);
+  for(const u of['https://dns.google/resolve?name='+q+'&type=TXT','https://cloudflare-dns.com/dns-query?name='+q+'&type=TXT']){
+    try{const r=await fetch(u,{headers:{accept:'application/dns-json'}});if(!r.ok)throw new Error('dns '+r.status);const j=await r.json();
+      return{status:j.Status,txt:(j.Answer||[]).filter(a=>a.type===16).map(a=>String(a.data).replace(/"\s*"/g,'').replace(/^"|"$/g,''))}}catch(e){err=e}}
+  throw err}
+function renderDomain(){const ph=domState.phase,res=domState.res,box=$('#dom-result'),lvl=res&&['danger','warn','clear'].includes(ph);
+  box.dataset.level=lvl?ph:'idle';$('#dom-ico').textContent=DM.ico[ph];$('#dom-title').textContent=L(...DM.title[ph]);
+  $('#dom-rows').replaceChildren(...(lvl?[['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('span',{text:L(...m)}))));
+  $('#dom-rows-b').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear')}
+async function runDomain(){const d=Engine.cleanDomain($('#dom').value),box=$('#dom-result');domState.res=null;
+  if(!d){domState.phase='bad';renderDomain();return}
+  domState.phase='busy';renderDomain();
+  try{const[a,b]=await Promise.all([dnsTxt(d),dnsTxt('_dmarc.'+d)]);if(a.status===3)domState.phase='none';else{domState.res=Engine.mailAuth(a.txt,b.txt);domState.phase=domState.res.level}}
+  catch(e){domState.phase='net'}
+  renderDomain();box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
+
+/* ---------- pricing: lost orders from the visitor's own numbers, and where Subscribe goes ---------- */
+const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر عن Armor.','Hello, I would like to know more about Armor.'],starter:['مرحبا، أريد أشترك بباقة البداية من Armor.','Hello, I want to subscribe to the Armor Starter plan.'],
+  growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
+function renderWa(){$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L(...WA_MSG[a.dataset.wa]))})}
+function renderCalc(){const o=+$('#c-o').value,d=+$('#c-d').value;$('#c-o-out').textContent=o;$('#c-d-out').textContent=d;$('#c-lost').textContent=(o*d).toLocaleString('en-US');story.refresh()}
 
 /* ---------- checker ---------- */
 function runCheck(){const text=$('#msg').value;state.msg=text;const r=Engine.analyze(text),box=$('#result');box.dataset.level=r.level;
@@ -788,7 +1101,7 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
   const head=r.level==='ok'?L('موثّق. هذي الصفحة الحقيقية.','Verified. This is the real page.'):r.level==='like'?L('احذر. هذا يقلّد صفحة موثّقة.','Careful. This imitates a verified page.'):L('مو مسجّل بالسجل.','Not in the registry.');
   const sub=r.level==='like'?L('لا تحوّل فلوس. تعامل ويّا الصفحة الموثّقة:','Do not send money. Deal with the verified page:'):r.level==='none'?L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.'):null;
   out.replaceChildren(el('div',{class:'rg-card','data-level':r.level==='ok'?'clear':r.level==='like'?'danger':'warn'},el('h3',{text:head}),sub?el('p',{text:sub}):null,rows))}
-function renderAll(){runCheck();renderScore();renderChecklist();renderAlerts();renderAccess();renderWires();renderRegistry()}
+function renderAll(){story.build();renderDomain();renderCalc();renderWa();runCheck();renderScore();renderChecklist();renderAlerts();renderAccess();renderWires();renderRegistry()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
 const TABS=['console','access','tripwires','registry'];
@@ -797,7 +1110,7 @@ function route(){const name=location.hash.slice(1),inApp=TABS.includes(name);$('
   else{redraw();const target=name&&document.getElementById(name);if(target)target.scrollIntoView();else if(!name)scrollTo(0,0)}}
 
 function start(saved){
-  if(saved&&typeof saved==='object')for(const k of['lang','checks','revoked','wires','msg','regq'])if(saved[k]!=null)state[k]=saved[k];
+  if(saved&&typeof saved==='object')for(const k of['lang','checks','revoked','wires','msg','regq','dom'])if(saved[k]!=null)state[k]=saved[k];
   state.wires=state.wires.filter(w=>WTYPE[w.type]);
   if(state.msg==null)state.msg=EX[0];$('#msg').value=state.msg;$('#rg-q').value=state.regq;
   $$('[data-lang-toggle]').forEach(b=>b.addEventListener('click',()=>{state.lang=state.lang==='en'?'ar':'en';applyLang()}));
@@ -805,6 +1118,11 @@ function start(saved){
   $('#msg').addEventListener('input',e=>{state.msg=e.target.value});
   $$('[data-ex]').forEach(b=>b.addEventListener('click',()=>{$('#msg').value=EX[+b.dataset.ex];runCheck()}));
   $('#ai-btn').addEventListener('click',askClaude);
+  $('#dom').value=state.dom;$('#dom').addEventListener('input',e=>{state.dom=e.target.value});
+  $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});
+  $$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pane-dom').hidden=b.dataset.pane!=='dom';$('#pane-msg').hidden=b.dataset.pane!=='msg'}));
+  $('#c-o').addEventListener('input',renderCalc);$('#c-d').addEventListener('input',renderCalc);
+  $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{$$('[data-show]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.show-pane').forEach(q=>{q.hidden=q.id!=='show-'+b.dataset.show})}));
   $('#tw-form').addEventListener('submit',e=>{e.preventDefault();plantWire()});
   $('#rg-form').addEventListener('submit',e=>{e.preventDefault();state.regq=$('#rg-q').value;renderRegistry()});
   $$('[data-rq]').forEach(b=>b.addEventListener('click',()=>{$('#rg-q').value=state.regq=b.dataset.rq;renderRegistry()}));
