@@ -9,6 +9,13 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
+- `version.json` and `tests/test-build.js`: the name of the current build, and a test that it matches the page.
+
+## Releases
+
+A browser can keep showing an old copy of the page for up to ten minutes after a release. So the page asks `version.json` (never from the cache) which build is current and, when that is not the build it carries, loads a fresh copy once.
+
+For every release, change the build name in two places in the same commit: the `data-build` and text of the `#build` line in the footer of `index.html`, and `version.json`. Then run `node tests/test-build.js`. The footer of the live page shows which build a visitor has.
 
 ## The console and the API
 
