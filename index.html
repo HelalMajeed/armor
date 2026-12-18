@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor security platform</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -614,6 +614,12 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
 .kv code{font:500 .8rem/1.7 var(--mono);background:#fff;border:1px solid var(--ink);padding:0 6px;overflow-wrap:anywhere;min-width:0}
 .fx{border-top:1px dashed rgba(0,0,0,.35)} .fx .al p+p{font-size:.86rem;opacity:.8}
+#sh-live .panel+.panel{margin-top:18px}
+.panel h3.sub{font:900 1rem/1.3 var(--body);padding:12px 16px;border-top:1.5px solid var(--ink);border-bottom:1px solid rgba(0,0,0,.2)}
+.sh-note{padding:0 16px 12px;font-size:.9rem;opacity:.8} .sh-path{overflow-wrap:anywhere;font:500 .8rem/1.6 var(--mono)!important;opacity:1!important}
+.sh-net{display:flex;gap:8px;align-items:center;font-weight:500;font-size:.92rem;flex-basis:100%} .sh-net input{flex:none;width:18px;height:18px;padding:0}
+.sh-blocks{flex-basis:100%;font:500 .8rem/1.6 var(--mono);opacity:.75;overflow-wrap:anywhere}
+.proof p+ol{margin-top:-4px}
 #tw-hint{padding:0 16px 14px;font-size:.9rem;opacity:.8} .rg-card .rg-rep{padding:0 14px 12px}
 @media (max-width:1060px){.ov{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.ov>.panel:last-child{grid-column:1/-1}}
 @media (max-width:720px){.c-ws{flex:1 1 180px}.c-bar .btn{padding:.5em .9em;font-size:.9rem}.tab{padding:9px 10px;font-size:.94rem}.ov{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row>.tags,.row>.last{grid-column:1}.row>.act{grid-column:2;grid-row:1}}
@@ -629,6 +635,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     </div>
     <nav class="wrap" aria-label="Console"><div class="tabs">
       <a class="tab" data-tab="console" href="#console" data-en="Overview">نظرة عامة</a>
+      <a class="tab" data-tab="shield" href="#shield" data-en="Shield">الدرع</a>
       <a class="tab" data-tab="access" href="#access" data-en="Access">الصلاحيات</a>
       <a class="tab" data-tab="tripwires" href="#tripwires" data-en="Tripwires">الفخاخ</a>
       <a class="tab" data-tab="registry" href="#registry" data-en="Registry">السجل</a>
@@ -688,6 +695,14 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
         </form>
       </div>
     </section>
+    <section class="pane" id="pane-shield" hidden>
+      <div class="panel demo-only">
+        <div class="panel-h"><h2 data-en="Recent attackers (example)">آخر المهاجمين (مثال)</h2></div>
+        <p class="panel-sum" data-en="A small firewall file inside your site blocks attacks and shows you who tried.">ملف حماية صغير داخل موقعك يحجب الهجمات ويراويك منو حاول.</p>
+        <div id="sh-demo-list"></div>
+      </div>
+      <div class="live-only" id="sh-live" hidden></div>
+    </section>
     <section class="pane" id="pane-access" hidden>
       <div class="panel">
         <div class="panel-h"><h2 data-en="Who has access">منو عنده وصول</h2></div>
@@ -743,6 +758,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
         <div class="panel-h"><h2 data-en="Your official names">أسماؤك الرسمية</h2></div>
         <p class="panel-sum" data-en="List your real pages and numbers. Once we verify them, anyone who looks them up sees they are yours.">سجّل صفحاتك وأرقامك الحقيقية. بعد ما نوثّقها، أي أحد يبحث عنها يعرف إنها إلك.</p>
         <div id="rg-list"></div>
+        <div id="rg-copy"></div>
         <form class="c-form top" id="rg-add">
           <label for="rg-val" data-en="Add a page or number">أضف صفحة أو رقم</label>
           <input id="rg-val" dir="ltr" maxlength="120" placeholder="@yourpage" required>
@@ -1189,7 +1205,7 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
 /* ---------- live console: the same screens, fed by the Armor API when it answers.
    Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
 const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
-const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 const ERR={
   network:['ما كدرنا نوصل للخادم. جرّب بعد شوي.','Could not reach the server. Try again shortly.'],
@@ -1211,6 +1227,9 @@ const ERR={
   site_needs_proof:['المواقع تتوثق من "موقعك" بصفحة النظرة العامة.','Websites are verified under "Your website" on the overview page.'],
   bad_value:['اكتب اسم صفحة أو رقم هاتف صحيح.','Type a valid page name or phone number.'],
   bad_kind:['اختر نوع الفخ.','Choose the kind of tripwire.'],
+  bad_ip:['اكتب عنوان IP صحيح، مثل 203.0.113.24.','Type a valid IP address, like 203.0.113.24.'],
+  private_ip:['هذا عنوان شبكة داخلية، ما ينحجب من هنا.','That is a private network address; it cannot be blocked from here.'],
+  not_verified:['أثبت ملكية الموقع أول.','Prove ownership of the site first.'],
   bad_request:['كمّل الحقول المطلوبة.','Fill in the required fields.'],
   bad_name:['اكتب اسم المشروع.','Type the business name.'],
   signed_out:['انتهت الجلسة. سجّل دخول من جديد.','Your session ended. Sign in again.'],
@@ -1237,8 +1256,9 @@ async function liveEnter(){
 }
 async function loadAll(){
   try{const[ov,si,ac,tw,rg]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry')]);
-    live.ov=ov;live.sites=si.sites;live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;
-    await Promise.all(si.sites.filter(s=>s.verified).map(async s=>{live.reports[s.id]=await api('GET','/api/sites/'+s.id+'/scan')}))}
+    live.ov=ov;live.sites=si.sites;live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];
+    await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
+      api('GET','/api/sites/'+s.id+'/shield').then(r=>{live.shields[s.id]=r},()=>{live.shields[s.id]=null})]))}
   catch(e){}
   renderConsole();
   clearTimeout(live.timer);
@@ -1252,8 +1272,8 @@ function renderConsole(){
   const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
   if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait}
-  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveSites();liveAccess();liveWires();liveRegistry()}
-  else if(!wait){renderScore();renderChecklist();renderAlerts();renderAccess();renderWires();renderRegistry()}
+  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveSites();liveShield();liveAccess();liveWires();liveRegistry()}
+  else if(!wait){renderScore();renderChecklist();renderAlerts();demoShield();renderAccess();renderWires();renderRegistry()}
 }
 
 function liveOverview(){const o=live.ov,s=o.score,lv=s<40?'danger':s<70?'warn':'clear';
@@ -1340,7 +1360,68 @@ function liveRegistry(){const out=$('#rg-out'),r=live.reg;
   $('#rg-list').replaceChildren(...live.entries.map(e=>el('div',{class:'row'},
     el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',text:e.status==='verified'?L('موثّق','Verified'):e.status==='rejected'?L('مرفوض','Rejected'):L('بانتظار توثيقنا','Waiting for our verification')}),
-    el('div',{class:'act'},e.kind==='site'?null:el('button',{class:'chipbtn',type:'button',text:L('احذف','Delete'),onclick:async()=>{try{await api('DELETE','/api/registry/'+e.id)}catch(x){}loadAll()}})))))}
+    el('div',{class:'act'},e.kind==='site'?null:el('button',{class:'chipbtn',type:'button',text:L('احذف','Delete'),onclick:async()=>{try{await api('DELETE','/api/registry/'+e.id)}catch(x){}loadAll()}})))));
+  const at=c=>(c.kind==='handle'?'@':'');
+  $('#rg-copy').replaceChildren(...(live.copycats.length?[el('h3',{class:'sub',text:L('أسماء تقلّدك، بحث عنها الناس','Names imitating you that people looked up')}),...live.copycats.map(c=>el('div',{class:'row'},
+    el('div',{class:'who'},el('b',{dir:'ltr',text:at(c)+c.value}),el('span',{class:'risk',text:L('يقلّد ','Imitates ')+'\u2066'+at(c)+c.real+'\u2069'})),el('div',{class:'tags'},el('span',{class:'tag',text:c.platform||c.kind})),
+    el('div',{class:'last',text:L('انبحث عنه '+c.seen+' مرة، آخرها ','Looked up '+c.seen+' times, last ')+ago(c.lastAt)}),el('div',{class:'act'})))]:[]))}
+
+/* ---------- shield: the firewall file inside the customer's site, and who it caught ---------- */
+const SHDEMO=[{ip:'203.0.113.24',n:212,k:['sqli','scanner'],t:['قبل ٦ دقايق','6 min ago']},{ip:'198.51.100.7',n:38,k:['brute'],t:['قبل ساعتين','2 h ago']},{ip:'192.0.2.61',n:5,k:['probe'],t:['أمس','Yesterday']}];
+const SHRULE={sqli:['حقن قاعدة البيانات (SQL)','Database injection (SQL)'],scanner:['أداة فحص واختراق','Hacking scanner'],brute:['تخمين كلمات السر','Password guessing'],probe:['بحث عن ملفات سرّية','Hunting for secret files']};
+function demoShield(){$('#sh-demo-list').replaceChildren(...SHDEMO.map(a=>el('div',{class:'row'},
+  el('div',{class:'who'},el('b',{dir:'ltr',text:a.ip}),el('span',{text:a.k.map(k=>L(...SHRULE[k])).join(L('، ',', '))})),
+  el('div',{class:'tags'},el('span',{class:'tag',text:a.n+' '+L('محاولة','attempts')})),el('div',{class:'last',text:L(...a.t)}),
+  el('div',{class:'act'},el('span',{class:'tw-st',text:L('محجوب','Blocked')})))))}
+const SHMODES=[['off','إيقاف','Off'],['watch','مراقبة','Watch'],['block','حجب','Block']];
+const SHHINT={off:['الدرع موقوف وما يحمي الموقع.','The shield is off and is not protecting the site.'],
+  watch:['يسجّل الهجمات وما يحجب شي. ابدأ بيه وشوف شنو ينمسك، وبعدها فعّل الحجب.','Records attacks and blocks nothing. Start here, see what it catches, then switch to Block.'],
+  block:['يحجب الهجمات ويسجّلها.','Blocks attacks and records them.']};
+async function shieldAct(s,fn){live.msg['sh'+s.id]='';try{await fn()}catch(e){live.msg['sh'+s.id]=errText(e.code)}await loadAll()}
+function shieldInstall(s,v){const key=live.keys[s.id];
+  if(!key)return el('div',{class:'proof'},
+    el('p',{text:v.hasKey?L('الملف ما اتصل بعد. إذا ضاع المفتاح طلّع واحد جديد، والقديم يتوقف.','The file has not connected yet. If you lost the key, make a new one; the old one stops working.'):L('الدرع ملف صغير ينحط داخل موقعك أو تطبيقك. أول شي طلّع مفتاحه.','The shield is a small file that goes inside your site or app. First, make its key.')}),
+    el('div',{class:'kv'},el('button',{class:'btn lime',type:'button','data-sh':'key',text:v.hasKey?L('طلّع مفتاح جديد','Make a new key'):L('طلّع المفتاح','Make the key'),
+      onclick:async()=>{try{live.keys[s.id]=(await api('POST','/api/sites/'+s.id+'/shield/key')).key}catch(e){live.msg['sh'+s.id]=errText(e.code)}await loadAll()}})));
+  return el('div',{class:'proof'},
+    el('p',{text:L('هذا المفتاح ينعرض مرة وحدة. انسخه هسه.','This key is shown once. Copy it now.')}),kv(L('المفتاح','Key'),key),
+    el('p',{},el('b',{text:L('موقع PHP أو ووردبريس','A PHP or WordPress site')})),
+    el('ol',{},el('li',{},el('a',{href:API+'/shield/agent.php',text:L('نزّل ملف الدرع','Download the shield file')})),
+      el('li',{text:L('ارفعه يم wp-config.php (ووردبريس) أو index.php.','Upload it next to wp-config.php (WordPress) or index.php.')}),
+      el('li',{},el('span',{text:L('أضف هذين السطرين مباشرة بعد سطر ‎<?php‎ الأول بذاك الملف:','Add these two lines right after the first <?php line of that file:')}),kv('1',"define('ARMOR_SHIELD_KEY', '"+key+"');"),kv('2',"require_once __DIR__ . '/armor-shield.php';"))),
+    el('p',{},el('b',{text:L('تطبيق Node (Express أو NestJS)','A Node app (Express or NestJS)')})),
+    el('ol',{},el('li',{},el('a',{href:API+'/shield/agent.cjs',text:L('نزّل ملف الدرع','Download the shield file')})),
+      el('li',{},el('span',{text:L('حط المفتاح بمتغيرات البيئة:','Put the key in the environment:')}),kv('env','ARMOR_SHIELD_KEY='+key)),
+      el('li',{},el('span',{text:L('أضف هذا السطر قبل المسارات:','Add this line before your routes:')}),kv('js',"app.use(require('./armor-shield.cjs')());"))))}
+function liveShield(){const box=$('#sh-live'),sites=live.sites.filter(s=>s.verified);
+  if(!sites.length){box.replaceChildren(el('div',{class:'panel'},el('p',{class:'panel-sum',style:'--sumc:'+C.warn,text:L('أضف موقعك وأثبت ملكيته من صفحة النظرة العامة، وبعدها شغّل الدرع عليه.','Add your website and prove ownership on the overview page, then turn the shield on for it.')})));return}
+  box.replaceChildren(...sites.map(s=>{const v=live.shields[s.id];
+    if(!v)return el('div',{class:'panel'},el('div',{class:'panel-h'},el('h2',{dir:'ltr',text:s.domain})),el('p',{class:'panel-sum',style:'--sumc:'+C.warn,text:L('الدرع يحتاج تحديث الخادم.','The shield needs the server to be updated.')}));
+    const st=v.connected?'CONNECTED / '+(v.agent||''):v.hasKey?'WAITING FOR THE FILE':'NOT INSTALLED';
+    return el('div',{class:'panel','data-shield':s.domain},
+      el('div',{class:'panel-h'},el('h2',{dir:'ltr',text:s.domain}),el('span',{class:'mono',text:st})),
+      el('p',{class:'panel-sum',style:'--sumc:'+(v.connected?C.clear:C.warn),text:v.connected?L('هذا الأسبوع: '+v.stats.week+' محاولة، انحجب منها '+v.stats.blockedWeek+'.','This week: '+v.stats.week+' attempts, '+v.stats.blockedWeek+' blocked.'):L('الدرع بعده ما مشتغل على هذا الموقع.','The shield is not running on this site yet.')}),
+      live.msg['sh'+s.id]?el('p',{class:'form-msg pad',role:'status',text:live.msg['sh'+s.id]}):null,
+      !v.connected||live.keys[s.id]?shieldInstall(s,v):null,
+      el('div',{class:'c-form top'},el('b',{text:L('الوضع','Mode')}),SHMODES.map(([m,ar,en])=>el('button',{class:'btn'+(v.mode===m?' solid':''),type:'button','data-mode':m,'aria-pressed':v.mode===m?'true':'false',text:L(ar,en),
+        onclick:()=>shieldAct(s,()=>api('POST','/api/sites/'+s.id+'/shield',{mode:m}))})),
+        el('label',{class:'sh-net'},el('input',{type:'checkbox',checked:v.network,onchange:e=>shieldAct(s,()=>api('POST','/api/sites/'+s.id+'/shield',{network:e.target.checked}))}),
+          el('span',{text:L('احجب العناوين اللي لمست فخاخ أي زبون عدنا ('+v.networkSize+')','Also block addresses that touched any Armor customer\u2019s tripwire ('+v.networkSize+')')}))),
+      el('p',{class:'sh-note',text:L(...SHHINT[v.mode])+' '+L('أي تغيير يوصل للموقع خلال دقيقتين.','Any change reaches the site within two minutes.')}),
+      el('h3',{class:'sub',text:L('آخر المهاجمين (٧ أيام)','Recent attackers (7 days)')}),
+      v.attackers.length?v.attackers.map(a=>el('div',{class:'row','data-ip':a.ip},
+        el('div',{class:'who'},el('b',{dir:'ltr',text:a.ip}),el('span',{text:a.rules.map(r=>B(r.name)).join(L('، ',', '))})),
+        el('div',{class:'tags'},el('span',{class:'tag',text:a.attempts+' '+L('محاولة','attempts')}),a.blocked?el('span',{class:'tag',text:a.blocked+' '+L('انحجبت','blocked')}):null,a.inNetwork?el('span',{class:'tag',text:'ARMOR NETWORK'}):null),
+        el('div',{class:'last',text:L('آخرها ','Last ')+ago(a.lastAt)}),
+        el('div',{class:'act'},el('button',{class:'btn'+(a.isBlocked?'':' solid'),type:'button','data-sh':a.isBlocked?'unblock':'block',text:a.isBlocked?L('فك الحجب','Unblock'):L('احجب العنوان','Block address'),
+          onclick:()=>shieldAct(s,()=>a.isBlocked?api('DELETE','/api/sites/'+s.id+'/shield/block/'+encodeURIComponent(a.ip)):api('POST','/api/sites/'+s.id+'/shield/block',{ip:a.ip}))}))))
+        :el('p',{class:'sh-note',text:L('ماكو هجمات مسجّلة بعد.','No attacks recorded yet.')}),
+      v.events.length?[el('h3',{class:'sub',text:L('آخر المحاولات','Latest attempts')}),el('ul',{class:'al-list'},v.events.slice(0,12).map(e=>{const k=e.action==='blocked'?'info':'high';return el('li',{class:'al',style:sevStyle(k)},
+        el('div',{class:'meta'},el('span',{class:'sev',text:e.action==='blocked'?'BLOCKED':'WATCHED'}),el('span',{text:ago(e.at)})),
+        el('p',{text:B(e.rule)+L(' من ',' from ')+'\u2066'+e.ip+'\u2069'}),el('p',{dir:'ltr',class:'sh-path',text:e.method+' '+e.path}))}))]:null,
+      el('form',{class:'c-form top',onsubmit:e=>{e.preventDefault();const i=e.target.querySelector('input');shieldAct(s,()=>api('POST','/api/sites/'+s.id+'/shield/block',{ip:i.value}))}},
+        el('label',{text:L('احجب عنوان بنفسك','Block an address yourself')}),el('input',{dir:'ltr',inputmode:'decimal',placeholder:'203.0.113.24',required:true,'aria-label':'IP'}),el('button',{class:'btn lime',type:'submit',text:L('احجب','Block')}),
+        v.blocks.length?el('span',{class:'sh-blocks',dir:'ltr',text:v.blocks.join('  ')}):null))}))}
 
 /* One submit handler for every console form: run the call, show the error beside the form, reload. */
 function liveForm(id,msgId,run){$(id).addEventListener('submit',async e=>{e.preventDefault();const m=$(msgId);m.textContent='';
@@ -1369,7 +1450,7 @@ async function submitLookup(){if(live.mode!=='in'){state.regq=$('#rg-q').value;r
 function renderAll(){story.build();renderDomain();renderCalc();renderWa();runCheck();renderConsole()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
-const TABS=['console','access','tripwires','registry'];
+const TABS=['console','shield','access','tripwires','registry'];
 function route(){const name=location.hash.slice(1),inApp=TABS.includes(name);$('#site').hidden=inApp;$('#app').hidden=!inApp;
   if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});scrollTo(0,0);liveEnter()}
   else{redraw();const target=name&&document.getElementById(name);if(target)target.scrollIntoView();else if(!name)scrollTo(0,0)}}

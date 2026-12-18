@@ -15,7 +15,7 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 The console (`#console`) talks to the Armor API, a separate backend. The page reads the API address from `<meta name="armor-api">` in `index.html`.
 
 - When the API answers and nobody is signed in, the console shows a sign-in screen (phone number and a one-time code), with a link to a labelled example.
-- When signed in, every console page shows the business's real data: score, checklist, alerts, site scan, access list, tripwires and registry entries.
+- When signed in, every console page shows the business's real data: score, checklist, alerts, site scan, the shield (firewall mode, install code, recent attackers), access list, tripwires and registry entries.
 - When the API cannot be reached, the console shows the example with invented data, as before.
 
 On `localhost` the page uses `http://localhost:3100` so the console can be tried against a local API.
