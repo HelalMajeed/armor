@@ -33,7 +33,7 @@ The "Now test your page" section (`#pagetest`) also talks to the Armor API, and 
 
 - **Leaks**: the visitor types an email address; the API asks a public breach database and the page shows which leaks held it and whether a password leaked.
 - **Devices**: the visitor uploads a screenshot of their own "where you're logged in" screen. The page shrinks it to a JPEG under 900 KB in the browser, the API has an AI model read it, and the page lists the devices and marks the ones worth a look.
-- **Copycats**: the visitor types a page name; the page shows look-alike names found taken on TikTok or known to Armor's registry, and a list of names to open on Instagram, which no outside tool can search.
+- **Copycats**: the visitor types a page name; the page shows look-alike names found taken on TikTok, Telegram, YouTube, Snapchat or Linktree (each only when that platform answered the server clearly; otherwise it is named as not checked) or known to Armor's registry, and a list of names to open on Instagram, which no outside tool can search.
 
 Nothing typed or uploaded in these tests is saved in the page. When the API cannot be reached each test says so; there is no example data for them.
 

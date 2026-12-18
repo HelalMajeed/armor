@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor security platform</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -443,7 +443,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
           <input class="term-in" id="cc-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="@yourshop">
           <button class="btn lime" type="submit" data-en="Search">ابحث</button>
         </div>
-        <p class="term-note" data-en="We work out the names an imitator would pick, then check them on TikTok and in Armor's registry. Instagram and Facebook let no outside tool search, so for those you get the names to open yourself.">نطلّع الأسماء اللي يختارها المنتحل، ونفحصها على تيك توك وبسجل Armor. انستغرام وفيسبوك ما يسمحون لأي أداة خارجية تبحث، فهناك نعطيك الأسماء تفتحها بنفسك.</p>
+        <p class="term-note" data-en="We work out the names an imitator would pick, then check them on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry. Instagram and Facebook let no outside tool search, so for those you get the names to open yourself.">نطلّع الأسماء اللي يختارها المنتحل، ونفحصها على تيك توك وتيليغرام ويوتيوب وسناب شات ولينكتري وبسجل Armor. انستغرام وفيسبوك ما يسمحون لأي أداة خارجية تبحث، فهناك نعطيك الأسماء تفتحها بنفسك.</p>
       </form>
       <div class="result" id="cc-result" data-level="idle" aria-live="polite"></div>
     </div>
@@ -741,7 +741,7 @@ a.chipbtn{text-decoration:none;color:inherit}
   <div class="wrap">
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.3">build 2026-12-19.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.4">build 2026-12-19.4</span>
   </div>
 </footer>
 </div>
@@ -817,6 +817,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .proof{display:grid;gap:10px;padding:12px 16px 16px;background:rgba(0,0,0,.045);border-top:1px dashed rgba(0,0,0,.35);font-size:.95rem}
 .proof ol{margin:0;padding-inline-start:1.3em;display:grid;gap:10px}
 .kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
+.pt-self{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--ink);background:#fff;padding:8px 12px} .pt-self p{margin:0;font-size:.96rem;line-height:1.6} .pt-self[data-self=false]{background:var(--lime)} .pt-self b.pt-h{font:700 .92rem/1.6 var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;unicode-bidi:isolate}
 .term-msg{flex-basis:100%;font:700 .9rem/1.5 var(--body);color:var(--lime);margin:0} .term-msg:empty{display:none} .term-msg[data-bad]{color:#fff;background:var(--redink);padding:4px 10px;justify-self:start}
 .term-note{font:500 .8rem/1.6 var(--body);opacity:.7;margin:0}
 #r-ai{font:700 .92rem/1.5 var(--body)} #r-ai-b[data-s=busy] #r-ai,#r-ai-b[data-s=none] #r-ai{opacity:.6} #r-ai-b[data-s=raised]{background:var(--ink);color:var(--paper)}
@@ -1865,12 +1866,18 @@ async function runDevices(file){if(!file)return;PT.dev={phase:'busy'};renderDev(
   renderDev();ptPop('#dv-result')}
 
 const CWHY={addon:['كلمة زايدة','Added word'],lookalike:['حرف يشبه حرف','Look-alike letter'],separator:['نقطة أو شرطة','Dot or underscore'],typo:['غلطة إملائية','Misspelling']};
+const CPLAT={tiktok:{n:['تيك توك','TikTok']},telegram:{n:['تيليغرام','Telegram'],u:v=>'https://t.me/'+encodeURIComponent(v)},youtube:{n:['يوتيوب','YouTube'],u:v=>'https://www.youtube.com/@'+encodeURIComponent(v)},
+  snapchat:{n:['سناب شات','Snapchat'],u:v=>'https://www.snapchat.com/add/'+encodeURIComponent(v)},linktree:{n:['لينكتري','Linktree'],u:v=>'https://linktr.ee/'+encodeURIComponent(v)}};
 const profile=(site,name)=>'https://www.'+site+'/'+(site==='tiktok.com'?'@':'')+encodeURIComponent(name)+(site==='instagram.com'?'/':'');
 const openLink=(href,text)=>el('a',{class:'pt-open',href,target:'_blank',rel:'noopener noreferrer',text});
 function renderCopy(){const s=PT.copy;
   if(ptWait('#cc-result',s,L('اكتب اسم صفحتك ونبحث عن اللي ينتحلها.','Type your page name and we look for pages imitating it.'),L('نفحص الأسماء المشابهة…','Checking the look-alike names…')))return;
-  const r=s.res,t=r.tiktok,found=t.checked?t.found:[],sim=r.registry.similar,bad=sim.filter(x=>x.status==='reported'),hits=found.length+bad.length;
+  const r=s.res,t=r.tiktok,found=t.checked?t.found:[],sim=r.registry.similar,bad=sim.filter(x=>x.status==='reported'),
+    others=r.platforms||[],okO=others.filter(p=>p.checked&&CPLAT[p.id]),offO=others.filter(p=>!p.checked&&CPLAT[p.id]),hits=found.length+bad.length+okO.reduce((n,p)=>n+p.found.length,0),
+    where=[...(t.checked?[L(...CPLAT.tiktok.n)]:[]),...okO.map(p=>L(...CPLAT[p.id].n))],anyChecked=where.length>0;
   const title=hits?L('لقينا '+arN(hits,'اسم واحد يشبه','اسمين يشبهون','أسماء تشبه','اسم يشبه')+' اسمك. افتحها وشوف منو وراها.','We found '+hits+(hits===1?' name that looks':' names that look')+' like yours. Open '+(hits===1?'it':'them')+' and see who is behind '+(hits===1?'it':'them')+'.')
+    :others.length&&anyChecked?L('ماكو اسم مشابه محجوز على: '+where.join('، ')+'. انستغرام افحصه بنفسك من القائمة.','No look-alike name is taken on: '+where.join(', ')+'. Check Instagram yourself from the list below.')
+    :others.length?L('ما كدرنا نفحص أي منصة هسه. هذي الأسماء افتحها بنفسك.','We could not check any platform just now. Open these names yourself.')
     :t.checked?L('ماكو اسم مشابه محجوز على تيك توك. انستغرام افحصه بنفسك من القائمة.','No look-alike name is taken on TikTok. Check Instagram yourself from the list below.')
     :L('تيك توك ما جاوبنا هسه، فما انفحص. هذي الأسماء افتحها بنفسك.','TikTok did not answer just now, so it was not checked. Open these names yourself.');
   const name=v=>el('b',{class:'pt-h',dir:'ltr',text:'@'+v}),SITES={instagram:'instagram.com',tiktok:'tiktok.com',facebook:'facebook.com'};
@@ -1878,9 +1885,14 @@ function renderCopy(){const s=PT.copy;
       found.length?el('ul',{class:'pt-list'},found.map(x=>el('li',{'data-flag':'old'},el('div',{class:'pt-row'},name(x.value),openLink(profile('tiktok.com',x.value),L('افتح','Open'))),
         el('div',{class:'pt-tags'},el('span',{class:'pt-tag bad',text:L(...(CWHY[x.why]||CWHY.addon))})),x.name?el('small',{dir:'auto',text:x.name}):null))):null,
       el('p',{class:'pt-foot',text:L('فحصنا '+t.looked+' اسم مشابه.','We checked '+t.looked+' look-alike names.')+(t.unclear?' '+L(t.unclear+' منها تيك توك ما أعطى بيها جواب واضح.','For '+t.unclear+' of them TikTok gave no clear answer.'):'')+' '+L('الاسم المحجوز مو دليل إنه مزيف: افتحه وشوف.','A taken name is not proof of a fake: open it and look.')})):null;
+  const plat=okO.map(p=>{const P=CPLAT[p.id],N=L(...P.n);return el('div',{class:'r-block','data-plat':p.id},el('h4',{text:L('على '+N+' (انفحص تلقائياً)','On '+N+' (checked automatically)')}),
+      p.self===null?null:el('div',{class:'pt-self','data-self':String(p.self)},el('p',{},L('اسمك ','Your name '),name(r.handle),p.self?L(' محجوز على '+N+'. إذا مو إلك، أحد أخذه: افتحه وشوف.',' is taken on '+N+'. If it is not yours, someone took it: open it and look.'):L(' فارغ على '+N+'. احجزه قبل ما ياخذه غيرك.',' is free on '+N+'. Register it before someone else does.')),p.self?openLink(P.u(r.handle),L('افتح','Open')):null),
+      p.found.length?el('ul',{class:'pt-list'},p.found.map(x=>el('li',{'data-flag':'old'},el('div',{class:'pt-row'},name(x.value),openLink(P.u(x.value),L('افتح','Open'))),el('div',{class:'pt-tags'},el('span',{class:'pt-tag bad',text:L(...(CWHY[x.why]||CWHY.addon))}))))):null,
+      p.looked?el('p',{class:'pt-foot',text:L('فحصنا '+p.looked+' اسم مشابه'+(p.found.length?'.':'، وماكو واحد منها محجوز.'),'We checked '+p.looked+' look-alike names'+(p.found.length?'.':', and none is taken.'))+(p.unclear?' '+L(p.unclear+' منها ما جانا بيها جواب واضح.','For '+p.unclear+' of them we got no clear answer.'):'')}):null)});
+  const skipped=offO.length?rb(null,el('p',{class:'pt-foot',id:'cc-skipped',text:L('ما انفحصت هسه: '+offO.map(p=>L(...CPLAT[p.id].n)).join('، ')+'. المنصة ما جاوبتنا بوضوح، فما نكول عنها شي.','Not checked just now: '+offO.map(p=>L(...CPLAT[p.id].n)).join(', ')+'. The platform gave us no clear answer, so we say nothing about it.')})):null;
   const reg=sim.length?rb(L('بسجل Armor','In the Armor registry'),el('ul',{class:'pt-list'},sim.map(x=>el('li',{'data-flag':x.status==='reported'?'bad':'old'},el('div',{class:'pt-row'},name(x.value),SITES[x.platform]?openLink(profile(SITES[x.platform],x.value),L('افتح','Open')):null),
       el('div',{class:'pt-tags'},el('span',{class:'pt-tag '+(x.status==='reported'?'red':'me'),text:x.status==='reported'?L('انبلّغ عنه كصفحة مزيفة','Reported as a fake page'):L('صفحة موثقة باسم قريب من اسمك','A verified page with a name close to yours')})))))):null;
-  ptBox('#cc-result',hits?'warn':t.checked?'clear':'idle',vd(hits?'!':t.checked?'✓':'?',title),tik,reg,
+  ptBox('#cc-result',hits?'warn':anyChecked?'clear':'idle',vd(hits?'!':anyChecked?'✓':'?',title),tik,...plat,skipped,reg,
     rb(L('على انستغرام وفيسبوك: افتحها بنفسك','On Instagram and Facebook: open them yourself'),el('div',{class:'pt-names'},r.candidates.map(c=>el('a',{href:profile('instagram.com',c.value),target:'_blank',rel:'noopener noreferrer',title:L(...(CWHY[c.why]||CWHY.addon)),text:'@'+c.value}))),
       el('p',{class:'pt-foot',text:L('كل اسم يفتح على انستغرام. إذا طلعت صفحة تنتحل اسمك: النقاط الثلاث ← إبلاغ ← انتحال شخصية.','Each name opens on Instagram. If a page is pretending to be you: the three dots > Report > It is pretending to be someone else.')})),
     rb(null,r.registry.verified?el('p',{class:'pt-foot',text:L('اسمك موثّق بسجل Armor، فزبائنك يكدرون يتأكدون منه.','Your name is verified in the Armor registry, so your customers can check it.')})
