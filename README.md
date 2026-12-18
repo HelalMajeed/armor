@@ -4,7 +4,7 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the page tests (leaks, devices, copycats), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
 - `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
@@ -20,9 +20,19 @@ The console (`#console`) talks to the Armor API, a separate backend. The page re
 
 On `localhost` the page uses `http://localhost:3100` so the console can be tried against a local API.
 
+## The page tests
+
+The "Now test your page" section (`#pagetest`) also talks to the Armor API, and needs no sign-in:
+
+- **Leaks**: the visitor types an email address; the API asks a public breach database and the page shows which leaks held it and whether a password leaked.
+- **Devices**: the visitor uploads a screenshot of their own "where you're logged in" screen. The page shrinks it to a JPEG under 900 KB in the browser, the API has an AI model read it, and the page lists the devices and marks the ones worth a look.
+- **Copycats**: the visitor types a page name; the page shows look-alike names found taken on TikTok or known to Armor's registry, and a list of names to open on Instagram, which no outside tool can search.
+
+Nothing typed or uploaded in these tests is saved in the page. When the API cannot be reached each test says so; there is no example data for them.
+
 ## Status
 
-These run in the browser with no backend: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback; a subdomain is checked at its main domain), the message checker and the loss calculator. The attack story is a staged simulation of an invented shop. The console is real when the Armor API is deployed and reachable, and an example with invented data otherwise.
+The page tests need the Armor API. These run in the browser with no backend: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback; a subdomain is checked at its main domain), the message checker and the loss calculator. The attack story is a staged simulation of an invented shop. The console is real when the Armor API is deployed and reachable, and an example with invented data otherwise.
 
 Subscribe and contact buttons open WhatsApp. The number is the `WA` constant in `index.html`, and the prefilled messages are in `WA_MSG` beside it.
 
@@ -47,3 +57,5 @@ DNS for radiant-iraq.com needs one record: CNAME `armor` pointing to `helalmajee
 ## Before launch
 
 The page is hidden from search engines while it is a demo. To allow indexing, remove the `robots` meta tag in `index.html` and the `X-Robots-Tag` line in `_headers`.
+
+The steps shown for finding the devices screen (Instagram, Facebook, TikTok) follow the apps' English help pages. The Arabic menu names are a translation and were not checked against the Arabic apps.
