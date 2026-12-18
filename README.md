@@ -4,7 +4,8 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people and partner slots, the loss calculator and pricing, and the FAQ, plus the demo console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the demo console. Arabic by default, with an English switch.
+- `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
