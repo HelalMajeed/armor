@@ -4,7 +4,7 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the page tests (leaks, devices, copycats), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the page tests (leaks, devices, copycats), the help section (stolen page, fake page, case tracking), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
 - `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
@@ -29,6 +29,14 @@ The "Now test your page" section (`#pagetest`) also talks to the Armor API, and 
 - **Copycats**: the visitor types a page name; the page shows look-alike names found taken on TikTok or known to Armor's registry, and a list of names to open on Instagram, which no outside tool can search.
 
 Nothing typed or uploaded in these tests is saved in the page. When the API cannot be reached each test says so; there is no example data for them.
+
+## Help, the verified page and the team page
+
+- **Help** (`#help`): for a stolen page, the visitor picks the platform and answers two questions and gets that platform's official recovery steps at once, with no network needed. Sending the form opens a case with the Armor team and gives a case number and a WhatsApp button. For a fake page, the visitor gets the steps to report it, a ready text to paste, and a case. "My case" shows a case's status by its number.
+- **Verified page**: opening the site with `?v=name` shows a business's verified pages and numbers and lets a visitor check the name of the page they came from. The business claims its link in the console under the registry page.
+- **Team page** (`#team`): asks for the API's admin token, keeps it in memory only, and lists open cases, names waiting for verification and scam reports.
+
+The recovery and reporting steps follow the platforms' own help pages as of December 2026. Never add a field that could take a password or a code.
 
 ## Status
 
