@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor security platform</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open a demo console. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing or paste a suspicious message, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
+<meta name="armor-api" content="https://armor-api.radiant-iraq.com">
 <link rel="canonical" href="https://armor.radiant-iraq.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://armor.radiant-iraq.com/">
@@ -599,6 +600,21 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .rg-card p{padding:10px 14px 0}
 .rg-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;padding:10px 14px 12px;font-size:.95rem}
 .rg-card dt{opacity:.65} .rg-card dd{margin:0}
+.c-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px}
+.c-form.top{border-top:1.5px solid var(--ink)} .c-form label{font-weight:700}
+.c-form input,.c-form select,.tw-form input{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:.62em .8em;font:500 .98rem/1.4 var(--body);border-radius:0;min-width:0;flex:1 1 150px}
+.form-msg{font-size:.9rem;font-weight:700;color:var(--redink);flex-basis:100%} .form-msg:empty{display:none} .form-msg.pad{padding:0 16px 12px}
+.gate{max-width:560px;margin-inline:auto}
+.gate-msg{padding:0 16px;font-weight:700;min-height:1.7em}
+.gate-alt{padding:8px 16px 16px;font-size:.92rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#bn-form{margin-bottom:18px} #sites-panel,#rg-mine{margin-top:18px} #c-auth{padding:.5em .9em;font-size:.9rem}
+.site{border-bottom:1px solid rgba(0,0,0,.2)} .site:last-child{border-bottom:0} .site>.row{border-bottom:0}
+.proof{display:grid;gap:10px;padding:12px 16px 16px;background:rgba(0,0,0,.045);border-top:1px dashed rgba(0,0,0,.35);font-size:.95rem}
+.proof ol{margin:0;padding-inline-start:1.3em;display:grid;gap:10px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
+.kv code{font:500 .8rem/1.7 var(--mono);background:#fff;border:1px solid var(--ink);padding:0 6px;overflow-wrap:anywhere;min-width:0}
+.fx{border-top:1px dashed rgba(0,0,0,.35)} .fx .al p+p{font-size:.86rem;opacity:.8}
+#tw-hint{padding:0 16px 14px;font-size:.9rem;opacity:.8} .rg-card .rg-rep{padding:0 14px 12px}
 @media (max-width:1060px){.ov{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.ov>.panel:last-child{grid-column:1/-1}}
 @media (max-width:720px){.c-ws{flex:1 1 180px}.c-bar .btn{padding:.5em .9em;font-size:.9rem}.tab{padding:9px 10px;font-size:.94rem}.ov{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row>.tags,.row>.last{grid-column:1}.row>.act{grid-column:2;grid-row:1}}
 </style>
@@ -606,7 +622,8 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
   <header>
     <div class="wrap c-bar">
       <a class="c-mark" href="#" aria-label="Armor">ARMOR</a>
-      <div class="c-ws"><b data-en="Dijla Coffee (example)">قهوة دجلة (مثال)</b><span class="mono">Demo data / backend not connected</span></div>
+      <div class="c-ws"><b id="c-name"></b><span class="mono" id="c-status"></span></div>
+      <button class="btn" type="button" id="c-auth" hidden></button>
       <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
       <a class="btn" href="#" data-en="Back to site">رجوع للموقع</a>
     </div>
@@ -618,7 +635,30 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     </div></nav>
   </header>
   <main class="wrap">
+    <section class="pane" id="pane-gate" hidden>
+      <div class="panel gate">
+        <div class="panel-h"><h2 data-en="Sign in to your console">ادخل للوحة التحكم</h2></div>
+        <form class="c-form" id="gate-phone">
+          <label for="g-phone" data-en="Your phone number">رقم هاتفك</label>
+          <input id="g-phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" required>
+          <button class="btn lime" type="submit" data-en="Send me a code">دزّلي رمز</button>
+        </form>
+        <form class="c-form" id="gate-code" hidden>
+          <label for="g-code" data-en="The 6-digit code">الرمز من ٦ أرقام</label>
+          <input id="g-code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+          <button class="btn lime" type="submit" data-en="Sign in">دخول</button>
+        </form>
+        <p class="gate-msg" id="gate-msg" role="status"></p>
+        <p class="gate-alt"><span data-en="We send a sign-in code to your number. No password, ever.">نرسل رمز دخول على رقمك. بدون كلمة سر أبداً.</span> <button class="chipbtn" type="button" id="gate-demo" data-en="See the example first">شوف المثال أول</button></p>
+      </div>
+    </section>
     <section class="pane" id="pane-console">
+      <form class="c-form panel live-only" id="bn-form" hidden>
+        <label for="bn-name" data-en="What is your business called?">شنو اسم مشروعك؟</label>
+        <input id="bn-name" maxlength="80" autocomplete="organization" required>
+        <button class="btn lime" type="submit" data-en="Save">احفظ</button>
+        <span class="form-msg" id="bn-msg" role="status"></span>
+      </form>
       <div class="ov">
         <div class="panel hud">
           <div class="panel-h"><h2 data-en="Security score">درجة الأمان</h2><span class="mono">/ 100</span></div>
@@ -637,12 +677,31 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
           <ul class="al-list" id="al-list"></ul>
         </div>
       </div>
+      <div class="panel live-only" id="sites-panel" hidden>
+        <div class="panel-h"><h2 data-en="Your website">موقعك</h2><span class="mono" id="st-count"></span></div>
+        <div id="st-list"></div>
+        <form class="c-form" id="st-form">
+          <label for="st-domain" data-en="Add your website">أضف موقعك</label>
+          <input id="st-domain" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourshop.iq" required>
+          <button class="btn lime" type="submit" data-en="Add">أضف</button>
+          <span class="form-msg" id="st-msg" role="status"></span>
+        </form>
+      </div>
     </section>
     <section class="pane" id="pane-access" hidden>
       <div class="panel">
         <div class="panel-h"><h2 data-en="Who has access">منو عنده وصول</h2></div>
         <p class="panel-sum" id="ac-sum"></p>
         <div id="ac-list"></div>
+        <form class="c-form top live-only" id="ac-form" hidden>
+          <label for="ac-person" data-en="Add a person">أضف شخص</label>
+          <input id="ac-person" maxlength="60" placeholder="الاسم" data-ph-en="Name" required>
+          <input id="ac-role" maxlength="60" placeholder="دوره، مثل: موظف سابق" data-ph-en="Role, e.g. former employee">
+          <select id="ac-platform" aria-label="Platform"></select>
+          <input id="ac-asset" dir="ltr" maxlength="80" placeholder="@yourpage">
+          <button class="btn lime" type="submit" data-en="Add">أضف</button>
+          <span class="form-msg" id="ac-msg" role="status"></span>
+        </form>
       </div>
     </section>
     <section class="pane" id="pane-tripwires" hidden>
@@ -656,8 +715,11 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
             <option value="page" data-en="Decoy admin page">صفحة أدمن وهمية</option>
             <option value="row" data-en="Decoy customer record">سجل زبون وهمي</option>
           </select>
+          <input class="live-only" id="tw-label" maxlength="60" placeholder="اسم يذكّرك وين حطيته" data-ph-en="A name to remember where you put it" hidden>
           <button class="btn lime" type="submit" data-en="Generate">ولّد الفخ</button>
+          <span class="form-msg" id="tw-msg" role="status"></span>
         </form>
+        <p class="live-only" id="tw-hint" hidden></p>
       </div>
     </section>
     <section class="pane" id="pane-registry" hidden>
@@ -669,13 +731,25 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
             <input id="rg-q" dir="ltr" autocomplete="off" spellcheck="false" placeholder="@dijlacoffee_demo">
             <button class="btn lime" type="submit" data-en="Look up">ابحث</button>
           </div>
-          <div class="ex-row"><span data-en="Try:">جرّب:</span>
+          <div class="ex-row demo-only"><span data-en="Try:">جرّب:</span>
             <button class="chipbtn" type="button" data-rq="@dijlacoffee_demo">@dijlacoffee_demo</button>
             <button class="chipbtn" type="button" data-rq="@dijlacofee_demo">@dijlacofee_demo</button>
             <button class="chipbtn" type="button" data-rq="@unknownshop_demo">@unknownshop_demo</button>
           </div>
         </form>
         <div id="rg-out" aria-live="polite"></div>
+      </div>
+      <div class="panel live-only" id="rg-mine" hidden>
+        <div class="panel-h"><h2 data-en="Your official names">أسماؤك الرسمية</h2></div>
+        <p class="panel-sum" data-en="List your real pages and numbers. Once we verify them, anyone who looks them up sees they are yours.">سجّل صفحاتك وأرقامك الحقيقية. بعد ما نوثّقها، أي أحد يبحث عنها يعرف إنها إلك.</p>
+        <div id="rg-list"></div>
+        <form class="c-form top" id="rg-add">
+          <label for="rg-val" data-en="Add a page or number">أضف صفحة أو رقم</label>
+          <input id="rg-val" dir="ltr" maxlength="120" placeholder="@yourpage" required>
+          <select id="rg-plat" aria-label="Platform"><option value="" data-en="Phone number">رقم هاتف</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="telegram">Telegram</option><option value="snapchat">Snapchat</option><option value="x">X</option><option value="youtube">YouTube</option></select>
+          <button class="btn lime" type="submit" data-en="Add">أضف</button>
+          <span class="form-msg" id="rg-msg" role="status"></span>
+        </form>
       </div>
     </section>
   </main>
@@ -811,12 +885,15 @@ const Engine=(()=>{
   function cleanDomain(v){v=String(v||'').trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^[^@\/]*@/,'').replace(/[\/?#:].*$/,'').replace(/^www\./,'').replace(/\.$/,'');
     if(!v||/\s/.test(v))return null;try{v=new URL('http://'+v).hostname}catch(e){return null}
     return /^([a-z0-9-]+\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(v)&&!/^\d+(\.\d+){3}$/.test(v)?v:null}
+  const SLD_ANY=new Set(['com','co','net','org','edu','gov','ac','mil','info','biz','gen','web','or','ne','go','sch','ltd','plc','name']);
+  function orgDomain(d){const p=String(d||'').split('.');if(p.length<=2)return d;
+    const two=SLD2.has(p.slice(-2).join('.'))||(p[p.length-1].length===2&&SLD_ANY.has(p[p.length-2]));return p.slice(two?-3:-2).join('.')}
   function mailAuth(txt,dmarcTxt){
     const spf=(txt||[]).map(x=>x.trim()).find(x=>/^v=spf1(\s|$)/i.test(x)),dm=(dmarcTxt||[]).map(x=>x.trim()).find(x=>/^v=dmarc1\s*(;|$)/i.test(x));
     const sp=!spf?'missing':/\s\+?all\b/i.test(spf)?'open':/\s\?all\b/i.test(spf)?'neutral':'ok';
     const pol=dm&&(/;\s*p\s*=\s*(none|quarantine|reject)/i.exec(dm)||[])[1],dp=!dm?'missing':!pol||pol.toLowerCase()==='none'?'none':'enforced';
     return{level:sp==='missing'||sp==='open'||dp==='missing'?'danger':dp==='none'||sp==='neutral'?'warn':'clear',spf:sp,dmarc:dp}}
-  return{analyze,checkLink,lookup,score,say,lev,cleanDomain,mailAuth};
+  return{analyze,checkLink,lookup,score,say,lev,cleanDomain,orgDomain,mailAuth};
 })();
 /*ENGINE-END*/
 </script>
@@ -968,6 +1045,7 @@ const banner=(()=>{
 /* ---------- language ---------- */
 function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';
   $$('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
+  $$('[data-ph-en]').forEach(e=>{if(e.dataset.phAr==null)e.dataset.phAr=e.placeholder;e.placeholder=en?e.dataset.phEn:e.dataset.phAr});
   $$('[data-lang-toggle]').forEach(b=>b.textContent=en?'عربي':'EN');
   renderAll();redraw()}
 function redraw(){requestAnimationFrame(()=>banner.size())}
@@ -1031,12 +1109,13 @@ const DM={
     clear:['دومينك محمي من انتحال الإيميل.','Your domain is protected against email spoofing.'],bad:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
     none:['ما لقينا هذا الدومين.','We could not find this domain.'],net:['ما كدرنا نوصل لخدمة DNS من هذي الصفحة. الفحص يشتغل على الموقع المباشر.','Could not reach the DNS service from this page. The check works on the live site.']},
   ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',net:'×'},
+  main:['فحصنا الدومين الرئيسي، لأن قواعد الإيميل تنحط عليه:','We checked the main domain, where the email rules live:'],
   spf:{missing:['ماكو سجل SPF: أي خادم يكدر يدّعي إنه يرسل باسمك.','No SPF record: any server can claim to send for you.'],open:['SPF يسمح للكل (+all)، يعني ما يحمي شي.','SPF allows everyone (+all), so it protects nothing.'],
     neutral:['SPF محايد (?all): ما يرفض المزوّر.','SPF is neutral (?all): it does not reject forgers.'],ok:['SPF موجود: محدّد منو مسموح له يرسل.','SPF is set: it lists who may send.']},
   dmarc:{missing:['ماكو DMARC: الإيميل المزوّر باسمك يوصل للناس عادي.','No DMARC: forged mail in your name is delivered as normal.'],none:['DMARC للمراقبة فقط (p=none): المزوّر بعده يوصل.','DMARC only monitors (p=none): forged mail still arrives.'],
     enforced:['DMARC مفعّل: الإيميل المزوّر ينرفض أو ينعزل.','DMARC is enforced: forged mail is rejected or quarantined.']}
 };
-const domState={phase:'idle',res:null};
+const domState={phase:'idle',res:null,dom:'',sub:false};
 async function dnsTxt(name){let err;const q=encodeURIComponent(name);
   for(const u of['https://dns.google/resolve?name='+q+'&type=TXT','https://cloudflare-dns.com/dns-query?name='+q+'&type=TXT']){
     try{const r=await fetch(u,{headers:{accept:'application/dns-json'}});if(!r.ok)throw new Error('dns '+r.status);const j=await r.json();
@@ -1044,9 +1123,9 @@ async function dnsTxt(name){let err;const q=encodeURIComponent(name);
   throw err}
 function renderDomain(){const ph=domState.phase,res=domState.res,box=$('#dom-result'),lvl=res&&['danger','warn','clear'].includes(ph);
   box.dataset.level=lvl?ph:'idle';$('#dom-ico').textContent=DM.ico[ph];$('#dom-title').textContent=L(...DM.title[ph]);
-  $('#dom-rows').replaceChildren(...(lvl?[['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('span',{text:L(...m)}))));
+  $('#dom-rows').replaceChildren(...(lvl?[...(domState.sub?[['DNS',DM.main.map(t=>t+' \u2066'+domState.dom+'\u2069')]]:[]),['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('span',{text:L(...m)}))));
   $('#dom-rows-b').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear')}
-async function runDomain(){const d=Engine.cleanDomain($('#dom').value),box=$('#dom-result');domState.res=null;
+async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&Engine.orgDomain(raw),box=$('#dom-result');domState.res=null;domState.dom=d||'';domState.sub=!!d&&d!==raw;
   if(!d){domState.phase='bad';renderDomain();return}
   domState.phase='busy';renderDomain();
   try{const[a,b]=await Promise.all([dnsTxt(d),dnsTxt('_dmarc.'+d)]);if(a.status===3)domState.phase='none';else{domState.res=Engine.mailAuth(a.txt,b.txt);domState.phase=domState.res.level}}
@@ -1107,12 +1186,192 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
   const head=r.level==='ok'?L('موثّق. هذي الصفحة الحقيقية.','Verified. This is the real page.'):r.level==='like'?L('احذر. هذا يقلّد صفحة موثّقة.','Careful. This imitates a verified page.'):L('مو مسجّل بالسجل.','Not in the registry.');
   const sub=r.level==='like'?L('لا تحوّل فلوس. تعامل ويّا الصفحة الموثّقة:','Do not send money. Deal with the verified page:'):r.level==='none'?L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.'):null;
   out.replaceChildren(el('div',{class:'rg-card','data-level':r.level==='ok'?'clear':r.level==='like'?'danger':'warn'},el('h3',{text:head}),sub?el('p',{text:sub}):null,rows))}
-function renderAll(){story.build();renderDomain();renderCalc();renderWa();runCheck();renderScore();renderChecklist();renderAlerts();renderAccess();renderWires();renderRegistry()}
+/* ---------- live console: the same screens, fed by the Armor API when it answers.
+   Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
+const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
+const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
+const ERR={
+  network:['ما كدرنا نوصل للخادم. جرّب بعد شوي.','Could not reach the server. Try again shortly.'],
+  bad_phone:['اكتب رقم عراقي صحيح، مثل 07XX XXX XXXX.','Type a valid Iraqi number, like 07XX XXX XXXX.'],
+  phone_country:['حالياً نقبل الأرقام العراقية فقط.','For now we accept Iraqi numbers only.'],
+  wait_a_minute:['دزّينا رمز قبل شوي. انتظر دقيقة قبل ما تطلب غيره.','A code was just sent. Wait a minute before asking for another.'],
+  slow_down:['محاولات هواية. انتظر شوي.','Too many tries. Wait a little.'],
+  signin_unavailable:['تسجيل الدخول متوقف مؤقتاً. كلّمنا على واتساب.','Sign-in is paused for now. Message us on WhatsApp.'],
+  code_not_sent:['ما كدرنا نرسل الرمز. جرّب مرة ثانية.','We could not send the code. Try again.'],
+  bad_code:['الرمز ٦ أرقام.','The code is 6 digits.'],
+  wrong_code:['الرمز غلط.','That code is wrong.'],
+  code_expired:['الرمز انتهى. اطلب رمز جديد.','That code has expired. Ask for a new one.'],
+  bad_domain:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
+  plan_limit:['وصلت حد باقتك. كلّمنا حتى نكبّرها.','You have reached the limit of your plan. Message us to raise it.'],
+  proof_not_found:['ما لقينا الإثبات بعد. سجلات DNS تاخذ دقايق حتى تظهر.','We could not find the proof yet. DNS records can take a few minutes to appear.'],
+  scan_recent:['فحصنا قبل شوي. تكدر تعيد بعد خمس دقايق.','We scanned a moment ago. You can rescan in five minutes.'],
+  need_platform:['اختر المنصة.','Choose the platform.'],
+  already_listed:['هذا الاسم مسجّل لمشروع ثاني. كلّمنا إذا هو إلك.','This name is listed by another business. Message us if it is yours.'],
+  site_needs_proof:['المواقع تتوثق من "موقعك" بصفحة النظرة العامة.','Websites are verified under "Your website" on the overview page.'],
+  bad_value:['اكتب اسم صفحة أو رقم هاتف صحيح.','Type a valid page name or phone number.'],
+  bad_kind:['اختر نوع الفخ.','Choose the kind of tripwire.'],
+  bad_request:['كمّل الحقول المطلوبة.','Fill in the required fields.'],
+  bad_name:['اكتب اسم المشروع.','Type the business name.'],
+  signed_out:['انتهت الجلسة. سجّل دخول من جديد.','Your session ended. Sign in again.'],
+  server_error:['صار خطأ عدنا. جرّب بعد شوي.','Something went wrong on our side. Try again shortly.']
+};
+const errText=c=>L(...(ERR[c]||ERR.server_error));
+async function api(method,path,body){let r;
+  try{r=await fetch(API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;renderConsole()}
+  if(!r.ok)throw{code:(j&&j.error)||'server_error',data:j||{}};return j}
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?L('هسه','just now'):m<60?L('قبل '+m+' دقيقة',m+' min ago'):m<1440?L('قبل '+Math.round(m/60)+' ساعة',Math.round(m/60)+' h ago'):L('قبل '+Math.round(m/1440)+' يوم',Math.round(m/1440)+' d ago')};
+const copyBtn=v=>el('button',{class:'chipbtn',type:'button',text:L('انسخ','Copy'),onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(v);b.textContent=L('انتسخ','Copied')}catch(x){b.textContent=L('انسخه يدوياً','Copy it by hand')}}});
+const kv=(k,v)=>el('div',{class:'kv'},el('span',{text:k}),el('code',{dir:'ltr',text:v}),copyBtn(v));
+const sevOf=l=>({danger:'crit',warn:'high',info:'info'})[l]||'med';
+const sevStyle=k=>'--sev:'+SEV[k][0]+';--sevt:'+SEV[k][1];
+
+/* Called whenever the console is opened. The first time, it asks the API who is signed in. */
+async function liveEnter(){
+  if(!API||live.example||live.probed){renderConsole();if(live.mode==='in')loadAll();return}
+  live.probed=true;renderConsole();
+  try{live.ov=await api('GET','/api/overview');live.mode='in';await loadAll()}
+  catch(e){live.mode=e.code==='signed_out'?'out':'demo';renderConsole()}
+}
+async function loadAll(){
+  try{const[ov,si,ac,tw,rg]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry')]);
+    live.ov=ov;live.sites=si.sites;live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;
+    await Promise.all(si.sites.filter(s=>s.verified).map(async s=>{live.reports[s.id]=await api('GET','/api/sites/'+s.id+'/scan')}))}
+  catch(e){}
+  renderConsole();
+  clearTimeout(live.timer);
+  if(live.mode==='in'&&live.sites.some(s=>s.scan&&s.scan.status==='running'))live.timer=setTimeout(loadAll,2000);
+}
+
+function renderConsole(){
+  const inn=live.mode==='in'&&live.ov,wait=live.mode==='wait',gate=live.mode==='out'&&!live.example,name=location.hash.slice(1);
+  $('#c-name').textContent=inn?(live.ov.business.name||L('مشروعك','Your business')):wait?'':L('قهوة دجلة (مثال)','Dijla Coffee (example)');
+  $('#c-status').textContent=inn?'\u2066'+live.ov.business.phone+'\u2069 / '+live.ov.business.plan.toUpperCase():wait?'…':live.mode==='out'?'Example data':'Demo data / backend not connected';
+  const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
+  $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
+  if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait}
+  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveSites();liveAccess();liveWires();liveRegistry()}
+  else if(!wait){renderScore();renderChecklist();renderAlerts();renderAccess();renderWires();renderRegistry()}
+}
+
+function liveOverview(){const o=live.ov,s=o.score,lv=s<40?'danger':s<70?'warn':'clear';
+  $('#s-ring').innerHTML=ring(s,C[lv],184);const g=$('#s-grade');g.style.color=C[lv];g.textContent=s<40?L('ضعيف','Weak'):s<70?L('متوسط','Fair'):s<90?L('جيد','Good'):L('قوي','Strong');
+  $('#s-next').textContent=o.next?B(o.next):L('كل شي بمكانه.','Everything is in place.');
+  $('#ck-count').textContent=o.checklist.filter(i=>i.done).length+' / '+o.checklist.length;
+  $('#ck-list').replaceChildren(...o.checklist.map(i=>el('label',{class:'ck'},
+    el('input',{type:'checkbox',checked:i.done,onchange:async e=>{try{await api('POST','/api/checklist',{id:i.id,done:e.target.checked});live.ov=await api('GET','/api/overview')}catch(x){}liveOverview()}}),
+    el('span',{text:B(i.title)}),el('span',{class:'w',text:'+'+i.w}))));
+  $('#al-list').replaceChildren(...(o.alerts.length?o.alerts.map(a=>{const k=sevOf(a.level);return el('li',{class:'al',style:sevStyle(k)},
+    el('div',{class:'meta'},el('span',{class:'sev',text:SEV[k][2]}),el('span',{text:ago(a.at)})),el('p',{text:B(a.text)}))})
+    :[el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L('ماكو تنبيهات. هذا شي زين.','No alerts. That is a good thing.')}))]))}
+
+const fxItem=f=>{const k=sevOf(f.level);return el('li',{class:'al',style:sevStyle(k)},el('div',{class:'meta'},el('span',{class:'sev',text:SEV[k][2]})),el('p',{text:B(f.title)}),f.fix?el('p',{text:L('الحل: ','Fix: ')+B(f.fix)}):null)};
+const proofBlock=s=>el('div',{class:'proof'},
+  el('p',{text:L('أثبت إن الموقع إلك بواحدة من هذي الطرق، وبعدها اضغط "تأكد هسه". ما نفحص أي موقع قبل الإثبات.','Prove the site is yours in one of these ways, then press "Check now". We scan nothing before that proof.')}),
+  el('ol',{},
+    el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue)),
+    el('li',{},el('b',{text:L('ملف على الموقع','A file on the site')}),kv(L('العنوان','Address'),s.proof.fileUrl),kv(L('المحتوى','Content'),s.proof.fileBody)),
+    el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta))));
+function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').textContent=live.sites.length+' / '+lim;$('#st-form').hidden=live.sites.length>=lim;
+  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=sc&&sc.status==='running',fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
+    const head=el('div',{class:'row'},
+      el('div',{class:'who'},el('b',{dir:'ltr',text:s.domain}),el('span',{text:s.verified?L('الملكية مثبتة','Ownership proved'):L('بانتظار إثبات الملكية','Waiting for proof of ownership')})),
+      el('div',{class:'tags'},sc&&sc.status==='done'?el('span',{class:'tag',text:sc.score+' / 100'}):null),
+      el('div',{class:'last',text:run?L('الفحص شغّال…','Scanning…'):sc&&sc.status==='failed'?L('الفحص ما كمل. جرّب مرة ثانية.','The scan did not finish. Try again.'):sc&&sc.finishedAt?L('آخر فحص ','Last scan ')+ago(sc.finishedAt):''}),
+      el('div',{class:'act'},s.verified?el('button',{class:'btn',type:'button',disabled:run,'data-site':'scan',text:L('افحص هسه','Scan now'),onclick:()=>siteAct(s,'scan')}):el('button',{class:'btn solid',type:'button','data-site':'verify',text:L('تأكد هسه','Check now'),onclick:()=>siteAct(s,'verify')}),' ',
+        el('button',{class:'chipbtn',type:'button','data-site':'remove',text:L('احذف','Remove'),onclick:()=>siteAct(s,'remove')})));
+    return el('div',{class:'site'},head,live.msg[s.id]?el('p',{class:'form-msg pad',role:'status',text:live.msg[s.id]}):null,
+      !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null)}))}
+async function siteAct(s,act){live.msg[s.id]='';
+  try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
+  catch(e){live.msg[s.id]=errText(e.code)}
+  await loadAll()}
+
+function liveAccess(){const P=live.access.platforms,people=live.access.people,st=people.filter(p=>p.stale).length,sel=$('#ac-platform'),was=sel.value;
+  sel.replaceChildren(...Object.keys(P).map(k=>el('option',{value:k,text:B(P[k].name)})));if(was&&P[was])sel.value=was;
+  const sum=$('#ac-sum');sum.textContent=!people.length?L('اكتب كل شخص عنده دخول لصفحاتك أو موقعك.','List everyone who can get into your pages or site.'):st?L(st+' لازم تتأكد منهم','People to confirm: '+st):L('القائمة محدّثة.','The list is up to date.');sum.style.setProperty('--sumc',st?C.danger:C.clear);
+  $('#ac-list').replaceChildren(...people.map(p=>{const off=p.status==='revoked',open=live.openSteps===p.id,pl=P[p.platform];
+    const row=el('div',{class:'row'+(off?' off':'')},
+      el('div',{class:'who'},el('b',{text:p.person}),el('span',{text:p.role}),p.stale?el('span',{class:'risk',text:L('ما تأكدت منه من أكثر من ٩٠ يوم','Not confirmed in over 90 days')}):null),
+      el('div',{class:'tags'},el('span',{class:'tag',text:pl?pl.name.en:p.platform}),p.asset?el('span',{class:'tag',text:p.asset}):null),
+      el('div',{class:'last',text:off?L('انشال وصوله ','Access removed ')+ago(p.revokedAt):L('تأكدت منه ','Confirmed ')+ago(p.confirmedAt)}),
+      el('div',{class:'act'},off?el('button',{class:'chipbtn',type:'button',text:L('احذف من القائمة','Delete from the list'),onclick:()=>accAct(p,'delete')})
+        :[el('button',{class:'btn'+(p.stale?' solid':''),type:'button','data-acc':'steps',text:open?L('سكّر','Close'):L('شيل وصوله','Remove access'),onclick:()=>{live.openSteps=open?null:p.id;liveAccess()}}),' ',
+          p.stale?el('button',{class:'chipbtn',type:'button',text:L('بعده يحتاجه','Still needed'),onclick:()=>accAct(p,'confirm')}):null]));
+    const steps=open&&!off&&pl?el('div',{class:'proof'},
+      el('p',{text:L('Armor ما يملك كلمات سرّك، فالإزالة تسويها إنت. الخطوات على ','Armor never holds your passwords, so the removal is done by you. The steps on ')+B(pl.name)+':'}),
+      el('ol',{},pl.steps.map(x=>el('li',{text:B(x)}))),
+      el('div',{class:'kv'},pl.url?el('a',{class:'btn',href:pl.url,target:'_blank',rel:'noopener',text:L('افتح الإعدادات','Open the settings')}):null,
+        el('button',{class:'btn lime',type:'button','data-acc':'done',text:L('شلته، سجّلها','Done, record it'),onclick:()=>accAct(p,'revoke')}))):null;
+    return el('div',{class:'site'},row,steps)}))}
+async function accAct(p,act){try{if(act==='delete')await api('DELETE','/api/access/'+p.id);else await api('PATCH','/api/access/'+p.id,{action:act});live.openSteps=null}catch(e){}await loadAll()}
+
+const TWHINT={
+  key:['حط السطرين بملف \u2066.env\u2069 بالخادم يم المفاتيح الحقيقية. محد يستخدمهم إلا متسلل.','Put the two lines in the .env file on your server, beside the real keys. Only an intruder would use them.'],
+  page:['خلّي الرابط بمكان ما يشوفه إلا متسلل: ملف ملاحظات بالخادم أو مفضّلة قديمة. لا ترسله بتطبيق مراسلة.','Leave the link where only an intruder would look: a notes file on the server or an old bookmark. Do not send it in a chat app.'],
+  row:['أضفه كزبون وهمي بقاعدة بياناتك أو جدولك. محد حقيقي يفتح رابطه.','Add it as a fake customer in your database or sheet. Nobody real opens its link.']
+};
+function liveWires(){$('#tw-hint').textContent=L(...TWHINT[$('#tw-type').value]);
+  $('#tw-list').replaceChildren(...live.wires.map(w=>{const open=live.openHits===w.id,hits=live.hits[w.id]||[];
+    const row=el('div',{class:'row'},
+      el('div',{},el('span',{class:'tw-val',dir:'ltr',text:w.plant}),w.label?el('div',{class:'last',text:w.label}):null),el('div',{text:L(...WTYPE[w.kind])}),
+      el('div',{class:'tw-st'+(w.hits?' hit':''),text:w.hits?L('انلمس '+w.hits+' مرة، آخرها ','Touched '+w.hits+' times, last ')+ago(w.lastHitAt):L('ما انلمس','Untouched')}),
+      el('div',{class:'act'},copyBtn(w.plant),' ',w.hits?el('button',{class:'chipbtn',type:'button','data-tw':'hits',text:open?L('سكّر','Close'):L('منو لمسه','Who touched it'),onclick:()=>wireHits(w)}):null,' ',
+        el('button',{class:'chipbtn',type:'button','data-tw':'delete',text:L('احذف','Delete'),onclick:async()=>{try{await api('DELETE','/api/tripwires/'+w.id)}catch(e){}loadAll()}})));
+    const list=open?el('ul',{class:'al-list fx'},hits.map(h=>el('li',{class:'al',style:'--sev:'+(h.preview?'#000':'#FF2B3A')},
+      el('div',{class:'meta'},el('span',{class:'mono',dir:'ltr',text:h.ip}),el('span',{text:ago(h.at)})),el('p',{dir:'ltr',text:h.method+' '+h.userAgent}),
+      h.preview?el('p',{text:L('يبدو معاينة رابط من تطبيق مراسلة. إذا إنت ما لصقته بمحادثة، اعتبرها لمسة حقيقية.','Looks like a link preview from a chat app. If you did not paste it into a chat, treat it as a real touch.')}):null))):null;
+    return el('div',{class:'site'},row,list)}))}
+async function wireHits(w){if(live.openHits===w.id)live.openHits=null;else{try{live.hits[w.id]=(await api('GET','/api/tripwires/'+w.id+'/hits')).hits;live.openHits=w.id}catch(e){}}liveWires()}
+
+function liveRegistry(){const out=$('#rg-out'),r=live.reg;
+  if(!r||r.level==='empty')out.replaceChildren();
+  else{const q=r.query||{},shown=(q.kind==='handle'?'@':'')+(q.value||'');
+    const lv={verified:'clear',copycat:'danger',reported:'danger',pending:'warn',unknown:'warn'}[r.level];
+    const head={verified:L('موثّق. هذا الحقيقي.','Verified. This is the real one.'),copycat:L('احذر. هذا يقلّد اسم موثّق.','Careful. This imitates a verified name.'),reported:L('احذر. هذا مبلّغ عنه كاحتيال.','Careful. This has been reported as a scam.'),pending:L('مسجّل، وبانتظار توثيقنا.','Listed, and waiting for our verification.'),unknown:L('مو مسجّل بالسجل.','Not in the registry.')}[r.level];
+    const sub={copycat:L('لا تحوّل فلوس. الاسم الموثّق مكتوب جوّه.','Do not send money. The verified name is shown below.'),reported:L('لا تحوّل فلوس ولا تشارك أي رمز.','Do not send money or share any code.'),pending:L('لحد ما نوثّقه، تأكد من صاحبه بطريقة ثانية.','Until we verify it, confirm the owner another way.'),unknown:L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.')}[r.level];
+    const rows=el('dl',{},el('dt',{text:L('بحثت عن','You searched')}),el('dd',{dir:'ltr',text:shown}),
+      r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
+    const rep=r.level==='unknown'||r.level==='copycat'?el('p',{class:'rg-rep'},live.reported?el('span',{text:L('وصلنا بلاغك. نراجعه قبل ما يظهر للناس.','We got your report. We review it before it is shown to anyone.')})
+      :el('button',{class:'chipbtn',type:'button',id:'rg-report',text:L('بلّغ عنه كاحتيال','Report it as a scam'),onclick:async()=>{try{await api('POST','/api/registry/report',{value:shown});live.reported=true}catch(e){}liveRegistry()}})):null;
+    out.replaceChildren(el('div',{class:'rg-card','data-level':lv},el('h3',{text:head}),sub?el('p',{text:sub}):null,rows,rep))}
+  $('#rg-list').replaceChildren(...live.entries.map(e=>el('div',{class:'row'},
+    el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
+    el('div',{class:'last',text:e.status==='verified'?L('موثّق','Verified'):e.status==='rejected'?L('مرفوض','Rejected'):L('بانتظار توثيقنا','Waiting for our verification')}),
+    el('div',{class:'act'},e.kind==='site'?null:el('button',{class:'chipbtn',type:'button',text:L('احذف','Delete'),onclick:async()=>{try{await api('DELETE','/api/registry/'+e.id)}catch(x){}loadAll()}})))))}
+
+/* One submit handler for every console form: run the call, show the error beside the form, reload. */
+function liveForm(id,msgId,run){$(id).addEventListener('submit',async e=>{e.preventDefault();const m=$(msgId);m.textContent='';
+  try{await run();e.target.querySelectorAll('input').forEach(i=>{i.value=''});await loadAll()}catch(x){m.textContent=errText(x.code)}})}
+function liveStart(){
+  $('#gate-phone').addEventListener('submit',async e=>{e.preventDefault();const m=$('#gate-msg');m.textContent='';live.phone=$('#g-phone').value;
+    try{const r=await api('POST','/api/auth/code',{phone:live.phone});$('#gate-code').hidden=false;$('#g-code').value=r.devCode||'';$('#g-code').focus();
+      m.textContent=r.devCode?L('وضع التطوير: الرمز انكتب تلقائياً.','Development mode: the code was filled in for you.'):L('دزّينا الرمز. اكتبه هنا.','Code sent. Type it here.')}
+    catch(x){m.textContent=errText(x.code)}});
+  $('#gate-code').addEventListener('submit',async e=>{e.preventDefault();const m=$('#gate-msg');
+    try{await api('POST','/api/auth/verify',{phone:live.phone,code:$('#g-code').value});live.mode='in';live.example=false;$('#gate-code').hidden=true;$('#g-code').value='';m.textContent='';await loadAll()}
+    catch(x){m.textContent=errText(x.code)+(x.data.left!=null?' '+L('باقي '+x.data.left+' محاولات.','Tries left: '+x.data.left+'.'):'')}});
+  $('#gate-demo').addEventListener('click',()=>{live.example=true;renderConsole()});
+  $('#c-auth').addEventListener('click',async()=>{if(live.mode==='in'){try{await api('POST','/api/auth/logout')}catch(e){}live.mode='out';live.ov=null;clearTimeout(live.timer)}live.example=false;renderConsole()});
+  liveForm('#bn-form','#bn-msg',()=>api('PATCH','/api/business',{name:$('#bn-name').value}));
+  liveForm('#st-form','#st-msg',()=>api('POST','/api/sites',{domain:$('#st-domain').value}));
+  liveForm('#ac-form','#ac-msg',()=>api('POST','/api/access',{person:$('#ac-person').value,role:$('#ac-role').value,platform:$('#ac-platform').value,asset:$('#ac-asset').value}));
+  liveForm('#rg-add','#rg-msg',()=>api('POST','/api/registry',{value:$('#rg-val').value,platform:$('#rg-plat').value}));
+  $('#tw-type').addEventListener('change',()=>{if(live.mode==='in')liveWires()});
+}
+/* The two forms that exist in the example too: they go to the API only when signed in. */
+async function submitWire(){if(live.mode!=='in')return plantWire();const m=$('#tw-msg');m.textContent='';
+  try{await api('POST','/api/tripwires',{kind:$('#tw-type').value,label:$('#tw-label').value});$('#tw-label').value='';await loadAll()}catch(x){m.textContent=errText(x.code)}}
+async function submitLookup(){if(live.mode!=='in'){state.regq=$('#rg-q').value;return renderRegistry()}
+  live.reported=false;try{live.reg=await api('GET','/api/registry/lookup?q='+encodeURIComponent($('#rg-q').value))}catch(x){live.reg=null}liveRegistry()}
+function renderAll(){story.build();renderDomain();renderCalc();renderWa();runCheck();renderConsole()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
 const TABS=['console','access','tripwires','registry'];
 function route(){const name=location.hash.slice(1),inApp=TABS.includes(name);$('#site').hidden=inApp;$('#app').hidden=!inApp;
-  if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});scrollTo(0,0)}
+  if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});scrollTo(0,0);liveEnter()}
   else{redraw();const target=name&&document.getElementById(name);if(target)target.scrollIntoView();else if(!name)scrollTo(0,0)}}
 
 function start(saved){
@@ -1129,12 +1388,12 @@ function start(saved){
   $$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pane-dom').hidden=b.dataset.pane!=='dom';$('#pane-msg').hidden=b.dataset.pane!=='msg'}));
   $('#c-o').addEventListener('input',renderCalc);$('#c-d').addEventListener('input',renderCalc);
   $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{$$('[data-show]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.show-pane').forEach(q=>{q.hidden=q.id!=='show-'+b.dataset.show})}));
-  $('#tw-form').addEventListener('submit',e=>{e.preventDefault();plantWire()});
-  $('#rg-form').addEventListener('submit',e=>{e.preventDefault();state.regq=$('#rg-q').value;renderRegistry()});
+  $('#tw-form').addEventListener('submit',e=>{e.preventDefault();submitWire()});
+  $('#rg-form').addEventListener('submit',e=>{e.preventDefault();submitLookup()});
   $$('[data-rq]').forEach(b=>b.addEventListener('click',()=>{$('#rg-q').value=state.regq=b.dataset.rq;renderRegistry()}));
   addEventListener('hashchange',route);addEventListener('resize',redraw);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
-  applyLang();route();reveals();
+  liveStart();applyLang();route();reveals();
   window.claude?.use?.('sample').then(s=>{if(s){sample=s;$('#ai-b').hidden=false}}).catch(()=>{});
 }
 window.claude?.hot?.snapshot?.(()=>state);

@@ -56,6 +56,8 @@ ma('neutral spf',['v=spf1 a ?all'],['v=DMARC1;p=quarantine'],'warn','neutral','e
 ma('fully set',['other=1','v=spf1 include:mail.example -all'],['v=DMARC1; p=reject; sp=reject'],'clear','ok','enforced');
 ma('case and spaces',[' V=SPF1 mx ~all '],['V=DMARC1 ; P=Quarantine'],'clear','ok','enforced');
 ma('not a dmarc record',['v=spf1 -all'],['v=spf1 -all'],'danger','ok','missing');
+const od=(v,want)=>{const r=Engine.orgDomain(v);if(r===want)pass++;else{fail++;console.log('FAIL orgDomain',v,'=>',r)}};
+od('example.com','example.com');od('shop.example.com','example.com');od('a.b.example.com','example.com');od('shop.example.com.iq','example.com.iq');od('example.com.iq','example.com.iq');od('uni.edu.iq','uni.edu.iq');od('mail.uni.edu.iq','uni.edu.iq');od('example.iq','example.iq');od('www2.example.iq','example.iq');od('armor.radiant-iraq.com','radiant-iraq.com');od('shop.example.co.uk','example.co.uk');
 const cd=(v,want)=>{const r=Engine.cleanDomain(v);if(r===want)pass++;else{fail++;console.log('FAIL cleanDomain',v,'=>',r)}};
 cd('YourShop.iq','yourshop.iq');cd(' https://www.yourshop.iq/products?x=1 ','yourshop.iq');cd('info@yourshop.com.iq','yourshop.com.iq');cd('yourshop.iq:8080','yourshop.iq');
 cd('shop',null);cd('',null);cd('my shop.iq',null);cd('185.22.10.4',null);cd('@handle',null);
