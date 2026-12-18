@@ -4,7 +4,7 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the attack story, the self-check (domain and message), the loss calculator and pricing, plus the demo console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the people and partner slots, the loss calculator and pricing, and the FAQ, plus the demo console. Arabic by default, with an English switch.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
@@ -13,7 +13,9 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 Prototype. These run for real in the browser: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback), the message checker, the loss calculator, the security score and the registry lookup. The attack story is a staged simulation of an invented shop. Everything in the console is invented sample data. Scanning, alerts and revoking access need a backend that is not built yet.
 
-The Subscribe buttons read `SUBSCRIBE_URL` near the pricing script in `index.html`. While it is empty they show a "soon" note.
+Subscribe and contact buttons open WhatsApp. The number is the `WA` constant in `index.html`, and the prefilled messages are in `WA_MSG` beside it.
+
+Photo and logo slots are marked `class="slot"`. To fill one, put the image in the repo and place an `<img>` inside that `figure`; the dashed placeholder styling turns off by itself.
 
 ## Run locally
 
