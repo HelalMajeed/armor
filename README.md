@@ -50,6 +50,14 @@ In the console, each site whose ownership is proved has two more parts:
 
 The console reads the code scan and monitoring only when their tab is open, and a chatbot test's progress only on the overview, because it polls every few seconds while something runs and the API limits requests per address.
 
+## Scan from the top, pictures to share, take-down kit
+
+- **Scan from the top**: when the API is reachable, the hero has a box for the business name. It runs the name scan and shows the live log right there, then the verdict and three numbers, the worst copycat with "Take it down with ready steps", "Security card to share", the full report and "Let Armor watch you every day". With no API the box is hidden.
+- **Pictures** are drawn in the browser (canvas) and offered through the phone's share sheet, or as a download where the browser cannot share files. Nothing is uploaded. The QR codes use qrcode-generator 1.4.4 (MIT), inlined in its own `<script>`. There are four: the security card (1080 by 1350, QR opens `#check`), the copycat warning story and the stolen-account warning story (1080 by 1920), and the trust badge as a story sticker or a square shop sign (QR opens the verified page `?v=<slug>`).
+- **Take-down kit** (on a copycat in the name report and in the console's copycat list): screenshot it first; the platform's own report steps with the official link (Instagram's impersonation form, Telegram's @NoToScam, YouTube's impersonation policy) and a ready report text to copy; a warning story for followers; and, outside the console, "Send it to the Armor team". The report text includes the verified page when the business has one.
+- **Trust badge**: under the verified link in the console, once the link is confirmed.
+- **Hacked**: a red "My page was stolen" button stays at the bottom corner on every part of the page except the top and the help section. The stolen-account rescue can make the warning story, with an optional backup account.
+
 ## The name scan and the guided rescue
 
 - **By name** (the first tab of "Check your own business", `#check`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
