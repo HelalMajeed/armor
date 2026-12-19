@@ -225,7 +225,8 @@ check_accounts() {
 REMOTE_RE='anydesk|teamviewer|rustdesk|ultraviewer|ammyy|supremo|splashtop|remoteutilities|getscreen|logmein|aeroadmin|screenconnect|connectwise|dwservice|parsec|x11vnc|vino-server|realvnc|tightvnc'
 check_remote() {
   local ssh='' screen='' tools
-  tools="$( { ps -A -o comm= 2>/dev/null | sed 's#.*/##'; ls /Applications 2>/dev/null; ls /opt /usr/share/applications 2>/dev/null; } | grep -iE "$REMOTE_RE" | sed 's/\.app$//; s/\.desktop$//' | sort -fu | jlines 20)"
+  # parsecd and parsec-fbf are macOS's own Siri Suggestions services, not the Parsec remote desktop.
+  tools="$( { ps -A -o comm= 2>/dev/null | sed 's#.*/##'; ls /Applications 2>/dev/null; ls /opt /usr/share/applications 2>/dev/null; } | grep -iE "$REMOTE_RE" | grep -viE '^parsec(d|-fbf)$' | sed 's/\.app$//; s/\.desktop$//' | sort -fu | jlines 20)"
   if [ "$OS_KIND" = mac ]; then
     netstat -anv -p tcp 2>/dev/null | awk '$6=="LISTEN"{print $4}' | grep -qE '\.22$' && ssh=1 || ssh=0
     netstat -anv -p tcp 2>/dev/null | awk '$6=="LISTEN"{print $4}' | grep -qE '\.5900$' && screen=1 || screen=0
