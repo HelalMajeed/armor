@@ -322,6 +322,8 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .verdict h3{font:900 clamp(1.3rem,2.4vw,1.85rem)/1.25 var(--body)}
 .vd-ico{width:54px;height:54px;border:2px solid #000;display:grid;place-content:center;font:400 2rem/1 var(--display);background:#fff}
 .r-block{padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.25);display:grid;gap:8px}
+.seg-wrap{flex-wrap:wrap}.hp-ok{font-weight:800;margin:0}.hs-team{margin-top:6px}.hs-team summary{cursor:pointer;font-weight:800;padding:6px 0}.rs-step{border:2px solid var(--ink);background:#fff;padding:14px 16px;display:grid;gap:10px}.rs-step .n{font-family:var(--mono);font-size:.78rem;opacity:.7}.rs-step p{margin:0;font-size:1.02rem;line-height:1.65}.rs-acts{display:flex;flex-wrap:wrap;gap:8px}.r-block .rs-map li,.rs-map li{display:grid;grid-template-columns:1.6em 1fr;gap:8px;font-size:.9rem;line-height:1.5}.rs-map{list-style:none;margin:0;padding:0;display:grid;gap:4px}.rs-map li[data-o=failed]{opacity:.6}.rs-map li[data-o=now] span{font-weight:800}.rs-map b{font-family:var(--mono)}.r-block .rs-lock li,.rs-lock li{display:block}.rs-lock{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rs-lock label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;line-height:1.55}.rs-lock input{width:20px;height:20px;margin-top:2px;accent-color:#000}.rs-lock li[data-done] span{text-decoration:line-through;opacity:.6}.rs-bar{height:8px;border:1.5px solid var(--ink);background:#fff}.rs-bar i{display:block;height:100%;background:var(--lime)}
+.ns-log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}.r-block .ns-log li,.ns-log li{display:grid;grid-template-columns:3.4em 1fr;gap:10px;align-items:baseline}.ns-log .t{font-family:var(--mono);font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums}.ns-log li[data-k=found] span{font-weight:700}.ns-log li[data-k=note] span{opacity:.75}.ns-log li.now span::after{content:'';display:inline-block;width:.55em;height:.55em;margin-inline-start:.5em;background:var(--ink);animation:nsblink 1s steps(2) infinite}@keyframes nsblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ns-log li.now span::after{animation:none}}.ns-found{display:flex;flex-wrap:wrap;gap:8px}.ns-found a,.ns-found span{border:1.5px solid var(--ink);background:#fff;padding:5px 9px;font-weight:700;font-size:.88rem;text-decoration:none;color:inherit}.ns-found a small,.ns-found span small{display:block;font-weight:500;opacity:.7;margin-top:2px}.ns-list{list-style:none;margin:0;padding:0;border:1.5px solid var(--ink);background:#fff}.r-block .ns-list>li{grid-template-columns:1fr;line-height:1.5}.ns-list>li{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.18);border-inline-start:6px solid var(--sev,#999);display:grid;gap:5px}.ns-list>li:last-child{border-bottom:0}.ns-list .ttl{font-weight:800}.ns-list .fix{font-size:.9rem}.ns-list .acts{display:flex;gap:8px;flex-wrap:wrap}.ns-ig{display:flex;flex-wrap:wrap;gap:6px}.ns-ig a{font-family:var(--mono);font-size:.84rem;border:1px solid var(--ink);padding:3px 7px;background:#fff;color:inherit}#ns-result details summary{cursor:pointer;font-weight:700}
 .r-block:last-child{border-bottom:0}
 .r-block h4{font:700 .86rem/1.3 var(--body);opacity:.65}
 .r-block ul,.r-block ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
@@ -345,10 +347,23 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
       <h2 class="h2" data-en="Your turn. Check your own business.">هسه دورك. افحص مشروعك.</h2>
     </div>
     <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-pane="dom" data-en="Your domain">دومينك</button>
+      <button type="button" role="tab" aria-selected="true" data-pane="name" data-en="By name">بالاسم</button>
+      <button type="button" role="tab" aria-selected="false" data-pane="dom" data-en="Your domain">دومينك</button>
       <button type="button" role="tab" aria-selected="false" data-pane="msg" data-en="A suspicious message">رسالة مشبوهة</button>
     </div>
-    <div class="check-grid" id="pane-dom">
+    <div class="check-grid" id="pane-name">
+      <form class="term" id="ns-form" novalidate>
+        <label for="ns-q" data-en="Your business name, one of your pages, or your site">اسم مشروعك، أو صفحة إلك، أو موقعك</label>
+        <div class="dom-row">
+          <input id="ns-q" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="قهوة دجلة" data-ph-en="Dijla Coffee">
+          <button class="btn lime" type="submit" data-en="Scan">افحص</button>
+        </div>
+        <div class="term-row"><span class="ex" data-en="Or:">أو:</span><button class="chipbtn" type="button" data-nsx="@dijlacoffee">@dijlacoffee</button><button class="chipbtn" type="button" data-nsx="dijlacoffee.com">dijlacoffee.com</button></div>
+        <p class="term-note" data-en="We look only at what is public, like any visitor: your sites and pages, and the accounts imitating you. We do not log in anywhere or try to break in. It takes a minute or two.">نشوف الأشياء العامة بس، مثل أي زائر: مواقعكم وصفحاتكم، والحسابات اللي تقلّدكم. ما ندخل لأي حساب وما نجرّب نخترق شي. ياخذ دقيقة أو دقيقتين.</p>
+      </form>
+      <div class="result" id="ns-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pane-dom" hidden>
       <form class="term" id="dom-form">
         <label for="dom" data-en="Your business domain">دومين مشروعك</label>
         <div class="dom-row">
@@ -492,28 +507,29 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
       <p class="lead" data-en="The official steps to take right now, and the Armor team following up with you on WhatsApp. We never ask for a password or a code. Anyone who does is a scammer.">الخطوات الرسمية اللي تسويها هسه، وفريق Armor يتابع وياك على واتساب. ما نطلب كلمة سر ولا أي رمز، وأي أحد يطلبهم منك محتال.</p>
     </div>
     <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-hp="stolen" data-en="Stolen page">صفحتي انسرقت</button>
+      <button type="button" role="tab" aria-selected="true" data-hp="stolen" data-en="Stolen account">حسابي انسرق</button>
       <button type="button" role="tab" aria-selected="false" data-hp="fake" data-en="Fake page">صفحة مزيفة</button>
       <button type="button" role="tab" aria-selected="false" data-hp="track" data-en="My case">حالتي</button>
     </div>
     <div class="check-grid" id="hp-stolen">
       <form class="term" id="hs-form" novalidate>
-        <span class="lbl" data-en="Where is the page?">وين الصفحة؟</span>
-        <div class="seg" id="hs-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button></div>
-        <span class="lbl" data-en="Can you still get into it?">بعدك تكدر تدخل لها؟</span>
+        <span class="lbl" data-en="Where is the account?">وين الحساب؟</span>
+        <div class="seg seg-wrap" id="hs-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button><button type="button" data-v="whatsapp" aria-pressed="false">WhatsApp</button><button type="button" data-v="telegram" aria-pressed="false">Telegram</button><button type="button" data-v="google" aria-pressed="false">Gmail</button></div>
+        <span class="lbl" data-en="Can you still get into it?">بعدك تكدر تدخل له؟</span>
         <div class="seg" id="hs-login" role="group"><button type="button" data-v="no" aria-pressed="true" data-en="No">لا</button><button type="button" data-v="yes" aria-pressed="false" data-en="Yes">إي</button></div>
-        <span class="lbl" id="hs-changed-l" data-en="Did they change its email or number?">غيّروا إيميلها أو رقمها؟</span>
-        <div class="seg" id="hs-changed" role="group"><button type="button" data-v="unknown" aria-pressed="true" data-en="Not sure">ما أدري</button><button type="button" data-v="yes" aria-pressed="false" data-en="Yes">إي</button><button type="button" data-v="no" aria-pressed="false" data-en="No">لا</button></div>
-        <div class="hp-fields">
-          <label for="hs-handle" data-en="Page name">اسم الصفحة</label>
-          <input class="term-in sm" id="hs-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
-          <label for="hs-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
-          <input class="term-in sm" id="hs-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
-          <label for="hs-note" data-en="What happened? (optional)">شنو صار؟ (اختياري)</label>
-          <textarea class="hp-note" id="hs-note" dir="auto" maxlength="600"></textarea>
-        </div>
-        <div class="term-row"><button class="btn lime" type="submit" data-en="Get the Armor team on it">خلّي فريق Armor يتابع وياي</button></div>
-        <p class="term-note" data-en="Do not type a password or a code here. Only the platform can give a page back: we walk you through its official route and follow up, and we do not promise a result.">لا تكتب هنا كلمة سر ولا رمز. بس المنصة تكدر ترجّع الصفحة: احنه نمشّيك بطريقها الرسمي ونتابع وياك، وما نوعد بنتيجة.</p>
+        <details class="hs-team" id="hs-team">
+          <summary data-en="Have the Armor team follow it with you on WhatsApp">خلّي فريق Armor يتابع وياك على واتساب</summary>
+          <div class="hp-fields">
+            <label for="hs-handle" id="hs-handle-l" data-en="Page name">اسم الصفحة</label>
+            <input class="term-in sm" id="hs-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
+            <label for="hs-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
+            <input class="term-in sm" id="hs-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
+            <label for="hs-note" data-en="What happened? (optional)">شنو صار؟ (اختياري)</label>
+            <textarea class="hp-note" id="hs-note" dir="auto" maxlength="600"></textarea>
+          </div>
+          <div class="term-row"><button class="btn lime" type="submit" data-en="Get the Armor team on it">خلّي فريق Armor يتابع وياي</button></div>
+        </details>
+        <p class="term-note" data-en="Do not type a password or a code here. Only the platform can give an account back: you do its official steps here one by one, and the team follows up. We do not promise a result.">لا تكتب هنا كلمة سر ولا رمز. بس المنصة تكدر ترجّع الحساب: تسوي خطواتها الرسمية هنا وحدة وحدة، والفريق يتابع وياك. ما نوعد بنتيجة.</p>
       </form>
       <div class="result" id="hs-result" data-level="danger" aria-live="polite"></div>
     </div>
@@ -741,7 +757,7 @@ a.chipbtn{text-decoration:none;color:inherit}
   <div class="wrap">
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.6">build 2026-12-19.6</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.7">build 2026-12-19.7</span>
   </div>
 </footer>
 </div>
@@ -1031,6 +1047,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
       <div class="panel"><div class="panel-h"><h2 data-en="Open cases">الحالات المفتوحة</h2><button class="chipbtn" type="button" id="tm-refresh" data-en="Refresh">حدّث</button></div><div id="tm-cases"></div></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Names waiting to be verified">أسماء تنتظر التوثيق</h2></div><div id="tm-reg"></div></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Scam reports waiting for review">بلاغات تنتظر المراجعة</h2></div><div id="tm-rep"></div></div>
+      <div class="panel"><div class="panel-h"><h2 data-en="Customers and plans">الزبائن والباقات</h2></div><p class="tm-empty" data-en="When a customer has paid (ZainCash, FIB or SuperQi transfer), switch their plan here. It ends by itself after the days chosen.">لما الزبون يدفع (تحويل زين كاش أو FIB أو سوبر كي)، فعّل باقته من هنا. تنتهي لحالها بعد الأيام المختارة.</p><div id="tm-biz"></div></div>
     </div>
   </div>
 </div>
@@ -1540,6 +1557,8 @@ const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h
 const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 const ERR={
+  bad_query:['اكتب اسم مشروعك، أو @صفحتك، أو موقعك.','Type your business name, your @page, or your site.'],
+  busy:['أكو فحوصات هواية هسه. جرّب بعد دقيقة.','Many scans are running right now. Try again in a minute.'],
   no_text:['ما لقينا نص رسالة بهذي الصورة. جرّب لقطة أوضح أو الصق النص.','We found no message text in this picture. Try a clearer screenshot, or paste the text.'],
   network:['ما كدرنا نوصل للخادم. جرّب بعد شوي.','Could not reach the server. Try again shortly.'],
   bad_phone:['اكتب رقم عراقي صحيح، مثل 07XX XXX XXXX.','Type a valid Iraqi number, like 07XX XXX XXXX.'],
@@ -2014,6 +2033,59 @@ async function runCopycat(){const v=$('#cc-handle').value.trim();if(!v){PT.copy=
   try{PT.copy={phase:'done',res:await api('POST','/api/checkup/copycat',{handle:v})}}catch(x){PT.copy={phase:'err',err:x.code}}
   renderCopy();ptPop('#cc-result')}
 function renderPageTests(){renderLeak();renderDev();renderCopy()}
+
+/* ---------- the name scan: one box, a live log while it works, then the report. Public, like any visitor. ---------- */
+const NS={phase:'idle',id:(new URLSearchParams(location.search).get('scan')||'').match(/^ns_[0-9a-f]{24}$/)?.[0]||null,view:null,err:'',timer:null};
+const NPN={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',x:'X',telegram:'Telegram',youtube:'YouTube',snapchat:'Snapchat',linktree:'Linktree'};
+const nsLink=(p,h)=>(p==='linktree'?'https://linktr.ee/':PLINK[p]||'')+h;
+const NLIMIT={outside_only:['فحصنا الموقع من برّه بس. أثبت إنه إلك من لوحة التحكم حتى نفحصه فحص كامل وعميق.','We checked the site from outside only. Prove it is yours in the console for the full and deep scans.'],
+  ai_off:['الاسم بالعربي بس. اكتب اسم صفحتك أو موقعك بالإنجليزي حتى نلاقي أكثر.','The name is in Arabic only. Type your page or site name in English to find more.'],
+  arabic_only:['ما كدرنا نكتب الاسم بالإنجليزي. اكتب اسم صفحتك أو موقعك بالإنجليزي حتى نلاقي أكثر.','We could not spell the name in Latin letters. Type your page or site name in English to find more.'],
+  platforms_off:['ما كدرنا نسأل المنصات هسه، فالحسابات المقلّدة ما انفحصت.','We could not ask the platforms right now, so copycat accounts were not checked.'],
+  time:['الفحص وقف قبل ما يكمل كل الخطوات لأن وقته خلص.','The scan stopped before every step because it ran out of time.']};
+async function runName(v){v=(v||'').trim();clearTimeout(NS.timer);if(!v){NS.phase='err';NS.err='bad_query';return renderName()}
+  NS.phase='busy';NS.view={status:'running',log:[]};NS.err='';renderName();
+  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+'#check');pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
+async function pollName(){try{NS.view=await api('GET','/api/namescan/'+NS.id)}catch(x){NS.phase='err';NS.err=x.code;return renderName()}
+  NS.phase=NS.view.status==='running'?'busy':'done';renderName();if(NS.phase==='busy')NS.timer=setTimeout(pollName,1100);else ptPop('#ns-result')}
+function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x.dataset.pane==='name'));for(const k of['name','dom','msg'])$('#pane-'+k).hidden=k!=='name';renderName();pollName()}
+function nsLog(log,live){return el('ol',{class:'ns-log'},log.map((l,i)=>el('li',{'data-k':l.kind,class:live&&i===log.length-1?'now':''},el('span',{class:'t',dir:'ltr',text:(l.t/1000).toFixed(1)+'s'}),el('span',{text:L(l.ar,l.en)}))))}
+/* A fake-page report on the help form, filled in from the report: the copycat's link and the business's own page. */
+function reportFake(platform,handle,real){$$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x.dataset.hp==='fake'));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=k!=='fake';
+  $('#hf-fake').value=nsLink(platform,handle);if(real)$('#hf-real').value='@'+real;HP.fake.res=null;HP.fake.err='';renderFake();$('#help').scrollIntoView({behavior:still?'auto':'smooth'});setTimeout(()=>$('#hf-phone').focus(),400)}
+function renderName(){const s=NS,v=s.view;
+  if(s.phase==='idle')return ptBox('#ns-result','idle',vd('?',L('اكتب اسم مشروعك. نلاقي مواقعكم وصفحاتكم، ونشوف منو يقلّدكم وشنو المكشوف.','Type your business name. We find your sites and pages, who imitates you, and what is exposed.')));
+  if(s.phase==='err')return ptBox('#ns-result','idle',vd('×',errText(s.err)));
+  if(s.phase==='busy')return ptBox('#ns-result','idle',vd('…',L('نفحص هسه. خليك بالصفحة، أو انسخ الرابط وارجع له.','Scanning now. Stay here, or copy the link and come back.')),
+    rb(null,nsLog(v.log,true)),rb(null,el('div',{class:'kv'},copyBtn(location.origin+location.pathname+'?scan='+(s.id||'')+'#check'),el('span',{class:'term-note',text:L('رابط التقرير','Report link')}))));
+  const r=v.report;
+  if(v.status!=='done'||!r)return ptBox('#ns-result','idle',vd('×',L('الفحص انقطع قبل ما يكمل. جرّب مرة ثانية.','The scan was cut off before it finished. Try again.')),v.log.length?rb(null,nsLog(v.log,false)):null);
+  const c=r.counts,serious=c.danger+c.warn,own=p=>p.how==='given'||p.how==='linked';
+  const head=serious?L('لقينا '+serious+' شغلة تحتاج انتباهكم'+(c.danger?'، منها '+c.danger+' خطيرة.':'.'),serious+(serious===1?' thing needs':' things need')+' your attention'+(c.danger?', '+c.danger+' of them serious.':'.'))
+    :L('ما لقينا شي خطير بالأشياء اللي نكدر نشوفها من برّه.','Nothing serious in what we can see from outside.');
+  const mySites=r.sites.filter(x=>x.how==='given'||x.how==='named'),myPages=r.pages.filter(own),named=r.pages.filter(x=>x.how==='named'),other=r.pages.filter(x=>x.how==='other');
+  const real=(r.pages.find(p=>own(p)&&p.platform==='instagram')||r.pages.find(own)||{}).handle||'';
+  const chip=(href,label,note)=>el('a',{href,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},label,note?el('small',{dir:'auto',text:note}):null);
+  const where=mySites.length||myPages.length?el('div',{class:'ns-found'},
+      mySites.map(x=>chip('https://'+x.final+'/',x.final,x.how==='given'?'':L('يبين إنه إلكم','looks like yours'))),
+      myPages.map(p=>chip(nsLink(p.platform,p.handle),NPN[p.platform]+' @'+p.handle,p.how==='linked'?L('موقعكم يأشّر عليه','your site links to it'):'')))
+    :el('p',{text:L('ما لقينا موقع أو صفحة نكدر نتأكد إنها إلكم. جرّب تكتب اسم صفحتك أو موقعك.','We found no site or page we can confirm is yours. Try typing your page or site name.')});
+  const plist=r.problems.map(p=>{const [plat,at]=p.about.includes(':@')?p.about.split(':@'):[null,null];
+    return el('li',{style:sevStyle(sevOf(p.level)),'data-level':p.level,'data-area':p.area,'data-about':p.about},
+      el('span',{class:'ttl',dir:'auto',text:L(p.title.ar,p.title.en)}),p.fix?el('span',{class:'fix',text:L(p.fix.ar,p.fix.en)}):null,
+      plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),['instagram','tiktok','facebook'].includes(plat)&&p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'report',text:L('بلّغ عنه','Report it'),onclick:()=>reportFake(plat,at,real)}):null):null)});
+  const limits=r.limits.filter(k=>NLIMIT[k]);
+  ptBox('#ns-result',c.danger?'danger':serious?'warn':'clear',vd(c.danger?'!':serious?'!':'✓',head),
+    rb(L('وين لقيناكم','Where we found you'),where),
+    named.length||other.length?rb(null,el('details',{},el('summary',{text:L('حسابات تستخدم اسمكم أو اسم يشبهه ('+(named.length+other.length)+')','Accounts using your name or one like it ('+(named.length+other.length)+')')}),
+      el('div',{class:'ns-found'},[...named,...other].map(p=>chip(nsLink(p.platform,p.handle),NPN[p.platform]+' @'+p.handle,p.title?p.title:(p.how==='other'?L('مو إلكم على الأغلب','likely not yours'):'')))))):null,
+    r.problems.length?rb(L('اللي يحتاج انتباه','What needs attention'),el('ul',{class:'ns-list'},plist)):null,
+    r.instagram?rb(L('انستغرام','Instagram'),el('p',{text:L('انستغرام ما يسمح لأحد يسأله من برّه. افتح هذي الأسماء وشوف إذا أحد ينتحل @'+r.instagram.handle+':','Instagram lets nobody ask it from outside. Open these names and see whether anyone poses as @'+r.instagram.handle+':')}),
+      el('div',{class:'ns-ig'},r.instagram.names.map(n=>el('a',{href:'https://www.instagram.com/'+n+'/',target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:'@'+n})))):null,
+    limits.length?rb(L('اللي ما شفناه','What we could not see'),doList(limits.map(k=>L(...NLIMIT[k])))):null,
+    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
+      copyBtn(location.origin+location.pathname+'?scan='+s.id+'#check'),el('span',{class:'term-note',text:L('انسخ رابط التقرير وشاركه','Copy the report link to share it')}))),
+    rb(null,el('details',{},el('summary',{text:L('شلون اشتغل الفحص ('+v.log.length+' خطوة، '+Math.round(r.took/1000)+' ثانية)','How the scan worked ('+v.log.length+' steps, '+Math.round(r.took/1000)+' seconds)')}),nsLog(v.log,false))))}
 function pageTestsStart(){
   $$('[data-pt]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['leak','dev','copy'])$('#pt-'+k).hidden=b.dataset.pt!==k}));
   $('#lk-form').addEventListener('submit',e=>{e.preventDefault();runLeak()});
@@ -2025,26 +2097,76 @@ function pageTestsStart(){
     if(j.telegram){const a=$('#tg-bot');a.href='https://t.me/'+j.telegram;a.hidden=false}$('#mp-row').hidden=!j.ai;if(AIX.phase==='off')AIX.key=null}).catch(()=>{})}
 
 /* ---------- help: a stolen page, a fake page, following a case. The steps are the platforms' own; Armor's team follows up on WhatsApp. ---------- */
-const HP={stolen:{plat:'instagram',login:'no',changed:'unknown',made:null,handle:'',err:''},fake:{plat:'instagram',res:null,err:''},track:{phase:'idle'}};
-const PNAME={web:'Website',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',telegram:'Telegram',snapchat:'Snapchat',youtube:'YouTube'};
-const G_IN=[['بدّل كلمة السر هسه.','Change the password now.'],['افتح قائمة الأجهزة الداخلة للحساب وسجّل خروج كل جهاز ما تعرفه.','Open the list of devices logged in to the account and log out every one you do not recognise.'],
-  ['تأكد إن الإيميل والرقم بالحساب بعدهم مالتك.','Check that the email and number on the account are still yours.'],['فعّل التحقق بخطوتين.','Turn on two-step verification.']];
-const G_OUT={
-  instagram:[['افتح instagram.com/hacked من الموبايل اللي متعود تدخل منه، واكتب اسم الحساب أو إيميله أو رقمه.','Open instagram.com/hacked on the phone you normally use, and enter the account\'s username, email or number.'],
-    ['اطلب رابط دخول أو رمز أمان يوصل لإيميلك أو رقمك.','Ask for a login link or a security code sent to your email or number.'],
-    ['إذا ما نفع: من نفس الصفحة اطلب مساعدة إضافية، واكتب إيميل آمن بس أنت تدخله.','If that fails: on the same page ask for more help, and give a safe email only you can open.'],
-    ['إذا بالحساب صور لوجهك، انستغرام يطلب فيديو سيلفي حتى يتأكد إنك صاحبه.','If the account has photos of your face, Instagram asks for a video selfie to confirm it is yours.'],
-    ['انستغرام ما يراسلك عن أمان حسابك بالرسائل الخاصة. أي رسالة هيج احتيال.','Instagram does not message you about account security in DMs. Any such message is a scam.']],
-  facebook:[['افتح facebook.com/hacked واتبع الخطوات اللي تطلع لك.','Open facebook.com/hacked and follow the steps it gives you.'],
-    ['شوف إيميلك: فيسبوك يرسل تنبيه لما يتغيّر الإيميل أو كلمة السر، وبيه رابط لتأمين الحساب.','Check your inbox: Facebook sends a notice when the email or password changes, with a link to secure the account.'],
-    ['إذا الصفحة تجارية وعليها مدير ثاني تثق بيه، خلّيه يدخل ويشيل الغريب من أدوار الصفحة.','If it is a business page with a second admin you trust, have them log in and remove the stranger from the page roles.']],
-  tiktok:[['بشاشة تسجيل الدخول جرّب «نسيت كلمة المرور» حتى يوصلك رمز لإيميلك أو رقمك.','On the login screen try "Forgot password" to get a code to your email or number.'],
-    ['إذا تغيّر الإيميل والرقم: بشاشة الدخول اضغط «الإبلاغ عن مشكلة» واكتب إن الحساب انسرق.','If the email and number were changed: on the login screen tap "Report a problem" and say the account was stolen.'],
-    ['جهّز اللي يثبت إن الحساب إلك: اسم المستخدم، الإيميل والرقم القديم، ونوع موبايلك.','Have your proof ready: the username, the old email and number, and your phone model.']]};
-const G_CHANGED=['شوف إيميلك القديم: إذا وصلتك رسالة من security@mail.instagram.com عن تغيير الإيميل، استخدم الرابط اللي بيها حتى ترجّع التغيير.','Check your old inbox: if security@mail.instagram.com wrote that your email was changed, use the link in that message to undo it.'];
-const G_TELL=['حذّر زبائنك من رقمك أو من صفحة ثانية: الصفحة مسروقة، ولا أحد يحوّل فلوس.','Warn your customers from your number or another page: the page is stolen, and nobody should send money.'];
-const G_NOPAY=['أي أحد يقول يرجّع صفحتك بطريق «خاص» مقابل فلوس، أو يطلب كلمة سرك أو رمز، محتال. ماكو غير الطريق الرسمي.','Anyone who offers to get your page back a "special" way for money, or asks for your password or a code, is a scammer. The official route is the only one.'];
-const G_LINK={instagram:['https://www.instagram.com/hacked/','instagram.com/hacked'],facebook:['https://www.facebook.com/hacked','facebook.com/hacked'],tiktok:['https://support.tiktok.com/en/log-in-troubleshoot/log-in','support.tiktok.com']};
+const HP={stolen:{plat:'instagram',login:'no',i:0,steps:{},back:false,secured:[],made:null,handle:'',err:''},fake:{plat:'instagram',res:null,err:''},track:{phase:'idle'}};
+const PNAME={web:'Website',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',telegram:'Telegram',snapchat:'Snapchat',youtube:'YouTube',whatsapp:'WhatsApp',google:'Gmail'};
+/* The guided rescue: each platform's own official steps, one at a time, then a lock-down list. Sources: each platform's help pages. */
+const RS={
+  instagram:{acc:['اسم الصفحة','Page name'],ph:'@yourshop',steps:[
+    {id:'ig.mail',ar:'شوف إيميلك، وحتى البريد المزعج: إذا وصلتك رسالة من security@mail.instagram.com إن الإيميل تغيّر، اضغط الرابط اللي بيها. يرجّع التغيير ويأمّن الحساب.',en:'Check your email, spam included: if security@mail.instagram.com wrote that the email was changed, use the link in it. It reverses the change and secures the account.'},
+    {id:'ig.hacked',ar:'افتح instagram.com/hacked من الموبايل اللي متعود تدخل منه، اختار إن حسابك انسرق، واطلب رابط دخول أو رمز أمان يوصل لإيميلك أو رقمك.',en:'Open instagram.com/hacked on the phone you usually use, choose that your account was hacked, and ask for a login link or a security code to your email or number.',link:'https://www.instagram.com/hacked/'},
+    {id:'ig.more',ar:'إذا الإيميل والرقم ما بقوا مالتك: بنفس الصفحة اختار إنك ما تكدر توصل لهم واطلب مساعدة إضافية، واكتب إيميل آمن بس إنت تفتحه.',en:'If the email and number are no longer yours: on the same page say you cannot reach them, ask for more help, and give a safe email only you can open.',link:'https://www.instagram.com/hacked/'},
+    {id:'ig.verify',ar:'إذا انستغرام طلب يتأكد إنك صاحب الحساب، سوّي بالضبط اللي يطلبه (مثل فيديو سيلفي) من نفس الموبايل، وانتظر رده على الإيميل الآمن.',en:'If Instagram asks you to confirm the account is yours, do exactly what it asks (such as a video selfie) from the same phone, and wait for its reply at the safe email.'}],
+   lock:[['lk.pw'],['lk.ac','من مركز الحسابات ← كلمة السر والأمان ← وين مسجّل دخولك: طلّع كل جهاز ما تعرفه.','In Accounts Center > Password and security > Where you are logged in: log out every device you do not know.'],
+    ['lk.2fa','من مركز الحسابات ← كلمة السر والأمان ← المصادقة الثنائية: فعّلها بتطبيق مصادقة.','In Accounts Center > Password and security > Two-factor authentication: turn it on with an authenticator app.'],
+    ['lk.apps','من مركز الحسابات: شيل أي حساب مربوط ما تعرفه.','In Accounts Center: remove any linked account you do not know.'],['lk.contact'],['lk.mail']],
+   prep:[['اسم المستخدم','The username'],['الإيميل أو الرقم اللي سجلت بيه','The email or number you signed up with'],['الموبايل اللي متعود تدخل منه','The phone you usually log in from']]},
+  facebook:{acc:['رابط الحساب أو الصفحة','Account or page link'],ph:'facebook.com/yourshop',steps:[
+    {id:'fb.mail',ar:'شوف إيميلك: فيسبوك يرسل رسالة لما يتغيّر الإيميل أو كلمة السر، وبيها رابط ترجّع بيه التغيير وتأمّن الحساب.',en:'Check your email: Facebook writes when the email or password changes, with a link to reverse the change and secure the account.'},
+    {id:'fb.hacked',ar:'افتح facebook.com/hacked من جهاز متعود تدخل منه، اختار إن حسابك انسرق، واتبع الخطوات.',en:'Open facebook.com/hacked on a device you usually use, choose that your account was hacked, and follow the steps.',link:'https://www.facebook.com/hacked'},
+    {id:'fb.find',ar:'إذا ما نفع: افتح facebook.com/login/identify، دوّر على حسابك بالإيميل أو الرقم القديم، وجرّب ترجّعه.',en:'If that fails: open facebook.com/login/identify, find your account by its old email or number, and try to recover it.',link:'https://www.facebook.com/login/identify'},
+    {id:'fb.verify',ar:'إذا فيسبوك طلب يتأكد من هويتك، ارفع اللي يطلبه بالضبط (مثل صورة هوية). الرد ممكن ياخذ أيام.',en:'If Facebook asks to confirm who you are, upload exactly what it asks for (such as a photo of your ID). The answer can take days.'},
+    {id:'fb.admin',ar:'إذا هي صفحة تجارية وعليها أدمن ثاني تثق بيه: خلّيه يدخل ويشيل الغريب من صلاحيات الصفحة.',en:'If it is a business page with a second admin you trust: have them remove the stranger from the page access.'}],
+   lock:[['lk.pw'],['lk.ac','من مركز الحسابات ← كلمة السر والأمان ← وين مسجّل دخولك: طلّع كل جهاز ما تعرفه.','In Accounts Center > Password and security > Where you are logged in: log out every device you do not know.'],
+    ['lk.2fa','من مركز الحسابات ← كلمة السر والأمان ← المصادقة الثنائية: فعّلها بتطبيق مصادقة.','In Accounts Center > Password and security > Two-factor authentication: turn it on with an authenticator app.'],
+    ['lk.roles','من إعدادات الصفحة: راجع منو عنده وصول، وشيل أي أحد ما تعرفه.','In the page settings: review who has access, and remove anyone you do not know.'],['lk.contact'],['lk.mail']],
+   prep:[['رابط الصفحة أو الحساب','The page or account link'],['الإيميل أو الرقم القديم','The old email or number'],['صورة هويتك إذا طلبوها','A photo of your ID if they ask']]},
+  tiktok:{acc:['اسم الحساب','Account name'],ph:'@yourshop',steps:[
+    {id:'tt.reset',ar:'بشاشة الدخول اضغط «نسيت كلمة السر» واطلب رمز لإيميلك أو رقمك.',en:'On the login screen tap "Forgot password" and ask for a code to your email or number.'},
+    {id:'tt.recover',ar:'إذا الإيميل والرقم تغيّروا: من نفس الشاشة اختار «استرجاع الحساب» واتبع خطوات التحقق. ممكن يطلب الإيميل والرقم القديم وكلمات سر قديمة.',en:'If the email and number were changed: on the same screen choose "Recover account" and follow the checks. It may ask for the old email and number, and old passwords.'},
+    {id:'tt.report',ar:'إذا ما نفع: بلّغ من داخل تيك توك («الإبلاغ عن مشكلة») واكتب إن الحساب انسرق. جهّز اسم المستخدم، والإيميل والرقم القديم، ونوع موبايلك.',en:'If that fails: report it inside TikTok ("Report a problem") and say the account was stolen. Have ready the username, the old email and number, and your phone model.',link:'https://support.tiktok.com/en/log-in-troubleshoot/log-in/my-account-has-been-hacked'}],
+   lock:[['lk.pw','الملف ← القائمة ← الإعدادات والخصوصية ← الحساب ← كلمة السر: بدّلها لوحدة جديدة.','Profile > Menu > Settings and privacy > Account > Password: change it to a new one.'],
+    ['lk.phone','الإعدادات والخصوصية ← الحساب ← معلومات المستخدم ← رقم الهاتف: اربط رقمك.','Settings and privacy > Account > User information > Phone number: link your number.'],
+    ['lk.dev','الإعدادات والخصوصية ← الأمان ← إدارة الأجهزة: شيل أي جهاز غريب.','Settings and privacy > Security > Manage devices: remove any device you do not know.'],
+    ['lk.2fa','الإعدادات والخصوصية ← الأمان: فعّل التحقق بخطوتين.','Settings and privacy > Security: turn on two-step verification.'],['lk.mail']],
+   prep:[['اسم المستخدم','The username'],['الإيميل والرقم القديم','The old email and number'],['نوع موبايلك','Your phone model']]},
+  whatsapp:{acc:['رقم الواتساب المسروق','The stolen WhatsApp number'],ph:'07XX XXX XXXX',steps:[
+    {id:'wa.sim',ar:'تأكد إن شريحة رقمك بموبايلك وشغّالة. إذا ضاعت أو انسرقت، روح لشركة الاتصالات وطلّع بدلها بنفس الرقم. بدون شريحة بنفس الرقم ماكو طريقة ترجّع الحساب.',en:'Make sure the SIM with your number is in your phone and working. If it was lost or stolen, ask your phone company for a replacement with the same number. Without a SIM with that number, the account cannot be recovered.'},
+    {id:'wa.register',ar:'افتح واتساب وسجّل برقمك، ودخّل الرمز اللي يوصلك برسالة. هذا يطلّع أي أحد ثاني داخل على حسابك.',en:'Open WhatsApp, register with your number, and enter the code you get by text message. That logs out anyone else using your account.'},
+    {id:'wa.pin',ar:'إذا طلب رمز التحقق بخطوتين وما تعرفه: لا تسوي حساب جديد. واتساب يخليك تنتظر (عادة ٧ أيام)، وبعدها تكدر تسجّل بدونه.',en:'If it asks for a two-step PIN you do not know: do not make a new account. WhatsApp makes you wait (usually 7 days), then lets you register without it.'},
+    {id:'wa.support',ar:'راسل دعم واتساب من داخل التطبيق: الإعدادات ← المساعدة ← اتصل بنا، واكتب إن الحساب انسرق.',en:'Write to WhatsApp support from inside the app: Settings > Help > Contact us, and say the account was stolen.'}],
+   lock:[['lk.linked','الإعدادات ← الأجهزة المرتبطة: سجّل خروج كل جهاز ما تعرفه.','Settings > Linked devices: log out every device you do not know.'],
+    ['lk.2sv','الإعدادات ← الحساب ← التحقق بخطوتين: فعّله وأضف إيميلك.','Settings > Account > Two-step verification: turn it on and add your email.'],
+    ['lk.code','لا تعطي رمز الرسالة (٦ أرقام) لأي أحد، حتى لو قال إنه من واتساب أو صديقك.','Never give the 6-digit text code to anyone, even someone who says they are WhatsApp or a friend.']],
+   prep:[['الشريحة بنفس الرقم','The SIM with the same number'],['موبايل يستلم رسائل','A phone that gets text messages']]},
+  telegram:{acc:['اسم المستخدم أو الرقم','Username or number'],ph:'@yourshop',steps:[
+    {id:'tg.login',ar:'افتح تيليغرام وسجّل برقمك. إذا الرمز راح لجهاز ثاني، اختار إرساله برسالة SMS.',en:'Open Telegram and log in with your number. If the code went to another device, choose to get it by SMS.'},
+    {id:'tg.password',ar:'إذا طلب كلمة سر التحقق بخطوتين وما تعرفها: اضغط «نسيت كلمة السر». إذا الإيميل المربوط مو إلك، اختار «إعادة ضبط الحساب»: يرجع الرقم إلك، بس تخسر المحادثات القديمة وإدارة القنوات والمجموعات.',en:'If it asks for a two-step password you do not know: tap "Forgot password". If the recovery email is not yours, choose "Reset account": the number is yours again, but old chats and admin rights in channels and groups are lost.'},
+    {id:'tg.support',ar:'الدعم الرسمي بس من داخل التطبيق: الإعدادات ← اسأل سؤال. أي أحد يراسلك من برّه باسم دعم تيليغرام محتال.',en:'Official help is only inside the app: Settings > Ask a question. Anyone writing to you from outside as Telegram support is a scammer.'}],
+   lock:[['lk.sess','الإعدادات ← الأجهزة ← إنهاء كل الجلسات الثانية. إذا رفض، كرّر بعد ٢٤ ساعة: الجلسة الجديدة ما تكدر تطلّع الأقدم منها قبلها.','Settings > Devices > Terminate all other sessions. If it refuses, try again after 24 hours: a new session cannot end older ones before then.'],
+    ['lk.2sv','الإعدادات ← الخصوصية والأمان ← التحقق بخطوتين: سوّي كلمة سر وأضف إيميل استرجاع مالتك.','Settings > Privacy and Security > Two-Step Verification: set a password and add a recovery email of yours.'],
+    ['lk.auto','الإعدادات ← الأجهزة: خلّي الجلسات القديمة تنتهي لحالها بعد أسبوع.','Settings > Devices: have old sessions end by themselves after a week.']],
+   prep:[['الشريحة بنفس الرقم','The SIM with the same number']]},
+  google:{acc:['إيميل جيميل','Gmail address'],ph:'yourshop@gmail.com',steps:[
+    {id:'gg.recover',ar:'افتح g.co/recover من جهاز ومكان متعود تدخل منهم، واكتب إيميلك.',en:'Open g.co/recover on a device and in a place you usually sign in from, and type your email.',link:'https://g.co/recover'},
+    {id:'gg.answer',ar:'جاوب الأسئلة قد ما تكدر: كلمة سر قديمة، والرقم أو الإيميل الاحتياطي. الجواب الغلط ما يطلّعك، وتكدر تعيد.',en:'Answer as many questions as you can: an old password, the recovery number or email. A wrong answer does not throw you out, and you can try again.'},
+    {id:'gg.retry',ar:'إذا كتب إنه ما كدر يتأكد إن الحساب إلك، جرّب مرة ثانية بعدين من نفس الجهاز والمكان.',en:'If it says it could not verify the account is yours, try again later from the same device and place.'}],
+   lock:[['lk.check','سوّي فحص الأمان من myaccount.google.com/security-checkup واتبع اللي يطلبه.','Run the Security Checkup at myaccount.google.com/security-checkup and do what it asks.'],
+    ['lk.dev','حسابك ← الأجهزة: شيل كل جهاز ما تعرفه.','Your account > Devices: remove every device you do not know.'],['lk.2sv','فعّل التحقق بخطوتين.','Turn on 2-Step Verification.'],
+    ['lk.rec','تأكد إن رقم وإيميل الاسترجاع مالتك.','Check that the recovery number and email are yours.'],
+    ['lk.fwd','من إعدادات جيميل: شيل أي تحويل للرسائل أو فلتر ما سويته إنت.','In Gmail settings: remove any mail forwarding or filter you did not make.']],
+   prep:[['كلمة سر قديمة','An old password'],['رقم أو إيميل الاسترجاع','The recovery number or email']]}};
+const RS_COMMON={'lk.pw':['بدّل كلمة السر لوحدة جديدة ما مستخدمها بأي مكان ثاني.','Change the password to a new one you use nowhere else.'],
+  'lk.contact':['تأكد إن الإيميل والرقم بالحساب مالتك.','Check that the email and number on the account are yours.'],
+  'lk.mail':['أمّن الإيميل نفسه: كلمة سر جديدة وتحقق بخطوتين. منه ترجع كل حساباتك.','Secure the email itself: a new password and two-step login. It is how every account of yours is recovered.']};
+/* Short names for the map of steps. */
+const RS_T={'ig.mail':['رسالة تغيير الإيميل','The email-change message'],'ig.hacked':['instagram.com/hacked','instagram.com/hacked'],'ig.more':['مساعدة إضافية','More help'],'ig.verify':['التأكد منك','Confirming it is you'],
+  'fb.mail':['رسالة التغيير','The change message'],'fb.hacked':['facebook.com/hacked','facebook.com/hacked'],'fb.find':['البحث عن الحساب','Finding the account'],'fb.verify':['التأكد من الهوية','The ID check'],'fb.admin':['الأدمن الثاني','The second admin'],
+  'tt.reset':['نسيت كلمة السر','Forgot password'],'tt.recover':['استرجاع الحساب','Recover account'],'tt.report':['الإبلاغ عن مشكلة','Report a problem'],
+  'wa.sim':['الشريحة','The SIM'],'wa.register':['التسجيل برقمك','Registering your number'],'wa.pin':['رمز الخطوتين','The two-step PIN'],'wa.support':['دعم واتساب','WhatsApp support'],
+  'tg.login':['الدخول برقمك','Logging in with your number'],'tg.password':['كلمة سر الخطوتين','The two-step password'],'tg.support':['الدعم الرسمي','Official support'],
+  'gg.recover':['g.co/recover','g.co/recover'],'gg.answer':['أسئلة التأكد','The questions'],'gg.retry':['المحاولة مرة ثانية','Trying again']};
+const rsLock=p=>RS[p].lock.map(([id,ar,en])=>({id,text:ar?[ar,en]:RS_COMMON[id]}));
+const G_NOPAY=['أي أحد يقول يرجّع حسابك بطريق «خاص» مقابل فلوس، أو يطلب كلمة سرك أو رمز، محتال. ماكو غير الطريق الرسمي.','Anyone who offers to get your account back a "special" way for money, or asks for your password or a code, is a scammer. The official route is the only one.'];
 const G_FAKE={instagram:[['افتح الصفحة المزيفة ← النقاط الثلاث ← إبلاغ ← الإبلاغ عن الحساب ← ينتحل شخصية ← نشاط تجاري.','Open the fake page > three dots > Report > Report account > It\'s pretending to be someone else > A business.']],
   facebook:[['افتح الصفحة المزيفة ← النقاط الثلاث ← العثور على دعم أو الإبلاغ ← تنتحل صفة نشاط تجاري آخر.','Open the fake page > three dots > Find support or report > Pretending to be another business.']],
   tiktok:[['افتح الحساب المزيف ← زر المشاركة ← إبلاغ ← الإبلاغ عن الحساب ← ينتحل شخصية ← أنا.','Open the fake account > Share > Report > Report account > Pretending to be someone > Me.']]};
@@ -2058,16 +2180,52 @@ const codeBlock=(code,msg)=>[el('div',{class:'hp-code'},el('b',{text:code}),copy
   outLink('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),L('راسل الفريق على واتساب','Message the team on WhatsApp'),'btn solid')];
 function seg(id,obj,key,after){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{obj[key]=b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));after()}))}
 
-function renderStolen(){const s=HP.stolen,out=s.login==='no';$('#hs-changed').hidden=$('#hs-changed-l').hidden=!out;
-  const steps=out?[...G_OUT[s.plat].slice(0,2),...(s.plat==='instagram'&&s.changed!=='no'?[G_CHANGED]:[]),...G_OUT[s.plat].slice(2),G_TELL]:G_IN;
-  ptBox('#hs-result',out?'danger':'warn',vd('!',out?L('سوّي هذي الخطوات هسه، بالترتيب.','Do these steps now, in this order.'):L('بعدك داخل: اقفل الباب قبل لا يطلّعوك.','You are still in: lock the door before they lock you out.')),
-    s.err?rb(null,el('p',{class:'hp-warn',text:errText(s.err)})):null,
-    s.made?rb(L('حالتك عند الفريق','Your case is with the team'),codeBlock(s.made,L('حالة Armor '+s.made+': صفحتي '+atName(s.handle)+' على '+PNAME[s.plat]+' انسرقت.','Armor case '+s.made+': my page '+atName(s.handle)+' on '+PNAME[s.plat]+' was stolen.'))):null,
-    rb(L('الطريق الرسمي على ','The official route on ')+PNAME[s.plat],doList(steps.map(t=>L(...t))),out?outLink(G_LINK[s.plat][0],G_LINK[s.plat][1]):null),
-    rb(null,el('p',{class:'hp-warn',text:L(...G_NOPAY)})))}
+function rsSync(body){const s=HP.stolen;if(!s.made)return;api('POST','/api/help/case/progress',{code:s.made,...body}).catch(()=>{})}
+function rsReset(){const s=HP.stolen;s.i=0;s.steps={};s.back=false;s.secured=[]}
+function rsAnswer(outcome){const s=HP.stolen,st=RS[s.plat].steps[s.i];if(!st)return;s.steps[st.id]=outcome;
+  if(outcome==='worked'){s.back=true;rsSync({step:st.id,outcome,back:true})}else{s.i++;rsSync({step:st.id,outcome})}
+  renderStolen();$('#hs-result').scrollIntoView({block:'nearest'})}
+function rsTick(id,on){const s=HP.stolen;s.secured=on?[...new Set([...s.secured,id])]:s.secured.filter(x=>x!==id);rsSync({secured:s.secured});renderStolen()}
+function rsWarn(){const s=HP.stolen,acc=s.handle||($('#hs-handle')?.value||'').trim(),name=PNAME[s.plat]||(s.plat==='google'?'Gmail':s.plat);
+  const ar=s.plat==='whatsapp'?'تنبيه: رقمنا على واتساب'+(acc?' '+acc:'')+' انسرق. لا تحوّلون فلوس ولا ترسلون أي رمز لأي أحد يراسلكم منه. نبلّغكم أول ما يرجع.':'تنبيه: حسابنا'+(acc?' '+atName(acc):'')+' على '+name+' انسرق. لا تحوّلون فلوس ولا ترسلون أي رمز لأي أحد يراسلكم منه. نبلّغكم أول ما يرجع.';
+  const en=s.plat==='whatsapp'?'Warning: our WhatsApp number'+(acc?' '+acc:'')+' was stolen. Do not send money or any code to anyone who messages you from it. We will tell you as soon as it is back.':'Warning: our '+name+' account'+(acc?' '+atName(acc):'')+' was stolen. Do not send money or any code to anyone who messages you from it. We will tell you as soon as it is back.';
+  const t=L(ar,en);return rb(L('حذّر زبائنك هسه، من رقم أو صفحة ثانية','Warn your customers now, from another number or page'),el('p',{class:'hp-text',text:t}),copyBtn(t))}
+function rsLockBlock(){const s=HP.stolen,items=rsLock(s.plat),done=items.filter(x=>s.secured.includes(x.id)).length;
+  return rb(L('اقفل الحساب: '+done+' من '+items.length,'Lock the account: '+done+' of '+items.length),el('div',{class:'rs-bar',role:'img','aria-label':done+'/'+items.length},el('i',{style:'width:'+Math.round(100*done/items.length)+'%'})),
+    el('ul',{class:'rs-lock'},items.map(x=>{const on=s.secured.includes(x.id);return el('li',on?{'data-done':''}:{},el('label',{},el('input',{type:'checkbox',checked:on,'data-lk':x.id,onchange:e=>rsTick(x.id,e.target.checked)}),el('span',{text:L(...x.text)})))})),
+    done===items.length?el('p',{class:'hp-ok',text:L('تمام. الحساب مقفول. ارجع لهذي القائمة إذا صار شي غريب.','Done. The account is locked. Come back to this list if anything odd happens.')}):null)}
+function rsCase(){const s=HP.stolen;if(!s.made)return null;const tried=Object.keys(s.steps).length;
+  const msg=L('حالة Armor '+s.made+': حسابي '+(s.handle?atName(s.handle)+' ':'')+'على '+(PNAME[s.plat]||'Gmail')+' انسرق. جربت '+tried+' خطوة من خطوات الاسترجاع.','Armor case '+s.made+': my '+(PNAME[s.plat]||'Gmail')+' account '+(s.handle?atName(s.handle)+' ':'')+'was stolen. I tried '+tried+' recovery steps.');
+  return rb(L('حالتك عند الفريق','Your case is with the team'),codeBlock(s.made,msg))}
+function renderStolen(){const s=HP.stolen,R=RS[s.plat],steps=R.steps,out=s.login==='no';
+  $('#hs-handle-l').textContent=L(...R.acc);$('#hs-handle').placeholder=R.ph;$('#hs-handle').inputMode=s.plat==='whatsapp'?'tel':s.plat==='google'?'email':'text';
+  const err=s.err?rb(null,el('p',{class:'hp-warn',text:errText(s.err)})):null,nopay=rb(null,el('p',{class:'hp-warn',text:L(...G_NOPAY)}));
+  if(!out)return ptBox('#hs-result','warn',vd('!',L('بعدك داخل: اقفل الباب قبل لا يطلّعوك.','You are still in: lock the door before they lock you out.')),err,rsCase(),rsLockBlock(),nopay);
+  if(s.back)return ptBox('#hs-result','clear',vd('✓',L('رجع حسابك! هسه اقفله حتى ما ينسرق مرة ثانية.','Your account is back! Now lock it so it is not taken again.')),err,rsCase(),rsLockBlock(),nopay);
+  const map=el('ol',{class:'rs-map'},steps.map((st,k)=>{const o=s.steps[st.id]||(k===s.i?'now':'');return el('li',{'data-o':o},el('b',{text:o==='failed'?'×':o==='worked'?'✓':String(k+1)}),el('span',{dir:'auto',text:L(...RS_T[st.id])}))}));
+  if(s.i>=steps.length){
+    if(!s.made)$('#hs-team').open=true;
+    return ptBox('#hs-result','danger',vd('!',L('الخطوات الذاتية خلصت. فريق Armor يكمل وياك.','The self-help steps are done. The Armor team takes it from here.')),err,
+      rsCase()||rb(null,el('p',{text:L('افتح حالة من «خلّي فريق Armor يتابع وياك» حتى نشوف الخطوات اللي جربتها ونكمل وياك على واتساب.','Open a case under "Have the Armor team follow it with you" so the team sees the steps you tried and continues with you on WhatsApp.')})),
+      rb(L('جهّز هذي','Have these ready'),doList(R.prep.map(t=>L(...t)))),rb(L('اللي جربته','What you tried'),map),
+      el('div',{class:'r-block'},el('button',{class:'chipbtn',type:'button','data-rs':'again',text:L('ارجع للخطوة الأولى','Back to the first step'),onclick:()=>{s.i=0;renderStolen()}})),rsWarn(),nopay)}
+  const st=steps[s.i];
+  return ptBox('#hs-result','danger',vd('!',L('سوّي هذي الخطوات وحدة وحدة. كل وحدة تجرّبها، قلّنا نفعت لو لا.','Do these steps one at a time. After each, tell us whether it worked.')),err,rsCase(),
+    el('div',{class:'r-block'},el('div',{class:'rs-step','data-step':st.id},el('span',{class:'n',text:L('الخطوة '+(s.i+1)+' من '+steps.length,'Step '+(s.i+1)+' of '+steps.length)}),el('p',{text:L(st.ar,st.en)}),
+      st.link?outLink(st.link,st.link.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),'btn solid'):null,
+      el('div',{class:'rs-acts'},el('button',{class:'btn lime',type:'button','data-rs':'worked',text:L('نفعت، رجعت لحسابي','It worked, I am back in'),onclick:()=>rsAnswer('worked')}),
+        el('button',{class:'btn',type:'button','data-rs':'failed',text:s.i+1<steps.length?L('ما نفعت، الخطوة الجاية','It did not work, next step'):L('ما نفعت','It did not work'),onclick:()=>rsAnswer('failed')}),
+        s.i>0?el('button',{class:'chipbtn',type:'button','data-rs':'prev',text:L('الخطوة السابقة','Previous step'),onclick:()=>{s.i--;renderStolen()}}):null))),
+    rb(L('كل الخطوات','All the steps'),map),rsWarn(),nopay)}
 async function submitStolen(){const s=HP.stolen,handle=$('#hs-handle').value.trim(),phone=$('#hs-phone').value.trim();s.err=!handle?'bad_handle':!phone?'bad_phone':'';
-  if(!s.err)try{s.made=(await api('POST','/api/help/stolen',{platform:s.plat,handle,phone,canLogin:s.login,changed:s.changed,note:$('#hs-note').value})).code;s.handle=handle;$('#hs-note').value=''}catch(x){s.err=x.code}
+  if(!s.err)try{s.made=(await api('POST','/api/help/stolen',{platform:s.plat,handle,phone,canLogin:s.login,note:$('#hs-note').value,rescue:{steps:s.steps}})).code;s.handle=handle;$('#hs-note').value='';$('#hs-team').open=false;
+    if(s.back||s.secured.length)rsSync({back:s.back||undefined,secured:s.secured})}catch(x){s.err=x.code}
   renderStolen();ptPop('#hs-result');$('#hs-result').scrollIntoView({block:'nearest'})}
+/* From "My case": carry on the rescue where it was left. */
+function rsResume(c){const s=HP.stolen;if(!RS[c.platform])return;s.plat=c.platform;s.login='no';s.made=c.code;s.err='';const r=c.rescue||{steps:{},secured:[],back:false};
+  s.steps={...r.steps};s.secured=[...r.secured];s.back=!!r.back;const ids=RS[s.plat].steps.map(x=>x.id);s.i=ids.findIndex(id=>!s.steps[id]);if(s.i<0)s.i=ids.length;
+  $$('#hs-plat button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===s.plat));$$('#hs-login button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='no'));
+  $$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x.dataset.hp==='stolen'));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=k!=='stolen';renderStolen();$('#help').scrollIntoView({block:'start'})}
 
 function renderFake(){const s=HP.fake,r=s.res;
   if(!r)return ptBox('#hf-result','idle',vd(s.err?'×':'?',s.err?errText(s.err):L('اكتب الصفحة المزيفة. تاخذ خطوات الإبلاغ عنها، وبلاغ يتابعه الفريق.','Type the fake page. You get the steps to report it, and a case the team follows up.')));
@@ -2087,6 +2245,8 @@ function renderTrack(){const s=HP.track;
   ptBox('#ht-result',done?'clear':c.status==='closed'?'idle':'warn',vd(done?'✓':'…',head),
     rb(null,el('dl',{class:'hp-dl'},dt(L('الحالة','Case')),el('dd',{dir:'ltr',text:c.code}),dt(L('النوع','Kind')),dd(c.kind==='pentest'?L('اختبار اختراق أخلاقي','Ethical hacking test'):c.kind==='stolen'?L('صفحة مسروقة','Stolen page'):L('صفحة مزيفة','Fake page')),dt(L('المنصة','Platform')),dd(PNAME[c.platform]||c.platform),dt(L('انفتحت','Opened')),dd(ago(c.createdAt)),dt(L('آخر تحديث','Last update')),dd(ago(c.updatedAt)))),
     c.publicNote?rb(L('رسالة من الفريق','From the team'),el('p',{dir:'auto',text:c.publicNote})):null,
+    c.kind==='stolen'&&c.rescue&&RS[c.platform]?rb(L('خطوات الاسترجاع','Recovery steps'),el('p',{text:c.rescue.back?L('قلت إن الحساب رجع. كمّل قائمة القفل.','You said the account is back. Finish the lock-down list.'):L('جربت '+Object.keys(c.rescue.steps).length+' من '+RS[c.platform].steps.length+' خطوات.','You tried '+Object.keys(c.rescue.steps).length+' of '+RS[c.platform].steps.length+' steps.')}),
+      ['closed'].includes(c.status)?null:el('button',{class:'btn solid',type:'button','data-rs':'resume',style:'justify-self:start',text:L('كمّل من وين ما وقفت','Carry on where you stopped'),onclick:()=>rsResume(c)})):null,
     c.kind==='fake'&&c.targetSeen!==null?rb(null,el('p',{text:c.targetSeen?L('آخر فحص: الصفحة المزيفة بعدها على تيك توك.','Last check: the fake page is still on TikTok.'):L('آخر فحص: الصفحة المزيفة اختفت من تيك توك.','Last check: the fake page is gone from TikTok.')})):null)}
 async function submitTrack(){const v=$('#ht-code').value.trim();if(!v){HP.track={phase:'err',err:'no_case'};return renderTrack()}
   HP.track={phase:'busy'};renderTrack();
@@ -2122,13 +2282,13 @@ function liveLink(){const lk=live.link||{slug:null,verified:0},url=lk.slug?locat
       el('label',{for:'rg-slug',text:L('اسم الرابط','Link name')}),el('input',{id:'rg-slug',dir:'ltr',maxlength:30,placeholder:'your-shop',value:lk.slug||''}),el('button',{class:'btn lime',type:'submit',text:lk.slug?L('غيّر','Change'):L('احجز','Claim')}),el('span',{class:'form-msg',id:'rg-link-msg',role:'status'})))}
 
 /* ---------- the team page (#team): cases, names to verify, reports. The token stays in memory and is gone on reload. ---------- */
-const TM={token:'',cases:[],reg:[],rep:[],msg:''};
+const TM={biz:[],token:'',cases:[],reg:[],rep:[],msg:''};
 async function tapi(method,path,body){let r;
   try{r=await fetch(API+path,{method,headers:{authorization:'Bearer '+TM.token,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok)throw{code:(j&&j.error)||'server_error'};return j}
 async function teamLoad(){
-  try{const[c,g,p]=await Promise.all([tapi('GET','/api/admin/cases'),tapi('GET','/api/admin/registry'),tapi('GET','/api/admin/reports')]);TM.cases=c.cases;TM.reg=g.entries;TM.rep=p.reports;TM.msg=''}
+  try{const[c,g,p,z]=await Promise.all([tapi('GET','/api/admin/cases'),tapi('GET','/api/admin/registry'),tapi('GET','/api/admin/reports'),tapi('GET','/api/admin/businesses')]);TM.cases=c.cases;TM.reg=g.entries;TM.rep=p.reports;TM.biz=z.businesses;TM.msg=''}
   catch(x){TM.msg=x.code==='not_found'?'bad_token':x.code;TM.token=''}
   $('#tm-gate').hidden=!!TM.token;$('#tm-body').hidden=!TM.token;renderTeam()}
 function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.token)return;
@@ -2140,21 +2300,28 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
       el('dl',{class:'hp-dl'},dt(L('الصفحة','Page')),dd(c.handle),c.target?[dt(L('المزيفة','Fake page')),dd(c.target+(c.targetSeen===null?'':c.targetSeen?L(' (موجودة على تيك توك)',' (on TikTok now)'):L(' (اختفت من تيك توك)',' (gone from TikTok)')))]:null,
         dt(L('واتساب','WhatsApp')),el('dd',{},outLink('https://wa.me/'+c.phone.replace(/\D/g,''),c.phone)),
         c.kind==='pentest'?[dt(L('سمح بالاختبار','Allowed by')),dd(String(c.answers.name||'')+(c.answers.authorizedAt?' ('+ago(c.answers.authorizedAt)+')':''))]:null,
-        c.kind==='stolen'?[dt(L('يكدر يدخل','Can log in')),dd(c.answers.canLogin+' / '+L('تغيّر الإيميل: ','email changed: ')+c.answers.changed)]:null,c.note?[dt(L('كتب','Wrote')),dd(c.note)]:null),
+        c.kind==='stolen'?[dt(L('يكدر يدخل','Can log in')),dd(c.answers.canLogin),dt(L('خطوات جربها','Steps tried')),el('dd',{dir:'ltr','data-tm':'rescue',text:Object.entries((c.answers.rescue||{}).steps||{}).map(([k,v])=>k+(v==='worked'?' ✓':' ×')).join('  ')||'-'}),
+          c.answers.rescue&&c.answers.rescue.back?[dt(L('النتيجة','Result')),dd(L('قال إن الحساب رجع. قفل '+c.answers.rescue.secured.length+' شغلة.','Says the account is back. Locked '+c.answers.rescue.secured.length+' items.'))]:null]:null,c.note?[dt(L('كتب','Wrote')),dd(c.note)]:null),
       el('form',{class:'c-form',onsubmit:async e=>{e.preventDefault();try{await tapi('POST','/api/admin/cases/'+c.id,{status:st.value,publicNote:pub.value,teamNote:prv.value})}catch(x){}teamLoad()}},st,pub,prv,el('button',{class:'btn lime',type:'submit',text:L('احفظ','Save')})))}):empty(L('ماكو حالات مفتوحة.','No open cases.'))));
   $('#tm-reg').replaceChildren(...(TM.reg.length?TM.reg.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified'}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
   $('#tm-rep').replaceChildren(...(TM.rep.length?TM.rep.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
-    el('div',{class:'last',dir:'auto',text:e.note||''}),el('div',{class:'act'},act(L('أكّد إنه احتيال','Confirm as a scam'),'/api/admin/reports/'+e.id,{status:'confirmed'}),act(L('تجاهل','Dismiss'),'/api/admin/reports/'+e.id,{status:'dismissed'})))):empty(L('ماكو بلاغات تنتظر.','Nothing waiting.'))))}
+    el('div',{class:'last',dir:'auto',text:e.note||''}),el('div',{class:'act'},act(L('أكّد إنه احتيال','Confirm as a scam'),'/api/admin/reports/'+e.id,{status:'confirmed'}),act(L('تجاهل','Dismiss'),'/api/admin/reports/'+e.id,{status:'dismissed'})))):empty(L('ماكو بلاغات تنتظر.','Nothing waiting.'))));
+  const PLN={free:['مجاني','Free'],starter:['Starter','Starter'],growth:['Growth','Growth']};
+  $('#tm-biz').replaceChildren(...((TM.biz||[]).length?TM.biz.map(z=>el('div',{class:'row','data-biz':z.id},el('div',{class:'who'},el('b',{dir:'auto',text:z.name||L('بدون اسم','no name')}),el('span',{dir:'ltr',text:z.phone})),
+    el('div',{class:'tags'},el('span',{class:'tag','data-plan':z.plan,text:L(...PLN[z.plan])}),z.sites?el('span',{class:'tag',text:z.sites+' '+L('موقع','sites')}):null),
+    el('div',{class:'last',text:z.plan!=='free'&&z.planUntil?L('تنتهي ','Ends ')+new Date(z.planUntil).toISOString().slice(0,10):L('انضم ','Joined ')+ago(z.createdAt)}),
+    el('div',{class:'act'},act('Starter '+L('٣٠ يوم','30 days'),'/api/admin/businesses/'+z.id+'/plan',{plan:'starter',days:30}),act('Growth '+L('٣٠ يوم','30 days'),'/api/admin/businesses/'+z.id+'/plan',{plan:'growth',days:30}),
+      z.plan!=='free'?act(L('رجّعه مجاني','Back to free'),'/api/admin/businesses/'+z.id+'/plan',{plan:'free',days:1}):null))):empty(L('ماكو زبائن بعد.','No customers yet.'))))}
 
 function helpStart(){
   $$('[data-hp]').forEach(b=>b.addEventListener('click',()=>{$$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=b.dataset.hp!==k}));
-  seg('hs-plat',HP.stolen,'plat',renderStolen);seg('hs-login',HP.stolen,'login',renderStolen);seg('hs-changed',HP.stolen,'changed',renderStolen);seg('hf-plat',HP.fake,'plat',()=>{});
+  seg('hs-plat',HP.stolen,'plat',()=>{rsReset();renderStolen()});seg('hs-login',HP.stolen,'login',()=>{rsReset();renderStolen()});seg('hf-plat',HP.fake,'plat',()=>{});
   $('#hs-form').addEventListener('submit',e=>{e.preventDefault();submitStolen()});$('#hf-form').addEventListener('submit',e=>{e.preventDefault();submitFake()});$('#ht-form').addEventListener('submit',e=>{e.preventDefault();submitTrack()});
   $('#tm-gate').addEventListener('submit',e=>{e.preventDefault();TM.token=$('#tm-token').value.trim();$('#tm-token').value='';teamLoad()});$('#tm-refresh').addEventListener('click',teamLoad);
   if(VP.slug)api('GET','/api/verified/'+encodeURIComponent(VP.slug)).then(j=>{VP.res=j;VP.phase='ok'}).catch(x=>{VP.err=x.code;VP.phase='err'}).finally(renderVerified)}
 
-function renderAll(){story.build();renderDomain();renderPageTests();renderHelp();renderVerified();renderTeam();renderCalc();renderWa();runCheck();renderConsole()}
+function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderCalc();renderWa();runCheck();renderConsole()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
 const TABS=['console','shield','access','tripwires','registry'];
@@ -2183,7 +2350,10 @@ function start(saved){
   $('#ai-btn').addEventListener('click',askClaude);
   $('#dom').value=state.dom;$('#dom').addEventListener('input',e=>{state.dom=e.target.value});
   $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});
-  $$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pane-dom').hidden=b.dataset.pane!=='dom';$('#pane-msg').hidden=b.dataset.pane!=='msg'}));
+  $$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['name','dom','msg'])$('#pane-'+k).hidden=b.dataset.pane!==k}));
+  $('#ns-form').addEventListener('submit',e=>{e.preventDefault();runName($('#ns-q').value)});
+  $$('[data-nsx]').forEach(b=>b.addEventListener('click',()=>{$('#ns-q').value=b.dataset.nsx;runName(b.dataset.nsx)}));
+  if(NS.id)openNameReport(NS.id);
   $('#c-o').addEventListener('input',renderCalc);$('#c-d').addEventListener('input',renderCalc);
   $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{$$('[data-show]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.show-pane').forEach(q=>{q.hidden=q.id!=='show-'+b.dataset.show})}));
   $('#tw-form').addEventListener('submit',e=>{e.preventDefault();submitWire()});
