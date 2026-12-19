@@ -1,0 +1,17 @@
+{
+  "name": "Armor",
+  "short_name": "Armor",
+  "description": "حماية مشروعك: صفحاتك وموقعك وأجهزتك، وتنبيه لما يصير شي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/#console",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#C4FF00",
+  "theme_color": "#C4FF00",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

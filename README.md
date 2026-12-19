@@ -35,6 +35,13 @@ In the console, each site whose ownership is proved has two more parts:
 - **Subdomains and open ports** (under the deep scan's result): when the server has subfinder and Nmap installed, the same scan also lists names under the site that public records know (flagging ones that point at a closed outside account, show an inside address, or read like a test copy), and the ports of the site's server that answer (databases and control panels first). Each part states whether it ran: "not included in this scan", "did not run, so it has no result", or, for a site behind Cloudflare, why the ports were not checked. A part that did not run must never be drawn as "nothing found".
 - **Request an ethical hacking test**: a short form (name, what to test, a tick that the owner allows it) that opens a case for the Armor team. It says plainly that a request is not a test. Never add a field that could take a password or a code.
 
+## The start, alerts on the phone and the weekly summary
+
+- **The start** (top of the console, for a business with no site and no page yet): the business name is already typed; "Find us" runs the name scan and lists the sites and pages found, each with one button ("Add it", "This is ours"). A page added this way waits for the team to confirm it. "Skip" or "Done" hides it on that browser.
+- **Alerts on this device**: the overview's alerts panel says how alerts reach the owner (WhatsApp, this device) and offers "Turn on alerts on this device" and "Send me a test alert". `sw.js` (at the site root, so it can show alerts for the whole site) only shows pushed alerts and opens Armor's own pages when one is tapped; it caches nothing. `manifest.webmanifest` and the icons in `assets/` let the site be added to a phone's home screen, which an iPhone needs before it allows alerts.
+- **The team page** has "Alert this device" for new cases and pages waiting to be confirmed.
+- **Your week**: a preview of this week's summary and a box to stop it.
+
 ## The chatbot test, the code scan and monitoring
 
 - **Chatbot test** (under each proved site, beside the deep scan): the owner gives their chatbot's address on that site, can check it with "Try one message", ticks that they allow it, and Armor sends 18 fixed test messages. The result lists what the bot failed, serious first, with the fix and, folded away, the message and the answer. Answers are always shown as text. Answers nobody judged are listed as "not judged", never as passed. There must never be a field for a key, a header or a password.
