@@ -27,6 +27,13 @@ The console (`#console`) talks to the Armor API, a separate backend. The page re
 
 On `localhost` the page uses `http://localhost:3100` so the console can be tried against a local API.
 
+## The deep scan and test requests
+
+In the console, each site whose ownership is proved has two more parts:
+
+- **Deep scan**: starts a scan with the open-source Nuclei engine on the server (safe checks only) and shows what it found, most serious first. The block only appears when the API says the deep scan is set up. A scan that did not run is shown as "no result", and a scan that found nothing says "these checks found nothing", never "secure". Text from the scanner is always shown as text.
+- **Request an ethical hacking test**: a short form (name, what to test, a tick that the owner allows it) that opens a case for the Armor team. It says plainly that a request is not a test. Never add a field that could take a password or a code.
+
 ## The page tests
 
 The "Now test your page" section (`#pagetest`) also talks to the Armor API, and needs no sign-in:
