@@ -35,6 +35,21 @@ In the console, each site whose ownership is proved has two more parts:
 - **Subdomains and open ports** (under the deep scan's result): when the server has subfinder and Nmap installed, the same scan also lists names under the site that public records know (flagging ones that point at a closed outside account, show an inside address, or read like a test copy), and the ports of the site's server that answer (databases and control panels first). Each part states whether it ran: "not included in this scan", "did not run, so it has no result", or, for a site behind Cloudflare, why the ports were not checked. A part that did not run must never be drawn as "nothing found".
 - **Request an ethical hacking test**: a short form (name, what to test, a tick that the owner allows it) that opens a case for the Armor team. It says plainly that a request is not a test. Never add a field that could take a password or a code.
 
+## The start, alerts on the phone and the weekly summary
+
+- **The start** (top of the console, for a business with no site and no page yet): the business name is already typed; "Find us" runs the name scan and lists the sites and pages found, each with one button ("Add it", "This is ours"). A page added this way waits for the team to confirm it. "Skip" or "Done" hides it on that browser.
+- **Alerts on this device**: the overview's alerts panel says how alerts reach the owner (WhatsApp, this device) and offers "Turn on alerts on this device" and "Send me a test alert". `sw.js` (at the site root, so it can show alerts for the whole site) only shows pushed alerts and opens Armor's own pages when one is tapped; it caches nothing. `manifest.webmanifest` and the icons in `assets/` let the site be added to a phone's home screen, which an iPhone needs before it allows alerts.
+- **The team page** has "Alert this device" for new cases and pages waiting to be confirmed.
+- **Your week**: a preview of this week's summary and a box to stop it.
+
+## The chatbot test, the code scan and monitoring
+
+- **Chatbot test** (under each proved site, beside the deep scan): the owner gives their chatbot's address on that site, can check it with "Try one message", ticks that they allow it, and Armor sends 18 fixed test messages. The result lists what the bot failed, serious first, with the fix and, folded away, the message and the answer. Answers are always shown as text. Answers nobody judged are listed as "not judged", never as passed. There must never be a field for a key, a header or a password.
+- **Code scan** (`#code`): the owner makes a code key (shown once), adds it to GitHub as the secret `ARMOR_CODE_KEY`, and adds the workflow file shown on the page. Reports then appear per repository: keys or passwords written in the code (file and line, never the value), holes in libraries with the version that fixes each, and risky settings.
+- **Monitoring** (`#monitor`): one command per system (Ubuntu or Debian, CentOS or Fedora, Windows) sets up a Wazuh agent that names itself. A new machine waits for the owner to choose "Ours" or "Not ours"; then its status and the latest serious alerts show here. When the API has no monitoring server set up, the tab says so plainly.
+
+The console reads the code scan and monitoring only when their tab is open, and a chatbot test's progress only on the overview, because it polls every few seconds while something runs and the API limits requests per address.
+
 ## The name scan and the guided rescue
 
 - **By name** (the first tab of "Check your own business", `#check`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
