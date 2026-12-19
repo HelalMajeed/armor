@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Armor</string>
+    <string name="tagline">يفحص هذا التلفون والواي فاي اللي عليه، ويبلّغ حسابك بـ Armor.</string>
+    <string name="what">يقرا الإعدادات: التحديثات، قفل الشاشة، التطبيقات اللي من برّه المتجر، التطبيقات اللي تكدر تقرا شاشتك أو رموزك، والأجهزة اللي بالواي فاي. ما يقرا رسائلك أو صورك أو ملفاتك أو كلمات سرك أبداً، وما يغيّر شي.</string>
+    <string name="code_label">الرمز من لوحة Armor مالتك</string>
+    <string name="code_hint">ABCD-2345</string>
+    <string name="connect">اربط</string>
+    <string name="connecting">نربط ونفحص…</string>
+    <string name="checking">نفحص…</string>
+    <string name="connected">مربوط بحسابك بـ Armor. هذا التلفون ينفحص كل يوم.</string>
+    <string name="last_check">آخر فحص: %1$s</string>
+    <string name="never">بعد ما صار</string>
+    <string name="counts">خطير: %1$d   يحتاج إصلاح: %2$d   للعلم: %3$d</string>
+    <string name="check_now">افحص هسه</string>
+    <string name="open_console">افتح لوحة Armor مالتي</string>
+    <string name="remove">شيله من Armor</string>
+    <string name="removed">انشال. ما بقى شي من Armor على التلفون غير التطبيق.</string>
+    <string name="err_code">الرمز مستخدم أو منتهي. سوّي رمز جديد من اللوحة.</string>
+    <string name="err_os">الرمز مسوّى لنوع جهاز ثاني. اختار أندرويد باللوحة.</string>
+    <string name="err_net">ما كدرنا نوصل لـ Armor. تأكد من الإنترنت وجرّب مرة ثانية.</string>
+    <string name="err_other">صار خطأ (%1$s). جرّب مرة ثانية.</string>
+    <string name="err_slow">فحوصات هواية هسه. جرّب بعدين.</string>
+    <string name="never_commands">Armor ما يطلب منك تنصّب شي من رسالة أبداً. استخدم بس الرموز من لوحتك.</string>
+</resources>

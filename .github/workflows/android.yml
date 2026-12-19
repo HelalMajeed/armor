@@ -1,0 +1,75 @@
+# Builds the Android app, runs it on an emulator against a stand-in API, and on main publishes the
+# signed APK as a release (armor.apk), which the console links to.
+name: Android app
+
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml', 'tests/agent/mock-api.mjs', 'tests/agent/check-android.mjs']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Build, lint
+        env:
+          KEYSTORE_B64: ${{ secrets.ARMOR_APK_KEYSTORE }}
+          ARMOR_KEYSTORE_PASSWORD: ${{ secrets.ARMOR_APK_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/armor.p12"; export ARMOR_KEYSTORE="$RUNNER_TEMP/armor.p12"; fi
+          gradle -p android --no-daemon assembleRelease assembleDebug assembleDebugAndroidTest lintRelease
+          ls -la android/app/build/outputs/apk/*/
+      - name: Check the signature
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          if "$BT/apksigner" verify --print-certs "$APK"; then echo "SIGNED=1" >> "$GITHUB_ENV"; cp "$APK" armor.apk; else echo "The release APK is not signed (no key in this run)."; fi
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start the stand-in API and a pretend router page on the host
+        run: |
+          node tests/agent/mock-api.mjs 3199 out > mock.log 2>&1 &
+          node tests/agent/fake-lan.mjs > lan.log 2>&1 &
+          sleep 2; cat mock.log lan.log
+      - name: Run on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: gradle -p android --no-daemon connectedDebugAndroidTest
+      - name: What the app sent
+        run: node tests/agent/check-android.mjs out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android
+          path: |
+            android/app/build/outputs/apk
+            android/app/build/reports
+            out
+      - name: Publish the APK (main only, signed only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.SIGNED == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)
+          C=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' android/app/build.gradle.kts)
+          TAG="android-v$V-$C"
+          if gh release view "$TAG" > /dev/null 2>&1; then gh release upload "$TAG" armor.apk --clobber
+          else gh release create "$TAG" armor.apk --title "Armor for Android $V" --notes "Armor's device check for Android phones. Install it from the Armor console (Devices)." --latest; fi

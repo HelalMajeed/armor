@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Armor</string>
+    <string name="tagline">Checks this phone and the Wi-Fi it is on, and tells your Armor account.</string>
+    <string name="what">It reads settings: updates, screen lock, apps from outside the store, apps that can read your screen or your codes, and the devices on your Wi-Fi. It never reads your messages, photos, files or passwords, and changes nothing.</string>
+    <string name="code_label">The code from your Armor console</string>
+    <string name="code_hint">ABCD-2345</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting and checking…</string>
+    <string name="checking">Checking…</string>
+    <string name="connected">Connected to your Armor account. This phone is checked every day.</string>
+    <string name="last_check">Last check: %1$s</string>
+    <string name="never">not yet</string>
+    <string name="counts">Serious: %1$d   To fix: %2$d   Good to know: %3$d</string>
+    <string name="check_now">Check now</string>
+    <string name="open_console">Open my Armor console</string>
+    <string name="remove">Remove from Armor</string>
+    <string name="removed">Removed. Nothing of Armor is left on this phone except the app.</string>
+    <string name="err_code">That code is used or expired. Make a new one in the console.</string>
+    <string name="err_os">That code was made for another kind of device. Choose Android in the console.</string>
+    <string name="err_net">Could not reach Armor. Check the internet and try again.</string>
+    <string name="err_other">Something went wrong (%1$s). Try again.</string>
+    <string name="err_slow">Too many checks for now. Try again later.</string>
+    <string name="never_commands">Armor never asks you to install anything from a message. Only use codes from your own console.</string>
+</resources>
