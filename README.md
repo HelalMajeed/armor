@@ -32,6 +32,7 @@ On `localhost` the page uses `http://localhost:3100` so the console can be tried
 In the console, each site whose ownership is proved has two more parts:
 
 - **Deep scan**: starts a scan with the open-source Nuclei engine on the server (safe checks only) and shows what it found, most serious first. The block only appears when the API says the deep scan is set up. A scan that did not run is shown as "no result", and a scan that found nothing says "these checks found nothing", never "secure". Text from the scanner is always shown as text.
+- **Subdomains and open ports** (under the deep scan's result): when the server has subfinder and Nmap installed, the same scan also lists names under the site that public records know (flagging ones that point at a closed outside account, show an inside address, or read like a test copy), and the ports of the site's server that answer (databases and control panels first). Each part states whether it ran: "not included in this scan", "did not run, so it has no result", or, for a site behind Cloudflare, why the ports were not checked. A part that did not run must never be drawn as "nothing found".
 - **Request an ethical hacking test**: a short form (name, what to test, a tick that the owner allows it) that opens a case for the Armor team. It says plainly that a request is not a test. Never add a field that could take a password or a code.
 
 ## The page tests

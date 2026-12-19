@@ -741,7 +741,7 @@ a.chipbtn{text-decoration:none;color:inherit}
   <div class="wrap">
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.5">build 2026-12-19.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.6">build 2026-12-19.6</span>
   </div>
 </footer>
 </div>
@@ -819,6 +819,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .kv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
 .dp{padding:12px 16px 14px;border-top:1px dashed rgba(0,0,0,.35);display:grid;gap:10px;justify-items:start}
 .dp-head{display:flex;gap:10px;align-items:center} .dp-head b{font:900 1rem/1.3 var(--body)}
+.dp-part{margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.14)}.dp-more{margin:8px 0}.dp-more summary{cursor:pointer;font-weight:700}.dp-more .dp-at{line-height:2;word-break:break-word}
 .dp-note,.dp-sum{margin:0;font-size:.94rem;line-height:1.6;max-width:68ch} .dp-note{opacity:.8} .dp-sum{font-weight:700}
 .dp .form-msg{flex-basis:auto}
 .dp-list{justify-self:stretch;border:1.5px solid var(--ink);background:#fff} .dp-list .al:last-child{border-bottom:0}
@@ -1681,6 +1682,45 @@ function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').text
 /* ---------- console: the deep scan (Nuclei, safe checks) and asking for a test by a person ---------- */
 const DSEV={critical:['حرج','Critical'],high:['عالي','High'],medium:['متوسط','Medium'],low:['منخفض','Low'],info:['للعلم','Info'],unknown:['غير مصنّف','Unrated']};
 const DEEP_SHOWN=25;
+/* The other parts of a deep scan: names under the site (subfinder) and open ports (Nmap). Each says plainly whether it ran. */
+const PKIND={database:['قاعدة بيانات','Database'],desktop:['تحكم بالشاشة عن بعد','Remote desktop'],remote:['دخول عن بعد','Remote login'],files:['مشاركة ملفات','File sharing'],panel:['لوحة تحكم','Control panel'],mail:['بريد','Mail'],web:['موقع','Website'],other:['منفذ','Port']};
+const PLEVEL={danger:['لازم ما ينفتح على الإنترنت كله','Should not be open to the whole internet'],warn:['الأحسن تسده أو تحدد منو يوصله','Better closed, or limited to who needs it'],info:['عادي ببعض الخوادم','Normal on some servers'],ok:['الموقع يحتاجه','The website needs it']};
+const NFLAG={claimable:['يأشر على حساب بخدمة خارجية انسد: أي أحد يفتح الحساب ياخذ الاسم','Points at a closed account on an outside service: whoever opens that account takes the name'],internal:['يكشف عنوان داخلي من شبكتك','Shows an inside address of your network'],copy:['اسمه يبين نسخة تجربة أو قديمة','Its name reads like a test or old copy'],admin:['اسمه يبين باب إدارة','Its name reads like an admin door']};
+const NSTATE={live:['شغّال','Live'],dangling:['يأشر على اسم ما موجود','Points at a name that is gone'],unknown:['ما عرفنا حالته','Could not be looked up']};
+function deepParts(s,p){if(!p)return[];const out=[],sd=p.subdomains,po=p.ports,num=n=>n.toLocaleString('en-US');
+  const head=(name,tool)=>el('div',{class:'dp-head dp-part'},el('b',{text:name}),tool?el('span',{class:'tag',text:tool}):null);
+  const off=(part,st,ar,en)=>el('p',{class:'dp-note','data-part':part,'data-status':st,text:L(ar,en)});
+  /* names under the site */
+  out.push(head(L('النطاقات الفرعية','Subdomains'),'subfinder'));
+  if(sd.status==='off')out.push(off('subdomains','off','هذا الجزء مو ضمن هذا الفحص.','This part was not included in this scan.'));
+  else if(sd.status!=='ok'&&sd.status!=='partial')out.push(off('subdomains','failed','هذا الجزء ما اشتغل، فماكو نتيجة إله.','This part did not run, so it has no result.'));
+  else{const risky=sd.items.filter(i=>i.level!=='info'),calm=sd.items.filter(i=>i.level==='info');
+    out.push(el('p',{class:'dp-sum','data-part':'subdomains','data-status':sd.status,text:!sd.found?L('السجلات العامة ما تعرف أي اسم جوّه ','Public records know no name under ')+'\u2066'+s.domain+'\u2069.'
+      :L('السجلات العامة تعرف '+sd.found+' اسم جوّه ','Public records know '+sd.found+' names under ')+'\u2066'+s.domain+'\u2069. '
+        +(sd.gone?L(sd.gone+' منها ما بقت موجودة. ',sd.gone+' of them no longer exist. '):'')+(risky.length?L(risky.length+' تحتاج نظرة.',risky.length+' need a look.'):L('ولا واحد منها يبين خطر.','None of them looks risky.'))}));
+    if(risky.length)out.push(el('ul',{class:'al-list fx dp-list dp-plist'},risky.map(i=>el('li',{class:'al',style:sevStyle(sevOf(i.level)),'data-name':i.name,'data-level':i.level},
+      el('div',{class:'meta'},el('span',{class:'sev',text:L(...NSTATE[i.state])})),
+      el('p',{class:'dp-name',dir:'ltr',text:i.name+(i.target?'  →  '+i.target:'')}),
+      i.flags.map(f=>el('p',{text:L(...NFLAG[f])})),
+      i.state==='dangling'&&!i.flags.length?el('p',{text:L('يأشر على اسم ما بقى موجود. احذف السجل من الـDNS إذا ما تحتاجه.','It points at a name that no longer exists. Delete the record from your DNS if you do not need it.')}):null))));
+    if(calm.length)out.push(el('details',{class:'dp-more','data-part':'subdomains-rest'},el('summary',{text:L('باقي الأسماء ('+calm.length+')','The other names ('+calm.length+')')}),el('p',{class:'dp-at',dir:'ltr',text:calm.map(i=>i.name).join('   ')})));
+    if(sd.status==='partial')out.push(off('subdomains','partial','البحث وقف قبل ما يكمل؛ هذي الأسماء لحد ما وقف.','The search was stopped before the end; these are the names up to that point.'));
+    if(sd.more)out.push(off('subdomains','more','الأسماء أكثر من ١٥٠؛ هذي أول ١٥٠.','There were more than 150 names; these are the first 150.'))}
+  /* doors of the server */
+  out.push(head(L('المنافذ المفتوحة','Open ports'),'Nmap'));
+  if(po.status==='off')out.push(off('ports','off','هذا الجزء مو ضمن هذا الفحص.','This part was not included in this scan.'));
+  else if(po.status==='cdn')out.push(el('p',{class:'dp-note','data-part':'ports','data-status':'cdn',text:L('موقعك ورا Cloudflare (العنوان ','Your site sits behind Cloudflare (address ')+'\u2066'+po.address+'\u2069'+L(')، فالخادم الحقيقي ما ينشاف من برّه. ما فحصنا المنافذ.','), so the real server cannot be seen from outside. The ports were not checked.')}));
+  else if(po.status!=='ok'&&po.status!=='partial')out.push(off('ports','failed','هذا الجزء ما اشتغل، فماكو نتيجة إله.','This part did not run, so it has no result.'));
+  else{const rows=po.open.filter(o=>o.level!=='ok'),web=po.open.filter(o=>o.level==='ok').map(o=>o.port);
+    out.push(el('p',{class:'dp-sum','data-part':'ports','data-status':po.status,text:L('سألنا '+num(po.checked)+' منفذ على ','We asked '+num(po.checked)+' ports on ')+'\u2066'+po.address+'\u2069. '
+      +(!po.open.length?L('ولا واحد جاوب.','None answered.'):L(po.open.length+' جاوبت',po.open.length+' answered')+(web.length?L('، منها '+web.join(' و ')+' مال الموقع نفسه',', of which '+web.join(' and ')+' belong to the website itself'):'')+'.'
+        +(rows.length?'':L(' ماكو غيرها مفتوح.',' Nothing else is open.')))}));
+    if(rows.length)out.push(el('ul',{class:'al-list fx dp-list dp-plist'},rows.map(o=>el('li',{class:'al',style:sevStyle(sevOf(o.level)),'data-port':String(o.port),'data-level':o.level},
+      el('div',{class:'meta'},el('span',{class:'sev',text:L(...PKIND[o.kind]||PKIND.other)})),
+      el('p',{class:'dp-name',dir:'ltr',text:o.port+(o.service?'  '+o.service:'')}),el('p',{text:L(...PLEVEL[o.level]||PLEVEL.info)})))));
+    if(rows.length)out.push(el('p',{class:'dp-note',text:L('اسم الخدمة معروف من رقم المنفذ بس: ما سألنا الخدمة نفسها أي شي.','The service is known by the port number only: nothing was asked of the service itself.')}));
+    if(po.status==='partial')out.push(off('ports','partial','الخادم بطّأ بالجواب فالفحص وقف قبل ما يكمل كل المنافذ.','The server answered too slowly, so the check stopped before every port was asked.'))}
+  return out}
 function deepBlock(s){const st=live.deepState||'off',d=live.deeps[s.id],sc=d&&d.scan,fs=(d&&d.findings)||[];if(st==='off'&&!sc)return null;
   const q=!!sc&&sc.status==='queued',kids=[el('div',{class:'dp-head'},el('b',{text:L('الفحص العميق','Deep scan')}),el('span',{class:'tag',text:'Nuclei'}))];
   if(!sc)kids.push(el('p',{class:'dp-note','data-deep':st==='down'?'down':'idle',text:st==='down'?L('الفحص العميق متوقف مؤقتاً. جرّب بعدين.','The deep scan is paused for now. Try later.')
@@ -1696,7 +1736,8 @@ function deepBlock(s){const st=live.deepState||'off',d=live.deeps[s.id],sc=d&&d.
       el('p',{class:'dp-name',dir:'ltr',text:f.name+(f.detail?' ('+f.detail+')':'')}),f.matched?el('p',{class:'dp-at',dir:'ltr',text:f.matched}):null,
       f.description||f.remediation?el('details',{},el('summary',{text:L('التفاصيل (بالإنجليزية، من محرك الفحص)','Details (from the scan engine)')}),f.description?el('p',{dir:'ltr',text:f.description}):null,f.remediation?el('p',{dir:'ltr',text:'Fix: '+f.remediation}):null):null)})));
     if(fs.length>DEEP_SHOWN&&!all)kids.push(el('button',{class:'chipbtn',type:'button','data-deep':'all',text:L('أظهر كل الـ '+fs.length,'Show all '+fs.length),onclick:()=>{live.deepAll[s.id]=true;liveSites()}}));
-    if(sc.truncated)kids.push(el('p',{class:'dp-note','data-deep':'truncated',text:L('النتائج أكثر من ٢٠٠؛ هذي أول ٢٠٠.','There were more than 200 results; these are the first 200.')}))}
+    if(sc.truncated)kids.push(el('p',{class:'dp-note','data-deep':'truncated',text:L('النتائج أكثر من ٢٠٠؛ هذي أول ٢٠٠.','There were more than 200 results; these are the first 200.')}))
+    kids.push(...deepParts(s,d.parts))}
   if(st==='ready')kids.push(el('button',{class:'btn',type:'button','data-deep':'start',disabled:q,text:sc&&!q?L('افحص فحص عميق مرة ثانية','Run the deep scan again'):L('ابدأ الفحص العميق','Start the deep scan'),onclick:()=>deepAct(s)}));
   else if(sc&&st==='down')kids.push(el('p',{class:'dp-note','data-deep':'down',text:L('الفحص العميق متوقف مؤقتاً. جرّب بعدين.','The deep scan is paused for now. Try later.')}));
   return el('div',{class:'dp','data-site-deep':s.domain},kids)}
