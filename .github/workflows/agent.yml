@@ -1,0 +1,142 @@
+# Runs the device check (agent/armor.sh and agent/armor.ps1) for real on Linux, macOS and Windows,
+# against a stand-in for Armor's API and pretend devices on 127.0.0.x. Nothing here touches the
+# runner's real network: the network check is pointed at loopback addresses only.
+name: Device check
+
+on:
+  push:
+    paths: ['agent/**', 'tests/agent/**', '.github/workflows/agent.yml', 'index.html']
+  pull_request:
+    paths: ['agent/**', 'tests/agent/**', '.github/workflows/agent.yml', 'index.html']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARMOR_API: http://127.0.0.1:3199
+  ARMOR_LAN_SELF: 127.0.0.5
+  ARMOR_LAN_GATEWAY: 127.0.0.1
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Lint
+        run: shellcheck -S warning -s bash agent/armor.sh
+      - name: Start the stand-in API and the pretend devices
+        run: |
+          node tests/agent/mock-api.mjs 3199 out > mock.log 2>&1 &
+          sudo "$(which node)" tests/agent/fake-lan.mjs > lan.log 2>&1 &
+          sleep 2; cat mock.log lan.log
+      - name: As a normal user, without Nmap
+        run: |
+          which nmap && sudo apt-get remove -y nmap || true
+          bash agent/armor.sh TEST-CODE --yes
+          node tests/agent/check-report.mjs out linux full user native
+      - name: As the administrator, with Nmap
+        run: |
+          sudo apt-get install -y -q nmap > /dev/null
+          sudo ARMOR_API=$ARMOR_API ARMOR_LAN_SELF=$ARMOR_LAN_SELF ARMOR_LAN_GATEWAY=$ARMOR_LAN_GATEWAY bash agent/armor.sh TEST-CODE --yes
+          node tests/agent/check-report.mjs out linux full admin nmap
+      - name: Watching (systemd timer), a job from the console, then removed
+        run: |
+          sudo ARMOR_API=$ARMOR_API ARMOR_LAN_SELF=$ARMOR_LAN_SELF ARMOR_LAN_GATEWAY=$ARMOR_LAN_GATEWAY bash agent/armor.sh TEST-CODE --yes --watch
+          systemctl list-timers --all | grep armor-helper
+          sudo test -f /var/lib/armor-helper/key
+          before=$(curl -s http://127.0.0.1:3199/test/state | node -pe 'JSON.parse(require("fs").readFileSync(0)).reports')
+          curl -s -X POST http://127.0.0.1:3199/test/queue -H 'content-type: application/json' -d '{}'
+          sudo bash /var/lib/armor-helper/armor.sh --poll || true
+          for i in $(seq 1 60); do n=$(curl -s http://127.0.0.1:3199/test/state | node -pe 'JSON.parse(require("fs").readFileSync(0)).reports'); [ "$n" -gt "$before" ] && break; sleep 2; done
+          node tests/agent/check-report.mjs out linux quick admin
+          sudo bash /var/lib/armor-helper/armor.sh --uninstall
+          ! systemctl list-timers --all | grep armor-helper
+          ! sudo test -e /var/lib/armor-helper
+          curl -s http://127.0.0.1:3199/test/state | node -e 'const s=JSON.parse(require("fs").readFileSync(0)); if (s.byes !== 1) { console.error(s); process.exit(1) }'
+      - name: The command from the console, with its hash check
+        run: |
+          python3 -m http.server 8077 --directory agent > /dev/null 2>&1 &
+          sleep 1
+          node tests/agent/console-command.mjs sh http://127.0.0.1:8077/ > cmd.sh
+          cat cmd.sh
+          bash cmd.sh
+          node tests/agent/check-report.mjs out linux full user nmap
+          node tests/agent/console-command.mjs sh http://127.0.0.1:8077/ --tamper > bad.sh
+          bash bad.sh | tee bad.out
+          grep -q 'Stopped: this is not the file Armor published' bad.out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: linux-reports, path: out }
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Start the stand-in API and the pretend devices
+        run: |
+          for i in 5 20 30 40 99; do sudo ifconfig lo0 alias 127.0.0.$i up; done
+          node tests/agent/mock-api.mjs 3199 out > mock.log 2>&1 &
+          sudo "$(which node)" tests/agent/fake-lan.mjs > lan.log 2>&1 &
+          sleep 2; cat mock.log lan.log
+      - name: As a normal user (bash 3.2)
+        run: |
+          /bin/bash --version | head -n 1
+          /bin/bash agent/armor.sh TEST-CODE --yes
+          node tests/agent/check-report.mjs out mac full user native
+      - name: As the administrator
+        run: |
+          sudo ARMOR_API=$ARMOR_API ARMOR_LAN_SELF=$ARMOR_LAN_SELF ARMOR_LAN_GATEWAY=$ARMOR_LAN_GATEWAY /bin/bash agent/armor.sh TEST-CODE --yes
+          node tests/agent/check-report.mjs out mac full admin native
+      - name: Watching (launchd), a job from the console, then removed
+        run: |
+          /bin/bash agent/armor.sh TEST-CODE --yes --watch
+          test -f ~/Library/LaunchAgents/com.radiant-iraq.armor-helper.plist
+          before=$(curl -s http://127.0.0.1:3199/test/state | node -pe 'JSON.parse(require("fs").readFileSync(0)).reports')
+          curl -s -X POST http://127.0.0.1:3199/test/queue -H 'content-type: application/json' -d '{}'
+          /bin/bash ~/.config/armor-helper/armor.sh --poll || true
+          for i in $(seq 1 60); do n=$(curl -s http://127.0.0.1:3199/test/state | node -pe 'JSON.parse(require("fs").readFileSync(0)).reports'); [ "$n" -gt "$before" ] && break; sleep 2; done
+          node tests/agent/check-report.mjs out mac quick user
+          /bin/bash ~/.config/armor-helper/armor.sh --uninstall
+          ! test -e ~/Library/LaunchAgents/com.radiant-iraq.armor-helper.plist
+          ! test -e ~/.config/armor-helper
+      - name: The command from the console, with its hash check
+        run: |
+          python3 -m http.server 8077 --directory agent > /dev/null 2>&1 &
+          sleep 1
+          node tests/agent/console-command.mjs sh http://127.0.0.1:8077/ > cmd.sh
+          bash cmd.sh
+          node tests/agent/check-report.mjs out mac full user native
+          node tests/agent/console-command.mjs sh http://127.0.0.1:8077/ --tamper > bad.sh
+          bash bad.sh | tee bad.out
+          grep -q 'Stopped: this is not the file Armor published' bad.out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: mac-reports, path: out }
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run: { shell: powershell }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The script is plain ASCII and parses
+        run: |
+          $bytes = [IO.File]::ReadAllBytes('agent/armor.ps1')
+          if ($bytes | Where-Object { $_ -gt 126 }) { throw 'armor.ps1 must be plain ASCII' }
+          $errors = $null; [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path agent/armor.ps1), [ref]$null, [ref]$errors)
+          if ($errors) { $errors; throw 'parse errors' }
+      - name: Windows PowerShell 5.1 and 7, watching, and the console's command
+        run: ./tests/agent/run-windows.ps1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: windows-reports, path: out }
