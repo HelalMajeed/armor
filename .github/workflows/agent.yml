@@ -81,7 +81,7 @@ jobs:
         with: { node-version: 22 }
       - name: Start the stand-in API and the pretend devices
         run: |
-          for i in 5 20 30 40; do sudo ifconfig lo0 alias 127.0.0.$i up; done
+          for i in 5 20 30 40 99; do sudo ifconfig lo0 alias 127.0.0.$i up; done
           node tests/agent/mock-api.mjs 3199 out > mock.log 2>&1 &
           sudo "$(which node)" tests/agent/fake-lan.mjs > lan.log 2>&1 &
           sleep 2; cat mock.log lan.log
@@ -135,55 +135,8 @@ jobs:
           if ($bytes | Where-Object { $_ -gt 126 }) { throw 'armor.ps1 must be plain ASCII' }
           $errors = $null; [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path agent/armor.ps1), [ref]$null, [ref]$errors)
           if ($errors) { $errors; throw 'parse errors' }
-      - name: Start the stand-in API and the pretend devices
-        run: |
-          Start-Process node -ArgumentList 'tests/agent/mock-api.mjs', '3199', 'out' -RedirectStandardOutput mock.log -RedirectStandardError mock.err
-          Start-Process node -ArgumentList 'tests/agent/fake-lan.mjs' -RedirectStandardOutput lan.log -RedirectStandardError lan.err
-          Start-Sleep 3; Get-Content mock.log, lan.log, lan.err
-      - name: Windows PowerShell 5.1
-        run: |
-          $PSVersionTable.PSVersion
-          powershell -NoProfile -ExecutionPolicy Bypass -File agent/armor.ps1 -Code TEST-CODE -Yes
-          if ($LASTEXITCODE) { throw "exit $LASTEXITCODE" }
-          node tests/agent/check-report.mjs out windows full admin native
-          if ($LASTEXITCODE) { throw 'report check failed' }
-      - name: PowerShell 7
-        shell: pwsh
-        run: |
-          pwsh -NoProfile -ExecutionPolicy Bypass -File agent/armor.ps1 -Code TEST-CODE -Yes
-          if ($LASTEXITCODE) { throw "exit $LASTEXITCODE" }
-          node tests/agent/check-report.mjs out windows full admin native
-          if ($LASTEXITCODE) { throw 'report check failed' }
-      - name: Watching (scheduled task), a job from the console, then removed
-        run: |
-          powershell -NoProfile -ExecutionPolicy Bypass -File agent/armor.ps1 -Code TEST-CODE -Yes -Watch
-          if ($LASTEXITCODE) { throw "exit $LASTEXITCODE" }
-          Get-ScheduledTask -TaskName 'Armor device check' | Format-List TaskName, State
-          $dir = Join-Path $env:ProgramData 'ArmorHelper'
-          if (-not (Test-Path (Join-Path $dir 'key'))) { throw 'no key saved' }
-          $before = (Invoke-RestMethod http://127.0.0.1:3199/test/state).reports
-          Invoke-RestMethod -Method Post http://127.0.0.1:3199/test/queue -ContentType 'application/json' -Body '{}'
-          powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $dir 'armor.ps1') -Poll
-          for ($i = 0; $i -lt 60; $i++) { if ((Invoke-RestMethod http://127.0.0.1:3199/test/state).reports -gt $before) { break }; Start-Sleep 2 }
-          node tests/agent/check-report.mjs out windows quick admin
-          if ($LASTEXITCODE) { throw 'report check failed' }
-          powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $dir 'armor.ps1') -Uninstall
-          if (Get-ScheduledTask -TaskName 'Armor device check' -ErrorAction SilentlyContinue) { throw 'task still there' }
-          if (Test-Path $dir) { throw 'folder still there' }
-          if ((Invoke-RestMethod http://127.0.0.1:3199/test/state).byes -ne 1) { throw 'no goodbye' }
-      - name: The command from the console, with its hash check
-        run: |
-          Start-Process python -ArgumentList '-m', 'http.server', '8077', '--directory', 'agent' -WindowStyle Hidden
-          Start-Sleep 2
-          node tests/agent/console-command.mjs ps1 http://127.0.0.1:8077/ | Set-Content cmd.ps1
-          Get-Content cmd.ps1
-          powershell -NoProfile -ExecutionPolicy Bypass -File cmd.ps1
-          node tests/agent/check-report.mjs out windows full admin native
-          if ($LASTEXITCODE) { throw 'report check failed' }
-          node tests/agent/console-command.mjs ps1 http://127.0.0.1:8077/ --tamper | Set-Content bad.ps1
-          $out = powershell -NoProfile -ExecutionPolicy Bypass -File bad.ps1 *>&1 | Out-String
-          $out
-          if ($out -notmatch 'Stopped: this is not the file Armor published') { throw 'a changed file was not stopped' }
+      - name: Windows PowerShell 5.1 and 7, watching, and the console's command
+        run: ./tests/agent/run-windows.ps1
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: windows-reports, path: out }

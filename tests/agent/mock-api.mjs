@@ -11,6 +11,7 @@ const ALL = {
   windows: ['system', 'updates', 'protection', 'firewall', 'disk', 'accounts', 'remote', 'ports', 'startup', 'browser', 'network', 'lan', 'malware', 'osquery', 'containers', 'server', 'web'],
   mac: ['system', 'updates', 'protection', 'firewall', 'disk', 'accounts', 'remote', 'ports', 'startup', 'browser', 'network', 'lan', 'malware', 'osquery', 'containers', 'server', 'web'],
   linux: ['system', 'updates', 'protection', 'firewall', 'disk', 'accounts', 'remote', 'ports', 'startup', 'browser', 'network', 'lan', 'malware', 'osquery', 'containers', 'server', 'web'],
+  android: ['system', 'lock', 'devopts', 'apps', 'accessibility', 'admins', 'notifications', 'root', 'vpn', 'network', 'lan'],
 };
 const state = { devices: {}, queue: [], reports: 0, byes: 0, polls: 0 };
 let n = 0;
@@ -52,6 +53,7 @@ createServer((req, res) => {
     if (req.method === 'GET' && url === '/test/state') return send(res, 200, state);
     const dev = state.devices[tokenOf(req)];
     if (url.startsWith('/helper/') && !dev) return send(res, 401, { error: 'bad_key' });
+    if (req.method === 'POST' && url === '/helper/check') return send(res, 201, { job: { id: `job_${++n}`, checks: ALL[dev.os], scan: false } });
     if (req.method === 'GET' && url === '/helper/job') {
       state.polls++;
       return send(res, 200, { job: state.queue.shift() ?? null, mode: 'watch', every: 1800, latest: '1.0.0' });

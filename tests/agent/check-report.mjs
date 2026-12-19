@@ -39,13 +39,17 @@ if (kind === 'full') {
   check(`network devices found with ${lanTool}`, String(lan.tool).startsWith(lanTool), lan.tool);
   check('the subnet is the one asked', lan.subnet === '127.0.0.0/24', lan.subnet);
   const by = Object.fromEntries((lan.devices ?? []).map((d) => [d.ip, d]));
-  const ports = (ip) => [...(by[ip]?.ports ?? [])].sort((a, b) => a - b);
-  check('camera: Telnet, web and video ports', JSON.stringify(ports('127.0.0.20')) === '[23,80,554]', by['127.0.0.20']);
+  // Every loopback address answers on the ports the runner itself listens on everywhere (SSH on 22):
+  // what an empty address answers is the background, and is left out.
+  const base = new Set(by['127.0.0.99']?.ports ?? []);
+  console.log('ports every address answers on this runner:', [...base]);
+  const ports = (ip) => [...(by[ip]?.ports ?? [])].filter((p) => !base.has(p)).sort((a, b) => a - b);
+  check('camera: Telnet, web and video ports', JSON.stringify(ports('127.0.0.20')) === '[23,554,8080]', by['127.0.0.20']);
   check('phone: ADB port', JSON.stringify(ports('127.0.0.30')) === '[5555]', by['127.0.0.30']);
   check('recorder: Dahua port', JSON.stringify(ports('127.0.0.40')) === '[37777]', by['127.0.0.40']);
-  check('router: marked as the gateway, with its page', by['127.0.0.1']?.gateway === true && ports('127.0.0.1').includes(80), by['127.0.0.1']);
+  check('router: marked as the gateway, with its page', by['127.0.0.1']?.gateway === true && ports('127.0.0.1').includes(8080), by['127.0.0.1']);
   check('this device is marked as itself', by['127.0.0.5']?.self === true, by['127.0.0.5']);
-  check('an empty address answers nothing', (by['127.0.0.99']?.ports ?? []).length === 0, by['127.0.0.99']);
+  check('an empty address answers nothing of ours', ![23, 554, 5555, 8080, 37777].some((p) => base.has(p)), by['127.0.0.99']);
   check('malware: a list of threats', Array.isArray(c.malware?.threats), c.malware);
   check('web: a list', Array.isArray(c.web?.suspicious), c.web);
 }
