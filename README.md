@@ -35,6 +35,11 @@ In the console, each site whose ownership is proved has two more parts:
 - **Subdomains and open ports** (under the deep scan's result): when the server has subfinder and Nmap installed, the same scan also lists names under the site that public records know (flagging ones that point at a closed outside account, show an inside address, or read like a test copy), and the ports of the site's server that answer (databases and control panels first). Each part states whether it ran: "not included in this scan", "did not run, so it has no result", or, for a site behind Cloudflare, why the ports were not checked. A part that did not run must never be drawn as "nothing found".
 - **Request an ethical hacking test**: a short form (name, what to test, a tick that the owner allows it) that opens a case for the Armor team. It says plainly that a request is not a test. Never add a field that could take a password or a code.
 
+## The name scan and the guided rescue
+
+- **By name** (the first tab of "Check your own business", `#check`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
+- **Stolen account** (`#help`): pick the platform (Instagram, Facebook, TikTok, WhatsApp, Telegram, Gmail) and whether you can still get in. Locked out: the platform's official steps one at a time, each answered "it worked" or "it did not work"; when every step fails, the case form opens with what to have ready. Back in, or still in: a lock-down checklist. With a case open, each answer goes to the team (`POST /api/help/case/progress`), and "My case" can carry on where the owner stopped. The steps come from each platform's help pages; check them again when a platform changes its flow.
+
 ## The page tests
 
 The "Now test your page" section (`#pagetest`) also talks to the Armor API, and needs no sign-in:
