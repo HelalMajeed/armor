@@ -58,6 +58,17 @@ The console reads the code scan and monitoring only when their tab is open, and 
 - **Trust badge**: under the verified link in the console, once the link is confirmed.
 - **Hacked**: a red "My page was stolen" button stays at the bottom corner on every part of the page except the top and the help section. The stolen-account rescue can make the warning story, with an optional backup account.
 
+## The device check (Devices tab)
+
+- **Computers** (`#devices`): the owner picks Windows, Mac or Linux, "check now" or "check now and every day", and on Mac and Linux an optional full check (sudo). The console shows one command. It downloads `agent/armor.ps1` or `agent/armor.sh`, compares the file's SHA-256 with the hash in the page's `agent-commands` block, and only then runs it with a pairing code (30 minutes, used once). A changed file prints "Stopped: this is not the file Armor published." and runs nothing.
+- **Android**: the app (`android/`, built and published as `armor.apk` by `.github/workflows/android.yml`) and a code typed into it, or "Open in the Armor app" on the same phone (`armor://pair?code=...`). The app checks the phone and the Wi-Fi and checks again every day.
+- **iPhone**: iOS lets no app check other apps or the network, so the tab gives eight steps to do by hand, ticked in this browser only.
+- The result opens by itself when the check arrives: findings worst first with fixes, the devices on the network (maker, what it is, open ports by name), what the check used, and earlier checks. "Your network" keeps every device seen, with names the owner gives them. A device checked once leaves nothing behind; "Check it again" makes a new command for the same device. "Remove" stops its key at once.
+- **Never** a field for a password: on Mac and Linux, sudo asks for the computer's own password, in the terminal. Armor never sends commands by message, and the console says so beside every command.
+- After changing either script, run `python3 tests/agent/update-hash.py index.html agent`; `node tests/test-agent.js` fails until the hashes match. `.gitattributes` keeps the scripts byte-for-byte (no CRLF on Windows checkouts).
+- `.github/workflows/agent.yml` runs both scripts for real on Windows (PowerShell 5.1 and 7), macOS (bash 3.2) and Linux, as a normal user and as administrator, watching with the system's scheduler and removed again, and the console's exact command with its hash check, against a stand-in API (`tests/agent/mock-api.mjs`) and pretend devices on 127.0.0.x (`tests/agent/fake-lan.mjs`). The network check is pointed at loopback there, never the runner's real network.
+- The team page lists every tool from the plan and where it runs: in Armor now, in the device check, waiting for its server, next, team only with written permission, paid (waiting for a decision), covered by another tool, or not included.
+
 ## The name scan and the guided rescue
 
 - **By name** (the first tab of "Check your own business", `#check`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
@@ -97,7 +108,11 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 
 ```
 node tests/test-engine.js index.html
+node tests/test-build.js
+node tests/test-agent.js
 ```
+
+The device check and the Android app are tested in GitHub Actions (`.github/workflows/agent.yml`, `.github/workflows/android.yml`).
 
 ## Deploy
 

@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-19.10">build 2026-12-19.10</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.1">build 2026-12-20.1</span>
   </div>
 </footer>
 </div>
@@ -957,7 +957,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:.9rem}.tbl th,.tbl td{border-bottom:1px solid rgba(0,0,0,.2);padding:7px 8px;text-align:start;vertical-align:top}.tbl th{font-size:.78rem;text-transform:none;opacity:.7}
 .tbl tr.bad td{background:rgba(255,43,58,.12)}.lan-name{width:100%;min-width:9em;border:1px solid rgba(0,0,0,.35);padding:.3em .45em;font:inherit;background:#fff}
 .dev-tools{list-style:none;margin:0;padding:0 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.dev-tools li{display:grid;gap:2px;border:1px solid rgba(0,0,0,.25);padding:8px 10px;background:var(--card)}.dev-tools span{font-size:.85rem;opacity:.8}
-.tm-tools .tbl td:first-child{font-weight:700;white-space:nowrap}
+.tm-tools .tbl td:first-child{font-weight:700;width:40%}.tm-tg{padding:0 16px 10px}.tm-tg h3{font-size:1rem;margin:12px 0 4px;border-inline-start:6px solid var(--tgc);padding-inline-start:8px}
 </style>
 <div id="app" class="paper" hidden>
   <header>
@@ -1183,6 +1183,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     <form class="panel c-form" id="tm-gate"><label for="tm-token" data-en="Team token">رمز الفريق</label><input id="tm-token" type="password" autocomplete="off" required><button class="btn lime" type="submit" data-en="Open">افتح</button><span class="form-msg" id="tm-msg" role="status"></span></form>
     <div id="tm-body" hidden>
       <div class="panel" id="tm-push"></div>
+      <div class="panel tm-tools" id="tm-tools"></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Open cases">الحالات المفتوحة</h2><button class="chipbtn" type="button" id="tm-refresh" data-en="Refresh">حدّث</button></div><div id="tm-cases"></div></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Names waiting to be verified">أسماء تنتظر التوثيق</h2></div><div id="tm-reg"></div></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Scam reports waiting for review">بلاغات تنتظر المراجعة</h2></div><div id="tm-rep"></div></div>
@@ -2567,7 +2568,7 @@ function devReport(){const r=live.devRep;if(!r||r.id!==live.devSel)return null;
     r.findings.length?el('ul',{class:'al-list'},r.findings.map(finding)):null,
     lan.length?el('div',{class:'dev-lan','data-dev':'lan'},el('h3',{text:L('الأجهزة بالشبكة','Devices on the network')+(r.lan.tool?' ('+r.lan.tool+')':'')}),
       el('div',{class:'tbl-wrap'},el('table',{class:'tbl'},el('thead',null,el('tr',null,...[L('العنوان','Address'),L('الصانع','Maker'),L('شنو هو','What it is'),L('المفتوح','Open')].map(t=>el('th',{text:t})))),
-        el('tbody',null,lan.map(x=>el('tr',{'data-ip':x.ip,class:x.ports.some(p=>[23,5555].includes(p))?'bad':''},el('td',{dir:'ltr',text:x.ip}),el('td',{text:x.maker||'-'}),el('td',{text:x.what?L(...DEV_WHAT[x.what]):x.gateway?L(...DEV_WHAT.router):'-'}),el('td',{dir:'ltr',text:x.names.join(', ')||'-'}))))))):null,
+        el('tbody',null,lan.map(x=>el('tr',{'data-ip':x.ip,class:x.ports.some(p=>[23,5555].includes(p))?'bad':''},el('td',{dir:'ltr',text:x.ip}),el('td',{text:x.maker||'-'}),el('td',{text:x.what?L(...DEV_WHAT[x.what]):x.gateway?L(...DEV_WHAT.router):'-'}),el('td',{text:x.names.map(B).join('، ')||'-'}))))))):null,
     el('p',{class:'dp-note',text:L('انفحص بـ: ','Checked with: ')+(tools.length?tools.join(', ')+L('، وأدوات النظام نفسه.',', and the system\u2019s own tools.'):L('أدوات النظام نفسه.','the system\u2019s own tools.'))}),
     Object.keys(r.skipped||{}).length?el('p',{class:'dp-note',text:L('ما انفحص (يحتاج صلاحية المدير): ','Not checked (needs the administrator): ')+Object.keys(r.skipped).join(', ')}):null,
     r.history.length>1?el('p',{class:'dp-note',text:L('الفحوصات السابقة: ','Earlier checks: ')+r.history.slice(1,6).map(h=>ago(h.at)+' ('+h.counts.danger+'/'+h.counts.warn+')').join('، ')}):null)}
@@ -3004,7 +3005,22 @@ async function teamPush(on){TM.pushMsg='';
     else{const sub=await pushSub();if(sub){await tapi('POST','/api/admin/push/unsubscribe',{endpoint:sub.endpoint});await sub.unsubscribe()}TM.push=false}}
   catch(e){TM.pushMsg=e&&e.code?errText(e.code):L('ما صار. جرّب مرة ثانية.','That did not work. Try again.')}
   renderTeam()}
-function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.token)return;
+
+/* ---------- the team's map of every tool: where it runs in Armor, or why not ---------- */
+const TOOL_GROUPS=[
+  ['server',['يشتغل هسه بخادم Armor','Running now on Armor\u2019s server'],C.clear,[['Nuclei','الفحص العميق (فحوصات آمنة بس)','Deep scan (safe checks only)'],['Nmap','الفحص العميق: المنافذ المفتوحة','Deep scan: open ports'],['subfinder','الفحص العميق: النطاقات الفرعية','Deep scan: subdomains'],['Trivy','فحص الكود من GitHub الزبون','Code scan from the customer\u2019s GitHub'],['Armor chatbot test','18 رسالة اختبار للبوت','18 test messages for the chatbot'],['Armor name scan','صفحات مقلدة وتسريبات بالاسم','Copycats and leaks by name']]],
+  ['device',['بفحص الجهاز (جديد)','In the device check (new)'],C.clear,[['Nmap','الأجهزة بالشبكة ومنافذها','Devices on the network and their ports'],['osquery','برامج بدون ملف على القرص','Programs with no file on disk'],['ClamAV','فحص فيروسات ماك ولينكس','Virus scan on Mac and Linux'],['Microsoft Defender','حالة الحماية والتهديدات','Protection state and threats'],['YARA','أبواب خلفية بملفات المواقع','Back doors in website files'],['Trivy','ثغرات صور Docker','Holes in Docker images'],['CrowdSec / fail2ban','هل المهاجمين ينحظرون','Whether attackers get blocked'],['Suricata / Zeek','تنبيهات الشبكة 24 ساعة','Network alerts, 24 hours'],['Wazuh agent','حالة برنامج المراقبة','The monitoring agent\u2019s state'],['Armor for Android','فحص التلفون والواي فاي','Phone and Wi-Fi check']]],
+  ['wait',['مبني، ينتظر خادمه','Built, waiting for its server'],C.warn,[['Wazuh manager','يحتاج خادم منفصل (مو خادم OORR)','Needs a separate server (not the OORR one)'],['OWASP ZAP','فحص سلبي للمواقع: ينتظر نتيجة free -m من الخادم','Passive site scan: waiting for the server\u2019s free -m']]],
+  ['next',['مجاني، الجاي','Free, next'],C.warn,[['garak / promptfoo / PyRIT','يكبّرون فحص البوت','To grow the chatbot test'],['Hermes agent','على حاسبة الزبون، يحتاج مفتاح AI','On the customer\u2019s PC, needs an AI key'],['OpenVAS / Greenbone','فحص ثغرات كامل، يحتاج خادم قوي','Full vulnerability scan, needs a strong server'],['Velociraptor','التحقيق بعد الاختراق، يحتاج خادم','Investigation after a break-in, needs a server'],['TheHive + Cortex + Shuffle','إدارة الحالات والأتمتة للفريق','Case handling and automation for the team'],['ThreatMapper','حاويات وكوبرنيتيس','Containers and Kubernetes']]],
+  ['team',['للفريق، بموافقة مكتوبة بس','For the team, with written permission only'],'#000',[['Ghidra / x64dbg / Volatility 3','تحليل ملف أو ذاكرة يرسلها الزبون','Analysing a file or memory a customer sends'],['Autopsy / FTK Imager','أدلة بعد الاختراق','Evidence after a break-in'],['Wireshark / tcpdump','تحليل حركة الشبكة','Traffic analysis'],['BloodHound / Impacket / Certipy','اختبار Active Directory','Active Directory testing'],['Burp Suite Community / sqlmap / ffuf / Nikto','اختبار المواقع','Web testing'],['Metasploit','إثبات ثغرة بالاختبار','Proving a hole in a test'],['Hydra / John / Hashcat','تدقيق كلمات السر بالاختبار','Password audits in a test'],['Aircrack-ng / Kismet','اختبار الواي فاي','Wi-Fi testing'],['theHarvester','معلومات عامة عن الشركة','Public information about a company'],['Kali / Parrot','حاسبات الفريق','The team\u2019s machines']]],
+  ['paid',['مدفوع: ينتظر قرارك','Paid: waiting for your decision'],C.danger,[['CrowdStrike Falcon / SentinelOne','EDR','EDR'],['Splunk ES / Microsoft Sentinel / Cortex XSIAM / Google SecOps','SIEM و SOC','SIEM and SOC'],['Darktrace / Vectra AI','مراقبة الشبكة بالذكاء','AI network detection'],['Burp Suite Pro / NodeZero / Pentera','اختبار آلي','Automated testing'],['Nessus','فحص ثغرات','Vulnerability scanning'],['IDA Pro','هندسة عكسية','Reverse engineering'],['Wiz','السحابة','Cloud'],['Protect AI / HiddenLayer / Lakera Guard / CalypsoAI','حماية الذكاء الاصطناعي','AI security'],['Maltego / Shodan','معلومات عامة','Public information']]],
+  ['covered',['مغطى بأداة ثانية','Covered by another tool'],'#000',[['Snort','Suricata يسوي نفس الشغل','Suricata does the same job'],['Masscan','Nmap يكفي لشبكات المحلات','Nmap is enough for shop networks'],['Elastic / Graylog','Wazuh يغطيها','Wazuh covers it']]],
+  ['no',['ما ندخله','Not included'],C.danger,[['Sliver / Havoc','أطر تحكم وسيطرة: تتحكم بأجهزة الناس، وفحص Armor لازم أبداً ما يشتغل مثلها','Command-and-control frameworks: they take control of other people\u2019s machines, and Armor\u2019s check must never work like one']]]];
+function renderTeamTools(){const box=$('#tm-tools');if(!box)return;
+  box.replaceChildren(el('div',{class:'panel-h'},el('h2',{text:L('كل الأدوات ووين تشتغل','Every tool, and where it runs')})),
+    ...TOOL_GROUPS.map(([k,name,col,list])=>el('div',{class:'tm-tg','data-tools':k},el('h3',{style:'--tgc:'+col,text:L(...name)+' ('+list.length+')'}),
+      el('div',{class:'tbl-wrap'},el('table',{class:'tbl'},el('tbody',null,list.map(([t,ar,en])=>el('tr',null,el('td',{dir:'ltr',text:t}),el('td',{text:L(ar,en)})))))))))}
+function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.token)return;renderTeamTools();
   $('#tm-push').replaceChildren(...[el('div',{class:'panel-h'},el('h2',{text:L('تنبيه الفريق','Team alerts')})),
     el('p',{class:'tm-empty',text:PUSH_OK()?L('خلّي هذا الجهاز يتنبه لما تجي حالة جديدة أو صفحة تنتظر التوثيق. الجهاز يصير للفريق بس، مو لحساب زبون.','Have this device alerted when a new case arrives or a page waits to be verified. The device then belongs to the team only, not to a customer account.'):L('هذا المتصفح ما يدعم الإشعارات.','This browser does not support notifications.')}),
     PUSH_OK()?el('div',{class:'row-btns'},TM.push?el('button',{class:'chipbtn',type:'button','data-tm':'push-off',text:L('طفّيها بهذا الجهاز','Turn off on this device'),onclick:()=>teamPush(false)}):el('button',{class:'btn lime',type:'button','data-tm':'push-on',text:L('نبّه هذا الجهاز','Alert this device'),onclick:()=>teamPush(true)})):null,

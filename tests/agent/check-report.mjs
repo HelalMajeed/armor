@@ -17,6 +17,7 @@ if (!files.length) process.exit(1);
 const { job, report } = JSON.parse(readFileSync(join(dir, files.at(-1)), 'utf8'));
 const c = report.checks ?? {};
 console.log(JSON.stringify(report, null, 1).slice(0, 12000));
+console.log('REPORT_JSON ' + JSON.stringify(report));
 
 check('it names its job', typeof job === 'string' && job.startsWith('job_'));
 check('helper version and system', report.v === 1 && report.helper === '1.0.0' && report.os === os, report);
