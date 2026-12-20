@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.3">build 2026-12-20.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.4">build 2026-12-20.4</span>
   </div>
 </footer>
 </div>
@@ -843,7 +843,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .c-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px}
 .c-form.top{border-top:1.5px solid var(--ink)} .c-form label{font-weight:700}
 .c-form input,.c-form select,.tw-form input{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:.62em .8em;font:500 .98rem/1.4 var(--body);border-radius:0;min-width:0;flex:1 1 150px}
-.form-msg{font-size:.9rem;font-weight:700;color:var(--redink);flex-basis:100%} .form-msg:empty{display:none} .form-msg.pad{padding:0 16px 12px} .c-sync{margin:0;padding-block:6px 10px}
+.form-msg{font-size:.9rem;font-weight:700;color:var(--redink);flex-basis:100%} .form-msg:empty{display:none} .form-msg.pad{padding:0 16px 12px} .c-sync{margin-block:0;padding-block:6px 10px} .dp-note.pad{padding:0 16px 12px}
 .gate{max-width:560px;margin-inline:auto}
 .gate-msg{padding:0 16px;font-weight:700;min-height:1.7em}
 .gate-alt{padding:8px 16px 16px;font-size:.92rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -1829,7 +1829,9 @@ const ERR={
   aitest_recent:['اختبرت هذا البوت مرتين اليوم. جرّب باچر.','You tested this chatbot twice today. Try tomorrow.'],
   server_error:['صار خطأ عدنا. جرّب بعد شوي.','Something went wrong on our side. Try again shortly.']
 };
-const errText=c=>L(...(ERR[c]||ERR.server_error));
+/* A code from the API is looked up as one of our own keys only (never toString, __proto__ and the like). */
+const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+const errText=c=>L(...(own(ERR,c)||ERR.server_error));
 async function api(method,path,body){let r;
   try{r=await fetch(API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
   let j=null;try{j=await r.json()}catch(e){}
@@ -1862,7 +1864,7 @@ async function liveEnter(){
 }
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
-async function loadAll(){const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+async function loadAll(){live.loaded=performance.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
@@ -1885,18 +1887,29 @@ async function loadAll(){const tab=location.hash.slice(1),aiWas=Object.keys(live
 /* While something runs, look again at only what is running, and load everything once when it finishes:
    the API limits requests per address, and a deep scan can run for a quarter of an hour. */
 /* A scan takes at most a minute and a half: one this page has watched "running" for four minutes was cut off
-   (an API that restarted), so it is not waited for. Timed on this browser's clock from when the page first saw it
-   running: the server's clock and this one can disagree. */
-const runningNow=sc=>{if(!sc||sc.status!=='running')return false;if(!live.runSeen[sc.id])live.runSeen[sc.id]=Date.now();return Date.now()-live.runSeen[sc.id]<4*60000};
+   (an API that restarted), so it is not waited for. Timed from when this page first saw it running, on the page's
+   own steady clock: the server's clock, and the wall clock here, can disagree or jump. Whether it finished is always
+   asked of the server first (pollRunning), so a phone that slept through the scan sees its result. */
+const runningNow=sc=>{if(!sc||sc.status!=='running')return false;if(!live.runSeen[sc.id])live.runSeen[sc.id]=performance.now();return performance.now()-live.runSeen[sc.id]<4*60000};
+/* Scans the server last called running, whether or not this page still waits on them. */
+const serverRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running');
 const scanRunning=()=>live.sites.filter(s=>runningNow(s.scan));
+/* What a partial scan's score stands on: checks never answered count as not passed; others keep their last result. */
+const partialText=sc=>{const u=Number(sc.unknown)||0,c=Number(sc.carried)||0;
+  return u?L('قسم من الفحص ما كمل: '+u+' فحص ما انفحص أبداً، فيحسب ما ناجح لحد ما ينفحص.','Part of this scan did not finish: '+u+(u===1?' check has':' checks have')+' never been answered and '+(u===1?'counts':'count')+' as not passed until a scan answers '+(u===1?'it':'them')+'.')
+    :c?L('قسم من الفحص ما كمل: '+c+' فحص يحسب بآخر نتيجة معروفة إله.','Part of this scan did not finish: '+c+(c===1?' check counts':' checks count')+' with '+(c===1?'its':'their')+' last known result.')
+    :L('قسم من الفحص ما كمل هالمرة.','Part of this scan did not finish this time.')};
 const aiRunning=()=>Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running');
 const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+/* A page shown again (a phone woken, a tab switched back) refreshes, at most once a minute (the API limits requests). */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live.mode==='in'&&!(performance.now()-(live.loaded||0)<60000))loadAll()});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
   if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,2000);
   else if(deepQueued().length)live.timer=setTimeout(pollRunning,10000)}
 async function pollRunning(){if(live.mode!=='in')return;
-  const scans=scanRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
+  const scans=serverRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
   try{
+    // Ask first, then decide: a scan that finished while the page slept shows its result.
     if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';if(!scanRunning().length)return loadAll()}
     await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r}))]);
     if(ais.some(k=>!(live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'))||deeps.some(k=>!(live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued')))return loadAll()}
@@ -1944,9 +1957,9 @@ function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').text
       el('div',{class:'act'},s.verified?el('button',{class:'btn',type:'button',disabled:run,'data-site':'scan',text:L('افحص هسه','Scan now'),onclick:()=>siteAct(s,'scan')}):el('button',{class:'btn solid',type:'button','data-site':'verify',text:L('تأكد هسه','Check now'),onclick:()=>siteAct(s,'verify')}),' ',
         el('button',{class:'chipbtn',type:'button','data-site':'remove',text:L('احذف','Remove'),onclick:()=>siteAct(s,'remove')})));
     return el('div',{class:'site'},head,live.msg[s.id]?el('p',{class:'form-msg pad',role:'status',text:live.msg[s.id]}):null,
-      !s.verified&&live.why[s.id]&&live.why[s.id].length?el('ul',{class:'why pad','data-why':''},live.why[s.id].map(t=>el('li',{'data-method':String(t.method),'data-result':String(t.result)},el('b',{text:L(...(PROOF_NAME[t.method]||[String(t.method),String(t.method)]))+': '}),el('span',{},...whyText(t))))):null,
-      s.verified&&sc&&sc.status==='done'&&sc.partial?el('p',{class:'dp-note pad','data-partial':'',text:L('قسم من الفحص ما كمل هالمرة. الدرجة تحسب آخر نتيجة معروفة له.','Part of the scan did not finish this time. The score uses its last known results.')}):null,
-      !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null,
+      !s.verified&&live.why[s.id]&&live.why[s.id].length?el('ul',{class:'why pad','data-why':''},live.why[s.id].map(t=>el('li',{'data-method':String(t.method),'data-result':String(t.result)},el('b',{text:L(...(own(PROOF_NAME,t.method)||[String(t.method),String(t.method)]))+': '}),el('span',{},...whyText(t))))):null,
+      s.verified&&sc&&sc.status==='done'&&sc.partial?el('p',{class:'dp-note pad','data-partial':'',text:partialText(sc)}):null,
+      !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.filter(f=>f.check!=='scan.partial').map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null,
       s.verified?deepBlock(s):null,s.verified?aiBlock(s):null,s.verified?pentestBlock(s):null)}))}
 /* ---------- console: the deep scan (Nuclei, safe checks) and asking for a test by a person ---------- */
 const DSEV={critical:['حرج','Critical'],high:['عالي','High'],medium:['متوسط','Medium'],low:['منخفض','Low'],info:['للعلم','Info'],unknown:['غير مصنّف','Unrated']};
@@ -2102,12 +2115,12 @@ const WHY={
   lookup_failed:['DNS مال الدومين ما جاوبنا. جرّب بعد شوي.','The domain\'s DNS did not answer us. Try again shortly.'],
   not_https:['العنوان يوصل لصفحة بدون HTTPS، فما نعتمد الجواب: ','The address leads to a page without HTTPS, so its answer cannot count: '],
   http_status:['العنوان رد برمز ','The address answered with status '],
-  wrong_content:['العنوان يفتح صفحة، مو الملف. حط الملف بنفس المكان وخلي محتواه الرمز بس.','The address opens a page, not the file. Put the file at that address with only the code in it.'],
+  wrong_content:['العنوان يفتح شي ثاني مو الرمز الحالي (صفحة، أو رمز قديم). حط الملف بنفس المكان وخلي محتواه الرمز المكتوب جوه بس.','The address opens something other than the current code (a page, or an older code). Put the file at that address with only the code shown below in it.'],
   other_host:['العنوان يحوّل لموقع ثاني: ','The address sends visitors to another site: '],
   tls:['شهادة الموقع (SSL) ما مقبولة، فما نعتمد الجواب: ','The site\'s certificate (SSL) is not accepted, so its answer cannot count: '],
   unreachable:['ما كدرنا نوصل للموقع: ','We could not reach the site: ']};
 /* The reason, and what was found (a value, a host, an error code) kept left-to-right inside it. */
-const whyText=t=>{const w=WHY[t.result],m=w&&!Array.isArray(w)?w[t.method]:w;
+const whyText=t=>{const w=own(WHY,t.result),m=w&&!Array.isArray(w)?own(w,t.method):w;
   return m?[L(m[0],m[1]),t.detail&&/[: ]$/.test(m[1])?el('bdi',{dir:'ltr',text:String(t.detail)}):null,m[2]?L(m[2],m[3]):null]:[el('bdi',{dir:'ltr',text:String(t.result)})]};
 async function siteAct(s,act){live.msg[s.id]='';live.why[s.id]=null;
   try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
