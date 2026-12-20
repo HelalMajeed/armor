@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.4">build 2026-12-21.4</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.5">build 2026-12-21.5</span>
   </div>
 </footer>
 </div>
@@ -1184,6 +1184,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor">ARMOR</a><div class="c-ws"><b data-en="Team">الفريق</b></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
     <form class="panel c-form" id="tm-gate"><label for="tm-token" data-en="Team token">رمز الفريق</label><input id="tm-token" type="password" autocomplete="off" required><button class="btn lime" type="submit" data-en="Open">افتح</button><span class="form-msg" id="tm-msg" role="status"></span></form>
     <div id="tm-body" hidden>
+      <p class="form-msg" id="tm-act" role="status" hidden></p>
       <div class="panel" id="tm-push"></div>
       <div class="panel tm-tools" id="tm-tools"></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Open cases">الحالات المفتوحة</h2><button class="chipbtn" type="button" id="tm-refresh" data-en="Refresh">حدّث</button></div><div id="tm-cases"></div></div>
@@ -1867,7 +1868,7 @@ async function liveEnter(){
 }
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
-async function loadAll(){live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+async function loadAll(){live.loading=true;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
     {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
@@ -1884,8 +1885,8 @@ async function loadAll(){live.loaded=performance.now();live.loadedAt=Date.now();
     // A deep scan that has just finished raised an alert after the overview was read: read it again.
     if(waiting.some(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status!=='queued')||aiWas.some(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status!=='running'))live.ov=await api('GET','/api/overview')}
   // What is shown may be out of date: say so, rather than show old data as if it were new.
-  catch(e){if(e&&e.code&&live.mode==='in')live.syncErr=e.code}
-  renderConsole();
+  catch(e){if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;live.syncFrom='load'}}
+  live.loading=false;renderConsole();
   pollLater();
 }
 /* While something runs, look again at only what is running, and load everything once when it finishes:
@@ -1913,30 +1914,37 @@ const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps
    (the API limits requests). A minute by either clock: one of them can stand still while a phone sleeps. */
 const refreshIfStale=()=>{if(live.mode==='in'&&!document.hidden&&(performance.now()-(live.loaded||0)>=60000||Date.now()-(live.loadedAt||0)>=60000))loadAll()};
 document.addEventListener('visibilitychange',refreshIfStale);addEventListener('pageshow',refreshIfStale);
-addEventListener('online',()=>{if(live.mode!=='in'||document.hidden)return;
-  if(performance.now()-(live.loaded||0)>=(live.syncErr?10000:60000))return loadAll();
-  if(scanRunning().length||aiRunning().length||deepQueued().length){clearTimeout(live.timer);pollRunning()}});
+addEventListener('online',()=>{if(live.mode!=='in'||document.hidden||live.loading)return;
+  const since=Math.max(performance.now()-(live.loaded||0),Date.now()-(live.loadedAt||0)),wait=live.syncErr?10000:60000;
+  if(since>=wait)return loadAll();
+  // The last load failed less than 10 s ago: try once more when they are up, so a short drop leaves no false banner.
+  if(live.syncErr){clearTimeout(live.retry);live.retry=setTimeout(()=>{if(live.mode==='in'&&!document.hidden&&!live.loading&&live.syncErr)loadAll()},wait-since)}
+  if(!live.polling&&(scanRunning().length||aiRunning().length||deepQueued().length)){clearTimeout(live.timer);pollRunning()}});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
   // After a failed poll, ask less often (the server may be limiting this connection).
-  if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
+  if(scanRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
+  else if(aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:5000);
   else if(deepQueued().length)live.timer=setTimeout(pollRunning,10000)}
-async function pollRunning(){if(live.mode!=='in')return;
+async function pollRunning(){if(live.mode!=='in'||live.polling)return;live.polling=true;try{await pollOnce()}finally{live.polling=false}}
+// A good poll clears the "could not refresh" line a failed poll raised. One a failed full load raised stays until a
+// full load works: true here means run one (at most once a minute from here).
+const polledOk=()=>{live.pollFailed=false;if(!live.syncErr)return false;if(live.syncFrom!=='load'){live.syncErr='';showSync();return false}
+  return performance.now()-(live.loaded||0)>=60000};
+async function pollOnce(){
   const scans=serverRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
   try{
     // Ask first, then decide: a scan that finished while the page slept shows its result.
     if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';
       // The server, asked just now, still says running after this page has watched for four minutes: cut off.
       for(const s of serverRunning())if(seenFor(s.scan)>=4*60000)live.gaveUp[s.scan.id]=1;
-      live.pollFailed=false;if(live.syncErr){live.syncErr='';showSync()}
-      if(!scanRunning().length)return loadAll()}
+      if(polledOk()||!scanRunning().length)return loadAll()}
     // A site removed elsewhere answers 404: nothing left to wait for.
     const gone=e=>{if(e&&e.code==='not_found')return null;throw e};
     await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r},e=>{live.ai[k]=gone(e)})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r},e=>{live.deeps[k]=gone(e)}))]);
-    // 3. Back in touch: clear the "could not refresh" line here too.
-    live.pollFailed=false;if(live.syncErr){live.syncErr='';showSync()}
+    if(polledOk())return loadAll();
     if(ais.some(k=>!(live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'))||deeps.some(k=>!(live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued')))return loadAll()}
   // Say that the page could not reach the server, rather than show old data as new.
-  catch(e){live.pollFailed=true;if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;showSync()}}
+  catch(e){live.pollFailed=true;if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;live.syncFrom='poll';showSync()}}
   if(live.mode==='in'&&location.hash==='#console')liveSites();
   pollLater()}
 
@@ -2195,8 +2203,8 @@ function liveRegistry(){const out=$('#rg-out'),r=live.reg;
     const head={verified:L('موثّق. هذا الحقيقي.','Verified. This is the real one.'),copycat:L('احذر. هذا يقلّد اسم موثّق.','Careful. This imitates a verified name.'),reported:L('احذر. هذا مبلّغ عنه كاحتيال.','Careful. This has been reported as a scam.'),pending:L('مسجّل، وبانتظار توثيقنا.','Listed, and waiting for our verification.'),unknown:L('مو مسجّل بالسجل.','Not in the registry.')}[r.level];
     const sub={copycat:L('لا تحوّل فلوس. الاسم الموثّق مكتوب جوّه.','Do not send money. The verified name is shown below.'),reported:L('لا تحوّل فلوس ولا تشارك أي رمز.','Do not send money or share any code.'),pending:L('لحد ما نوثّقه، تأكد من صاحبه بطريقة ثانية.','Until we verify it, confirm the owner another way.'),unknown:L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.')}[r.level];
     // A handle is verified on one platform only: say which, so the same name elsewhere is not taken for it.
-    const pn=r.platform&&(r.level==='verified'||r.level==='copycat')?(own(PNAME,r.platform)||String(r.platform)):'';
-    const note=r.level==='verified'&&q.kind==='handle'&&pn?L('موثّق على '+pn+' بس. تأكد إن الصفحة اللي تشوفها على '+pn+'.','Verified on '+pn+' only. Check that the page you are looking at is on '+pn+'.'):sub;
+    const pn=typeof r.platform==='string'&&r.platform&&(r.level==='verified'||r.level==='copycat')?(own(PNAME,r.platform)||r.platform):'';
+    const note=r.level==='verified'&&q.kind==='handle'&&pn?L('موثّق على '+pn+'. إذا الصفحة اللي تشوفها على تطبيق ثاني، دوّر برابطها.','Verified on '+pn+'. If the page you are looking at is on another app, search its link.'):sub;
     const rows=el('dl',{},el('dt',{text:L('بحثت عن','You searched')}),el('dd',{dir:'ltr',text:shown}),
       r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,pn?[el('dt',{text:L('موثّق على','Verified on')}),el('dd',{text:pn})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
     const rep=r.level==='unknown'||r.level==='copycat'?el('p',{class:'rg-rep'},live.reported?el('span',{text:L('وصلنا بلاغك. نراجعه قبل ما يظهر للناس.','We got your report. We review it before it is shown to anyone.')})
@@ -3088,13 +3096,15 @@ function renderTeamTools(){const box=$('#tm-tools');if(!box)return;
     ...TOOL_GROUPS.map(([k,name,col,list])=>el('div',{class:'tm-tg','data-tools':k},el('h3',{style:'--tgc:'+col,text:L(...name)+' ('+list.length+')'}),
       el('div',{class:'tbl-wrap'},el('table',{class:'tbl'},el('tbody',null,list.map(([t,ar,en])=>el('tr',null,el('td',{dir:'ltr',text:t}),el('td',{text:L(ar,en)})))))))))}
 function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.token)return;renderTeamTools();
+  const onRow=!!TM.act&&TM.reg.some(e=>'/api/admin/registry/'+e.id===TM.act.path),ta=$('#tm-act');ta.hidden=!TM.act||onRow;ta.textContent=TM.act&&!onRow?TM.act.text:'';
   $('#tm-push').replaceChildren(...[el('div',{class:'panel-h'},el('h2',{text:L('تنبيه الفريق','Team alerts')})),
     el('p',{class:'tm-empty',text:PUSH_OK()?L('خلّي هذا الجهاز يتنبه لما تجي حالة جديدة أو صفحة تنتظر التوثيق. الجهاز يصير للفريق بس، مو لحساب زبون.','Have this device alerted when a new case arrives or a page waits to be verified. The device then belongs to the team only, not to a customer account.'):L('هذا المتصفح ما يدعم الإشعارات.','This browser does not support notifications.')}),
     PUSH_OK()?el('div',{class:'row-btns'},TM.push?el('button',{class:'chipbtn',type:'button','data-tm':'push-off',text:L('طفّيها بهذا الجهاز','Turn off on this device'),onclick:()=>teamPush(false)}):el('button',{class:'btn lime',type:'button','data-tm':'push-on',text:L('نبّه هذا الجهاز','Alert this device'),onclick:()=>teamPush(true)})):null,
     TM.pushMsg?el('p',{class:'form-msg',text:TM.pushMsg}):null].filter(Boolean));
-  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{let err='';try{await tapi('POST',path,body)}catch(x){err=(x&&x.code)||'server_error'}
-    // Say why an action was refused (a rename since the list loaded, a website nothing backs), after the list reloads.
-    await teamLoad();if(err&&TM.token){TM.msg=err;renderTeam()}}});
+  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{let err='';TM.act=null;try{await tapi('POST',path,body)}catch(x){err=(x&&x.code)||'server_error'}
+    // Say why an action was refused (a rename since the list loaded, a website nothing backs), after the list reloads,
+    // where the team is looking: on that row of the list, else at the top of the panel.
+    await teamLoad();if(err&&TM.token){TM.act={path,text:errText(err)};renderTeam()}}});
   $('#tm-cases').replaceChildren(...(TM.cases.length?TM.cases.map(c=>{
     const st=el('select',{'aria-label':L('الحالة','Status')},['new','working','waiting','done','closed'].map(v=>el('option',{value:v,selected:v===c.status,text:v}))),
       pub=el('input',{maxlength:400,dir:'auto',placeholder:L('رسالة يشوفها صاحب الحالة','A note the owner sees'),value:c.publicNote}),prv=el('input',{maxlength:1000,dir:'auto',placeholder:L('ملاحظة للفريق فقط','A note for the team only'),value:c.teamNote});
@@ -3106,7 +3116,8 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
           c.answers.rescue&&c.answers.rescue.back?[dt(L('النتيجة','Result')),dd(L('قال إن الحساب رجع. قفل '+c.answers.rescue.secured.length+' شغلة.','Says the account is back. Locked '+c.answers.rescue.secured.length+' items.'))]:null]:null,c.note?[dt(L('كتب','Wrote')),dd(c.note)]:null),
       el('form',{class:'c-form',onsubmit:async e=>{e.preventDefault();try{await tapi('POST','/api/admin/cases/'+c.id,{status:st.value,publicNote:pub.value,teamNote:prv.value})}catch(x){}teamLoad()}},st,pub,prv,el('button',{class:'btn lime',type:'submit',text:L('احفظ','Save')})))}):empty(L('ماكو حالات مفتوحة.','No open cases.'))));
   $('#tm-reg').replaceChildren(...(TM.reg.length?TM.reg.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
-    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified',name:e.business||''}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
+    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),
+    TM.act&&TM.act.path==='/api/admin/registry/'+e.id?el('p',{class:'form-msg','data-tm-act':'',role:'status',text:TM.act.text}):null,el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified',name:e.business||''}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
   $('#tm-rep').replaceChildren(...(TM.rep.length?TM.rep.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',dir:'auto',text:e.note||''}),el('div',{class:'act'},act(L('أكّد إنه احتيال','Confirm as a scam'),'/api/admin/reports/'+e.id,{status:'confirmed'}),act(L('تجاهل','Dismiss'),'/api/admin/reports/'+e.id,{status:'dismissed'})))):empty(L('ماكو بلاغات تنتظر.','Nothing waiting.'))));
   const PLN={free:['مجاني','Free'],starter:['Starter','Starter'],growth:['Growth','Growth']};
