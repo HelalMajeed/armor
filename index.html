@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.1">build 2026-12-21.1</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.2">build 2026-12-21.2</span>
   </div>
 </footer>
 </div>
@@ -1866,7 +1866,8 @@ async function liveEnter(){
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
 async function loadAll(){live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
-    live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
+    live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
+    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
       api('GET','/api/sites/'+s.id+'/shield').then(r=>{live.shields[s.id]=r},()=>{live.shields[s.id]=null}),
       api('GET','/api/sites/'+s.id+'/deepscan').then(r=>{live.deeps[s.id]=r},()=>{live.deeps[s.id]=null}),
@@ -1909,7 +1910,9 @@ const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps
    (the API limits requests). A minute by either clock: one of them can stand still while a phone sleeps. */
 const refreshIfStale=()=>{if(live.mode==='in'&&!document.hidden&&(performance.now()-(live.loaded||0)>=60000||Date.now()-(live.loadedAt||0)>=60000))loadAll()};
 document.addEventListener('visibilitychange',refreshIfStale);addEventListener('pageshow',refreshIfStale);
-addEventListener('online',()=>{if(live.mode==='in')loadAll()});
+addEventListener('online',()=>{if(live.mode!=='in'||document.hidden)return;
+  if(performance.now()-(live.loaded||0)>=(live.syncErr?10000:60000))return loadAll();
+  if(scanRunning().length||aiRunning().length||deepQueued().length){clearTimeout(live.timer);pollRunning()}});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
   // After a failed poll, ask less often (the server may be limiting this connection).
   if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
@@ -1923,8 +1926,11 @@ async function pollRunning(){if(live.mode!=='in')return;
       for(const s of serverRunning())if(seenFor(s.scan)>=4*60000)live.gaveUp[s.scan.id]=1;
       live.pollFailed=false;if(live.syncErr){live.syncErr='';showSync()}
       if(!scanRunning().length)return loadAll()}
-    await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r}))]);
-    live.pollFailed=false;
+    // A site removed elsewhere answers 404: nothing left to wait for.
+    const gone=e=>{if(e&&e.code==='not_found')return null;throw e};
+    await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r},e=>{live.ai[k]=gone(e)})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r},e=>{live.deeps[k]=gone(e)}))]);
+    // 3. Back in touch: clear the "could not refresh" line here too.
+    live.pollFailed=false;if(live.syncErr){live.syncErr='';showSync()}
     if(ais.some(k=>!(live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'))||deeps.some(k=>!(live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued')))return loadAll()}
   // Say that the page could not reach the server, rather than show old data as new.
   catch(e){live.pollFailed=true;if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;showSync()}}
@@ -2138,7 +2144,7 @@ const WHY={
 const whyText=t=>{const w=own(WHY,t.result),m=w&&!Array.isArray(w)?own(w,t.method):w;
   return m?[L(m[0],m[1]),t.detail&&/[: ]$/.test(m[1])?el('bdi',{dir:'ltr',text:String(t.detail)}):null,m[2]?L(m[2],m[3]):null]:[el('bdi',{dir:'ltr',text:String(t.result)})]};
 async function siteAct(s,act){live.msg[s.id]='';live.why[s.id]=null;
-  try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
+  try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id];delete live.ai[s.id];delete live.at['ai:'+s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
   catch(e){live.msg[s.id]=errText(e.code);if(e.data&&Array.isArray(e.data.tried))live.why[s.id]=e.data.tried.filter(t=>t&&typeof t==='object'&&t.result!=='found')}
   await loadAll()}
 
