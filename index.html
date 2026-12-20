@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.1">build 2026-12-20.1</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.2">build 2026-12-20.2</span>
   </div>
 </footer>
 </div>
@@ -856,6 +856,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .dp-head{display:flex;gap:10px;align-items:center} .dp-head b{font:900 1rem/1.3 var(--body)}
 .dp-part{margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.14)}.dp-more{margin:8px 0}.dp-more summary{cursor:pointer;font-weight:700}.dp-more .dp-at{line-height:2;word-break:break-word}
 .dp-note,.dp-sum{margin:0;font-size:.94rem;line-height:1.6;max-width:68ch} .dp-note{opacity:.8} .dp-sum{font-weight:700}
+.why{margin:0;padding-inline-start:1.2em;font-size:.94rem;line-height:1.6;max-width:68ch} .why li{margin:.15em 0} .why span{overflow-wrap:anywhere}
 .dp .form-msg{flex-basis:auto}
 .dp-list{justify-self:stretch;border:1.5px solid var(--ink);background:#fff} .dp-list .al:last-child{border-bottom:0}
 .dp-name{font:700 .95rem/1.5 var(--body);text-align:start;overflow-wrap:anywhere} .dp-at{font:500 .8rem/1.5 var(--mono);font-variant-ligatures:none;opacity:.75;overflow-wrap:anywhere;text-align:start}
@@ -1440,7 +1441,7 @@ const ALERTS=[
   {sev:'high',ar:'دخول لإنستغرام من جهاز جديد',en:'Instagram login from a new device',t:['قبل ساعتين','2 h ago']},
   {sev:'med',ar:'إضافة بالموقع بيها ثغرة معروفة',en:'A site plugin has a known hole',t:['أمس','Yesterday']}
 ];
-const SEV={crit:['#FF2B3A','#000','CRIT'],high:['#FFB300','#000','HIGH'],med:['#000','#ECECE7','MED'],info:['#C4FF00','#000','INFO']};
+const SEV={crit:['#FF2B3A','#000','CRIT'],high:['#FFB300','#000','HIGH'],med:['#000','#ECECE7','MED'],info:['#C4FF00','#000','INFO'],skip:['#D6D6CF','#000','SKIP']};
 const PEOPLE=[
   {id:'p1',ar:'سارة',en:'Sarah',r:['مديرة السوشيال ميديا','Social media manager'],acc:['IG','TT','FB'],last:['نشطة اليوم','Active today']},
   {id:'p3',ar:'وكالة الإعلانات السابقة',en:'Previous ad agency',r:['وكالة','Agency'],risk:['العقد منتهي وبعدها عدها وصول','Contract ended, access still open'],acc:['IG','FB'],last:['آخر دخول قبل ٤ أشهر','Last login 4 months ago']},
@@ -1760,7 +1761,7 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
    Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
 const myOsEarly=()=>{const u=navigator.userAgent;return /Android/i.test(u)?'android':/iPhone|iPad|iPod/i.test(u)?'iphone':/Mac OS X|Macintosh/i.test(u)?'mac':/Linux/i.test(u)&&!/Windows/i.test(u)?'linux':'windows'};
 const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
-const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
 const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{}});
@@ -1848,7 +1849,7 @@ async function watchAct(fn){const m=$('#lw-msg'),b=$('#lw-form button');m.textCo
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?L('هسه','just now'):m<60?L('قبل '+m+' دقيقة',m+' min ago'):m<1440?L('قبل '+Math.round(m/60)+' ساعة',Math.round(m/60)+' h ago'):L('قبل '+Math.round(m/1440)+' يوم',Math.round(m/1440)+' d ago')};
 const copyBtn=v=>el('button',{class:'chipbtn',type:'button',text:L('انسخ','Copy'),onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(v);b.textContent=L('انتسخ','Copied')}catch(x){b.textContent=L('انسخه يدوياً','Copy it by hand')}}});
 const kv=(k,v)=>el('div',{class:'kv'},el('span',{text:k}),el('code',{dir:'ltr',text:v}),copyBtn(v));
-const sevOf=l=>({danger:'crit',warn:'high',info:'info'})[l]||'med';
+const sevOf=l=>({danger:'crit',warn:'high',info:'info',skip:'skip'})[l]||'med';
 const sevStyle=k=>'--sev:'+SEV[k][0]+';--sevt:'+SEV[k][1];
 
 /* Called whenever the console is opened. The first time, it asks the API who is signed in. */
@@ -1875,13 +1876,16 @@ async function loadAll(){const tab=location.hash.slice(1),aiWas=Object.keys(live
       stale('wk',tab==='console'?60000:Infinity)?Promise.all([api('GET','/api/summary'),pushDevice()]).then(([w])=>{live.ch=w.channels||null;live.wk=w;live.at.wk=Date.now()},()=>{live.ch=null;live.wk=null}):null]));
     // A deep scan that has just finished raised an alert after the overview was read: read it again.
     if(waiting.some(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status!=='queued')||aiWas.some(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status!=='running'))live.ov=await api('GET','/api/overview')}
-  catch(e){}
+  // What is shown may be out of date: say so, rather than show old data as if it were new.
+  catch(e){const m=$('#st-msg');if(m&&e&&e.code&&live.mode==='in')m.textContent=L('ما كدرنا نحدّث الصفحة: ','Could not refresh the page: ')+errText(e.code)}
   renderConsole();
   pollLater();
 }
 /* While something runs, look again at only what is running, and load everything once when it finishes:
    the API limits requests per address, and a deep scan can run for a quarter of an hour. */
-const scanRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running');
+/* A scan takes at most a minute and a half: one still "running" after four was cut off (the API restarted), so it is not waited for. */
+const runningNow=sc=>!!sc&&sc.status==='running'&&Date.now()-sc.startedAt<4*60000;
+const scanRunning=()=>live.sites.filter(s=>runningNow(s.scan));
 const aiRunning=()=>Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running');
 const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
@@ -1923,18 +1927,20 @@ const fxItem=f=>{const k=sevOf(f.level);return el('li',{class:'al',style:sevStyl
 const proofBlock=s=>el('div',{class:'proof'},
   el('p',{text:L('أثبت إن الموقع إلك بواحدة من هذي الطرق، وبعدها اضغط "تأكد هسه". ما نفحص أي موقع قبل الإثبات.','Prove the site is yours in one of these ways, then press "Check now". We scan nothing before that proof.')}),
   el('ol',{},
-    el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue)),
+    el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsHost||s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue),
+      s.proof.dnsHost&&s.proof.dnsHost!==s.proof.dnsName?el('p',{class:'dp-note'},L('إذا لوحة الدومين تطلب الاسم الكامل، اكتب ','If your DNS panel asks for the full name, type '),el('bdi',{dir:'ltr',text:s.proof.dnsName}),L('. الطريقتين تشتغلن. اكتب القيمة بدون علامات اقتباس.','. Either works. Type the value without quotes.')):null),
     el('li',{},el('b',{text:L('ملف على الموقع','A file on the site')}),kv(L('العنوان','Address'),s.proof.fileUrl),kv(L('المحتوى','Content'),s.proof.fileBody)),
     el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta))));
 function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').textContent=live.sites.length+' / '+lim;$('#st-form').hidden=live.sites.length>=lim;
-  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=sc&&sc.status==='running',fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
+  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=runningNow(sc),cut=!!sc&&sc.status==='running'&&!run,fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
     const head=el('div',{class:'row'},
       el('div',{class:'who'},el('b',{dir:'ltr',text:s.domain}),el('span',{text:s.verified?L('الملكية مثبتة','Ownership proved'):L('بانتظار إثبات الملكية','Waiting for proof of ownership')})),
       el('div',{class:'tags'},sc&&sc.status==='done'?el('span',{class:'tag',text:sc.score+' / 100'}):null),
-      el('div',{class:'last',text:run?L('الفحص شغّال…','Scanning…'):sc&&sc.status==='failed'?L('الفحص ما كمل. جرّب مرة ثانية.','The scan did not finish. Try again.'):sc&&sc.finishedAt?L('آخر فحص ','Last scan ')+ago(sc.finishedAt):''}),
+      el('div',{class:'last',text:run?L('الفحص شغّال…','Scanning…'):sc&&(sc.status==='failed'||cut)?L('الفحص ما كمل. جرّب مرة ثانية.','The scan did not finish. Try again.'):sc&&sc.finishedAt?L('آخر فحص ','Last scan ')+ago(sc.finishedAt):''}),
       el('div',{class:'act'},s.verified?el('button',{class:'btn',type:'button',disabled:run,'data-site':'scan',text:L('افحص هسه','Scan now'),onclick:()=>siteAct(s,'scan')}):el('button',{class:'btn solid',type:'button','data-site':'verify',text:L('تأكد هسه','Check now'),onclick:()=>siteAct(s,'verify')}),' ',
         el('button',{class:'chipbtn',type:'button','data-site':'remove',text:L('احذف','Remove'),onclick:()=>siteAct(s,'remove')})));
     return el('div',{class:'site'},head,live.msg[s.id]?el('p',{class:'form-msg pad',role:'status',text:live.msg[s.id]}):null,
+      live.why[s.id]&&live.why[s.id].length?el('ul',{class:'why pad','data-why':''},live.why[s.id].map(t=>el('li',{'data-method':t.method,'data-result':t.result},el('b',{text:L(...PROOF_NAME[t.method])+': '}),el('span',{},...whyText(t))))):null,
       !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null,
       s.verified?deepBlock(s):null,s.verified?aiBlock(s):null,s.verified?pentestBlock(s):null)}))}
 /* ---------- console: the deep scan (Nuclei, safe checks) and asking for a test by a person ---------- */
@@ -2082,9 +2088,22 @@ async function aiAct(s,act){const f=live.aif[s.id];f.err='';
   catch(e){f.err=errText(e.code)}
   f.busy=false;if(act==='run'){delete live.at['ai:'+s.id];await loadAll()}else liveSites()}
 
-async function siteAct(s,act){live.msg[s.id]='';
+/* Why a proof of ownership was not found, method by method, as the API found it. */
+const PROOF_NAME={dns:['سجل DNS','DNS record'],file:['الملف','File'],meta:['الوسم','Tag']};
+const WHY={
+  not_found:{dns:['ماكو سجل TXT بهذا الاسم لحد الآن.','No TXT record at that name yet.'],meta:['الوسم مو موجود داخل <head> بالصفحة الرئيسية. إذا موقعك يبني الصفحة بالجافاسكربت، استخدم الملف أو DNS.','The tag is not inside the <head> of the home page. If your site builds its page with JavaScript, use the file or DNS instead.']},
+  wrong_value:['السجل موجود بس قيمته غير: ','The record is there, but its value is different: '],
+  lookup_failed:['خادم DNS مالتك ما جاوب. جرّب بعد شوي.','Your DNS server did not answer. Try again shortly.'],
+  http_status:['العنوان رد برمز ','The address answered with status '],
+  wrong_content:['العنوان يفتح صفحة، مو الملف. حط الملف بنفس المكان وخلي محتواه الرمز بس.','The address opens a page, not the file. Put the file at that address with only the code in it.'],
+  other_host:['العنوان يحوّل لموقع ثاني: ','The address sends visitors to another site: '],
+  tls:['شهادة الموقع (SSL) ما مقبولة، فما نعتمد الجواب: ','The site\'s certificate (SSL) is not accepted, so its answer cannot count: '],
+  unreachable:['ما كدرنا نوصل للموقع: ','We could not reach the site: ']};
+/* The reason, and what was found (a value, a host, an error code) kept left-to-right inside it. */
+const whyText=t=>{const w=WHY[t.result],m=w&&!Array.isArray(w)?w[t.method]:w;return m?[L(...m),t.detail&&/[: ]$/.test(m[1])?el('bdi',{dir:'ltr',text:String(t.detail)}):null]:[t.result]};
+async function siteAct(s,act){live.msg[s.id]='';live.why[s.id]=null;
   try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
-  catch(e){live.msg[s.id]=errText(e.code)}
+  catch(e){live.msg[s.id]=errText(e.code);if(e.data&&Array.isArray(e.data.tried))live.why[s.id]=e.data.tried.filter(t=>t.result!=='found')}
   await loadAll()}
 
 function liveAccess(){const P=live.access.platforms,people=live.access.people,st=people.filter(p=>p.stale).length,sel=$('#ac-platform'),was=sel.value;
