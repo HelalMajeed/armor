@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.3">build 2026-12-21.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.4">build 2026-12-21.4</span>
   </div>
 </footer>
 </div>
@@ -1767,6 +1767,9 @@ const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
 const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false});
 const ERR={
+  name_changed:['المشروع غيّر اسمه بعد ما انفتحت القائمة. شوف الاسم الجديد قبل لا توثّق.','The business changed its name after this list loaded. Check the new name before you verify.'],
+  not_backed:['ماكو إثبات لهذا الموقع، فما ينوثّق.','No proof backs this website, so it cannot be verified.'],
+  name_required:['حدّث الصفحة وجرّب مرة ثانية.','Reload the page and try again.'],
   bad_query:['اكتب اسم مشروعك، أو @صفحتك، أو موقعك.','Type your business name, your @page, or your site.'],
   busy:['أكو فحوصات هواية هسه. جرّب بعد دقيقة.','Many scans are running right now. Try again in a minute.'],
   no_text:['ما لقينا نص رسالة بهذي الصورة. جرّب لقطة أوضح أو الصق النص.','We found no message text in this picture. Try a clearer screenshot, or paste the text.'],
@@ -3089,7 +3092,9 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
     el('p',{class:'tm-empty',text:PUSH_OK()?L('خلّي هذا الجهاز يتنبه لما تجي حالة جديدة أو صفحة تنتظر التوثيق. الجهاز يصير للفريق بس، مو لحساب زبون.','Have this device alerted when a new case arrives or a page waits to be verified. The device then belongs to the team only, not to a customer account.'):L('هذا المتصفح ما يدعم الإشعارات.','This browser does not support notifications.')}),
     PUSH_OK()?el('div',{class:'row-btns'},TM.push?el('button',{class:'chipbtn',type:'button','data-tm':'push-off',text:L('طفّيها بهذا الجهاز','Turn off on this device'),onclick:()=>teamPush(false)}):el('button',{class:'btn lime',type:'button','data-tm':'push-on',text:L('نبّه هذا الجهاز','Alert this device'),onclick:()=>teamPush(true)})):null,
     TM.pushMsg?el('p',{class:'form-msg',text:TM.pushMsg}):null].filter(Boolean));
-  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{try{await tapi('POST',path,body)}catch(x){}teamLoad()}});
+  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{let err='';try{await tapi('POST',path,body)}catch(x){err=(x&&x.code)||'server_error'}
+    // Say why an action was refused (a rename since the list loaded, a website nothing backs), after the list reloads.
+    await teamLoad();if(err&&TM.token){TM.msg=err;renderTeam()}}});
   $('#tm-cases').replaceChildren(...(TM.cases.length?TM.cases.map(c=>{
     const st=el('select',{'aria-label':L('الحالة','Status')},['new','working','waiting','done','closed'].map(v=>el('option',{value:v,selected:v===c.status,text:v}))),
       pub=el('input',{maxlength:400,dir:'auto',placeholder:L('رسالة يشوفها صاحب الحالة','A note the owner sees'),value:c.publicNote}),prv=el('input',{maxlength:1000,dir:'auto',placeholder:L('ملاحظة للفريق فقط','A note for the team only'),value:c.teamNote});
