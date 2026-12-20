@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.4">build 2026-12-20.4</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.1">build 2026-12-21.1</span>
   </div>
 </footer>
 </div>
@@ -1762,10 +1762,10 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
    Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
 const myOsEarly=()=>{const u=navigator.userAgent;return /Android/i.test(u)?'android':/iPhone|iPad|iPod/i.test(u)?'iphone':/Mac OS X|Macintosh/i.test(u)?'mac':/Linux/i.test(u)&&!/Windows/i.test(u)?'linux':'windows'};
 const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
-const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},syncErr:'',timer:0};
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
-const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},syncErr:''});
+const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false});
 const ERR={
   bad_query:['اكتب اسم مشروعك، أو @صفحتك، أو موقعك.','Type your business name, your @page, or your site.'],
   busy:['أكو فحوصات هواية هسه. جرّب بعد دقيقة.','Many scans are running right now. Try again in a minute.'],
@@ -1864,7 +1864,7 @@ async function liveEnter(){
 }
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
-async function loadAll(){live.loaded=performance.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+async function loadAll(){live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
@@ -1890,37 +1890,52 @@ async function loadAll(){live.loaded=performance.now();const tab=location.hash.s
    (an API that restarted), so it is not waited for. Timed from when this page first saw it running, on the page's
    own steady clock: the server's clock, and the wall clock here, can disagree or jump. Whether it finished is always
    asked of the server first (pollRunning), so a phone that slept through the scan sees its result. */
-const runningNow=sc=>{if(!sc||sc.status!=='running')return false;if(!live.runSeen[sc.id])live.runSeen[sc.id]=performance.now();return performance.now()-live.runSeen[sc.id]<4*60000};
-/* Scans the server last called running, whether or not this page still waits on them. */
-const serverRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running');
+const seenFor=sc=>{if(!live.runSeen[sc.id])live.runSeen[sc.id]=performance.now();return performance.now()-live.runSeen[sc.id]};
+/* Given up on only when the server itself, asked after the four minutes, still says running: never on time
+   alone, so a page that could not reach the server never calls a finished scan cut off. */
+const runningNow=sc=>!!sc&&sc.status==='running'&&!live.gaveUp[sc.id]&&(seenFor(sc),true);
+/* Scans the server last called running that this page still waits on. One it gave up on is not asked about
+   again: asking would reload the whole console every poll. */
+const serverRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running'&&!live.gaveUp[s.scan.id]);
 const scanRunning=()=>live.sites.filter(s=>runningNow(s.scan));
 /* What a partial scan's score stands on: checks never answered count as not passed; others keep their last result. */
 const partialText=sc=>{const u=Number(sc.unknown)||0,c=Number(sc.carried)||0;
-  return u?L('قسم من الفحص ما كمل: '+u+' فحص ما انفحص أبداً، فيحسب ما ناجح لحد ما ينفحص.','Part of this scan did not finish: '+u+(u===1?' check has':' checks have')+' never been answered and '+(u===1?'counts':'count')+' as not passed until a scan answers '+(u===1?'it':'them')+'.')
-    :c?L('قسم من الفحص ما كمل: '+c+' فحص يحسب بآخر نتيجة معروفة إله.','Part of this scan did not finish: '+c+(c===1?' check counts':' checks count')+' with '+(c===1?'its':'their')+' last known result.')
-    :L('قسم من الفحص ما كمل هالمرة.','Part of this scan did not finish this time.')};
+  return L('قسم من الفحص ما كمل هالمرة.','Part of this scan did not finish this time.')
+    +(u?L(' فحوصات ما انفحصت أبداً، وتنحسب ما ناجحة لحد ما تنفحص: '+u+'.',' Never answered, so counted as not passed until a scan answers them: '+u+'.'):'')
+    +(c?L(' فحوصات محسوبة بآخر نتيجة معروفة: '+c+'.',' Counted with their last known result: '+c+'.'):'')};
 const aiRunning=()=>Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running');
 const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
-/* A page shown again (a phone woken, a tab switched back) refreshes, at most once a minute (the API limits requests). */
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live.mode==='in'&&!(performance.now()-(live.loaded||0)<60000))loadAll()});
+/* A page shown again (a phone woken, a tab switched back, a connection back) refreshes, at most once a minute
+   (the API limits requests). A minute by either clock: one of them can stand still while a phone sleeps. */
+const refreshIfStale=()=>{if(live.mode==='in'&&!document.hidden&&(performance.now()-(live.loaded||0)>=60000||Date.now()-(live.loadedAt||0)>=60000))loadAll()};
+document.addEventListener('visibilitychange',refreshIfStale);addEventListener('pageshow',refreshIfStale);
+addEventListener('online',()=>{if(live.mode==='in')loadAll()});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
-  if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,2000);
+  // After a failed poll, ask less often (the server may be limiting this connection).
+  if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
   else if(deepQueued().length)live.timer=setTimeout(pollRunning,10000)}
 async function pollRunning(){if(live.mode!=='in')return;
   const scans=serverRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
   try{
     // Ask first, then decide: a scan that finished while the page slept shows its result.
-    if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';if(!scanRunning().length)return loadAll()}
+    if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';
+      // The server, asked just now, still says running after this page has watched for four minutes: cut off.
+      for(const s of serverRunning())if(seenFor(s.scan)>=4*60000)live.gaveUp[s.scan.id]=1;
+      live.pollFailed=false;if(live.syncErr){live.syncErr='';showSync()}
+      if(!scanRunning().length)return loadAll()}
     await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r}))]);
+    live.pollFailed=false;
     if(ais.some(k=>!(live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'))||deeps.some(k=>!(live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued')))return loadAll()}
-  catch(e){}
+  // Say that the page could not reach the server, rather than show old data as new.
+  catch(e){live.pollFailed=true;if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;showSync()}}
   if(live.mode==='in'&&location.hash==='#console')liveSites();
   pollLater()}
 
+function showSync(){const inn=live.mode==='in'&&live.ov,sy=$('#c-sync');sy.hidden=!(inn&&live.syncErr);sy.textContent=inn&&live.syncErr?L('ما كدرنا نحدّث الصفحة، فالمعروض ممكن يكون قديم: ','Could not refresh the page, so what you see may be out of date: ')+errText(live.syncErr):''}
 function renderConsole(){
   const inn=live.mode==='in'&&live.ov,wait=live.mode==='wait',gate=live.mode==='out'&&!live.example,name=location.hash.slice(1);
   $('#c-name').textContent=inn?(live.ov.business.name||L('مشروعك','Your business')):wait?'':L('قهوة دجلة (مثال)','Dijla Coffee (example)');
-  const sy=$('#c-sync');sy.hidden=!(inn&&live.syncErr);sy.textContent=inn&&live.syncErr?L('ما كدرنا نحدّث الصفحة، فالمعروض ممكن يكون قديم: ','Could not refresh the page, so what you see may be out of date: ')+errText(live.syncErr):'';
+  showSync();
   $('#c-status').textContent=inn?'\u2066'+live.ov.business.phone+'\u2069 / '+live.ov.business.plan.toUpperCase():wait?'…':live.mode==='out'?'Example data':'Demo data / backend not connected';
   const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
@@ -1949,7 +1964,7 @@ const proofBlock=s=>el('div',{class:'proof'},
     el('li',{},el('b',{text:L('ملف على الموقع','A file on the site')}),kv(L('العنوان','Address'),s.proof.fileUrl),kv(L('المحتوى','Content'),s.proof.fileBody)),
     el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta))));
 function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').textContent=live.sites.length+' / '+lim;$('#st-form').hidden=live.sites.length>=lim;
-  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=runningNow(sc),cut=!!sc&&sc.status==='running'&&!run,fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
+  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=runningNow(sc),cut=!!sc&&sc.status==='running'&&!!live.gaveUp[sc.id],fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
     const head=el('div',{class:'row'},
       el('div',{class:'who'},el('b',{dir:'ltr',text:s.domain}),el('span',{text:s.verified?L('الملكية مثبتة','Ownership proved'):L('بانتظار إثبات الملكية','Waiting for proof of ownership')})),
       el('div',{class:'tags'},sc&&sc.status==='done'?el('span',{class:'tag',text:sc.score+' / 100'}):null),
