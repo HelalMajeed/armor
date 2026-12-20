@@ -125,3 +125,6 @@ DNS for radiant-iraq.com needs one record: CNAME `armor` pointing to `helalmajee
 The page is hidden from search engines while it is a demo. To allow indexing, remove the `robots` meta tag in `index.html` and the `X-Robots-Tag` line in `_headers`.
 
 The steps shown for finding the devices screen (Instagram, Facebook, TikTok) follow the apps' English help pages. The Arabic menu names are a translation and were not checked against the Arabic apps.
+
+
+some plans edited by makrov
