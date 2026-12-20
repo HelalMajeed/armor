@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.2">build 2026-12-21.2</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.3">build 2026-12-21.3</span>
   </div>
 </footer>
 </div>
@@ -2191,11 +2191,14 @@ function liveRegistry(){const out=$('#rg-out'),r=live.reg;
     const lv={verified:'clear',copycat:'danger',reported:'danger',pending:'warn',unknown:'warn'}[r.level];
     const head={verified:L('موثّق. هذا الحقيقي.','Verified. This is the real one.'),copycat:L('احذر. هذا يقلّد اسم موثّق.','Careful. This imitates a verified name.'),reported:L('احذر. هذا مبلّغ عنه كاحتيال.','Careful. This has been reported as a scam.'),pending:L('مسجّل، وبانتظار توثيقنا.','Listed, and waiting for our verification.'),unknown:L('مو مسجّل بالسجل.','Not in the registry.')}[r.level];
     const sub={copycat:L('لا تحوّل فلوس. الاسم الموثّق مكتوب جوّه.','Do not send money. The verified name is shown below.'),reported:L('لا تحوّل فلوس ولا تشارك أي رمز.','Do not send money or share any code.'),pending:L('لحد ما نوثّقه، تأكد من صاحبه بطريقة ثانية.','Until we verify it, confirm the owner another way.'),unknown:L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.')}[r.level];
+    // A handle is verified on one platform only: say which, so the same name elsewhere is not taken for it.
+    const pn=r.platform&&(r.level==='verified'||r.level==='copycat')?(own(PNAME,r.platform)||String(r.platform)):'';
+    const note=r.level==='verified'&&q.kind==='handle'&&pn?L('موثّق على '+pn+' بس. تأكد إن الصفحة اللي تشوفها على '+pn+'.','Verified on '+pn+' only. Check that the page you are looking at is on '+pn+'.'):sub;
     const rows=el('dl',{},el('dt',{text:L('بحثت عن','You searched')}),el('dd',{dir:'ltr',text:shown}),
-      r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
+      r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,pn?[el('dt',{text:L('موثّق على','Verified on')}),el('dd',{text:pn})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
     const rep=r.level==='unknown'||r.level==='copycat'?el('p',{class:'rg-rep'},live.reported?el('span',{text:L('وصلنا بلاغك. نراجعه قبل ما يظهر للناس.','We got your report. We review it before it is shown to anyone.')})
       :el('button',{class:'chipbtn',type:'button',id:'rg-report',text:L('بلّغ عنه كاحتيال','Report it as a scam'),onclick:async()=>{try{await api('POST','/api/registry/report',{value:shown});live.reported=true}catch(e){}liveRegistry()}})):null;
-    out.replaceChildren(el('div',{class:'rg-card','data-level':lv},el('h3',{text:head}),sub?el('p',{text:sub}):null,rows,rep))}
+    out.replaceChildren(el('div',{class:'rg-card','data-level':lv},el('h3',{text:head}),note?el('p',{text:note}):null,rows,rep))}
   $('#rg-list').replaceChildren(...live.entries.map(e=>el('div',{class:'row'},
     el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',text:e.status==='verified'?L('موثّق','Verified'):e.status==='rejected'?L('مرفوض','Rejected'):L('بانتظار توثيقنا','Waiting for our verification')}),
@@ -3098,7 +3101,7 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
           c.answers.rescue&&c.answers.rescue.back?[dt(L('النتيجة','Result')),dd(L('قال إن الحساب رجع. قفل '+c.answers.rescue.secured.length+' شغلة.','Says the account is back. Locked '+c.answers.rescue.secured.length+' items.'))]:null]:null,c.note?[dt(L('كتب','Wrote')),dd(c.note)]:null),
       el('form',{class:'c-form',onsubmit:async e=>{e.preventDefault();try{await tapi('POST','/api/admin/cases/'+c.id,{status:st.value,publicNote:pub.value,teamNote:prv.value})}catch(x){}teamLoad()}},st,pub,prv,el('button',{class:'btn lime',type:'submit',text:L('احفظ','Save')})))}):empty(L('ماكو حالات مفتوحة.','No open cases.'))));
   $('#tm-reg').replaceChildren(...(TM.reg.length?TM.reg.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
-    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified'}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
+    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified',name:e.business||''}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
   $('#tm-rep').replaceChildren(...(TM.rep.length?TM.rep.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',dir:'auto',text:e.note||''}),el('div',{class:'act'},act(L('أكّد إنه احتيال','Confirm as a scam'),'/api/admin/reports/'+e.id,{status:'confirmed'}),act(L('تجاهل','Dismiss'),'/api/admin/reports/'+e.id,{status:'dismissed'})))):empty(L('ماكو بلاغات تنتظر.','Nothing waiting.'))));
   const PLN={free:['مجاني','Free'],starter:['Starter','Starter'],growth:['Growth','Growth']};
