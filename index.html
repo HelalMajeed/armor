@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.5">build 2026-12-21.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.6">build 2026-12-21.6</span>
   </div>
 </footer>
 </div>
@@ -1868,7 +1868,7 @@ async function liveEnter(){
 }
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
-async function loadAll(){live.loading=true;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+async function loadAll(){live.loading=performance.now()||1;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
     {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
@@ -1886,7 +1886,7 @@ async function loadAll(){live.loading=true;live.loaded=performance.now();live.lo
     if(waiting.some(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status!=='queued')||aiWas.some(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status!=='running'))live.ov=await api('GET','/api/overview')}
   // What is shown may be out of date: say so, rather than show old data as if it were new.
   catch(e){if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;live.syncFrom='load'}}
-  live.loading=false;renderConsole();
+  live.loading=0;renderConsole();
   pollLater();
 }
 /* While something runs, look again at only what is running, and load everything once when it finishes:
@@ -1914,18 +1914,23 @@ const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps
    (the API limits requests). A minute by either clock: one of them can stand still while a phone sleeps. */
 const refreshIfStale=()=>{if(live.mode==='in'&&!document.hidden&&(performance.now()-(live.loaded||0)>=60000||Date.now()-(live.loadedAt||0)>=60000))loadAll()};
 document.addEventListener('visibilitychange',refreshIfStale);addEventListener('pageshow',refreshIfStale);
-addEventListener('online',()=>{if(live.mode!=='in'||document.hidden||live.loading)return;
+addEventListener('online',()=>{if(live.mode!=='in'||document.hidden||busy(live.loading))return;
   const since=Math.max(performance.now()-(live.loaded||0),Date.now()-(live.loadedAt||0)),wait=live.syncErr?10000:60000;
   if(since>=wait)return loadAll();
   // The last load failed less than 10 s ago: try once more when they are up, so a short drop leaves no false banner.
-  if(live.syncErr){clearTimeout(live.retry);live.retry=setTimeout(()=>{if(live.mode==='in'&&!document.hidden&&!live.loading&&live.syncErr)loadAll()},wait-since)}
-  if(!live.polling&&(scanRunning().length||aiRunning().length||deepQueued().length)){clearTimeout(live.timer);pollRunning()}});
+  if(live.syncErr){clearTimeout(live.retry);live.retry=setTimeout(()=>{if(live.mode==='in'&&!document.hidden&&!busy(live.loading)&&live.syncErr)loadAll()},wait-since)}
+  if(!busy(live.polling)&&(scanRunning().length||aiRunning().length||deepQueued().length)){clearTimeout(live.timer);pollRunning()}});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
   // After a failed poll, ask less often (the server may be limiting this connection).
   if(scanRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
   else if(aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:5000);
   else if(deepQueued().length)live.timer=setTimeout(pollRunning,10000)}
-async function pollRunning(){if(live.mode!=='in'||live.polling)return;live.polling=true;try{await pollOnce()}finally{live.polling=false}}
+// A poll or load that has not answered in 30 s does not hold up the next one (a hung request must not stop polling).
+const busy=t=>!!t&&performance.now()-t<30000;
+async function pollRunning(){if(live.mode!=='in'||busy(live.polling))return;const me=live.polling=performance.now()||1;
+  // Still waiting after 30 s: the next poll is scheduled anyway.
+  const watchdog=setTimeout(()=>{if(live.polling===me)pollLater()},30500);
+  try{await pollOnce()}finally{clearTimeout(watchdog);if(live.polling===me)live.polling=0}}
 // A good poll clears the "could not refresh" line a failed poll raised. One a failed full load raised stays until a
 // full load works: true here means run one (at most once a minute from here).
 const polledOk=()=>{live.pollFailed=false;if(!live.syncErr)return false;if(live.syncFrom!=='load'){live.syncErr='';showSync();return false}
