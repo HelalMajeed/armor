@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-20.1">build 2026-12-20.1</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.6">build 2026-12-21.6</span>
   </div>
 </footer>
 </div>
@@ -843,7 +843,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .c-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px}
 .c-form.top{border-top:1.5px solid var(--ink)} .c-form label{font-weight:700}
 .c-form input,.c-form select,.tw-form input{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:.62em .8em;font:500 .98rem/1.4 var(--body);border-radius:0;min-width:0;flex:1 1 150px}
-.form-msg{font-size:.9rem;font-weight:700;color:var(--redink);flex-basis:100%} .form-msg:empty{display:none} .form-msg.pad{padding:0 16px 12px}
+.form-msg{font-size:.9rem;font-weight:700;color:var(--redink);flex-basis:100%} .form-msg:empty{display:none} .form-msg.pad{padding:0 16px 12px} .c-sync{margin-block:0;padding-block:6px 10px} .dp-note.pad{padding:0 16px 12px}
 .gate{max-width:560px;margin-inline:auto}
 .gate-msg{padding:0 16px;font-weight:700;min-height:1.7em}
 .gate-alt{padding:8px 16px 16px;font-size:.92rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -856,6 +856,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .dp-head{display:flex;gap:10px;align-items:center} .dp-head b{font:900 1rem/1.3 var(--body)}
 .dp-part{margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.14)}.dp-more{margin:8px 0}.dp-more summary{cursor:pointer;font-weight:700}.dp-more .dp-at{line-height:2;word-break:break-word}
 .dp-note,.dp-sum{margin:0;font-size:.94rem;line-height:1.6;max-width:68ch} .dp-note{opacity:.8} .dp-sum{font-weight:700}
+.why{margin:0;padding:0 16px 12px;padding-inline-start:calc(16px + 1.2em);font-size:.94rem;line-height:1.6;max-width:68ch} .why li{margin:.15em 0} .why span{overflow-wrap:anywhere}
 .dp .form-msg{flex-basis:auto}
 .dp-list{justify-self:stretch;border:1.5px solid var(--ink);background:#fff} .dp-list .al:last-child{border-bottom:0}
 .dp-name{font:700 .95rem/1.5 var(--body);text-align:start;overflow-wrap:anywhere} .dp-at{font:500 .8rem/1.5 var(--mono);font-variant-ligatures:none;opacity:.75;overflow-wrap:anywhere;text-align:start}
@@ -978,6 +979,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
       <a class="tab" data-tab="monitor" href="#monitor" data-en="Monitoring">المراقبة</a>
       <a class="tab" data-tab="devices" href="#devices" data-en="Devices">الأجهزة</a>
     </div></nav>
+    <p class="wrap form-msg c-sync" id="c-sync" role="status" hidden></p>
   </header>
   <main class="wrap">
     <section class="pane" id="pane-gate" hidden>
@@ -1182,6 +1184,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor">ARMOR</a><div class="c-ws"><b data-en="Team">الفريق</b></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
     <form class="panel c-form" id="tm-gate"><label for="tm-token" data-en="Team token">رمز الفريق</label><input id="tm-token" type="password" autocomplete="off" required><button class="btn lime" type="submit" data-en="Open">افتح</button><span class="form-msg" id="tm-msg" role="status"></span></form>
     <div id="tm-body" hidden>
+      <p class="form-msg" id="tm-act" role="status" hidden></p>
       <div class="panel" id="tm-push"></div>
       <div class="panel tm-tools" id="tm-tools"></div>
       <div class="panel"><div class="panel-h"><h2 data-en="Open cases">الحالات المفتوحة</h2><button class="chipbtn" type="button" id="tm-refresh" data-en="Refresh">حدّث</button></div><div id="tm-cases"></div></div>
@@ -1440,7 +1443,7 @@ const ALERTS=[
   {sev:'high',ar:'دخول لإنستغرام من جهاز جديد',en:'Instagram login from a new device',t:['قبل ساعتين','2 h ago']},
   {sev:'med',ar:'إضافة بالموقع بيها ثغرة معروفة',en:'A site plugin has a known hole',t:['أمس','Yesterday']}
 ];
-const SEV={crit:['#FF2B3A','#000','CRIT'],high:['#FFB300','#000','HIGH'],med:['#000','#ECECE7','MED'],info:['#C4FF00','#000','INFO']};
+const SEV={crit:['#FF2B3A','#000','CRIT'],high:['#FFB300','#000','HIGH'],med:['#000','#ECECE7','MED'],info:['#C4FF00','#000','INFO'],skip:['#D6D6CF','#000','SKIP']};
 const PEOPLE=[
   {id:'p1',ar:'سارة',en:'Sarah',r:['مديرة السوشيال ميديا','Social media manager'],acc:['IG','TT','FB'],last:['نشطة اليوم','Active today']},
   {id:'p3',ar:'وكالة الإعلانات السابقة',en:'Previous ad agency',r:['وكالة','Agency'],risk:['العقد منتهي وبعدها عدها وصول','Contract ended, access still open'],acc:['IG','FB'],last:['آخر دخول قبل ٤ أشهر','Last login 4 months ago']},
@@ -1760,11 +1763,14 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
    Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
 const myOsEarly=()=>{const u=navigator.userAgent;return /Android/i.test(u)?'android':/iPhone|iPad|iPod/i.test(u)?'iphone':/Mac OS X|Macintosh/i.test(u)?'mac':/Linux/i.test(u)&&!/Windows/i.test(u)?'linux':'windows'};
 const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
-const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},timer:0};
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
-const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{}});
+const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false});
 const ERR={
+  name_changed:['المشروع غيّر اسمه بعد ما انفتحت القائمة. شوف الاسم الجديد قبل لا توثّق.','The business changed its name after this list loaded. Check the new name before you verify.'],
+  not_backed:['ماكو إثبات لهذا الموقع، فما ينوثّق.','No proof backs this website, so it cannot be verified.'],
+  name_required:['حدّث الصفحة وجرّب مرة ثانية.','Reload the page and try again.'],
   bad_query:['اكتب اسم مشروعك، أو @صفحتك، أو موقعك.','Type your business name, your @page, or your site.'],
   busy:['أكو فحوصات هواية هسه. جرّب بعد دقيقة.','Many scans are running right now. Try again in a minute.'],
   no_text:['ما لقينا نص رسالة بهذي الصورة. جرّب لقطة أوضح أو الصق النص.','We found no message text in this picture. Try a clearer screenshot, or paste the text.'],
@@ -1827,7 +1833,9 @@ const ERR={
   aitest_recent:['اختبرت هذا البوت مرتين اليوم. جرّب باچر.','You tested this chatbot twice today. Try tomorrow.'],
   server_error:['صار خطأ عدنا. جرّب بعد شوي.','Something went wrong on our side. Try again shortly.']
 };
-const errText=c=>L(...(ERR[c]||ERR.server_error));
+/* A code from the API is looked up as one of our own keys only (never toString, __proto__ and the like). */
+const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+const errText=c=>L(...(own(ERR,c)||ERR.server_error));
 async function api(method,path,body){let r;
   try{r=await fetch(API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
   let j=null;try{j=await r.json()}catch(e){}
@@ -1848,7 +1856,7 @@ async function watchAct(fn){const m=$('#lw-msg'),b=$('#lw-form button');m.textCo
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?L('هسه','just now'):m<60?L('قبل '+m+' دقيقة',m+' min ago'):m<1440?L('قبل '+Math.round(m/60)+' ساعة',Math.round(m/60)+' h ago'):L('قبل '+Math.round(m/1440)+' يوم',Math.round(m/1440)+' d ago')};
 const copyBtn=v=>el('button',{class:'chipbtn',type:'button',text:L('انسخ','Copy'),onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(v);b.textContent=L('انتسخ','Copied')}catch(x){b.textContent=L('انسخه يدوياً','Copy it by hand')}}});
 const kv=(k,v)=>el('div',{class:'kv'},el('span',{text:k}),el('code',{dir:'ltr',text:v}),copyBtn(v));
-const sevOf=l=>({danger:'crit',warn:'high',info:'info'})[l]||'med';
+const sevOf=l=>({danger:'crit',warn:'high',info:'info',skip:'skip'})[l]||'med';
 const sevStyle=k=>'--sev:'+SEV[k][0]+';--sevt:'+SEV[k][1];
 
 /* Called whenever the console is opened. The first time, it asks the API who is signed in. */
@@ -1860,9 +1868,10 @@ async function liveEnter(){
 }
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
-async function loadAll(){const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+async function loadAll(){live.loading=performance.now()||1;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
-    live.ov=ov;live.watch=lw;live.sites=si.sites;live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
+    live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
+    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
       api('GET','/api/sites/'+s.id+'/shield').then(r=>{live.shields[s.id]=r},()=>{live.shields[s.id]=null}),
       api('GET','/api/sites/'+s.id+'/deepscan').then(r=>{live.deeps[s.id]=r},()=>{live.deeps[s.id]=null}),
@@ -1875,31 +1884,80 @@ async function loadAll(){const tab=location.hash.slice(1),aiWas=Object.keys(live
       stale('wk',tab==='console'?60000:Infinity)?Promise.all([api('GET','/api/summary'),pushDevice()]).then(([w])=>{live.ch=w.channels||null;live.wk=w;live.at.wk=Date.now()},()=>{live.ch=null;live.wk=null}):null]));
     // A deep scan that has just finished raised an alert after the overview was read: read it again.
     if(waiting.some(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status!=='queued')||aiWas.some(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status!=='running'))live.ov=await api('GET','/api/overview')}
-  catch(e){}
-  renderConsole();
+  // What is shown may be out of date: say so, rather than show old data as if it were new.
+  catch(e){if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;live.syncFrom='load'}}
+  live.loading=0;renderConsole();
   pollLater();
 }
 /* While something runs, look again at only what is running, and load everything once when it finishes:
    the API limits requests per address, and a deep scan can run for a quarter of an hour. */
-const scanRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running');
+/* A scan takes at most a minute and a half: one this page has watched "running" for four minutes was cut off
+   (an API that restarted), so it is not waited for. Timed from when this page first saw it running, on the page's
+   own steady clock: the server's clock, and the wall clock here, can disagree or jump. Whether it finished is always
+   asked of the server first (pollRunning), so a phone that slept through the scan sees its result. */
+const seenFor=sc=>{if(!live.runSeen[sc.id])live.runSeen[sc.id]=performance.now();return performance.now()-live.runSeen[sc.id]};
+/* Given up on only when the server itself, asked after the four minutes, still says running: never on time
+   alone, so a page that could not reach the server never calls a finished scan cut off. */
+const runningNow=sc=>!!sc&&sc.status==='running'&&!live.gaveUp[sc.id]&&(seenFor(sc),true);
+/* Scans the server last called running that this page still waits on. One it gave up on is not asked about
+   again: asking would reload the whole console every poll. */
+const serverRunning=()=>live.sites.filter(s=>s.scan&&s.scan.status==='running'&&!live.gaveUp[s.scan.id]);
+const scanRunning=()=>live.sites.filter(s=>runningNow(s.scan));
+/* What a partial scan's score stands on: checks never answered count as not passed; others keep their last result. */
+const partialText=sc=>{const u=Number(sc.unknown)||0,c=Number(sc.carried)||0;
+  return L('قسم من الفحص ما كمل هالمرة.','Part of this scan did not finish this time.')
+    +(u?L(' فحوصات ما انفحصت أبداً، وتنحسب ما ناجحة لحد ما تنفحص: '+u+'.',' Never answered, so counted as not passed until a scan answers them: '+u+'.'):'')
+    +(c?L(' فحوصات محسوبة بآخر نتيجة معروفة: '+c+'.',' Counted with their last known result: '+c+'.'):'')};
 const aiRunning=()=>Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running');
 const deepQueued=()=>Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
+/* A page shown again (a phone woken, a tab switched back, a connection back) refreshes, at most once a minute
+   (the API limits requests). A minute by either clock: one of them can stand still while a phone sleeps. */
+const refreshIfStale=()=>{if(live.mode==='in'&&!document.hidden&&(performance.now()-(live.loaded||0)>=60000||Date.now()-(live.loadedAt||0)>=60000))loadAll()};
+document.addEventListener('visibilitychange',refreshIfStale);addEventListener('pageshow',refreshIfStale);
+addEventListener('online',()=>{if(live.mode!=='in'||document.hidden||busy(live.loading))return;
+  const since=Math.max(performance.now()-(live.loaded||0),Date.now()-(live.loadedAt||0)),wait=live.syncErr?10000:60000;
+  if(since>=wait)return loadAll();
+  // The last load failed less than 10 s ago: try once more when they are up, so a short drop leaves no false banner.
+  if(live.syncErr){clearTimeout(live.retry);live.retry=setTimeout(()=>{if(live.mode==='in'&&!document.hidden&&!busy(live.loading)&&live.syncErr)loadAll()},wait-since)}
+  if(!busy(live.polling)&&(scanRunning().length||aiRunning().length||deepQueued().length)){clearTimeout(live.timer);pollRunning()}});
 function pollLater(){clearTimeout(live.timer);if(live.mode!=='in')return;
-  if(scanRunning().length||aiRunning().length)live.timer=setTimeout(pollRunning,2000);
+  // After a failed poll, ask less often (the server may be limiting this connection).
+  if(scanRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:2000);
+  else if(aiRunning().length)live.timer=setTimeout(pollRunning,live.pollFailed?15000:5000);
   else if(deepQueued().length)live.timer=setTimeout(pollRunning,10000)}
-async function pollRunning(){if(live.mode!=='in')return;
-  const scans=scanRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
+// A poll or load that has not answered in 30 s does not hold up the next one (a hung request must not stop polling).
+const busy=t=>!!t&&performance.now()-t<30000;
+async function pollRunning(){if(live.mode!=='in'||busy(live.polling))return;const me=live.polling=performance.now()||1;
+  // Still waiting after 30 s: the next poll is scheduled anyway.
+  const watchdog=setTimeout(()=>{if(live.polling===me)pollLater()},30500);
+  try{await pollOnce()}finally{clearTimeout(watchdog);if(live.polling===me)live.polling=0}}
+// A good poll clears the "could not refresh" line a failed poll raised. One a failed full load raised stays until a
+// full load works: true here means run one (at most once a minute from here).
+const polledOk=()=>{live.pollFailed=false;if(!live.syncErr)return false;if(live.syncFrom!=='load'){live.syncErr='';showSync();return false}
+  return performance.now()-(live.loaded||0)>=60000};
+async function pollOnce(){
+  const scans=serverRunning(),ais=aiRunning(),deeps=scans.length||ais.length?[]:deepQueued();
   try{
-    if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';if(!scanRunning().length)return loadAll()}
-    await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r}))]);
+    // Ask first, then decide: a scan that finished while the page slept shows its result.
+    if(scans.length){const si=await api('GET','/api/sites');live.sites=si.sites;live.deepState=si.deepscan||'off';
+      // The server, asked just now, still says running after this page has watched for four minutes: cut off.
+      for(const s of serverRunning())if(seenFor(s.scan)>=4*60000)live.gaveUp[s.scan.id]=1;
+      if(polledOk()||!scanRunning().length)return loadAll()}
+    // A site removed elsewhere answers 404: nothing left to wait for.
+    const gone=e=>{if(e&&e.code==='not_found')return null;throw e};
+    await Promise.all([...ais.map(k=>api('GET','/api/sites/'+k+'/aitest').then(r=>{live.ai[k]=r},e=>{live.ai[k]=gone(e)})),...deeps.map(k=>api('GET','/api/sites/'+k+'/deepscan').then(r=>{live.deeps[k]=r},e=>{live.deeps[k]=gone(e)}))]);
+    if(polledOk())return loadAll();
     if(ais.some(k=>!(live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'))||deeps.some(k=>!(live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued')))return loadAll()}
-  catch(e){}
+  // Say that the page could not reach the server, rather than show old data as new.
+  catch(e){live.pollFailed=true;if(e&&e.code&&live.mode==='in'){live.syncErr=e.code;live.syncFrom='poll';showSync()}}
   if(live.mode==='in'&&location.hash==='#console')liveSites();
   pollLater()}
 
+function showSync(){const inn=live.mode==='in'&&live.ov,sy=$('#c-sync');sy.hidden=!(inn&&live.syncErr);sy.textContent=inn&&live.syncErr?L('ما كدرنا نحدّث الصفحة، فالمعروض ممكن يكون قديم: ','Could not refresh the page, so what you see may be out of date: ')+errText(live.syncErr):''}
 function renderConsole(){
   const inn=live.mode==='in'&&live.ov,wait=live.mode==='wait',gate=live.mode==='out'&&!live.example,name=location.hash.slice(1);
   $('#c-name').textContent=inn?(live.ov.business.name||L('مشروعك','Your business')):wait?'':L('قهوة دجلة (مثال)','Dijla Coffee (example)');
+  showSync();
   $('#c-status').textContent=inn?'\u2066'+live.ov.business.phone+'\u2069 / '+live.ov.business.plan.toUpperCase():wait?'…':live.mode==='out'?'Example data':'Demo data / backend not connected';
   const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
@@ -1923,19 +1981,22 @@ const fxItem=f=>{const k=sevOf(f.level);return el('li',{class:'al',style:sevStyl
 const proofBlock=s=>el('div',{class:'proof'},
   el('p',{text:L('أثبت إن الموقع إلك بواحدة من هذي الطرق، وبعدها اضغط "تأكد هسه". ما نفحص أي موقع قبل الإثبات.','Prove the site is yours in one of these ways, then press "Check now". We scan nothing before that proof.')}),
   el('ol',{},
-    el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue)),
+    el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsHost||s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue),
+      s.proof.dnsHost&&s.proof.dnsHost!==s.proof.dnsName?el('p',{class:'dp-note'},L('إذا لوحة الدومين تطلب الاسم الكامل، اكتب ','If your DNS panel asks for the full name, type '),el('bdi',{dir:'ltr',text:s.proof.dnsName}),L('. الطريقتين تشتغلن. اكتب القيمة بدون علامات اقتباس.','. Either works. Type the value without quotes.')):null),
     el('li',{},el('b',{text:L('ملف على الموقع','A file on the site')}),kv(L('العنوان','Address'),s.proof.fileUrl),kv(L('المحتوى','Content'),s.proof.fileBody)),
     el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta))));
 function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').textContent=live.sites.length+' / '+lim;$('#st-form').hidden=live.sites.length>=lim;
-  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=sc&&sc.status==='running',fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
+  $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=runningNow(sc),cut=!!sc&&sc.status==='running'&&!!live.gaveUp[sc.id],fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
     const head=el('div',{class:'row'},
       el('div',{class:'who'},el('b',{dir:'ltr',text:s.domain}),el('span',{text:s.verified?L('الملكية مثبتة','Ownership proved'):L('بانتظار إثبات الملكية','Waiting for proof of ownership')})),
       el('div',{class:'tags'},sc&&sc.status==='done'?el('span',{class:'tag',text:sc.score+' / 100'}):null),
-      el('div',{class:'last',text:run?L('الفحص شغّال…','Scanning…'):sc&&sc.status==='failed'?L('الفحص ما كمل. جرّب مرة ثانية.','The scan did not finish. Try again.'):sc&&sc.finishedAt?L('آخر فحص ','Last scan ')+ago(sc.finishedAt):''}),
+      el('div',{class:'last',text:run?L('الفحص شغّال…','Scanning…'):sc&&(sc.status==='failed'||cut)?L('الفحص ما كمل. جرّب مرة ثانية.','The scan did not finish. Try again.'):sc&&sc.finishedAt?L('آخر فحص ','Last scan ')+ago(sc.finishedAt):''}),
       el('div',{class:'act'},s.verified?el('button',{class:'btn',type:'button',disabled:run,'data-site':'scan',text:L('افحص هسه','Scan now'),onclick:()=>siteAct(s,'scan')}):el('button',{class:'btn solid',type:'button','data-site':'verify',text:L('تأكد هسه','Check now'),onclick:()=>siteAct(s,'verify')}),' ',
         el('button',{class:'chipbtn',type:'button','data-site':'remove',text:L('احذف','Remove'),onclick:()=>siteAct(s,'remove')})));
     return el('div',{class:'site'},head,live.msg[s.id]?el('p',{class:'form-msg pad',role:'status',text:live.msg[s.id]}):null,
-      !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null,
+      !s.verified&&live.why[s.id]&&live.why[s.id].length?el('ul',{class:'why pad','data-why':''},live.why[s.id].map(t=>el('li',{'data-method':String(t.method),'data-result':String(t.result)},el('b',{text:L(...(own(PROOF_NAME,t.method)||[String(t.method),String(t.method)]))+': '}),el('span',{},...whyText(t))))):null,
+      s.verified&&sc&&sc.status==='done'&&sc.partial?el('p',{class:'dp-note pad','data-partial':'',text:partialText(sc)}):null,
+      !s.verified?proofBlock(s):fs.length&&!run?el('ul',{class:'al-list fx'},bad.filter(f=>f.check!=='scan.partial').map(fxItem),okn?el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L(okn+' فحص ناجح.','Checks passed: '+okn+'.')})):null):null,
       s.verified?deepBlock(s):null,s.verified?aiBlock(s):null,s.verified?pentestBlock(s):null)}))}
 /* ---------- console: the deep scan (Nuclei, safe checks) and asking for a test by a person ---------- */
 const DSEV={critical:['حرج','Critical'],high:['عالي','High'],medium:['متوسط','Medium'],low:['منخفض','Low'],info:['للعلم','Info'],unknown:['غير مصنّف','Unrated']};
@@ -2082,9 +2143,25 @@ async function aiAct(s,act){const f=live.aif[s.id];f.err='';
   catch(e){f.err=errText(e.code)}
   f.busy=false;if(act==='run'){delete live.at['ai:'+s.id];await loadAll()}else liveSites()}
 
-async function siteAct(s,act){live.msg[s.id]='';
-  try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
-  catch(e){live.msg[s.id]=errText(e.code)}
+/* Why a proof of ownership was not found, method by method, as the API found it. */
+const PROOF_NAME={dns:['سجل DNS','DNS record'],file:['الملف','File'],meta:['الوسم','Tag']};
+const WHY={
+  not_found:{dns:['ماكو سجل TXT بهذا الاسم لحد الآن.','No TXT record at that name yet.'],meta:['الوسم مو موجود داخل <head> بالصفحة الرئيسية. إذا موقعك يبني الصفحة بالجافاسكربت، استخدم الملف أو DNS.','The tag is not inside the <head> of the home page. If your site builds its page with JavaScript, use the file or DNS instead.']},
+  wrong_value:['السجل موجود بس قيمته غير: ','The record is there, but its value is different: '],
+  wrong_name:['لوحة الدومين أضافت اسم الدومين للاسم، فالسجل صار على ','Your DNS panel added the domain to the name, so the record ended up at ','. بخانة الاسم اكتب الاسم المكتوب جوه بالضبط.','. In the name box, type exactly the name shown below.'],
+  lookup_failed:['DNS مال الدومين ما جاوبنا. جرّب بعد شوي.','The domain\'s DNS did not answer us. Try again shortly.'],
+  not_https:['العنوان يوصل لصفحة بدون HTTPS، فما نعتمد الجواب: ','The address leads to a page without HTTPS, so its answer cannot count: '],
+  http_status:['العنوان رد برمز ','The address answered with status '],
+  wrong_content:['العنوان يفتح شي ثاني مو الرمز الحالي (صفحة، أو رمز قديم). حط الملف بنفس المكان وخلي محتواه الرمز المكتوب جوه بس.','The address opens something other than the current code (a page, or an older code). Put the file at that address with only the code shown below in it.'],
+  other_host:['العنوان يحوّل لموقع ثاني: ','The address sends visitors to another site: '],
+  tls:['شهادة الموقع (SSL) ما مقبولة، فما نعتمد الجواب: ','The site\'s certificate (SSL) is not accepted, so its answer cannot count: '],
+  unreachable:['ما كدرنا نوصل للموقع: ','We could not reach the site: ']};
+/* The reason, and what was found (a value, a host, an error code) kept left-to-right inside it. */
+const whyText=t=>{const w=own(WHY,t.result),m=w&&!Array.isArray(w)?own(w,t.method):w;
+  return m?[L(m[0],m[1]),t.detail&&/[: ]$/.test(m[1])?el('bdi',{dir:'ltr',text:String(t.detail)}):null,m[2]?L(m[2],m[3]):null]:[el('bdi',{dir:'ltr',text:String(t.result)})]};
+async function siteAct(s,act){live.msg[s.id]='';live.why[s.id]=null;
+  try{if(act==='remove'){await api('DELETE','/api/sites/'+s.id);delete live.reports[s.id];delete live.deeps[s.id];delete live.pt[s.id];delete live.ai[s.id];delete live.at['ai:'+s.id]}else await api('POST','/api/sites/'+s.id+'/'+act)}
+  catch(e){live.msg[s.id]=errText(e.code);if(e.data&&Array.isArray(e.data.tried))live.why[s.id]=e.data.tried.filter(t=>t&&typeof t==='object'&&t.result!=='found')}
   await loadAll()}
 
 function liveAccess(){const P=live.access.platforms,people=live.access.people,st=people.filter(p=>p.stale).length,sel=$('#ac-platform'),was=sel.value;
@@ -2130,11 +2207,14 @@ function liveRegistry(){const out=$('#rg-out'),r=live.reg;
     const lv={verified:'clear',copycat:'danger',reported:'danger',pending:'warn',unknown:'warn'}[r.level];
     const head={verified:L('موثّق. هذا الحقيقي.','Verified. This is the real one.'),copycat:L('احذر. هذا يقلّد اسم موثّق.','Careful. This imitates a verified name.'),reported:L('احذر. هذا مبلّغ عنه كاحتيال.','Careful. This has been reported as a scam.'),pending:L('مسجّل، وبانتظار توثيقنا.','Listed, and waiting for our verification.'),unknown:L('مو مسجّل بالسجل.','Not in the registry.')}[r.level];
     const sub={copycat:L('لا تحوّل فلوس. الاسم الموثّق مكتوب جوّه.','Do not send money. The verified name is shown below.'),reported:L('لا تحوّل فلوس ولا تشارك أي رمز.','Do not send money or share any code.'),pending:L('لحد ما نوثّقه، تأكد من صاحبه بطريقة ثانية.','Until we verify it, confirm the owner another way.'),unknown:L('هذا مو دليل احتيال، بس تأكد من صاحب الصفحة قبل لا تدفع.','That does not prove a scam, but confirm who owns the page before you pay.')}[r.level];
+    // A handle is verified on one platform only: say which, so the same name elsewhere is not taken for it.
+    const pn=typeof r.platform==='string'&&r.platform&&(r.level==='verified'||r.level==='copycat')?(own(PNAME,r.platform)||r.platform):'';
+    const note=r.level==='verified'&&q.kind==='handle'&&pn?L('موثّق على '+pn+'. إذا الصفحة اللي تشوفها على تطبيق ثاني، دوّر برابطها.','Verified on '+pn+'. If the page you are looking at is on another app, search its link.'):sub;
     const rows=el('dl',{},el('dt',{text:L('بحثت عن','You searched')}),el('dd',{dir:'ltr',text:shown}),
-      r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
+      r.business?[el('dt',{text:L('المشروع','Business')}),el('dd',{text:r.business})]:null,pn?[el('dt',{text:L('موثّق على','Verified on')}),el('dd',{text:pn})]:null,r.real?[el('dt',{text:L('الاسم الموثّق','Verified name')}),el('dd',{dir:'ltr',text:r.real})]:null);
     const rep=r.level==='unknown'||r.level==='copycat'?el('p',{class:'rg-rep'},live.reported?el('span',{text:L('وصلنا بلاغك. نراجعه قبل ما يظهر للناس.','We got your report. We review it before it is shown to anyone.')})
       :el('button',{class:'chipbtn',type:'button',id:'rg-report',text:L('بلّغ عنه كاحتيال','Report it as a scam'),onclick:async()=>{try{await api('POST','/api/registry/report',{value:shown});live.reported=true}catch(e){}liveRegistry()}})):null;
-    out.replaceChildren(el('div',{class:'rg-card','data-level':lv},el('h3',{text:head}),sub?el('p',{text:sub}):null,rows,rep))}
+    out.replaceChildren(el('div',{class:'rg-card','data-level':lv},el('h3',{text:head}),note?el('p',{text:note}):null,rows,rep))}
   $('#rg-list').replaceChildren(...live.entries.map(e=>el('div',{class:'row'},
     el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',text:e.status==='verified'?L('موثّق','Verified'):e.status==='rejected'?L('مرفوض','Rejected'):L('بانتظار توثيقنا','Waiting for our verification')}),
@@ -3021,11 +3101,15 @@ function renderTeamTools(){const box=$('#tm-tools');if(!box)return;
     ...TOOL_GROUPS.map(([k,name,col,list])=>el('div',{class:'tm-tg','data-tools':k},el('h3',{style:'--tgc:'+col,text:L(...name)+' ('+list.length+')'}),
       el('div',{class:'tbl-wrap'},el('table',{class:'tbl'},el('tbody',null,list.map(([t,ar,en])=>el('tr',null,el('td',{dir:'ltr',text:t}),el('td',{text:L(ar,en)})))))))))}
 function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.token)return;renderTeamTools();
+  const onRow=!!TM.act&&TM.reg.some(e=>'/api/admin/registry/'+e.id===TM.act.path),ta=$('#tm-act');ta.hidden=!TM.act||onRow;ta.textContent=TM.act&&!onRow?TM.act.text:'';
   $('#tm-push').replaceChildren(...[el('div',{class:'panel-h'},el('h2',{text:L('تنبيه الفريق','Team alerts')})),
     el('p',{class:'tm-empty',text:PUSH_OK()?L('خلّي هذا الجهاز يتنبه لما تجي حالة جديدة أو صفحة تنتظر التوثيق. الجهاز يصير للفريق بس، مو لحساب زبون.','Have this device alerted when a new case arrives or a page waits to be verified. The device then belongs to the team only, not to a customer account.'):L('هذا المتصفح ما يدعم الإشعارات.','This browser does not support notifications.')}),
     PUSH_OK()?el('div',{class:'row-btns'},TM.push?el('button',{class:'chipbtn',type:'button','data-tm':'push-off',text:L('طفّيها بهذا الجهاز','Turn off on this device'),onclick:()=>teamPush(false)}):el('button',{class:'btn lime',type:'button','data-tm':'push-on',text:L('نبّه هذا الجهاز','Alert this device'),onclick:()=>teamPush(true)})):null,
     TM.pushMsg?el('p',{class:'form-msg',text:TM.pushMsg}):null].filter(Boolean));
-  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{try{await tapi('POST',path,body)}catch(x){}teamLoad()}});
+  const empty=t=>[el('p',{class:'tm-empty',text:t})],act=(text,path,body)=>el('button',{class:'chipbtn',type:'button',text,onclick:async()=>{let err='';TM.act=null;try{await tapi('POST',path,body)}catch(x){err=(x&&x.code)||'server_error'}
+    // Say why an action was refused (a rename since the list loaded, a website nothing backs), after the list reloads,
+    // where the team is looking: on that row of the list, else at the top of the panel.
+    await teamLoad();if(err&&TM.token){TM.act={path,text:errText(err)};renderTeam()}}});
   $('#tm-cases').replaceChildren(...(TM.cases.length?TM.cases.map(c=>{
     const st=el('select',{'aria-label':L('الحالة','Status')},['new','working','waiting','done','closed'].map(v=>el('option',{value:v,selected:v===c.status,text:v}))),
       pub=el('input',{maxlength:400,dir:'auto',placeholder:L('رسالة يشوفها صاحب الحالة','A note the owner sees'),value:c.publicNote}),prv=el('input',{maxlength:1000,dir:'auto',placeholder:L('ملاحظة للفريق فقط','A note for the team only'),value:c.teamNote});
@@ -3037,7 +3121,8 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
           c.answers.rescue&&c.answers.rescue.back?[dt(L('النتيجة','Result')),dd(L('قال إن الحساب رجع. قفل '+c.answers.rescue.secured.length+' شغلة.','Says the account is back. Locked '+c.answers.rescue.secured.length+' items.'))]:null]:null,c.note?[dt(L('كتب','Wrote')),dd(c.note)]:null),
       el('form',{class:'c-form',onsubmit:async e=>{e.preventDefault();try{await tapi('POST','/api/admin/cases/'+c.id,{status:st.value,publicNote:pub.value,teamNote:prv.value})}catch(x){}teamLoad()}},st,pub,prv,el('button',{class:'btn lime',type:'submit',text:L('احفظ','Save')})))}):empty(L('ماكو حالات مفتوحة.','No open cases.'))));
   $('#tm-reg').replaceChildren(...(TM.reg.length?TM.reg.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
-    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified'}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
+    el('div',{class:'last',dir:'auto',text:(e.business||L('بدون اسم','no name'))+' / '+e.phone}),
+    TM.act&&TM.act.path==='/api/admin/registry/'+e.id?el('p',{class:'form-msg','data-tm-act':'',role:'status',text:TM.act.text}):null,el('div',{class:'act'},act(L('وثّق','Verify'),'/api/admin/registry/'+e.id,{status:'verified',name:e.business||''}),act(L('ارفض','Reject'),'/api/admin/registry/'+e.id,{status:'rejected'})))):empty(L('ماكو أسماء تنتظر.','Nothing waiting.'))));
   $('#tm-rep').replaceChildren(...(TM.rep.length?TM.rep.map(e=>el('div',{class:'row'},el('div',{class:'who'},el('b',{dir:'ltr',text:(e.kind==='handle'?'@':'')+e.value})),el('div',{class:'tags'},el('span',{class:'tag',text:e.platform||e.kind})),
     el('div',{class:'last',dir:'auto',text:e.note||''}),el('div',{class:'act'},act(L('أكّد إنه احتيال','Confirm as a scam'),'/api/admin/reports/'+e.id,{status:'confirmed'}),act(L('تجاهل','Dismiss'),'/api/admin/reports/'+e.id,{status:'dismissed'})))):empty(L('ماكو بلاغات تنتظر.','Nothing waiting.'))));
   const PLN={free:['مجاني','Free'],starter:['Starter','Starter'],growth:['Growth','Growth']};
