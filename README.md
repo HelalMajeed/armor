@@ -10,7 +10,8 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
-- `tests/test-page.js`: every inside link lands somewhere, ids are used once, everything the script looks up exists, every Arabic line has its English, and no form asks for a password.
+- `tests/test-page.js`: every inside link lands somewhere, ids are used once, everything the script looks up exists, every Arabic line has its English, and no field asks for a password, a key or a card.
+- `tests/test-routes.py`: the pages in a real browser (Playwright and Chrome, with a stand-in API): every address, Back and Forward, what a scan says when it found nothing or was cut off, tabs by keyboard, and the phone bar.
 - `version.json` and `tests/test-build.js`: the name of the current build, and a test that it matches the page.
 
 ## How the site is organized
@@ -69,7 +70,7 @@ The console reads the code scan and monitoring only when their tab is open, and 
 
 ## Scan from the top, pictures to share, take-down kit
 
-- **Scan from the top**: when the API is reachable, the hero has a box for the business name. It runs the name scan and shows the live log right there, then the verdict and three numbers, the worst copycat with "Take it down, step by step", the full report first, then "Let Armor watch you every day" and a card to share. When no page is found under the name it says so, says that this does not mean the business is safe, and offers another try. With no API a button to the checks takes the place of the box.
+- **Scan from the top**: when the API is reachable, the hero has a box for the business name. It runs the name scan and shows the live log right there, then the verdict and three numbers, the worst copycat with "Take it down, step by step", the full report first, then "Let Armor watch you every day" and a card to share. When no page or site is confirmed as the business's own it says so, says that this does not mean the business is safe, names what was not looked at, and offers another try. The hero and the full report read a scan the same way (`nsSay`). With no API a button to the checks takes the place of the box.
 - **Pictures** are drawn in the browser (canvas) and offered through the phone's share sheet, or as a download where the browser cannot share files. Nothing is uploaded. The QR codes use qrcode-generator 1.4.4 (MIT), inlined in its own `<script>`. There are four: the security card (1080 by 1350, QR opens `#check`), the copycat warning story and the stolen-account warning story (1080 by 1920), and the trust badge as a story sticker or a square shop sign (QR opens the verified page `?v=<slug>`).
 - **Take-down kit** (on a copycat in the name report and in the console's copycat list): screenshot it first; the platform's own report steps with the official link (Instagram's impersonation form, Telegram's @NoToScam, YouTube's impersonation policy) and a ready report text to copy; a warning story for followers; and, outside the console, "Send it to the Armor team". The report text includes the verified page when the business has one.
 - **Trust badge**: under the verified link in the console, once the link is confirmed.
@@ -128,9 +129,10 @@ node tests/test-engine.js index.html
 node tests/test-build.js
 node tests/test-page.js
 node tests/test-agent.js
+python3 tests/test-routes.py
 ```
 
-The device check and the Android app are tested in GitHub Actions (`.github/workflows/agent.yml`, `.github/workflows/android.yml`).
+`test-routes.py` needs `pip install playwright` and Chrome; the others need only Node. The device check and the Android app are tested in GitHub Actions (`.github/workflows/agent.yml`, `.github/workflows/android.yml`).
 
 ## Deploy
 
