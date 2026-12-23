@@ -435,25 +435,25 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
   <div class="wrap">
     <div class="sheet-head">
       <h2 class="h2" data-en="Now test your page.">وهسه افحص صفحتك.</h2>
-      <p class="lead" data-en="Three real tests for an Instagram, Facebook or TikTok page. No sign-up, and we never ask for a password.">ثلاث فحوصات حقيقية لصفحتك على انستغرام أو فيسبوك أو تيك توك. بدون تسجيل، وما نطلب كلمة سر أبداً.</p>
+      <p class="lead" data-en="Real tests for an Instagram, Facebook or TikTok page. No sign-up, and we never ask for a password.">فحوصات حقيقية لصفحتك على انستغرام أو فيسبوك أو تيك توك. بدون تسجيل، وما نطلب كلمة سر أبداً.</p>
     </div>
     <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-pt="leak" data-en="Leaks">التسريب</button>
-      <button type="button" role="tab" aria-selected="false" data-pt="dev" data-en="Devices">الأجهزة</button>
+      <button type="button" role="tab" aria-selected="false" data-pt="leak" data-en="Leaks" hidden>التسريب</button>
+      <button type="button" role="tab" aria-selected="true" data-pt="dev" data-en="Devices">الأجهزة</button>
       <button type="button" role="tab" aria-selected="false" data-pt="copy" data-en="Copycats">المنتحلين</button>
     </div>
-    <div class="check-grid" id="pt-leak">
+    <div class="check-grid" id="pt-leak" hidden>
       <form class="term" id="lk-form" novalidate>
         <label for="lk-email" data-en="The email you sign in to your page with">الإيميل اللي تدخل بيه لصفحتك</label>
         <div class="dom-row">
           <input class="term-in" id="lk-email" type="email" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com">
           <button class="btn lime" type="submit" data-en="Test">افحص</button>
         </div>
-        <p class="term-note" data-en="We ask a public breach database (XposedOrNot) about this address and show you its answer. We do not keep the address, and nobody here ever sees a password.">نسأل قاعدة تسريبات عامة (XposedOrNot) عن هذا الإيميل ونعرض لك جوابها. ما نحتفظ بالإيميل، وماكو أحد هنا يشوف أي كلمة سر.</p>
+        <p class="term-note" data-en="We ask a public breach database about this address and show you its answer. We do not keep the address, and nobody here ever sees a password.">نسأل قاعدة تسريبات عامة عن هذا الإيميل ونعرض لك جوابها. ما نحتفظ بالإيميل، وماكو أحد هنا يشوف أي كلمة سر.</p>
       </form>
       <div class="result" id="lk-result" data-level="idle" aria-live="polite"></div>
     </div>
-    <div class="check-grid" id="pt-dev" hidden>
+    <div class="check-grid" id="pt-dev">
       <form class="term" id="dv-form">
         <label for="dv-pick" data-en="A screenshot of the devices in your account">لقطة شاشة لأجهزة حسابك</label>
         <ul class="pt-steps">
@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-21.6">build 2026-12-21.6</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-23.1">build 2026-12-23.1</span>
   </div>
 </footer>
 </div>
@@ -2875,7 +2875,7 @@ function pageTestsStart(){
   $('#dv-pick').addEventListener('click',()=>$('#dv-file').click());
   $('#dv-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runDevices(f)});
   $('#cc-form').addEventListener('submit',e=>{e.preventDefault();runCopycat()});
-  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
+  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();/* the leak test is offered only while it is switched on */$('[data-pt=leak]').hidden=j.leak!==true;if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
     if(j.telegram){const a=$('#tg-bot');a.href='https://t.me/'+j.telegram;a.hidden=false}$('#mp-row').hidden=!j.ai;if(AIX.phase==='off')AIX.key=null}).catch(()=>{})}
 
 /* ---------- help: a stolen page, a fake page, following a case. The steps are the platforms' own; Armor's team follows up on WhatsApp. ---------- */
