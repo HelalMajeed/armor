@@ -489,7 +489,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .pt-steps li{display:grid;gap:2px}
 .pt-steps b{font:700 .78rem/1.5 var(--mono);color:var(--lime);text-align:start}
 :lang(ar) .pt-steps b{text-align:right}
-.btn[disabled]{opacity:.45;pointer-events:none}
+.btn[disabled]{opacity:.45;pointer-events:none} .btn[aria-disabled=true]{opacity:.45}
 .pt-list{margin:0;padding:0;list-style:none;display:grid}
 .r-block .pt-list{gap:0}
 .r-block .pt-list li{grid-template-columns:1fr;gap:5px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.3)}
@@ -776,7 +776,7 @@ a.chipbtn{text-decoration:none;color:inherit}
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
     <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-23.1">build 2026-12-23.1</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-23.2">build 2026-12-23.2</span>
   </div>
 </footer>
 </div>
@@ -932,7 +932,21 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 #lw-list .tag{direction:inherit;font-family:var(--body);font-weight:700;font-size:.78rem}
 .kv code{font:500 .8rem/1.7 var(--mono);background:#fff;border:1px solid var(--ink);padding:0 6px;overflow-wrap:anywhere;min-width:0}
 .fx{border-top:1px dashed rgba(0,0,0,.35)} .fx .al p+p{font-size:.86rem;opacity:.8}
-#sh-live .panel+.panel{margin-top:18px}
+#sh-live .panel+.panel,#sec-live .panel+.panel,#sec-live .form-msg+.panel{margin-top:18px}
+.sec-note{padding:14px 16px;font-size:.96rem;line-height:1.6} .sec-note.bad{color:var(--redink);font-weight:700} .sec-fine{font-size:.88rem;line-height:1.6;opacity:.8}
+.sec-pick{display:flex;border-bottom:1px solid rgba(0,0,0,.2)} .sec-pick button{border:0;background:transparent;padding:.6em 1.1em;font:700 .95rem/1.3 var(--body)} .sec-pick button[aria-selected=true]{background:var(--ink);color:var(--lime)}
+.sec-item{border-inline-start:6px solid var(--sev);border-bottom:1px solid rgba(0,0,0,.2)} .sec-head{display:grid;gap:6px;width:100%;text-align:start;border:0;background:transparent;color:inherit;padding:14px 16px;font:inherit;cursor:pointer} .sec-head b{font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere} .sec-head:hover{background:rgba(0,0,0,.05)}
+.sec-meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:.84rem} .sec-meta .sev{font:700 .68rem/1.7 var(--mono);background:var(--sev);color:var(--sevt,#000);padding:0 6px;letter-spacing:.05em}
+.sec-det{display:grid;gap:14px;padding:4px 16px 18px} .sec-det .sec-note{padding:0}
+.sec-part{padding:14px 16px 4px} .sec-det .sec-part{padding:0} .sec-part h4{font:900 .98rem/1.4 var(--body);margin:0 0 6px} .sec-part ul,.sec-part ol{margin:0;padding-inline-start:1.3em;display:grid;gap:6px;font-size:.95rem;line-height:1.6} .sec-part li{overflow-wrap:anywhere}
+.sec-more{border-top:1px solid rgba(0,0,0,.2);padding:10px 16px} .sec-det .sec-more{padding:10px 0 0} .sec-more summary{font-weight:700;cursor:pointer;padding:4px 0} .sec-more .sec-part{padding:12px 0 0} .sec-more .sec-note{padding:6px 0}
+.sec-close{display:grid;gap:8px;border-top:1px solid rgba(0,0,0,.2);padding-top:14px} .sec-close label{font-weight:700;font-size:.92rem} .sec-close input{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:.62em .8em;font:500 .98rem/1.4 var(--body);border-radius:0;width:100%}
+.sec-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px} .sec-btns .btn{padding:.6em 1.1em}
+.sec-act,.sec-id{display:grid;gap:6px;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.2)} .sec-act b,.sec-act p{overflow-wrap:anywhere;line-height:1.55} .sec-act a{font-weight:700;color:inherit;justify-self:start}
+.sec-who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline} .sec-who b{overflow-wrap:anywhere} .sec-who small,.sec-w small,.sec-id>small{font-size:.82rem;opacity:.75}
+.sec-w{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem} .sec-w li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.sec-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:10px 16px;border-bottom:1px solid rgba(0,0,0,.2);font-size:.94rem;line-height:1.5} .sec-line>span{overflow-wrap:anywhere;min-width:0}
+.tag.sec-tag{direction:inherit;font:700 .78rem/1.7 var(--body)} .tag.sec-tag[data-level=off]{opacity:.7}
 .panel h3.sub{font:900 1rem/1.3 var(--body);padding:12px 16px;border-top:1.5px solid var(--ink);border-bottom:1px solid rgba(0,0,0,.2)}
 .sh-note{padding:0 16px 12px;font-size:.9rem;opacity:.8} .sh-path{overflow-wrap:anywhere;font:500 .8rem/1.6 var(--mono)!important;opacity:1!important}
 .sh-net{display:flex;gap:8px;align-items:center;font-weight:500;font-size:.92rem;flex-basis:100%} .sh-net input{flex:none;width:18px;height:18px;padding:0}
@@ -971,6 +985,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
     </div>
     <nav class="wrap" aria-label="Console"><div class="tabs">
       <a class="tab" data-tab="console" href="#console" data-en="Overview">نظرة عامة</a>
+      <a class="tab" data-tab="security" href="#security" data-en="Security center">مركز الأمان</a>
       <a class="tab" data-tab="shield" href="#shield" data-en="Shield">الدرع</a>
       <a class="tab" data-tab="access" href="#access" data-en="Access">الصلاحيات</a>
       <a class="tab" data-tab="tripwires" href="#tripwires" data-en="Tripwires">الفخاخ</a>
@@ -1048,6 +1063,13 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
           <span class="form-msg" id="lw-msg" role="status"></span>
         </form>
       </div>
+    </section>
+    <section class="pane" id="pane-security" hidden>
+      <div class="panel demo-only">
+        <div class="panel-h"><h2 data-en="Security center">مركز الأمان</h2></div>
+        <p class="panel-sum" data-en="Sign in to see your incidents, what we protect for you, and the decisions waiting for you. We show no made-up example here.">سجّل دخول حتى تشوف حوادثك، وشنو نحميلك، والقرارات اللي تنتظرك. هنا ما نعرض أمثلة من عدنا.</p>
+      </div>
+      <div class="live-only" id="sec-live" hidden></div>
     </section>
     <section class="pane" id="pane-shield" hidden>
       <div class="panel demo-only">
@@ -1766,7 +1788,7 @@ const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h
 const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
-const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false});
+const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,sec:S0()});
 const ERR={
   name_changed:['المشروع غيّر اسمه بعد ما انفتحت القائمة. شوف الاسم الجديد قبل لا توثّق.','The business changed its name after this list loaded. Check the new name before you verify.'],
   not_backed:['ماكو إثبات لهذا الموقع، فما ينوثّق.','No proof backs this website, so it cannot be verified.'],
@@ -1841,6 +1863,117 @@ async function api(method,path,body){let r;
   let j=null;try{j=await r.json()}catch(e){}
   if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;forgetAccount();renderConsole()}
   if(!r.ok)throw{code:(j&&j.error)||'server_error',data:j||{}};return j}
+/* ---------- console: security center. Everything here is read from the API; a part the server does not have is not shown. ---------- */
+const S_STATUS={open:['مفتوح','Open'],investigating:['قيد التحقيق','Being looked at'],mitigated:['انحلت مشاكله','Fixed, not closed'],resolved:['مغلق','Closed'],false_alarm:['إنذار كاذب','False alarm']};
+const S_DOMAIN={web:['الموقع','Website'],code:['الكود','Code'],device:['جهاز','Device'],network:['الشبكة','Network'],identity:['حسابك واسمك','Your accounts and name'],intrusion:['فخ','Decoy'],access:['الوصول','Access']};
+const S_SEV={critical:'crit',high:'crit',medium:'high',info:'info'};
+const S_ACT={'site.block-ip':['حجب عنوان','Blocking an address'],'device.scan':['فحص جهاز','A device check'],'device.disconnect':['إلغاء مفتاح جهاز','Cancelling a device key']};
+const S_ACT_STATE={proposed:['ينتظر قرارك','Waiting for you'],approved:['وافقت، ينتظر التنفيذ','Approved, about to run'],executing:['يتنفذ هسه','Running now'],done:['تنفذ وتأكدنا منه','Done and checked'],unfinished:['بدأ وما تأكدنا إنه كمل','Started, not confirmed'],failed:['ما نجح','Failed'],rejected:['رفضته','You said no'],expired:['خلص وقته','Expired']};
+const S_NOTE={fix_seen:['شفنا إن المشكلة انحلت','We saw that the problem is fixed'],new_activity:['صار شي جديد','Something new happened']};
+const S_ERR={already_decided:['قررت بيه قبل.','You already decided this one.'],not_on_this_device:['هذا الفحص ما موجود لهذا الجهاز.','This scan does not exist for this device.'],expired:['خلص وقت هذا الاقتراح.','This proposal has expired.'],action_changed:['تغيّر الاقتراح من بعد ما شفته. اقراه من جديد.','The proposal changed after you saw it. Read it again.'],own_address:['هذا عنوانك إنت هسه: إذا تحجبه تنحجب عن موقعك.','That is the address you are using now: blocking it would lock you out of your own site.'],newer_incident:['أكو حادث أحدث مفتوح عن نفس الشي.','A newer incident about the same thing is open.'],same_status:['هو أصلاً بهذي الحالة.','It already has that status.'],bad_note:['الملاحظة طويلة.','The note is too long.'],busy:['ما كدرنا نبدأ هسه. جرّب بعد شوي.','We could not start it now. Try again shortly.']};
+const secErr=c=>own(S_ERR,c)?L(...S_ERR[c]):errText(c);
+const sLab=(m,k)=>own(m,k)?L(...m[k]):String(k);
+/* What is on screen for one signed-in owner. Signing out replaces it, so a late answer lands in the old one and is never shown. */
+function S0(){return{seq:0,inc:null,which:'active',open:null,det:{},inv:{},acts:null,guard:null,threats:null,agents:null,sure:null,sureAt:0,busy:false,msg:'',failed:false}}
+live.sec=S0();
+/* null: this server does not have it (yet), so its panel is left out. Any other failure is shown as one. */
+const secGet=(s,p,fb)=>api('GET',p).catch(e=>{if(e.code==='not_found')return null;s.failed=true;return fb});
+async function loadSec(){const s=live.sec,seq=++s.seq;s.failed=false;
+  const[i,a,g,t,ag]=await Promise.all([secGet(s,'/api/incidents'+(s.which==='all'?'?status=all':''),s.inc&&{incidents:s.inc}),secGet(s,'/api/actions',s.acts&&{actions:s.acts}),secGet(s,'/api/guardian',s.guard),secGet(s,'/api/threats',s.threats),secGet(s,'/api/agents',s.agents)]);
+  if(seq!==s.seq)return; // a newer question was asked meanwhile
+  s.inc=i?i.incidents:null;s.acts=a?a.actions:null;s.guard=g;s.threats=t;s.agents=ag;
+  if(s.open&&s.inc&&!s.inc.some(x=>x.id===s.open))s.open=null;
+  if(s.open)await loadIncident(s.open,s)}
+async function loadIncident(id,s=live.sec){const[d,v]=await Promise.all([api('GET','/api/incidents/'+encodeURIComponent(id)).catch(()=>null),secGet(s,'/api/incidents/'+encodeURIComponent(id)+'/investigation',null)]);s.det[id]=d;s.inv[id]=v}
+async function secDo(fn){const s=live.sec;if(s.busy)return;s.busy=true;s.msg='';liveSec();try{await fn()}catch(e){s.msg=secErr(e.code)}s.sure=null;await loadSec().catch(()=>{});s.busy=false;liveSec()}
+const secPanel=(id,title,right,...kids)=>el('div',{class:'panel',id},el('div',{class:'panel-h'},el('h2',{text:title}),right?el('span',{class:'mono',text:right}):null),...kids);
+const secTag=(text,lv)=>el('span',{class:'tag sec-tag','data-level':lv,text});
+const secNote=(text,cls)=>el('p',{class:'sec-note'+(cls?' '+cls:''),text});
+const secList=(h,items,tag)=>items.length?el('div',{class:'sec-part'},el('h4',{text:h}),el(tag||'ul',{},items.map(x=>el('li',{text:x})))):null;
+
+function secDecisions(){const s=live.sec;if(!s.acts)return null;const now=s.acts.filter(a=>a.state==='proposed'),past=s.acts.filter(a=>a.state!=='proposed').slice(0,5);
+  if(!now.length&&!past.length)return null;
+  return secPanel('sec-acts',L('ينتظر قرارك','Waiting for your decision'),String(now.length),
+    now.length?null:secNote(L('ماكو شي ينتظرك.','Nothing is waiting for you.')),
+    ...now.map(a=>el('div',{class:'sec-act','data-act':a.id},el('b',{text:B(a.what)}),el('p',{text:B(a.reason)}),
+      el('p',{class:'sec-fine',text:L('ما راح يصير أي شي إلا إذا وافقت. الاقتراح ينتهي ','Nothing happens unless you approve. The proposal ends ')+secWhen(a.expiresAt)+'.'}),
+      a.possible?null:secNote(L('الجهاز أو الموقع ما موجود بعد، فما يكدر يتنفذ.','The device or site is gone, so this can no longer be done.')),
+      el('div',{class:'sec-btns'},
+        a.possible?el('button',{class:'btn '+(s.sure===a.digest?'solid':'lime'),type:'button','data-do':'approve',disabled:s.busy,'aria-disabled':s.sure===a.digest&&performance.now()-s.sureAt<1000?'true':null,text:s.sure===a.digest?L('متأكد؟ اضغط مرة ثانية','Sure? Press again'):L('وافق','Approve'),onkeydown:e=>{if(e.repeat)e.preventDefault()}/* a held key is one press */,onclick:()=>{if(s.sure!==a.digest){s.sure=a.digest;s.sureAt=performance.now();liveSec();setTimeout(liveSec,1100);return}if(performance.now()-s.sureAt<1000)return;secDo(()=>api('POST','/api/actions/'+encodeURIComponent(a.id)+'/approve',{digest:a.digest}))}}):null,
+        el('button',{class:'btn',type:'button','data-do':'reject',disabled:s.busy,text:L('لا','No'),onclick:()=>secDo(()=>api('POST','/api/actions/'+encodeURIComponent(a.id)+'/reject'))})))),
+    past.length?el('h3',{class:'sub',text:L('آخر القرارات','Latest decisions')}):null,
+    ...past.map(a=>el('div',{class:'sec-line'},el('span',{text:B(a.what)}),el('span',{class:'sec-fine',text:a.state==='done'&&a.note==='protection_not_blocking'?L('انضاف للقائمة، بس ما ينحجب فعلاً لحد ما تحوّل حماية الموقع إلى "حجب".','Added to the list, but not really blocked until you switch the site protection to "block".'):sLab(S_ACT_STATE,a.state)+(a.note==='waiting_for_device'?L(' (ينتظر الجهاز يتصل)',' (waiting for the device to connect)'):'')}))))}
+
+function secStep(t){const who=t.actor==='owner'?L('إنت','You'):t.actor==='system'?'Armor':t.actor.startsWith('agent:')?L('المحقق','Armor agent'):L('فريق Armor','The Armor team');
+  if(t.kind==='event')return null;
+  if(t.kind==='status')return who+': '+sLab(S_STATUS,t.status)+(own(S_NOTE,t.note)?' ('+L(...S_NOTE[t.note])+')':t.note?' — '+t.note:'');
+  const m=/^action\.(\w+):(.+)$/.exec(t.note);if(m)return who+': '+sLab(S_ACT,m[2])+': '+sLab(S_ACT_STATE,m[1]);
+  if(t.note.startsWith('investigated:'))return who+': '+L('درس الحادث','studied the incident');
+  return who+': '+(own(S_NOTE,t.note)?L(...S_NOTE[t.note]):t.note)}
+function secDetail(i){const s=live.sec,d=s.det[i.id],v=s.inv[i.id];if(d===undefined)return el('div',{class:'sec-det'},secNote(L('نحمّل التفاصيل…','Loading the details…')));
+  if(!d)return el('div',{class:'sec-det'},secNote(errText('network'),'bad'));
+  const closed=['resolved','false_alarm'].includes(d.incident.status),set=(status,ar,en,cls)=>el('button',{class:'btn'+(cls?' '+cls:''),type:'button','data-status':status,disabled:s.busy,text:L(ar,en),onclick:()=>{const note=$('#sec-why')?$('#sec-why').value.trim():'';secDo(()=>api('POST','/api/incidents/'+encodeURIComponent(i.id),note?{status,note}:{status}))}});
+  const steps=d.timeline.map(t=>({t,text:secStep(t)})).filter(x=>x.text).slice(-12);
+  return el('div',{class:'sec-det'},
+    v?secList(L('شنو لقينا','What we found'),v.findings.map(f=>B(f.text))):null,
+    v?secList(L('شنو تسوي','What to do'),v.steps.map(B),'ol'):null,
+    v?secList(L('شنو ما نعرف','What we do not know'),v.unknown.map(B)):null,
+    el('details',{class:'sec-more'},el('summary',{text:L('كل اللي صار ('+d.incident.events+')','Everything that happened ('+d.incident.events+')')}),
+      el('ul',{class:'al-list'},d.events.slice(-20).reverse().map(e=>{const k=S_SEV[e.severity]||'info';return el('li',{class:'al',style:sevStyle(k)},el('div',{class:'meta'},el('span',{class:'sev',text:SEV[k][2]}),el('span',{text:ago(e.at)})),el('p',{text:B(e.text)}))})),
+      steps.length?el('div',{class:'sec-part'},el('h4',{text:L('سجل المتابعة','Follow-up log')}),el('ul',{},steps.map(x=>el('li',{},el('span',{text:x.text}),' ',el('small',{text:ago(x.t.at)}))))):null),
+    el('div',{class:'sec-close'},el('label',{for:'sec-why',text:L('ملاحظة (اختياري)','A note (optional)')}),el('input',{id:'sec-why','data-for':i.id,maxlength:'500',autocomplete:'off'}),
+      el('div',{class:'sec-btns'},closed?set('open','افتحه من جديد','Open it again'):[d.incident.status==='investigating'?null:set('investigating','ده أشوفه','I am on it'),set('resolved','انحل','Solved','lime'),set('false_alarm','إنذار كاذب','False alarm')])))}
+function secIncidents(){const s=live.sec;if(!s.inc)return null;
+  const pick=(w,ar,en)=>el('button',{type:'button',role:'tab','aria-selected':String(s.which===w),'data-which':w,text:L(ar,en),onclick:()=>{if(s.which===w)return;s.which=w;s.open=null;loadSec().then(liveSec)}});
+  return secPanel('sec-inc',L('الحوادث','Incidents'),String(s.inc.length),
+    el('div',{class:'sec-pick',role:'tablist'},pick('active','المفتوحة','Open'),pick('all','الكل','All')),
+    s.inc.length?null:secNote(s.which==='all'?L('ما صار أي حادث لحد الآن.','No incident so far.'):L('ماكو حادث مفتوح هسه.','No incident is open now.')),
+    ...s.inc.map(i=>{const k=S_SEV[i.severity]||'info',on=s.open===i.id;return el('div',{class:'sec-item',style:sevStyle(k),'data-inc':i.id},
+      el('button',{class:'sec-head',type:'button','data-inc':i.id,'aria-expanded':String(on),onclick:async()=>{if(on){s.open=null;return liveSec()}s.open=i.id;liveSec();await loadIncident(i.id);if(s.open===i.id)liveSec()}},
+        el('span',{class:'sec-meta'},el('span',{class:'sev',text:SEV[k][2]}),el('span',{text:sLab(S_DOMAIN,i.domain)}),el('span',{text:sLab(S_STATUS,i.status)}),el('span',{text:ago(i.updatedAt)})),
+        el('b',{text:B(i.title)}),i.events>1?el('small',{text:L('تكرر '+i.events+' مرات','Seen '+i.events+' times')}):null),
+      on?secDetail(i):null)}))}
+
+const S_WATCH={on:['شغّال','On','clear'],late:['متأخر','Late','warn'],once:['انفحص، وما ينعاد وحده','Checked, does not repeat by itself','warn'],waiting:['ينتظر أول فحص','Waiting for the first check','warn'],off:['متوقف','Off','off']};
+function secGuardian(){const g=live.sec.guard;if(!g)return null;
+  return secPanel('sec-guard',L('حارس الحسابات','Account guardian'),String(g.identities.length),
+    g.gaps.length?secList(L('شنو ناقص','What is missing'),g.gaps.map(B),'ol'):g.identities.every(i=>i.watches.every(w=>w.state==='on'))?secNote(L('كل شي أضفته هنا مراقَب هسه.','Everything you added here is being watched now.')):null,
+    ...g.identities.map(i=>el('div',{class:'sec-id'},el('div',{class:'sec-who'},el('b',{dir:'ltr',text:(i.type==='page'?'@':'')+i.value}),el('small',{text:i.type==='page'?L('صفحة','Page'):i.type==='domain'?L('موقع','Website'):i.type==='device'?L('جهاز','Device'):L('إيميل','Email')})),
+      i.missing?el('p',{class:'sec-fine',text:B(i.missing)}):null,
+      el('ul',{class:'sec-w'},i.watches.map(w=>el('li',{},secTag(L(S_WATCH[w.state][0],S_WATCH[w.state][1]),S_WATCH[w.state][2]),el('span',{text:B(w.what)+(w.state!=='off'&&w.state!=='waiting'&&w.found?': '+w.found:'')}),w.lastAt?el('small',{text:ago(w.lastAt)}):null))))),
+    g.lookalikes.length?el('details',{class:'sec-more'},el('summary',{text:L('عناوين تشبه موقعك وموجودة هسه ('+g.lookalikes.length+')','Addresses like yours that exist now ('+g.lookalikes.length+')')}),
+      secNote(L('مو كلها محتالين. اللي عليها "جديد" انفتحت بعد ما بدينا نراقب.','Not all of them are scammers. The ones marked "new" appeared after we started watching.')),
+      el('ul',{class:'sec-w'},g.lookalikes.map(l=>el('li',{},l.isNew?secTag(L('جديد','New'),'warn'):null,el('bdi',{dir:'ltr',text:l.domain}),el('small',{text:L('من ','since ')+ago(l.firstAt)}))))):null,
+    ...g.recovery.map(r=>el('div',{class:'sec-line'},el('span',{},L('استرجاع ','Recovery of '),el('bdi',{dir:'ltr',text:r.account})),el('span',{class:'sec-fine',text:r.back?L('رجع إلك. كمّل خطوات التأمين.','It is yours again. Finish locking it down.'):r.open===false?L('مغلق','Closed'):L('مفتوح. رمزه ','Open. Its code is ')+r.code}))),
+    secNote(B(g.cannot),'sec-fine'),g.cannotDevices?secNote(B(g.cannotDevices),'sec-fine'):null)}
+
+function secThreats(){const t=live.sec.threats;if(!t)return null;const n=t.compared.repositories+t.compared.sites,open=t.findings.filter(f=>!f.goneAt),gone=t.findings.filter(f=>f.goneAt);
+  const scope=L('قارنا '+t.source.items+' ثغرة معروفة مع آخر فحص لـ'+t.compared.repositories+' مستودع كود و'+t.compared.sites+' موقع.','We compared '+t.source.items+' known holes with the latest scan of '+t.compared.repositories+' code '+(t.compared.repositories===1?'repository':'repositories')+' and '+t.compared.sites+(t.compared.sites===1?' site.':' sites.'))+(t.compared.oldestScanAt?L(' أقدم فحص منها: ',' The oldest of those scans: ')+ago(t.compared.oldestScanAt)+'.':'')+(t.compared.sites?L(' فحص المواقع ما يجرّب الثغرات اللي لازمها هجوم حتى تتأكد، فمو دليل إن الموقع خالي.',' Site scans do not try holes that take an attack to confirm, so this is not proof that a site has none.'):'');
+  return secPanel('sec-threats',L('ثغرات يستغلها المهاجمون هسه','Holes attackers are using now'),t.source.checkedAt&&n?String(open.length):'',
+    !t.source.checkedAt?secNote(L('ما قرينا القائمة بعد.','We have not read the list yet.')):!n?secNote(L('ماكو شي نقارنه بعد: شغّل فحص الكود أو الفحص العميق لموقعك.','There is nothing to compare yet: turn on the code scan, or run a deep scan of your site.')):open.length?null:secNote(L('ما لقينا أي وحدة منها عندك. ','We found none of them in yours. ')+scope),
+    ...open.map(f=>el('div',{class:'sec-act'},el('div',{class:'sec-meta'},el('b',{dir:'ltr',text:f.cve}),f.ransomware?secTag(L('تستخدمها عصابات الفدية','Used by ransomware gangs'),'danger'):null),el('p',{},el('bdi',{dir:'ltr',text:f.name})),
+      el('p',{class:'sec-fine'},L('مكانها: ','Where: '),el('bdi',{dir:'ltr',text:f.subject+(f.where[0]?' / '+f.where[0].pkg+(f.where[0].installed?' '+f.where[0].installed:''):'')})),
+      f.where[0]&&f.where[0].fixed?el('p',{},el('b',{text:L('الحل: حدّثها إلى ','Fix: update to ')}),el('bdi',{dir:'ltr',text:f.where[0].fixed})):null,
+      el('a',{href:/^https:\/\/nvd\.nist\.gov\//.test(f.link)?f.link:null,target:'_blank',rel:'noopener noreferrer',text:L('التفاصيل','Details')}))),
+    gone.length?secNote(L('انحلت بآخر ٣٠ يوم: ','Fixed in the last 30 days: ')+gone.map(f=>f.cve).join(', '),'sec-fine'):null,
+    t.source.checkedAt?el('p',{class:'sec-note sec-fine'},open.length?scope+' ':'',L('المصدر: ','Source: '),el('a',{href:'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:'CISA'}),L('، انقرت ',', read ')+ago(t.source.checkedAt)+'.'):null)}
+
+const S_AG={ok:['شغّال','Working','clear'],waiting:['ينتظر','Waiting','warn'],trouble:['بيه مشكلة','Trouble','danger'],off:['متوقف','Off','off']};
+function secAgents(){const a=live.sec.agents;if(!a)return null;
+  return secPanel('sec-agents',L('الوكلاء','The agents'),String(a.agents.length),...a.agents.map(x=>el('div',{class:'sec-id'},el('div',{class:'sec-who'},el('b',{text:B(x.name)}),secTag(L(own(S_AG,x.state)?S_AG[x.state][0]:x.state,own(S_AG,x.state)?S_AG[x.state][1]:x.state),own(S_AG,x.state)?S_AG[x.state][2]:'off')),el('p',{class:'sec-fine',text:B(x.does)}),
+    x.lastWorkedAt?el('small',{text:L('آخر شغل: ','Last worked: ')+ago(x.lastWorkedAt)}):null)))}
+/* "in 3 hours", for a time that is still to come. */
+const secWhen=t=>{const h=Math.max(1,Math.round((t-Date.now())/36e5));return h<48?L('بعد '+h+' ساعة','in '+h+(h===1?' hour':' hours')):L('بعد '+Math.round(h/24)+' يوم','in '+Math.round(h/24)+' days')};
+function liveSec(){const s=live.sec,box=$('#sec-live');if(!box)return;const old=$('#sec-why'),keepFor=old?old.dataset.for:'',keep=old?old.value:'',at=document.activeElement,had=!!at&&at.id==='sec-why',on=at&&!had&&box.contains(at)?secSpot(at):at===document.body?s.spot:null,more=[...box.querySelectorAll('details')].map(d=>d.open);
+  const parts=[secDecisions(),secIncidents(),secThreats(),secGuardian(),secAgents()].filter(Boolean);
+  box.replaceChildren(...[s.msg?el('p',{class:'form-msg',role:'alert',text:s.msg}):null,s.failed?el('p',{class:'form-msg',role:'status',text:L('جزء من المعلومات ما وصل، فممكن اللي تشوفه قديم.','Some of this could not be read, so what you see may be old.')}):null,...(parts.length?parts:[el('div',{class:'panel'},secNote(live.loading?L('نحمّل…','Loading…'):L('ماكو شي نعرضه بعد.','There is nothing to show yet.')))])].filter(Boolean));
+  if($('#sec-why')&&keep&&keepFor===$('#sec-why').dataset.for){$('#sec-why').value=keep;if(had)$('#sec-why').focus()}
+  [...box.querySelectorAll('details')].forEach((d,k)=>{if(more[k]&&more.length===box.querySelectorAll('details').length)d.open=true});
+  s.spot=s.busy?on:null; // while a request runs its button is off and holds no focus
+  if(on){const again=box.querySelector(on);if(again)again.focus({preventScroll:true})}}
+/* The same button after a redraw, so the keyboard does not lose its place. */
+function secSpot(e){const own=['data-do','data-status','data-which','data-inc'].find(k=>e.hasAttribute(k));if(!own)return null;const card=e.closest('[data-act]');return(card?'[data-act="'+CSS.escape(card.dataset.act)+'"] ':'')+'['+own+'="'+CSS.escape(e.getAttribute(own))+'"]'}
+
 /* ---------- console: leak watch ---------- */
 function liveWatch(){const w=live.watch,p=$('#lw-panel');if(!w){p.hidden=true;return}
   $('#lw-count').textContent=w.emails.length+' / '+w.limit;$('#lw-form').hidden=w.emails.length>=w.limit;
@@ -1877,6 +2010,7 @@ async function loadAll(){live.loading=performance.now()||1;live.loaded=performan
       api('GET','/api/sites/'+s.id+'/deepscan').then(r=>{live.deeps[s.id]=r},()=>{live.deeps[s.id]=null}),
       // Only what the open tab shows: the console polls every few seconds while a scan runs, and the API limits requests per address.
       stale('ai:'+s.id,tab==='console'?60000:Infinity)?api('GET','/api/sites/'+s.id+'/aitest').then(r=>{live.ai[s.id]=r;live.at['ai:'+s.id]=Date.now()},()=>{live.ai[s.id]=null}):null]).concat([
+      tab==='security'?loadSec():null,
       tab==='code'?api('GET','/api/code').then(r=>{live.code=r;live.seen.code=true},()=>{live.code=null}):null,
       tab==='monitor'?api('GET','/api/monitor').then(r=>{live.mon=r;live.seen.mon=true},()=>{live.mon=null}):null,
       tab==='devices'?api('GET','/api/helper').then(r=>{live.helper=r},()=>{live.helper=null}):null,
@@ -1962,7 +2096,7 @@ function renderConsole(){
   const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
   if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait}
-  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveBegin();liveReach();liveWeek();liveSites();liveWatch();liveShield();liveAccess();liveWires();liveRegistry();liveCode();liveMonitor();liveDevices()}
+  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveBegin();liveReach();liveWeek();liveSites();liveWatch();liveSec();liveShield();liveAccess();liveWires();liveRegistry();liveCode();liveMonitor();liveDevices()}
   else if(!wait){renderScore();renderChecklist();renderAlerts();demoShield();renderAccess();renderWires();renderRegistry()}
 }
 
@@ -2049,7 +2183,7 @@ function deepBlock(s){const st=live.deepState||'off',d=live.deeps[s.id],sc=d&&d.
   else{const c=sc.counts,ran=sc.checks?L('شغّلنا '+sc.checks.toLocaleString('en-US')+' فحص','We ran '+sc.checks.toLocaleString('en-US')+' checks'):L('شغّلنا الفحوصات','We ran the checks'),all=live.deepAll[s.id],shown=all?fs:fs.slice(0,DEEP_SHOWN);
     kids.push(el('p',{class:'dp-sum','data-deep':'done',text:L('خلص ','Finished ')+ago(sc.finishedAt)+'. '+ran+(fs.length?L(' ولقينا '+fs.length+': '+c.danger+' خطير، '+c.warn+' متوسط، '+c.info+' للعلم.',' and found '+fs.length+': '+c.danger+' serious, '+c.warn+' medium, '+c.info+' for information.')
       :L(' وما لقينا شي. يعني هذي الفحوصات ما لقت شي، مو إن الموقع آمن ١٠٠٪.',' and found nothing. That means these checks found nothing, not that the site is 100% secure.'))}));
-    if(sc.partial)kids.push(el('p',{class:'dp-note','data-deep':'partial',text:L('الفحص وقف قبل ما يكمل لأن وقته خلص. هذي النتائج لحد ما وقف.','The scan was stopped before the end because it ran out of time. These are the results up to that point.')}));
+    if(sc.partial)kids.push(el('p',{class:'dp-note','data-deep':'partial',text:L('الفحص ما كمل: يا وقته خلص، يا الموقع بطّل يجاوب. هذي النتائج لحد ما وقف.','The scan did not get to the end: it ran out of time, or the site stopped answering. These are the results up to that point.')}));
     if(fs.length)kids.push(el('ul',{class:'al-list fx dp-list'},shown.map(f=>{const k=sevOf(f.level);return el('li',{class:'al',style:sevStyle(k),'data-sev':f.severity},
       el('div',{class:'meta'},el('span',{class:'sev',text:L(...(DSEV[f.severity]||DSEV.unknown))}),f.cve?el('span',{class:'tag',text:f.cve}):null),
       el('p',{class:'dp-name',dir:'ltr',text:f.name+(f.detail?' ('+f.detail+')':'')}),f.matched?el('p',{class:'dp-at',dir:'ltr',text:f.matched}):null,
@@ -3142,7 +3276,7 @@ function helpStart(){
 function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderCalc();renderWa();runCheck();renderConsole()}
 
 /* ---------- views: the site, and the console tabs, by plain #name ---------- */
-const TABS=['console','shield','access','tripwires','registry','code','monitor','devices'];
+const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'];
 function route(){if(VP.slug){$('#site').hidden=$('#app').hidden=$('#team').hidden=$('#legal').hidden=true;$('#vpage').hidden=false;return}
   const name=location.hash.slice(1),inApp=TABS.includes(name),team=name==='team',doc=['about','privacy','terms'].includes(name);$('#site').hidden=inApp||team||doc;$('#app').hidden=!inApp;$('#team').hidden=!team;$('#legal').hidden=!doc;
   if(doc){$$('#legal .doc').forEach(d=>{d.hidden=d.id!=='doc-'+name});$$('.legal-nav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});scrollTo(0,0);return}
