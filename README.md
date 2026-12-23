@@ -6,7 +6,7 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 - `index.html`: the whole app in one file: the site, the console, the verified page and the team page. Arabic by default, with an English switch. See "How the site is organized".
 - `assets/icon-*.png`, `assets/badge-96.png`: the app icons, drawn from the logo (the A that is a lock).
-- `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
+- `assets/logos/`, `assets/brands/`: the logos under the banner. `assets/logos/` holds our own projects, `assets/brands/` the companies and technology we work with. Files have no background and are listed in `belts` in `index.html` as file, width to height, height in the line, and name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
@@ -25,6 +25,7 @@ The site has three pages, so a visitor always knows where they are. One bar at t
 | Something happened? | `#help`, or `#help-stolen`, `#help-fake`, `#help-track` | A stolen account, a page that copies you, a case number. |
 
 - The colours mean something: **lime** is check or go, **red** is something happened, **black** is your account. The paper grey is the background everywhere.
+- Under the banner, two lines of logos move opposite ways through one gate (`belts` in the script): dots before it, black inside it, their own colours after it. They can be dragged, and stand still when less motion is asked for. The first line says **"Companies and technology we work with"**. Say "trusted by" only over a company that uses Armor and agreed to be named.
 - The console menu is grouped by what the business owns: overview and security center, your pages, your site, your devices, for technical teams. On a phone it is one button that says where you are.
 - Old addresses keep working: `#pagetest` opens the devices check, `#tech` opens what Armor guards, and `?scan=<id>` opens the report. A new part of the site needs an id on the home page, or an entry in `route()`; `node tests/test-page.js` fails on a link that lands nowhere.
 - The logo is drawn once, as the symbols `#lg` (the name) and `#mk` (the A) at the top of the body, and used from there. The banner's lock and the shared pictures read the same shapes.
