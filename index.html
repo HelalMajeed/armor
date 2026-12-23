@@ -927,7 +927,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .fix-rec code{font:500 .86rem/1.5 var(--mono);font-variant-ligatures:none;direction:ltr;unicode-bidi:isolate;text-align:left;overflow-wrap:anywhere;flex:1;min-width:0}
 .fix-rec .chipbtn{flex:none;font-size:.8rem}
 .r-block ul.fix-notes li{font-size:.9rem;opacity:.8} .fix-notes li::before{content:"";width:6px;height:6px;background:var(--ink);margin-top:.65em}
-#lw-panel{margin-top:18px} #lw-panel .lw-note{margin:0;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.2);font-size:.94rem;line-height:1.6;opacity:.8}
+#lw-panel{margin-top:18px} #lw-panel .lw-note{margin:0;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.2);font-size:.94rem;line-height:1.6;opacity:.8} #lw-panel .lw-src{padding:10px 16px} #lw-panel .lw-src a{color:inherit;font-weight:700;text-decoration:underline}
 .tag[data-level=danger]{background:var(--signal);color:#fff;border-color:var(--signal)} .tag[data-level=warn]{background:var(--amber)} .tag[data-level=clear]{background:var(--lime)}
 #lw-list .tag{direction:inherit;font-family:var(--body);font-weight:700;font-size:.78rem}
 .kv code{font:500 .8rem/1.7 var(--mono);background:#fff;border:1px solid var(--ink);padding:0 6px;overflow-wrap:anywhere;min-width:0}
@@ -1041,6 +1041,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
         <div class="panel-h"><h2 data-en="Leak watch">مراقبة التسريبات</h2><span class="mono" id="lw-count"></span></div>
         <p class="lw-note" data-en="Add the emails your pages are registered with. We check them every week and alert you when one shows up in a new leak.">أضف الإيميلات المسجّلة بيها صفحاتك. نفحصها كل أسبوع وننبّهك إذا طلع واحد منها بتسريب جديد.</p>
         <div id="lw-list"></div>
+        <p class="lw-note lw-src" id="lw-src" hidden></p>
         <form class="c-form" id="lw-form">
           <label for="lw-email" data-en="Email to watch">إيميل للمراقبة</label>
           <input id="lw-email" type="email" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com" required>
@@ -1849,7 +1850,10 @@ function liveWatch(){const w=live.watch,p=$('#lw-panel');if(!w){p.hidden=true;re
     el('div',{class:'who'},el('b',{dir:'ltr',text:e.email}),el('span',{text:say(e)})),
     el('div',{class:'tags'},e.level==='pending'?null:el('span',{class:'tag','data-level':e.level,text:L(e.total+' تسريب',e.total+(e.total===1?' leak':' leaks'))})),
     el('div',{class:'last',text:e.checkedAt?L('آخر فحص ','Last check ')+ago(e.checkedAt):''}),
-    el('div',{class:'act'},el('button',{class:'btn',type:'button','data-lw-act':'remove',text:L('احذف','Remove'),onclick:()=>watchAct(()=>api('DELETE','/api/leakwatch/'+e.id))})))))}
+    el('div',{class:'act'},el('button',{class:'btn',type:'button','data-lw-act':'remove',text:L('احذف','Remove'),onclick:()=>watchAct(()=>api('DELETE','/api/leakwatch/'+e.id))})))))
+  /* The leak databases ask to be named with a link wherever their answer is shown. */
+  const src=w.source&&/^https:\/\//.test(w.source.url)?w.source:null,by=$('#lw-src');by.hidden=!src;
+  by.replaceChildren(...(src?[L('مصدر النتائج: ','Results from '),el('a',{href:src.url,target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:src.name})]:[]))}
 async function watchAct(fn){const m=$('#lw-msg'),b=$('#lw-form button');m.textContent='';b.disabled=true;
   try{await fn();live.watch=await api('GET','/api/leakwatch')}catch(x){m.textContent=errText(x.code)}
   b.disabled=false;liveWatch()}
