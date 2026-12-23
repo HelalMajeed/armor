@@ -489,7 +489,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .pt-steps li{display:grid;gap:2px}
 .pt-steps b{font:700 .78rem/1.5 var(--mono);color:var(--lime);text-align:start}
 :lang(ar) .pt-steps b{text-align:right}
-.btn[disabled]{opacity:.45;pointer-events:none}
+.btn[disabled]{opacity:.45;pointer-events:none} .btn[aria-disabled=true]{opacity:.45}
 .pt-list{margin:0;padding:0;list-style:none;display:grid}
 .r-block .pt-list{gap:0}
 .r-block .pt-list li{grid-template-columns:1fr;gap:5px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.3)}
@@ -1899,7 +1899,7 @@ function secDecisions(){const s=live.sec;if(!s.acts)return null;const now=s.acts
       el('p',{class:'sec-fine',text:L('ما راح يصير أي شي إلا إذا وافقت. الاقتراح ينتهي ','Nothing happens unless you approve. The proposal ends ')+secWhen(a.expiresAt)+'.'}),
       a.possible?null:secNote(L('الجهاز أو الموقع ما موجود بعد، فما يكدر يتنفذ.','The device or site is gone, so this can no longer be done.')),
       el('div',{class:'sec-btns'},
-        a.possible?el('button',{class:'btn '+(s.sure===a.digest?'solid':'lime'),type:'button','data-do':'approve',disabled:s.busy||(s.sure===a.digest&&performance.now()-s.sureAt<1000),text:s.sure===a.digest?L('متأكد؟ اضغط مرة ثانية','Sure? Press again'):L('وافق','Approve'),onclick:()=>{if(s.sure!==a.digest){s.sure=a.digest;s.sureAt=performance.now();liveSec();setTimeout(liveSec,1100);return}if(performance.now()-s.sureAt<1000)return;secDo(()=>api('POST','/api/actions/'+encodeURIComponent(a.id)+'/approve',{digest:a.digest}))}}):null,
+        a.possible?el('button',{class:'btn '+(s.sure===a.digest?'solid':'lime'),type:'button','data-do':'approve',disabled:s.busy,'aria-disabled':s.sure===a.digest&&performance.now()-s.sureAt<1000?'true':null,text:s.sure===a.digest?L('متأكد؟ اضغط مرة ثانية','Sure? Press again'):L('وافق','Approve'),onkeydown:e=>{if(e.repeat)e.preventDefault()}/* a held key is one press */,onclick:()=>{if(s.sure!==a.digest){s.sure=a.digest;s.sureAt=performance.now();liveSec();setTimeout(liveSec,1100);return}if(performance.now()-s.sureAt<1000)return;secDo(()=>api('POST','/api/actions/'+encodeURIComponent(a.id)+'/approve',{digest:a.digest}))}}):null,
         el('button',{class:'btn',type:'button','data-do':'reject',disabled:s.busy,text:L('لا','No'),onclick:()=>secDo(()=>api('POST','/api/actions/'+encodeURIComponent(a.id)+'/reject'))})))),
     past.length?el('h3',{class:'sub',text:L('آخر القرارات','Latest decisions')}):null,
     ...past.map(a=>el('div',{class:'sec-line'},el('span',{text:B(a.what)}),el('span',{class:'sec-fine',text:a.state==='done'&&a.note==='protection_not_blocking'?L('انضاف للقائمة، بس ما ينحجب فعلاً لحد ما تحوّل حماية الموقع إلى "حجب".','Added to the list, but not really blocked until you switch the site protection to "block".'):sLab(S_ACT_STATE,a.state)+(a.note==='waiting_for_device'?L(' (ينتظر الجهاز يتصل)',' (waiting for the device to connect)'):'')}))))}
@@ -1929,7 +1929,7 @@ function secIncidents(){const s=live.sec;if(!s.inc)return null;
     el('div',{class:'sec-pick',role:'tablist'},pick('active','المفتوحة','Open'),pick('all','الكل','All')),
     s.inc.length?null:secNote(s.which==='all'?L('ما صار أي حادث لحد الآن.','No incident so far.'):L('ماكو حادث مفتوح هسه.','No incident is open now.')),
     ...s.inc.map(i=>{const k=S_SEV[i.severity]||'info',on=s.open===i.id;return el('div',{class:'sec-item',style:sevStyle(k),'data-inc':i.id},
-      el('button',{class:'sec-head',type:'button','aria-expanded':String(on),onclick:async()=>{if(on){s.open=null;return liveSec()}s.open=i.id;liveSec();await loadIncident(i.id);if(s.open===i.id)liveSec()}},
+      el('button',{class:'sec-head',type:'button','data-inc':i.id,'aria-expanded':String(on),onclick:async()=>{if(on){s.open=null;return liveSec()}s.open=i.id;liveSec();await loadIncident(i.id);if(s.open===i.id)liveSec()}},
         el('span',{class:'sec-meta'},el('span',{class:'sev',text:SEV[k][2]}),el('span',{text:sLab(S_DOMAIN,i.domain)}),el('span',{text:sLab(S_STATUS,i.status)}),el('span',{text:ago(i.updatedAt)})),
         el('b',{text:B(i.title)}),i.events>1?el('small',{text:L('تكرر '+i.events+' مرات','Seen '+i.events+' times')}):null),
       on?secDetail(i):null)}))}
@@ -1964,11 +1964,15 @@ function secAgents(){const a=live.sec.agents;if(!a)return null;
     x.lastWorkedAt?el('small',{text:L('آخر شغل: ','Last worked: ')+ago(x.lastWorkedAt)}):null)))}
 /* "in 3 hours", for a time that is still to come. */
 const secWhen=t=>{const h=Math.max(1,Math.round((t-Date.now())/36e5));return h<48?L('بعد '+h+' ساعة','in '+h+(h===1?' hour':' hours')):L('بعد '+Math.round(h/24)+' يوم','in '+Math.round(h/24)+' days')};
-function liveSec(){const s=live.sec,box=$('#sec-live');if(!box)return;const old=$('#sec-why'),keepFor=old?old.dataset.for:'',keep=old?old.value:'',had=document.activeElement&&document.activeElement.id==='sec-why',more=[...box.querySelectorAll('details')].map(d=>d.open);
+function liveSec(){const s=live.sec,box=$('#sec-live');if(!box)return;const old=$('#sec-why'),keepFor=old?old.dataset.for:'',keep=old?old.value:'',at=document.activeElement,had=!!at&&at.id==='sec-why',on=at&&!had&&box.contains(at)?secSpot(at):at===document.body?s.spot:null,more=[...box.querySelectorAll('details')].map(d=>d.open);
   const parts=[secDecisions(),secIncidents(),secThreats(),secGuardian(),secAgents()].filter(Boolean);
   box.replaceChildren(...[s.msg?el('p',{class:'form-msg',role:'alert',text:s.msg}):null,s.failed?el('p',{class:'form-msg',role:'status',text:L('جزء من المعلومات ما وصل، فممكن اللي تشوفه قديم.','Some of this could not be read, so what you see may be old.')}):null,...(parts.length?parts:[el('div',{class:'panel'},secNote(live.loading?L('نحمّل…','Loading…'):L('ماكو شي نعرضه بعد.','There is nothing to show yet.')))])].filter(Boolean));
   if($('#sec-why')&&keep&&keepFor===$('#sec-why').dataset.for){$('#sec-why').value=keep;if(had)$('#sec-why').focus()}
-  [...box.querySelectorAll('details')].forEach((d,k)=>{if(more[k]&&more.length===box.querySelectorAll('details').length)d.open=true})}
+  [...box.querySelectorAll('details')].forEach((d,k)=>{if(more[k]&&more.length===box.querySelectorAll('details').length)d.open=true});
+  s.spot=s.busy?on:null; // while a request runs its button is off and holds no focus
+  if(on){const again=box.querySelector(on);if(again)again.focus({preventScroll:true})}}
+/* The same button after a redraw, so the keyboard does not lose its place. */
+function secSpot(e){const own=['data-do','data-status','data-which','data-inc'].find(k=>e.hasAttribute(k));if(!own)return null;const card=e.closest('[data-act]');return(card?'[data-act="'+CSS.escape(card.dataset.act)+'"] ':'')+'['+own+'="'+CSS.escape(e.getAttribute(own))+'"]'}
 
 /* ---------- console: leak watch ---------- */
 function liveWatch(){const w=live.watch,p=$('#lw-panel');if(!w){p.hidden=true;return}
