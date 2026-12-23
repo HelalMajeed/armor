@@ -27,7 +27,8 @@ The site has three pages, so a visitor always knows where they are. One bar at t
 - The colours mean something: **lime** is check or go, **red** is something happened, **black** is your account. The paper grey is the background everywhere.
 - The console menu is grouped by what the business owns: overview and security center, your pages, your site, your devices, for technical teams. On a phone it is one button that says where you are.
 - Old addresses keep working: `#pagetest` opens the devices check, `#tech` opens what Armor guards, and `?scan=<id>` opens the report. A new part of the site needs an id on the home page, or an entry in `route()`; `node tests/test-page.js` fails on a link that lands nowhere.
-- The logo is drawn once, as the symbols `#lg` (the name) and `#mk` (the A) at the top of the body, and used from there. The 3D object in the hero and the shared pictures read the same shapes.
+- The logo is drawn once, as the symbols `#lg` (the name) and `#mk` (the A) at the top of the body, and used from there. The banner's lock and the shared pictures read the same shapes.
+- The banner holds one line, one box and the name, and nothing else. The A of the name is the logo as a living lock (`banner` in the script, WebGL 2): attacks fly in on lines that never cross the words, stop at its surface and send a wave through the banner. It follows the scan: it turns while a scan runs, opens in red on a serious finding, and snaps shut when all is well. Without WebGL 2 the plain logo stands there; with less motion asked for, one still picture.
 
 ## Releases
 

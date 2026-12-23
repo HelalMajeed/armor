@@ -144,8 +144,12 @@ async def main():
         await pg.click('.bar [data-lang-toggle]')
         await pg.wait_for_timeout(200)
         ok('Nothing serious' in await pg.inner_text('#hero-live'), 'the result is still there after Back and a language switch')
+        # over the banner the big name stands in for the small logo, so leave from another page
+        ok(not await visible(pg, '.bar .logo') and await visible(pg, '#hero-word'), 'the name is on the banner once, not twice')
+        await pg.click('.bar-nav [data-nav=check]')
+        await pg.wait_for_timeout(200)
         await pg.click('.bar .logo')
-        await pg.wait_for_timeout(150)
+        await pg.wait_for_timeout(200)
         ok('scan=' not in pg.url, 'the logo goes to a clean home address')
         for name, res in (('nothing found', scan()), ('only accounts that are not confirmed', scan(pages=[OTHER])), ('only look-alikes', scan(copycats=[{'name': 'dijlla', 'platforms': [{'platform': 'tiktok', 'found': ['dijlla']}]}])),
                           ('platforms not asked', scan(limits=['platforms_off']))):
@@ -178,6 +182,11 @@ async def main():
         ok(await pg.evaluate("[...document.querySelectorAll('[role=tabpanel]')].every(x=>document.getElementById(x.getAttribute('aria-labelledby')))"), 'every tab panel is named by its tab')
         ok(await pg.evaluate("[...document.querySelectorAll('[role=tablist]')].every(l=>[...l.querySelectorAll('a')].length===0)"), 'tab lists hold only tabs')
         ok(await pg.evaluate("[...document.querySelectorAll('#site [aria-label]')].filter(x=>x.offsetParent&&!x.matches('[data-lang-toggle]')&&/^[A-Za-z ]+$/.test(x.getAttribute('aria-label'))&&x.getAttribute('aria-label')!=='Armor').map(x=>x.getAttribute('aria-label')).join()") == '', 'names read aloud are Arabic on the Arabic page')
+
+        # the banner stays simple, and works without a graphics chip
+        pg = await page(init="HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return k==='webgl2'?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)")
+        ok(await pg.evaluate("document.querySelectorAll('.hero h1,.hero input,.hero button,.hero a:not([hidden]),.hero p').length") == 3, 'the banner holds one line, one box and one button')
+        ok(await visible(pg, '#hero-a svg') and await pg.evaluate("getComputedStyle(document.querySelector('#hero-a svg')).visibility") == 'visible' and not pg.errs, 'without WebGL the plain logo stands on the banner')
 
         # a phone: the box is on the first screen, and the bar covers nothing that has the focus
         for h in (664, 780):
