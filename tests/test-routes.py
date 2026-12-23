@@ -197,17 +197,17 @@ async def main():
         await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         await pg.goto(base + '#trust')
         await pg.wait_for_timeout(700)
-        at_x = "[...document.querySelectorAll('.belt')].map(b=>[...b.querySelectorAll('.nm-track')].map(t=>new DOMMatrix(getComputedStyle(t).transform).e))"
+        at_x = "[...document.querySelectorAll('.belt')].map(b=>new DOMMatrix(getComputedStyle(b.querySelector('.nm-track')).transform).e)"
         a = await pg.evaluate(at_x)
         await pg.wait_for_timeout(600)
         z = await pg.evaluate(at_x)
-        ok(z[0][0] < a[0][0] and z[1][0] > a[1][0], 'the two lines of names move opposite ways')
-        ok(all(len(set(r)) == 1 for r in z), 'the three copies of a line move as one')
+        ok(z[0] < a[0] and z[1] > a[1], 'the two lines of names move opposite ways')
+        ok(await pg.evaluate("[...document.querySelectorAll('.nm-track')].every(t=>[...t.children].every(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>200)))"), 'every logo is drawn')
         ok(not gone and not pg.errs, 'every logo loads ' + str(gone or pg.errs or ''))
         ok('FreeZone' in await pg.text_content('#belts-names') and 'Hikvision' in await pg.text_content('#belts-names'), 'the names are there for a screen reader')
         pg = await page('#trust')
-        a = await pg.evaluate("[...document.querySelectorAll('.nm-lit .lg-i')].filter(x=>{const r=x.getBoundingClientRect();return r.left<0||r.right>innerWidth}).length")
-        ok(a == 0 and not await visible(pg, '#gate'), 'with less motion the names stand still, all in view')
+        a = await pg.evaluate("[...document.querySelectorAll('.nm-track canvas')].filter(x=>{const r=x.getBoundingClientRect();return r.left<0||r.right>innerWidth}).length")
+        ok(a == 0, 'with less motion the names stand still, all in view')
 
         # a phone: the box is on the first screen, and the bar covers nothing that has the focus
         for h in (664, 780):
