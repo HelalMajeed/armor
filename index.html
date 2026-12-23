@@ -1938,14 +1938,14 @@ const S_WATCH={on:['شغّال','On','clear'],late:['متأخر','Late','warn'],
 function secGuardian(){const g=live.sec.guard;if(!g)return null;
   return secPanel('sec-guard',L('حارس الحسابات','Account guardian'),String(g.identities.length),
     g.gaps.length?secList(L('شنو ناقص','What is missing'),g.gaps.map(B),'ol'):g.identities.every(i=>i.watches.every(w=>w.state==='on'))?secNote(L('كل شي أضفته هنا مراقَب هسه.','Everything you added here is being watched now.')):null,
-    ...g.identities.map(i=>el('div',{class:'sec-id'},el('div',{class:'sec-who'},el('b',{dir:'ltr',text:(i.type==='page'?'@':'')+i.value}),el('small',{text:i.type==='page'?L('صفحة','Page'):i.type==='domain'?L('موقع','Website'):L('إيميل','Email')})),
+    ...g.identities.map(i=>el('div',{class:'sec-id'},el('div',{class:'sec-who'},el('b',{dir:'ltr',text:(i.type==='page'?'@':'')+i.value}),el('small',{text:i.type==='page'?L('صفحة','Page'):i.type==='domain'?L('موقع','Website'):i.type==='device'?L('جهاز','Device'):L('إيميل','Email')})),
       i.missing?el('p',{class:'sec-fine',text:B(i.missing)}):null,
       el('ul',{class:'sec-w'},i.watches.map(w=>el('li',{},secTag(L(S_WATCH[w.state][0],S_WATCH[w.state][1]),S_WATCH[w.state][2]),el('span',{text:B(w.what)+(w.state!=='off'&&w.state!=='waiting'&&w.found?': '+w.found:'')}),w.lastAt?el('small',{text:ago(w.lastAt)}):null))))),
     g.lookalikes.length?el('details',{class:'sec-more'},el('summary',{text:L('عناوين تشبه موقعك وموجودة هسه ('+g.lookalikes.length+')','Addresses like yours that exist now ('+g.lookalikes.length+')')}),
       secNote(L('مو كلها محتالين. اللي عليها "جديد" انفتحت بعد ما بدينا نراقب.','Not all of them are scammers. The ones marked "new" appeared after we started watching.')),
       el('ul',{class:'sec-w'},g.lookalikes.map(l=>el('li',{},l.isNew?secTag(L('جديد','New'),'warn'):null,el('bdi',{dir:'ltr',text:l.domain}),el('small',{text:L('من ','since ')+ago(l.firstAt)}))))):null,
     ...g.recovery.map(r=>el('div',{class:'sec-line'},el('span',{},L('استرجاع ','Recovery of '),el('bdi',{dir:'ltr',text:r.account})),el('span',{class:'sec-fine',text:r.back?L('رجع إلك. كمّل خطوات التأمين.','It is yours again. Finish locking it down.'):r.open===false?L('مغلق','Closed'):L('مفتوح. رمزه ','Open. Its code is ')+r.code}))),
-    secNote(B(g.cannot),'sec-fine'))}
+    secNote(B(g.cannot),'sec-fine'),g.cannotDevices?secNote(B(g.cannotDevices),'sec-fine'):null)}
 
 function secThreats(){const t=live.sec.threats;if(!t)return null;const n=t.compared.repositories+t.compared.sites,open=t.findings.filter(f=>!f.goneAt),gone=t.findings.filter(f=>f.goneAt);
   const scope=L('قارنا '+t.source.items+' ثغرة معروفة مع آخر فحص لـ'+t.compared.repositories+' مستودع كود و'+t.compared.sites+' موقع.','We compared '+t.source.items+' known holes with the latest scan of '+t.compared.repositories+' code '+(t.compared.repositories===1?'repository':'repositories')+' and '+t.compared.sites+(t.compared.sites===1?' site.':' sites.'))+(t.compared.oldestScanAt?L(' أقدم فحص منها: ',' The oldest of those scans: ')+ago(t.compared.oldestScanAt)+'.':'')+(t.compared.sites?L(' فحص المواقع ما يجرّب الثغرات اللي لازمها هجوم حتى تتأكد، فمو دليل إن الموقع خالي.',' Site scans do not try holes that take an attack to confirm, so this is not proof that a site has none.'):'');
