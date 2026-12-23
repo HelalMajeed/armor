@@ -4,12 +4,29 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## What is here
 
-- `index.html`: the whole app in one file. Landing page with the promises, the attack story, how it works, the tools, the self-check (domain and message), the page tests (leaks, devices, copycats), the help section (stolen page, fake page, case tracking), the people photo slots, the row of projects by the same team, the loss calculator and pricing, and the FAQ, plus the console. Arabic by default, with an English switch.
+- `index.html`: the whole app in one file: the site, the console, the verified page and the team page. Arabic by default, with an English switch. See "How the site is organized".
+- `assets/icon-*.png`, `assets/badge-96.png`: the app icons, drawn from the logo (the A that is a lock).
 - `assets/logos/`: logos for the projects row (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI). To change one, replace the file and keep its name.
 - `CNAME`: tells GitHub Pages to serve the site at armor.radiant-iraq.com.
 - `_headers`: security headers. Used if the repo is deployed on Netlify, ignored by GitHub Pages.
 - `tests/test-engine.js`: tests for the checker, registry and score logic.
+- `tests/test-page.js`: every inside link lands somewhere, ids are used once, everything the script looks up exists, every Arabic line has its English, and no form asks for a password.
 - `version.json` and `tests/test-build.js`: the name of the current build, and a test that it matches the page.
+
+## How the site is organized
+
+The site has three pages, so a visitor always knows where they are. One bar at the top (and four places at the bottom of a phone) leads to them.
+
+| Page | Address | What it is for |
+| --- | --- | --- |
+| Home | `#` | What Armor is: one box to look for your business, three doors ("check", "something happened", "a guard every day"), the attack story, how it works, what Armor guards (by what you own), who answers, the price, the questions. |
+| Checks | `#check`, or one check: `#check-name`, `#check-dom`, `#check-copy`, `#check-dev`, `#check-leak`, `#check-msg` | Every free check in one place, one open at a time. |
+| Something happened? | `#help`, or `#help-stolen`, `#help-fake`, `#help-track` | A stolen account, a page that copies you, a case number. |
+
+- The colours mean something: **lime** is check or go, **red** is something happened, **black** is your account. The paper grey is the background everywhere.
+- The console menu is grouped by what the business owns: overview and security center, your pages, your site, your devices, for technical teams. On a phone it is one button that says where you are.
+- Old addresses keep working: `#pagetest` opens the devices check, `#tech` opens what Armor guards, and `?scan=<id>` opens the report. A new part of the site needs an id on the home page, or an entry in `route()`; `node tests/test-page.js` fails on a link that lands nowhere.
+- The logo is drawn once, as the symbols `#lg` (the name) and `#mk` (the A) at the top of the body, and used from there. The 3D object in the hero and the shared pictures read the same shapes.
 
 ## Releases
 
@@ -52,11 +69,11 @@ The console reads the code scan and monitoring only when their tab is open, and 
 
 ## Scan from the top, pictures to share, take-down kit
 
-- **Scan from the top**: when the API is reachable, the hero has a box for the business name. It runs the name scan and shows the live log right there, then the verdict and three numbers, the worst copycat with "Take it down with ready steps", "Security card to share", the full report and "Let Armor watch you every day". With no API the box is hidden.
+- **Scan from the top**: when the API is reachable, the hero has a box for the business name. It runs the name scan and shows the live log right there, then the verdict and three numbers, the worst copycat with "Take it down, step by step", the full report first, then "Let Armor watch you every day" and a card to share. When no page is found under the name it says so, says that this does not mean the business is safe, and offers another try. With no API a button to the checks takes the place of the box.
 - **Pictures** are drawn in the browser (canvas) and offered through the phone's share sheet, or as a download where the browser cannot share files. Nothing is uploaded. The QR codes use qrcode-generator 1.4.4 (MIT), inlined in its own `<script>`. There are four: the security card (1080 by 1350, QR opens `#check`), the copycat warning story and the stolen-account warning story (1080 by 1920), and the trust badge as a story sticker or a square shop sign (QR opens the verified page `?v=<slug>`).
 - **Take-down kit** (on a copycat in the name report and in the console's copycat list): screenshot it first; the platform's own report steps with the official link (Instagram's impersonation form, Telegram's @NoToScam, YouTube's impersonation policy) and a ready report text to copy; a warning story for followers; and, outside the console, "Send it to the Armor team". The report text includes the verified page when the business has one.
 - **Trust badge**: under the verified link in the console, once the link is confirmed.
-- **Hacked**: a red "My page was stolen" button stays at the bottom corner on every part of the page except the top and the help section. The stolen-account rescue can make the warning story, with an optional backup account.
+- **Hacked**: "Something happened?" is always in reach: marked red in the top bar, one of the three doors on the home page, and a red place in the bar at the bottom of a phone. The stolen-account rescue can make the warning story, with an optional backup account.
 
 ## The device check (Devices tab)
 
@@ -71,12 +88,12 @@ The console reads the code scan and monitoring only when their tab is open, and 
 
 ## The name scan and the guided rescue
 
-- **By name** (the first tab of "Check your own business", `#check`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
+- **By name** (the first check, `#check` or `#check-name`): one box for a business name, a page or a site. It starts `POST /api/namescan`, shows the API's log line by line while it works, then the report: where the business was found, what needs attention worst first with the fix, Instagram names to open by hand, and what could not be seen. The address becomes `?scan=<id>#check`, so the report can be shared or reopened for thirty days. "Report it" on a copycat fills in the fake-page form. A part that was not looked at must never read as "nothing found".
 - **Stolen account** (`#help`): pick the platform (Instagram, Facebook, TikTok, WhatsApp, Telegram, Gmail) and whether you can still get in. Locked out: the platform's official steps one at a time, each answered "it worked" or "it did not work"; when every step fails, the case form opens with what to have ready. Back in, or still in: a lock-down checklist. With a case open, each answer goes to the team (`POST /api/help/case/progress`), and "My case" can carry on where the owner stopped. The steps come from each platform's help pages; check them again when a platform changes its flow.
 
 ## The page tests
 
-The "Now test your page" section (`#pagetest`) also talks to the Armor API, and needs no sign-in:
+Three of the checks (`#check-leak`, `#check-dev`, `#check-copy`) also talk to the Armor API, and need no sign-in:
 
 - **Leaks**: the visitor types an email address; the API asks a public breach database and the page shows which leaks held it and whether a password leaked.
 - **Devices**: the visitor uploads a screenshot of their own "where you're logged in" screen. The page shrinks it to a JPEG under 900 KB in the browser, the API has an AI model read it, and the page lists the devices and marks the ones worth a look.
@@ -109,6 +126,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 ```
 node tests/test-engine.js index.html
 node tests/test-build.js
+node tests/test-page.js
 node tests/test-agent.js
 ```
 

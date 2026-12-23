@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armor security platform</title>
+<title>Armor</title>
 <meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://armor.radiant-iraq.com/">
 <meta property="og:title" content="Armor">
 <meta property="og:description" content="فريق أمن كامل لمشروعك، باشتراك شهري.">
-<meta name="theme-color" content="#C4FF00">
+<meta name="theme-color" content="#ECECE7">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C4FF00'/%3E%3Cpath d='M6 6h20v9c0 7-5 10-10 12C11 25 6 22 6 15z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C4FF00'/%3E%3Cpath transform='translate(4.200 4)scale(.1)' d='M201 120 236 240H165.9L142.93 191.69C146.13 186.92 148 181.18 148 175C148 158.43 134.57 145 118 145C101.43 145 88 158.43 88 175C88 181.18 89.87 186.92 93.07 191.69L70.1 240H0L35 120ZM56.56 46.08C64.52 18.77 89.56 0 118 0C146.44 0 171.48 18.77 179.44 46.08L196.33 104H152.58L139.12 57.84C136.38 48.45 127.78 42 118 42C108.22 42 99.62 48.45 96.88 57.84L83.42 104H39.67Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Azeret+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -59,104 +59,6 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .rv{opacity:0;transform:translateY(26px)}
 .rv.on{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div id="site">
-
-<style>
-.hero{position:relative;background:var(--lime);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  linear-gradient(to bottom,transparent 50%,rgba(62,74,0,.6)),
-  linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px) 0 0/96px 96px,
-  linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px) 0 0/96px 96px}
-#wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero-in{display:grid;grid-template-rows:auto 1fr;min-height:clamp(580px,58vw,800px);padding-top:18px}
-.top{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
-.top .grow{flex:1}
-.top .lnk{font:700 .95rem/1 var(--body);text-decoration:none;border-bottom:1.5px solid transparent;padding-block:4px} .top .lnk:hover{border-bottom-color:currentColor}
-.langbtn{border:1.5px solid currentColor;background:transparent;padding:.42em .8em;font:700 .8rem/1 var(--mono);letter-spacing:.04em}
-.langbtn:hover{background:var(--ink);color:var(--lime);border-color:var(--ink)}
-.hero-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end}
-.tagrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.barcode{flex:none;width:60px;height:40px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 5px,transparent 5px 8px,#000 8px 11px,transparent 11px 13px)}
-.thesis{font:900 clamp(1.2rem,2.1vw,1.7rem)/1.3 var(--body);max-width:20ch}
-:lang(en) .thesis{max-width:26ch}
-.wordmark{font:400 clamp(4.8rem,16vw,14.6rem)/.84 var(--display);letter-spacing:-.012em;direction:ltr;width:max-content;margin-bottom:.08em;user-select:none}
-.hero-side{display:grid;gap:14px;justify-items:start;padding-bottom:30px}
-.hero-side .lede{font-size:1.1rem;line-height:1.65;max-width:38ch;font-weight:500}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.trust-line{list-style:none;margin:0;padding:0;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.88rem;font-weight:700}
-.trust-line li{display:flex;gap:7px;align-items:center}
-.trust-line li::before{content:"";width:9px;height:9px;background:var(--ink);flex:none}
-.tagrow,.wordmark,.hero-side>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.wordmark{animation-delay:.08s} .hero-side>*{animation-delay:.2s} .hero-side>*:nth-child(2){animation-delay:.28s} .hero-side>*:nth-child(3){animation-delay:.36s}
-@media (max-width:860px){
-  .hero-main{grid-template-columns:1fr;padding-top:290px;gap:10px}
-  .wordmark{font-size:min(34vw,12rem)}
-  .hero-side{padding-bottom:26px}
-  .top .hide-s{display:none}
-  .top{flex-wrap:nowrap;gap:10px} .top .mono{font-size:.62rem;white-space:nowrap}
-  .top .btn{padding:.55em .9em;font-size:.9rem;white-space:nowrap}
-}
-</style>
-<header class="hero">
-  <canvas id="wall" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <nav class="top" aria-label="Armor">
-      <span class="mono">armor.radiant-iraq.com</span>
-      <span class="grow"></span>
-      <a class="lnk hide-s" href="#check" data-en="Check">افحص</a>
-      <a class="lnk hide-s" href="#help" data-en="Help">صار شي؟</a>
-      <a class="lnk hide-s" href="#pricing" data-en="Free pilot">مجاناً هسه</a>
-      <a class="lnk hide-s" href="#faq" data-en="Questions">الأسئلة</a>
-      <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
-      <a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a>
-    </nav>
-    <div class="hero-main">
-      <div class="hero-copy">
-        <div class="tagrow">
-          <span class="barcode" aria-hidden="true"></span>
-          <h1 class="thesis" data-en="We guard your pages and your business from theft, copycats and scams.">نحرس صفحاتك ومشروعك من السرقة والتقليد والاحتيال.</h1>
-        </div>
-        <div class="wordmark" role="img" aria-label="Armor">ARMOR</div>
-      </div>
-      <div class="hero-side">
-        <p class="lede" data-en="Instagram, TikTok, WhatsApp and your website: we watch them every day and tell you on your phone the moment something happens.">إنستغرام، تيك توك، واتساب، وموقعك: نراقبها كل يوم، ونبلغك على تلفونك أول ما يصير شي.</p>
-                <form class="hero-scan" id="hero-scan" hidden>
-          <label for="hero-q" data-en="Type your business name, and watch what we find">اكتب اسم مشروعك، وشوف شنو نلگى</label>
-          <div class="hs-row"><input id="hero-q" maxlength="120" dir="auto" autocomplete="organization" required placeholder="مثلاً: قهوة دجلة، أو @صفحتك، أو موقعك" data-ph-en="e.g. Dijla Coffee, @yourpage, or your site"><button class="btn solid" type="submit" data-en="Find us">دوّر علينا</button></div>
-        </form>
-        <div class="hero-live" id="hero-live" hidden aria-live="polite"></div>
-        <div class="cta"><a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a><a class="btn" href="#check" data-en="Check your business">افحص مشروعك</a><a class="btn sos" href="#help" data-en="My page was stolen">صفحتي انسرقت</a></div>
-        <ul class="trust-line"><li data-en="A human on WhatsApp">إنسان يرد على واتساب</li><li data-en="We never ask for your password">ما نطلب كلمة سرّك</li><li data-en="Free during the pilot">مجاني بفترة التجربة</li></ul>
-      </div>
-    </div>
-  </div>
-</header>
-
-<style>
-.promises{padding-block:clamp(22px,3.4vw,38px);border-bottom:1.5px solid var(--ink)}
-.prom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,30px)}
-.prom li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start}
-.prom svg{width:38px;height:38px;grid-row:1/span 2;background:var(--lime);border:1.5px solid var(--ink);padding:6px}
-.prom h3{font:900 1.02rem/1.4 var(--body)} .prom p{font-size:.9rem;line-height:1.55;grid-column:2}
-@media (max-width:900px){.prom{grid-template-columns:1fr 1fr}} @media (max-width:480px){.prom{grid-template-columns:1fr}}
-</style>
-<section class="paper promises" aria-label="Promises">
-  <div class="wrap"><ul class="prom">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-      <h3 data-en="A human answers you">إنسان يرد عليك</h3><p data-en="Support on WhatsApp from a real person, not a bot.">دعم على واتساب من شخص حقيقي، مو روبوت.</p></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M3 3l18 18"/></svg>
-      <h3 data-en="We never ask for your password">ما نطلب كلمة سرّك أبداً</h3><p data-en="We do not ask for it and we do not store it.">ما نطلبها ولا نخزنها.</p></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M14 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></svg>
-      <h3 data-en="Free while we test">مجاني بفترة التجربة</h3><p data-en="No card and no payment while we test with the first businesses.">بدون بطاقة وبدون دفع، طول ما نجرّب ويّا أول المشاريع.</p></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>
-      <h3 data-en="Based in Iraq">مقرّنا العراق</h3><p data-en="A Radiant service, in your own dialect.">خدمة من Radiant، وبلهجتك.</p></li>
-  </ul></div>
-</section>
-
-<style>
 /* Story: two phones play the same attack side by side. One has Armor. Phone internals are sized in em so they scale with the phone. */
 .story-head{display:flex;justify-content:space-between;align-items:end;gap:10px 32px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
 .stage{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,44px);align-items:start}
@@ -210,19 +112,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .steps button[aria-current=step]{background:var(--ink);color:var(--lime)}
 @media (max-width:760px){.stage{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1;grid-auto-flow:column;align-items:baseline;gap:14px;min-width:0}.mid::before,.mid::after{display:none}.mid .cap{max-width:none;min-height:0}}
 @media (max-width:560px){.steps button{padding:.35em .6em;font-size:.8rem}.stage{gap:14px}}
-</style>
-<section class="paper sheet" id="story">
-  <div class="wrap">
-    <div class="story-head">
-      <h2 class="h2" data-en="Watch a page get taken.">شوف شلون تروح صفحة.</h2>
-      <span class="mono">Simulation / invented shop</span>
-    </div>
-    <div class="stage" id="stage" data-step="0"></div>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</section>
 
-<style>
 .how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}
 .how li{background:var(--card);padding:22px 20px 24px;display:grid;gap:8px;align-content:start}
 .how b{font:400 2.6rem/1 var(--display);direction:ltr;justify-self:start;background:var(--lime);border:1.5px solid var(--ink);padding:4px 14px 2px}
@@ -247,64 +137,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .m-bad{color:var(--redink);font-weight:700}
 @media (max-width:760px){.show-pane{grid-template-columns:1fr}}
 @media (max-width:560px){.show-tabs button{flex:1;padding:.6em .5em;font-size:.92rem}.show-tabs button:last-child{border-inline-end:0}}
-</style>
-<section class="paper sheet" id="how">
-  <div class="wrap">
-    <div class="sheet-head"><h2 class="h2" data-en="Three steps, a few minutes.">ثلاث خطوات، دقائق.</h2></div>
-    <ol class="how">
-      <li><b>1</b><h3 data-en="Type your business name">اكتب اسم مشروعك</h3><p data-en="We find your pages and your site ourselves. You never give us a password.">نلقى صفحاتك وموقعك وحدنا. وما تنطينا أي كلمة سر.</p></li>
-      <li><b>2</b><h3 data-en="Pick what to watch">اختار شنو نراقب</h3><p data-en="One tap per page or site. You get a clear report: where the gaps are and how each one closes.">ضغطة وحدة لكل صفحة أو موقع. ويوصلك تقرير واضح: وين الثغرات وشلون تنسد.</p></li>
-      <li><b>3</b><h3 data-en="We guard and tell you">نحرس ونبلّغك</h3><p data-en="An alert on your phone the moment something happens, and a short summary every week.">تنبيه على تلفونك أول ما يصير شي، وملخص قصير كل أسبوع.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="paper sheet tools-sec" id="tools">
-  <div class="wrap">
-    <div class="sheet-head"><h2 class="h2" data-en="Your pages come first.">صفحاتك أولاً.</h2></div>
-    <div class="show">
-      <div class="show-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-show="reg" data-en="Copycats">المقلدين</button>
-        <button type="button" role="tab" aria-selected="false" data-show="msg" data-en="Scam messages">رسائل الاحتيال</button>
-        <button type="button" role="tab" aria-selected="false" data-show="acc" data-en="Access">الصلاحيات</button>
-        <button type="button" role="tab" aria-selected="false" data-show="trp" data-en="Tripwires">الفخاخ</button>
-      </div>
-      <div class="show-pane" id="show-msg" hidden>
-        <div><h3 data-en="Know a scam before you tap">اعرف الاحتيال قبل لا تضغط</h3>
-          <ul><li><span data-en="Paste any link or message and get the verdict in seconds">الصق أي رابط أو رسالة وخذ الحكم بثواني</span></li><li><span data-en="See where a link really goes">شوف وين يودّي الرابط فعلاً</span></li></ul>
-          <a class="btn" href="#check" data-en="Try it now">جرّبه هسه</a></div>
-        <div class="mock" aria-hidden="true"><div class="m-band red" data-en="Danger. Do not tap and do not reply.">خطر. لا تضغط ولا ترد.</div>
-          <div class="m-line"><span class="m-code">→ appeal-center.example</span></div>
-          <div class="m-line"><span data-en="Uses the Instagram name on a domain that is not official.">يستخدم اسم Instagram على دومين مو رسمي.</span></div></div>
-      </div>
-      <div class="show-pane" id="show-reg">
-        <div><h3 data-en="Customers know the real page is yours">زبونك يعرف إن الصفحة الحقيقية إلك</h3>
-          <ul><li><span data-en="One lookup confirms a page or a number">بحث واحد يأكد الصفحة أو الرقم</span></li><li><span data-en="Copycat pages are caught by their near-identical names">الصفحات المنتحلة تنكشف من أسمائها المتشابهة</span></li></ul>
-          <a class="btn" href="#registry" data-en="Open the demo">افتح التجربة</a></div>
-        <div class="mock" aria-hidden="true"><div class="m-band lime" data-en="Verified. This is the real page.">موثّق. هذي الصفحة الحقيقية.</div>
-          <div class="m-line"><span data-en="Dijla Coffee (example)">قهوة دجلة (مثال)</span><span class="m-code">@dijlacoffee_demo</span></div>
-          <div class="m-line"><span class="m-bad" data-en="Copycat caught">منتحل انكشف</span><span class="m-code">@dijlacofee_demo</span></div></div>
-      </div>
-      <div class="show-pane" id="show-acc" hidden>
-        <div><h3 data-en="One tap removes anyone">ضغطة وحدة تشيل أي شخص</h3>
-          <ul><li><span data-en="See who still has access to your pages">شوف منو بعده عنده وصول لصفحاتك</span></li><li><span data-en="Cut off a former employee or an old agency at once">اقطع موظف سابق أو وكالة قديمة بلحظة</span></li></ul>
-          <a class="btn" href="#access" data-en="Open the demo">افتح التجربة</a></div>
-        <div class="mock" aria-hidden="true">
-          <div class="m-line"><span><b data-en="Laith">ليث</b> <span class="m-bad" data-en="former employee, access still open">موظف سابق، بعده عنده وصول</span></span><span class="m-pill" data-en="Revoke access">اقطع الوصول</span></div>
-          <div class="m-line"><span><b data-en="Sarah">سارة</b> <span data-en="active today">نشطة اليوم</span></span><span class="m-code">IG TT FB</span></div></div>
-      </div>
-      <div class="show-pane" id="show-trp" hidden>
-        <div><h3 data-en="Traps that only an intruder touches">فخاخ ما يلمسها غير المتسلل</h3>
-          <ul><li><span data-en="Decoy keys and pages planted in your system">مفاتيح وصفحات وهمية نزرعها بنظامك</span></li><li><span data-en="A touch means someone is inside, with no false alarms">أي لمسة تعني أكو أحد جوّه، بدون إنذارات كاذبة</span></li></ul>
-          <a class="btn" href="#tripwires" data-en="Open the demo">افتح التجربة</a></div>
-        <div class="mock" aria-hidden="true">
-          <div class="m-line"><span class="m-code">armor_decoy_9f2c41d7a0b3</span><span data-en="Untouched">ما انلمس</span></div>
-          <div class="m-line"><span class="m-code">VIP-0000</span><span class="m-bad" data-en="Touched 2 days ago">انلمس قبل يومين</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<style>
 .check-sec,#people,#pricing{border-top:1.5px solid var(--ink)}
 .tabs2{display:flex;gap:0;margin-bottom:18px;border:1.5px solid var(--ink);width:max-content;max-width:100%}
 .tabs2 button{border:0;background:transparent;padding:.55em 1.2em;font:700 1rem/1.3 var(--body);transition:background-color .22s,color .22s}
@@ -347,142 +180,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 #dom-rows li[data-bad]::after{content:""}
 #ai-out{font-size:1rem;line-height:1.75;white-space:pre-wrap}
 @media (max-width:900px){.check-grid{grid-template-columns:1fr}}
-</style>
-<section class="paper sheet" id="tech">
-  <div class="wrap">
-    <div class="sheet-head"><h2 class="h2" data-en="For tech startups, too.">وللشركات التقنية بعد.</h2></div>
-    <ul class="how tech">
-      <li><h3 data-en="Code scan">فحص الكود</h3><p data-en="Every push to GitHub is checked in your own GitHub: libraries with known holes, and keys written in the code. Your code never comes to us.">كل رفعة على GitHub تنفحص داخل GitHub مالتك: مكتبات بيها ثغرات، ومفاتيح مكتوبة بالكود. الكود ما يوصلنا.</p></li>
-      <li><h3 data-en="Server monitoring">مراقبة الخوادم</h3><p data-en="A small program on your servers and office PCs reports break-in attempts and machines that go quiet.">برنامج صغير على خوادمك وحاسبات مكتبك يبلغ عن محاولات الاختراق والأجهزة اللي توقف.</p></li>
-      <li><h3 data-en="Chatbot test">اختبار البوت</h3><p data-en="18 messages that try to make your AI chatbot leak its instructions, obey a stranger, or give out customer data.">18 رسالة تحاول تخلّي بوت الذكاء الاصطناعي مالك يكشف تعليماته، أو يطيع غريب، أو يطلّع بيانات زبائن.</p></li>
-    </ul>
-  </div>
-</section>
-<section class="paper check-sec sheet" id="check">
-  <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Your turn. Check your own business.">هسه دورك. افحص مشروعك.</h2>
-    </div>
-    <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-pane="name" data-en="By name">بالاسم</button>
-      <button type="button" role="tab" aria-selected="false" data-pane="dom" data-en="Your domain">دومينك</button>
-      <button type="button" role="tab" aria-selected="false" data-pane="msg" data-en="A suspicious message">رسالة مشبوهة</button>
-    </div>
-    <div class="check-grid" id="pane-name">
-      <form class="term" id="ns-form" novalidate>
-        <label for="ns-q" data-en="Your business name, one of your pages, or your site">اسم مشروعك، أو صفحة إلك، أو موقعك</label>
-        <div class="dom-row">
-          <input id="ns-q" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="قهوة دجلة" data-ph-en="Dijla Coffee">
-          <button class="btn lime" type="submit" data-en="Scan">افحص</button>
-        </div>
-        <div class="term-row"><span class="ex" data-en="Or:">أو:</span><button class="chipbtn" type="button" data-nsx="@dijlacoffee">@dijlacoffee</button><button class="chipbtn" type="button" data-nsx="dijlacoffee.com">dijlacoffee.com</button></div>
-        <p class="term-note" data-en="We look only at what is public, like any visitor: your sites and pages, and the accounts imitating you. We do not log in anywhere or try to break in. It takes a minute or two.">نشوف الأشياء العامة بس، مثل أي زائر: مواقعكم وصفحاتكم، والحسابات اللي تقلّدكم. ما ندخل لأي حساب وما نجرّب نخترق شي. ياخذ دقيقة أو دقيقتين.</p>
-      </form>
-      <div class="result" id="ns-result" data-level="idle" aria-live="polite"></div>
-    </div>
-    <div class="check-grid" id="pane-dom" hidden>
-      <form class="term" id="dom-form">
-        <label for="dom" data-en="Your business domain">دومين مشروعك</label>
-        <div class="dom-row">
-          <input id="dom" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourshop.iq">
-          <button class="btn lime" type="submit" data-en="Check">افحص</button>
-        </div>
-        <p class="term-note" data-en="We only ask public DNS for your email records. Your site is not touched.">نسأل DNS عام عن سجلات الإيميل فقط. ما نلمس موقعك.</p>
-      </form>
-      <div class="result" id="dom-result" data-level="idle" aria-live="polite">
-        <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
-        <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
-        <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
-        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#pricing" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
-      </div>
-    </div>
-    <div class="check-grid" id="pane-msg" hidden>
-      <form class="term" id="chk-form">
-        <label for="msg" data-en="Message or link">الرسالة أو الرابط</label>
-        <textarea id="msg" dir="auto" spellcheck="false" autocomplete="off"></textarea>
-        <div class="term-row">
-          <button class="btn lime" type="submit" data-en="Check">افحص</button>
-          <span class="ex" data-en="Examples:">أمثلة:</span>
-          <button class="chipbtn" type="button" data-ex="0" data-en="Fake verification">توثيق مزيف</button>
-          <button class="chipbtn" type="button" data-ex="1" data-en="Code request">طلب رمز التحقق</button>
-          <button class="chipbtn" type="button" data-ex="2" data-en="Normal message">رسالة عادية</button>
-          <a class="chipbtn" id="wa-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on WhatsApp">أو حوّلها لنا على واتساب</a>
-          <a class="chipbtn" id="tg-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on Telegram">أو حوّلها لنا على تيليغرام</a>
-        </div>
-        <div class="term-row" id="mp-row" hidden>
-          <button class="chipbtn" type="button" id="mp-pick" data-en="Upload a screenshot of the message">ارفع لقطة شاشة للرسالة</button>
-          <input type="file" id="mp-file" accept="image/png,image/jpeg,image/webp" hidden>
-          <p class="term-msg" id="mp-msg" role="status"></p>
-          <p class="term-note" data-en="For the second reading, the message text goes to Armor's server and an AI service. We do not keep it.">للقراءة الثانية ينرسل نص الرسالة لخادم Armor ولخدمة ذكاء اصطناعي. ما نحفظه.</p>
-        </div>
-      </form>
-      <div class="result" id="result" aria-live="polite">
-        <div class="verdict"><div id="r-ring"></div><h3 id="r-title"></h3></div>
-        <div class="r-block" id="r-links-b"><h4 data-en="Where the link really goes">وين يودّي الرابط فعلاً</h4><ul id="r-links"></ul></div>
-        <div class="r-block" id="r-ai-b" hidden><span id="r-ai"></span></div>
-        <div class="r-block" id="r-why-b"><h4 data-en="Why">ليش</h4><ul id="r-why"></ul></div>
-        <div class="r-block" id="r-do-b"><h4 data-en="What to do">شنو تسوي</h4><ol id="r-do"></ol></div>
-        <div class="r-block" id="ai-b" hidden>
-          <button class="btn" type="button" id="ai-btn" data-en="Second opinion from Claude (sends the message text)">رأي ثاني من Claude (يرسل نص الرسالة)</button>
-          <p id="ai-out" dir="auto"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="paper check-sec sheet" id="pagetest">
-  <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Now test your page.">وهسه افحص صفحتك.</h2>
-      <p class="lead" data-en="Real tests for an Instagram, Facebook or TikTok page. No sign-up, and we never ask for a password.">فحوصات حقيقية لصفحتك على انستغرام أو فيسبوك أو تيك توك. بدون تسجيل، وما نطلب كلمة سر أبداً.</p>
-    </div>
-    <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="false" data-pt="leak" data-en="Leaks" hidden>التسريب</button>
-      <button type="button" role="tab" aria-selected="true" data-pt="dev" data-en="Devices">الأجهزة</button>
-      <button type="button" role="tab" aria-selected="false" data-pt="copy" data-en="Copycats">المنتحلين</button>
-    </div>
-    <div class="check-grid" id="pt-leak" hidden>
-      <form class="term" id="lk-form" novalidate>
-        <label for="lk-email" data-en="The email you sign in to your page with">الإيميل اللي تدخل بيه لصفحتك</label>
-        <div class="dom-row">
-          <input class="term-in" id="lk-email" type="email" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com">
-          <button class="btn lime" type="submit" data-en="Test">افحص</button>
-        </div>
-        <p class="term-note" data-en="We ask a public breach database about this address and show you its answer. We do not keep the address, and nobody here ever sees a password.">نسأل قاعدة تسريبات عامة عن هذا الإيميل ونعرض لك جوابها. ما نحتفظ بالإيميل، وماكو أحد هنا يشوف أي كلمة سر.</p>
-      </form>
-      <div class="result" id="lk-result" data-level="idle" aria-live="polite"></div>
-    </div>
-    <div class="check-grid" id="pt-dev">
-      <form class="term" id="dv-form">
-        <label for="dv-pick" data-en="A screenshot of the devices in your account">لقطة شاشة لأجهزة حسابك</label>
-        <ul class="pt-steps">
-          <li><b dir="ltr">Instagram / Facebook</b><span data-en="Profile &gt; menu &gt; Accounts Center &gt; Password and security &gt; Where you're logged in">الملف الشخصي ← القائمة ← مركز الحسابات ← كلمة السر والأمان ← أين سجّلت الدخول</span></li>
-          <li><b dir="ltr">TikTok</b><span data-en="Profile &gt; menu &gt; Settings and privacy &gt; Security &amp; permissions &gt; Manage devices">الملف الشخصي ← القائمة ← الإعدادات والخصوصية ← الأمان والأذونات ← إدارة الأجهزة</span></li>
-        </ul>
-        <div class="term-row">
-          <button class="btn lime" type="button" id="dv-pick" data-en="Upload the screenshot">ارفع لقطة الشاشة</button>
-          <input id="dv-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-        </div>
-        <p class="term-note" data-en="The picture is read by an AI service run by another company, and Armor does not save it. That screen shows device names and cities, never your password.">الصورة تنقرأ بخدمة ذكاء اصطناعي عند شركة ثانية، و Armor ما يحفظها. هذي الشاشة بيها أسماء أجهزة ومدن، وما بيها كلمة سرك.</p>
-      </form>
-      <div class="result" id="dv-result" data-level="idle" aria-live="polite"></div>
-    </div>
-    <div class="check-grid" id="pt-copy" hidden>
-      <form class="term" id="cc-form" novalidate>
-        <label for="cc-handle" data-en="Your page name">اسم صفحتك</label>
-        <div class="dom-row">
-          <input class="term-in" id="cc-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="@yourshop">
-          <button class="btn lime" type="submit" data-en="Search">ابحث</button>
-        </div>
-        <p class="term-note" data-en="We work out the names an imitator would pick, then check them on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry. Instagram and Facebook let no outside tool search, so for those you get the names to open yourself.">نطلّع الأسماء اللي يختارها المنتحل، ونفحصها على تيك توك وتيليغرام ويوتيوب وسناب شات ولينكتري وبسجل Armor. انستغرام وفيسبوك ما يسمحون لأي أداة خارجية تبحث، فهناك نعطيك الأسماء تفتحها بنفسك.</p>
-      </form>
-      <div class="result" id="cc-result" data-level="idle" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<style>
 .term-in{flex:1 1 200px;min-width:0;background:transparent;border:0;border-bottom:2px solid var(--lime);outline:0;color:var(--lime);font:700 clamp(1.1rem,2.3vw,1.5rem)/1.5 var(--mono);padding:.2em 0;text-shadow:0 0 10px rgba(196,255,0,.35)}
 .term-in::placeholder{color:rgba(196,255,0,.4)}
 .pt-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:.93rem;line-height:1.7}
@@ -511,79 +209,10 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .pt-row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .pt-do{counter-reset:s} .pt-do li{counter-increment:s} .pt-do li::before{content:counter(s);font:700 .74rem/1.9 var(--mono);width:1.9em;height:1.9em;text-align:center;border:1.5px solid var(--ink);margin-top:.1em}
 .pt-foot{font-size:.84rem;opacity:.72}
-#pagetest .verdict h3{font-size:clamp(1.15rem,2vw,1.5rem)}
+#check .verdict h3{font-size:clamp(1.15rem,2vw,1.5rem)}
 /* Page names must show every letter as typed: the mono face would otherwise join "fi" into one shape. Kept after the font rules above, which reset it. */
 .pt-list b.pt-h,.pt-names a,.term-in{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
-@media (max-width:480px){#pagetest .tabs2{width:100%} #pagetest .tabs2 button{flex:1;padding-inline:.4em}}
-</style>
 
-<section class="paper check-sec sheet" id="help">
-  <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Something happened? Start here.">صار شي؟ ابدأ من هنا.</h2>
-      <p class="lead" data-en="The official steps to take right now, and the Armor team following up with you on WhatsApp. We never ask for a password or a code. Anyone who does is a scammer.">الخطوات الرسمية اللي تسويها هسه، وفريق Armor يتابع وياك على واتساب. ما نطلب كلمة سر ولا أي رمز، وأي أحد يطلبهم منك محتال.</p>
-    </div>
-    <div class="tabs2" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-hp="stolen" data-en="Stolen account">حسابي انسرق</button>
-      <button type="button" role="tab" aria-selected="false" data-hp="fake" data-en="Fake page">صفحة مزيفة</button>
-      <button type="button" role="tab" aria-selected="false" data-hp="track" data-en="My case">حالتي</button>
-    </div>
-    <div class="check-grid" id="hp-stolen">
-      <form class="term" id="hs-form" novalidate>
-        <span class="lbl" data-en="Where is the account?">وين الحساب؟</span>
-        <div class="seg seg-wrap" id="hs-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button><button type="button" data-v="whatsapp" aria-pressed="false">WhatsApp</button><button type="button" data-v="telegram" aria-pressed="false">Telegram</button><button type="button" data-v="google" aria-pressed="false">Gmail</button></div>
-        <span class="lbl" data-en="Can you still get into it?">بعدك تكدر تدخل له؟</span>
-        <div class="seg" id="hs-login" role="group"><button type="button" data-v="no" aria-pressed="true" data-en="No">لا</button><button type="button" data-v="yes" aria-pressed="false" data-en="Yes">إي</button></div>
-        <details class="hs-team" id="hs-team">
-          <summary data-en="Have the Armor team follow it with you on WhatsApp">خلّي فريق Armor يتابع وياك على واتساب</summary>
-          <div class="hp-fields">
-            <label for="hs-handle" id="hs-handle-l" data-en="Page name">اسم الصفحة</label>
-            <input class="term-in sm" id="hs-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
-            <label for="hs-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
-            <input class="term-in sm" id="hs-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
-            <label for="hs-note" data-en="What happened? (optional)">شنو صار؟ (اختياري)</label>
-            <textarea class="hp-note" id="hs-note" dir="auto" maxlength="600"></textarea>
-          </div>
-          <div class="term-row"><button class="btn lime" type="submit" data-en="Get the Armor team on it">خلّي فريق Armor يتابع وياي</button></div>
-        </details>
-        <p class="term-note" data-en="Do not type a password or a code here. Only the platform can give an account back: you do its official steps here one by one, and the team follows up. We do not promise a result.">لا تكتب هنا كلمة سر ولا رمز. بس المنصة تكدر ترجّع الحساب: تسوي خطواتها الرسمية هنا وحدة وحدة، والفريق يتابع وياك. ما نوعد بنتيجة.</p>
-      </form>
-      <div class="result" id="hs-result" data-level="danger" aria-live="polite"></div>
-    </div>
-    <div class="check-grid" id="hp-fake" hidden>
-      <form class="term" id="hf-form" novalidate>
-        <div class="hp-fields">
-          <label for="hf-fake" data-en="The fake page: its link or name">الصفحة المزيفة: رابطها أو اسمها</label>
-          <input class="term-in sm" id="hf-fake" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="https://instagram.com/…">
-        </div>
-        <span class="lbl" data-en="If you typed a name, where is it?">إذا كتبت اسم، وين هي؟</span>
-        <div class="seg" id="hf-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button></div>
-        <div class="hp-fields">
-          <label for="hf-real" data-en="Your real page">صفحتك الحقيقية</label>
-          <input class="term-in sm" id="hf-real" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
-          <label for="hf-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
-          <input class="term-in sm" id="hf-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
-        </div>
-        <div class="term-row"><button class="btn lime" type="submit" data-en="Open a report">افتح بلاغ</button></div>
-        <p class="term-note" data-en="We first confirm that you own the real page. Only the platform can remove a page: we show you how to report it and follow the report up.">نتأكد أول إنك صاحب الصفحة الحقيقية. بس المنصة تكدر تشيل صفحة: نبيّن لك شلون تبلّغ عنها ونتابع البلاغ.</p>
-      </form>
-      <div class="result" id="hf-result" data-level="idle" aria-live="polite"></div>
-    </div>
-    <div class="check-grid" id="hp-track" hidden>
-      <form class="term" id="ht-form" novalidate>
-        <label for="ht-code" data-en="Your case number">رقم حالتك</label>
-        <div class="dom-row">
-          <input class="term-in" id="ht-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="AR-XXXXXXXX">
-          <button class="btn lime" type="submit" data-en="Show">اعرض</button>
-        </div>
-        <p class="term-note" data-en="The number you were given when you opened the case.">الرقم اللي أخذته لما فتحت الحالة.</p>
-      </form>
-      <div class="result" id="ht-result" data-level="idle" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<style>
 .btn.sos{background:var(--signal);color:#fff;border-color:var(--ink)} .btn.sos:hover{background:var(--ink);color:#fff}
 .term .lbl{font:700 .92rem/1.3 var(--body);color:var(--lime)}
 .seg{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid rgba(255,255,255,.5);width:max-content;max-width:100%}
@@ -600,7 +229,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .r-block .hp-warn{font-weight:700;border-inline-start:5px solid var(--signal);padding-inline-start:10px}
 .r-block a.ln{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
 #help .verdict h3{font-size:clamp(1.15rem,2vw,1.5rem)}
-@media (max-width:480px){#help .tabs2{width:100%} #help .tabs2 button{flex:1;padding-inline:.4em} .seg{width:100%} .seg button{flex:1}}
+@media (max-width:480px){.seg{width:100%} .seg button{flex:1}}
 /* the public verified page, and the team page */
 #vpage,#team,#legal{min-height:100vh;padding-block:22px 60px}
 .legal-nav{display:flex;gap:6px;flex-wrap:wrap;margin-block:14px 6px;border-bottom:1.5px solid var(--ink)}
@@ -632,9 +261,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .tm-empty{padding:14px 16px;opacity:.7}
 .hp-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.95rem} .hp-dl dt{opacity:.65} .hp-dl dd{margin:0;overflow-wrap:anywhere}
 a.chipbtn{text-decoration:none;color:inherit}
-</style>
 
-<style>
 .people{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .slot{margin:0;aspect-ratio:4/5;border:1.5px dashed var(--ink);background:rgba(0,0,0,.05);display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:12px;font-weight:700;font-size:.9rem;overflow:hidden}
@@ -654,31 +281,7 @@ a.chipbtn{text-decoration:none;color:inherit}
 .trust-sec{padding-top:0}
 @media (max-width:820px){.people{grid-template-columns:1fr}.fam{flex-basis:calc((100% - 24px)/3)}}
 @media (max-width:480px){.fam{flex-basis:calc((100% - 12px)/2)}}
-</style>
-<section class="paper sheet" id="people">
-  <div class="wrap people solo">
-    <div class="people-copy">
-      <h2 class="h2" data-en="You talk to a person, not a bot.">تتكلم ويّا إنسان، مو روبوت.</h2>
-      <p class="lead" data-en="Armor is a Radiant service based in Iraq. If something happens to your page, a real person answers you on WhatsApp, in your own dialect.">Armor خدمة من Radiant ومقرها العراق. إذا صار شي بصفحتك، يرد عليك شخص حقيقي على واتساب وبلهجتك.</p>
-      <a class="btn solid" data-wa="hello" href="https://wa.me/9647817647634" data-en="Message us on WhatsApp">راسلنا على واتساب</a>
-      <span class="wa-num">+964 781 764 7634</span>
-    </div>
-  </div>
-</section>
-<section class="paper sheet trust-sec" id="trust">
-  <div class="wrap">
-    <div class="sheet-head"><h2 class="h2" data-en="The same team built these.">نفس الفريق بنى هذي المشاريع.</h2></div>
-    <div class="logos">
-      <a class="fam" href="https://freezone-iq.com/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/freezone.webp" width="316" height="360" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>FreeZone</b><small data-en="PC showroom">معرض حاسبات</small></span></a>
-      <a class="fam" href="https://oorr.ai" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/oorr-ai.svg" width="45" height="47" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>OORR AI</b><small data-en="Education">تعليم</small></span></a>
-      <a class="fam" href="https://radiant-iraq.com/hackathon/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/paywell.webp" width="270" height="271" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>PayWell</b><small data-en="Payments">مدفوعات</small></span></a>
-      <a class="fam" href="https://radiant-iraq.com/quantum-minds/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/quantum-minds.webp" width="372" height="360" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>Quantum Minds</b><small data-en="Research">بحث</small></span></a>
-      <a class="fam" href="https://radiant-iraq.com/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/radiant.webp" width="480" height="289" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>Radiant AI</b><small data-en="Platform">منصة</small></span></a>
-    </div>
-  </div>
-</section>
 
-<style>
 .deal{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:start}
 .calc{border:1.5px solid var(--ink);background:var(--card);padding:clamp(18px,2.6vw,28px);display:grid;gap:16px;align-content:start}
 .calc h3{font:900 1.3rem/1.3 var(--body)}
@@ -703,36 +306,7 @@ a.chipbtn{text-decoration:none;color:inherit}
 .foot .say{font:900 1.05rem/1.4 var(--body)}
 @media (max-width:860px){.deal{grid-template-columns:1fr}}
 @media (max-width:420px){.plan{grid-template-columns:1fr}.plan .btn{grid-column:1;grid-row:auto;justify-self:start}}
-</style>
-<section class="paper sheet" id="pricing">
-  <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="Do the math.">احسبها.</h2>
-    </div>
-    <div class="deal">
-      <div class="calc">
-        <h3 data-en="If your page goes down">إذا راحت صفحتك</h3>
-        <label for="c-o"><span data-en="Your orders per day">طلباتك باليوم</span><output id="c-o-out" for="c-o">25</output>
-          <input type="range" id="c-o" min="1" max="200" value="25"></label>
-        <label for="c-d"><span data-en="Days without the page">أيام بدون صفحة</span><output id="c-d-out" for="c-d">7</output>
-          <input type="range" id="c-d" min="1" max="30" value="7"></label>
-        <div class="calc-out"><b id="c-lost">175</b><span data-en="orders lost">طلب يروح</span></div>
-      </div>
-      <div class="plans">
-        <div class="plan pilot">
-          <h3 data-en="Free while we test">مجاني بفترة التجربة</h3>
-          <div class="amt"><span dir="ltr">0</span><small data-en="IQD / month">د.ع / شهر</small></div>
-          <p data-en="Every part of Armor, free for the first businesses while we test it together. No card, no payment. Tell us what works and what does not.">كل أجزاء Armor مجانية لأول المشاريع طول ما نجرّبها سوا. بدون بطاقة وبدون دفع. بس گلّنا شنو ينفع وشنو لا.</p>
-          <a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a>
-        </div>
-        <p class="bulk" data-en="Before anything is ever charged, we announce the prices and ask you first. Nothing is charged without your agreement.">قبل ما ندفّع أي شي، نعلن الأسعار ونسألك أول. ما ينحسب عليك شي بدون موافقتك.</p>
-        <p class="pay"><span data-en="Later, payment by">لاحقاً، الدفع بـ</span><i>ZainCash</i><i>FIB</i><i>SuperQi</i><i>Visa</i><i>Mastercard</i></p>
-        <p class="bulk"><span data-en="Incubator or a group of businesses?">حاضنة أو مجموعة مشاريع؟</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="Talk to us">كلّمنا</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-<style>
+
 .faq-sec{padding-top:0}
 .faq{border-top:1.5px solid var(--ink);max-width:880px}
 .faq details{border-bottom:1.5px solid var(--ink)}
@@ -749,39 +323,7 @@ a.chipbtn{text-decoration:none;color:inherit}
 .site-foot{border-top:1.5px solid var(--ink);padding-block:20px}
 .site-foot .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;align-items:center}
 .site-foot .say{font:900 1rem/1.4 var(--body)} #build{opacity:.55;flex-basis:100%}
-</style>
-<section class="paper sheet faq-sec" id="faq">
-  <div class="wrap">
-    <div class="sheet-head"><h2 class="h2" data-en="Questions people ask">أسئلة يسألوها الناس</h2></div>
-    <div class="faq">
-      <details><summary data-en="Do you need my page password?">تحتاجون كلمة سر صفحتي؟</summary><p data-en="No. We never ask for it and never store it. We work through the access you grant to your accounts, and you can withdraw it at any time.">لا. ما نطلبها ولا نخزنها. نشتغل عبر الصلاحيات اللي تنطيها إنت لحساباتك، وتكدر تسحبها بأي وقت.</p></details>
-      <details><summary data-en="What happens if I get hacked while subscribed?">شنو يصير إذا انخترقت وأنا مشترك؟</summary><p data-en="We alert you at once and work with you on recovery, step by step. Nobody can honestly promise 100% protection. Our job is to make a break-in hard and to catch it fast.">نبلّغك فوراً ونشتغل وياك على الاسترجاع خطوة بخطوة. ماكو أحد يكدر يوعدك بصدق بحماية ١٠٠٪. شغلنا نخلي الاختراق صعب ونكشفه بسرعة.</p></details>
-      <details><summary data-en="I have no website, only an Instagram page. Is this for me?">ما عندي موقع، بس صفحة إنستغرام. يفيدني؟</summary><p data-en="Yes. Pages are covered without a website: an access audit, scam-message checks, and tracking of copycat pages.">إي. الصفحات تنحمي حتى بدون موقع: تدقيق الصلاحيات، فحص الرسائل الاحتيالية، ورصد الصفحات المنتحلة.</p></details>
-      <details><summary data-en="Is it really free?">صدگ مجاني؟</summary><p data-en="Yes, while we test with the first businesses. Before anything is ever charged we announce the prices and ask you, and nothing is charged without your agreement.">إي، طول ما نجرّب ويّا أول المشاريع. قبل ما ندفّع أي شي نعلن الأسعار ونسألك، وما ينحسب عليك شي بدون موافقتك.</p></details>
-      <details><summary data-en="What do you keep about me, and can I delete it?">شنو تحتفظون عني، وأكدر أمسحه؟</summary><p><span data-en="Only what Armor needs to watch for you: your phone number, the pages and sites you add, and what our checks find. Message us and we delete your account and its data.">بس اللي يحتاجه Armor حتى يراقب لك: رقمك، والصفحات والمواقع اللي تضيفها، واللي تلگاه فحوصاتنا. راسلنا ونمسح حسابك وبياناته.</span> <a href="#privacy" data-en="The privacy page">صفحة الخصوصية</a></p></details>
-      <details><summary data-en="Who is behind Armor?">منو ورا Armor؟</summary><p><span data-en="Armor is a service from Radiant (radiant-iraq.com), based in Iraq. You can reach us on WhatsApp:">Armor خدمة من Radiant (radiant-iraq.com) ومقرها العراق. تكدر توصل إلنا على واتساب:</span> <span class="wa-num">+964 781 764 7634</span></p></details>
-    </div>
-  </div>
-</section>
-<section class="closing">
-  <div class="wrap">
-    <h2 data-en="Your page is your hard work. Put a guard on it.">صفحتك تعبك. خلّي عليها حارس.</h2>
-    <div class="cta"><a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a><a class="btn" data-wa="hello" href="https://wa.me/9647817647634" data-en="Ask on WhatsApp">اسأل على واتساب</a></div>
-    <ul class="trust-line"><li data-en="A human on WhatsApp">إنسان يرد على واتساب</li><li data-en="We never ask for your password">ما نطلب كلمة سرّك</li><li data-en="Free during the pilot">مجاني بفترة التجربة</li></ul>
-  </div>
-</section>
-<a class="sos-float" id="sos-float" href="#help" hidden data-en="Hacked? Tap here">انسرق حسابك؟ اضغط هنا</a>
-<footer class="paper site-foot">
-  <div class="wrap">
-    <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
-    <span class="foot-links"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></span>
-    <span class="mono">armor.radiant-iraq.com / a Radiant service / WhatsApp +964 781 764 7634</span>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-23.2">build 2026-12-23.2</span>
-  </div>
-</footer>
-</div>
 
-<style>
 #app{min-height:100vh;padding-bottom:72px}
 .c-bar{display:flex;align-items:center;gap:12px 16px;padding-block:16px 4px;flex-wrap:wrap}
 .c-mark{font:400 2.5rem/1 var(--display);text-decoration:none;direction:ltr}
@@ -882,8 +424,6 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .hero-live .btn{border-color:var(--lime);color:var(--lime)} .hero-live .btn.lime{background:var(--lime);color:#000} .hero-live .btn:hover{background:var(--lime);color:#000}
 .hero-live .row-btns{display:flex;gap:8px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.hero-live .hl-log li:last-child::after{animation:none}}
-.sos-float{position:fixed;inset-inline-start:16px;bottom:16px;z-index:40;background:var(--signal);color:#fff;border:2px solid var(--ink);padding:.6em 1em;font:900 .95rem/1.2 var(--body);text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
-.sos-float:hover{background:#000}
 .rs-pic{display:grid;gap:6px;margin-top:10px;max-width:420px} .rs-pic input{border:1.5px solid var(--ink);padding:.55em .8em;font:500 1rem/1.3 var(--body);background:#fff}
 .pic-dlg{border:2px solid var(--ink);padding:0;max-width:min(560px,94vw);width:100%;max-height:92vh;background:var(--card);box-shadow:10px 10px 0 var(--ink)}
 .pic-dlg::backdrop{background:rgba(0,0,0,.55)}
@@ -973,30 +513,605 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .tbl tr.bad td{background:rgba(255,43,58,.12)}.lan-name{width:100%;min-width:9em;border:1px solid rgba(0,0,0,.35);padding:.3em .45em;font:inherit;background:#fff}
 .dev-tools{list-style:none;margin:0;padding:0 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.dev-tools li{display:grid;gap:2px;border:1px solid rgba(0,0,0,.25);padding:8px 10px;background:var(--card)}.dev-tools span{font-size:.85rem;opacity:.8}
 .tm-tools .tbl td:first-child{font-weight:700;width:40%}.tm-tg{padding:0 16px 10px}.tm-tg h3{font-size:1rem;margin:12px 0 4px;border-inline-start:6px solid var(--tgc);padding-inline-start:8px}
+/* ---------- site: one header, three pages (home, #check, #help). Grey paper is the ground everywhere.
+   Colour has one job each: lime = check or go, red = something happened, black = your account. ---------- */
+html{scroll-padding-top:88px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:24px;height:24px;fill:currentColor;flex:none;display:block}
+.lg{display:block;height:1em;width:4.71em;fill:currentColor}
+.h1{font:900 clamp(2.1rem,4.7vw,3.9rem)/1.16 var(--body);text-wrap:balance} .h1:focus{outline:none}
+:lang(en) .h1{font:400 clamp(2.5rem,5.6vw,4.9rem)/1 var(--display);text-transform:uppercase}
+.h3{font:900 1.3rem/1.35 var(--body)}
+.ruled{border-top:1.5px solid var(--ink)}
+/* a cut-corner plate: the ink shape behind, the fill inset by the line's width */
+.plate{--cut:20px;--line:2px;--pl:var(--card);--cp:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  position:relative;isolation:isolate;background:var(--ink);clip-path:var(--cp)}
+.plate::before{content:"";position:absolute;inset:var(--line);background:var(--pl);clip-path:var(--cp);z-index:-1}
+.plate.is-lime{--pl:var(--lime)} .plate.is-red{--pl:var(--signal)} .plate.is-ink{--pl:var(--ink);color:var(--lime)}
+
+.bar{position:sticky;top:0;z-index:50;border-bottom:1.5px solid var(--ink)}
+.bar-in{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{font-size:29px;color:var(--ink);text-decoration:none;display:block}
+.bar-nav{display:flex;gap:2px;margin-inline:22px auto}
+.bar-nav a{padding:.55em .85em;font:700 1rem/1.3 var(--body);text-decoration:none;transition:background-color .2s}
+.bar-nav a:hover{background:rgba(0,0,0,.09)} .bar-nav a[aria-current=page]{background:var(--ink);color:var(--lime)}
+.bar-nav .is-help::before{content:"";display:inline-block;width:10px;height:10px;background:var(--signal);border:1.5px solid currentColor;margin-inline-end:8px}
+.bar-nav .is-help[aria-current=page]{background:var(--signal);color:#000}
+.dock{display:none}
+
+.hero{padding-block:clamp(26px,3.6vw,52px) clamp(26px,3.6vw,46px);background:var(--paper) var(--grain)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,60px);align-items:start}
+.hero-copy{display:grid;gap:18px;justify-items:start}
+.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards} .hero-copy>:nth-child(2){animation-delay:.07s} .hero-copy>:nth-child(n+3){animation-delay:.14s}
+.lede{font-size:1.16rem;line-height:1.7;max-width:46ch;font-weight:500}
+.hero-scan,.hero-live{width:100%;max-width:600px;margin:0}
+.hero-scan .hs-row{border:2px solid var(--ink);background:#fff}
+.hero-scan input{padding:.95em 1em}
+.hero-scan .btn{border:0;border-inline-start:2px solid var(--ink);background:var(--lime);color:#000;padding-inline:1.6em;font-size:1.05rem;white-space:nowrap} .hero-scan .btn:hover{background:var(--ink);color:var(--lime);transform:none}
+.trust-line{list-style:none;margin:0;padding:0;display:flex;gap:6px 20px;flex-wrap:wrap;font-size:.92rem;font-weight:700}
+.trust-line li{display:flex;gap:8px;align-items:center} .trust-line li::before{content:"";width:9px;height:9px;background:var(--lime);border:1.5px solid var(--ink);flex:none}
+.hero-plate{--c:34px;position:relative;min-height:clamp(380px,41vw,560px);background:linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(to bottom,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/64px 64px,var(--lime);
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+#wall{position:absolute;inset:0;width:100%;height:100%}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.doors-sec{border-block:1.5px solid var(--ink);padding-block:clamp(24px,3.2vw,40px) clamp(28px,3.6vw,46px)} .doors-sec .h3{margin-bottom:16px}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.doors li{display:grid}
+.door{display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:24px 24px 22px;text-decoration:none;color:var(--ink);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.door:hover{transform:translateY(-5px)} .door:focus-visible{outline:3px solid currentColor;outline-offset:-10px}
+.door .ic{width:48px;height:48px}
+.door-t{display:grid;gap:6px;align-content:start} .door-t b{font:900 1.45rem/1.3 var(--body)} .door-t span{font-size:1rem;line-height:1.65;font-weight:500}
+.door-go{justify-self:start;background:var(--ink);color:var(--lime);padding:.6em 1.15em;font:700 1rem/1.3 var(--body)} .door.is-red .door-go{color:#fff} .door.is-ink .door-go{background:var(--lime);color:#000}
+
+.show-tabs button{display:inline-flex;gap:10px;align-items:center;flex:1;justify-content:center;padding:.95em 1.1em}
+.show-tabs button:last-child{border-inline-end:0} .show-tabs .ic{width:20px;height:20px}
+.show-pane li span{line-height:1.65}
+#story{border-top:0}
+.how{gap:0;background:none;border:0;gap:18px} .how li{border:1.5px solid var(--ink)}
+
+.who2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start}
+.prom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);background:var(--card)}
+.prom li{display:grid;gap:6px;align-content:start;padding:18px;border-bottom:1.5px solid var(--ink)} .prom li:nth-child(odd){border-inline-end:1.5px solid var(--ink)} .prom li:nth-child(n+3){border-bottom:0}
+.prom .ic{width:30px;height:30px;margin-bottom:4px} .prom h3{font:900 1.06rem/1.4 var(--body)} .prom p{font-size:.94rem;line-height:1.6}
+.fam-h{margin-block:clamp(34px,4.4vw,56px) 16px}
+.logos{justify-content:start}
+
+.faq-sec{padding-top:clamp(48px,7vw,88px)}
+.faq-sec .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,60px);align-items:start}
+.faq{max-width:none}
+.closing{position:relative;overflow:hidden}
+.closing h2{max-width:14ch} .closing .wrap{position:relative}
+.glyph-box{position:absolute;inset-block:0;inset-inline-end:0;width:100%;overflow:hidden} .glyphs{position:absolute;inset-block:0;inset-inline-end:0;height:100%;width:auto;fill:var(--ink)}
+
+.site-foot{padding-block:44px 22px} .site-foot .wrap{display:grid;gap:26px}
+.foot-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.foot-map>div{display:grid;gap:10px;align-content:start;justify-items:start}
+.foot-map h3{font:900 1.05rem/1.4 var(--body)} .foot-map ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot-map li a{text-decoration:none;display:inline-block;padding-block:4px} .foot-map li a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.foot-map .btn{margin-top:6px}
+.foot-lg{width:100%;height:auto;display:block;fill:var(--ink)}
+
+/* ---------- the two pages with tools ---------- */
+.page{padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,96px);min-height:70vh}
+.pg-head{display:grid;gap:10px;margin-bottom:clamp(22px,3vw,36px)}
+.desk{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:start}
+.picker{display:grid;gap:8px;position:sticky;top:92px}
+.pk-g{font:700 .92rem/1.4 var(--body);opacity:.7;margin-top:10px} .pk-g:first-child{margin-top:0}
+.picker button,.choices button,.choices a{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:start;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:13px 15px;text-decoration:none;transition:background-color .2s,transform .2s}
+.picker button:hover,.choices button:hover,.choices a:hover{background:#fff}
+.picker .ic,.choices .ic{width:28px;height:28px}
+.picker b,.choices b{display:block;font:900 1.06rem/1.4 var(--body)} .picker small,.choices small{display:block;font:500 .9rem/1.5 var(--body);opacity:.78}
+.picker button[aria-selected=true]{background:var(--lime);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.choices button[aria-selected=true]{background:var(--signal);box-shadow:inset 0 0 0 1.5px var(--ink)} .choices button[aria-selected=true] small{opacity:1}
+.bench{min-width:0;scroll-margin-top:12px} .bench .check-grid{grid-template-columns:1fr;gap:16px}
+.callus{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:20px 26px;margin-top:28px} .callus p{flex:1 1 260px;font-size:1.05rem} .callus .ic{width:32px;height:32px}
+
+/* forms: light cards with boxed fields, so a field looks like a field */
+.term{background:var(--card);color:var(--ink);color-scheme:light;border:1.5px solid var(--ink);padding:clamp(16px,2.2vw,26px);gap:14px}
+.term:focus-within{outline:0}
+.term label,.term .lbl{color:var(--ink);font:900 1.05rem/1.45 var(--body)}
+.term-row,.hp-fields{border-top-color:rgba(0,0,0,.22)}
+.dom-row{gap:0;flex-wrap:nowrap;border:2px solid var(--ink);background:#fff}
+.dom-row .btn{border:0;border-inline-start:2px solid var(--ink);padding-inline:1.7em;font-size:1.05rem;flex:none} .dom-row .btn:hover{transform:none}
+.dom-row input,#dom,#ns-q,.term-in{background:transparent;border:0;color:var(--ink);text-shadow:none;padding:.72em .85em;font-weight:700;font-size:1.12rem;line-height:1.4;min-width:0}
+#ns-q{flex:1 1 200px;outline:0;font-family:var(--body)}
+.dom-row:focus-within,.term-in.sm:focus-visible,.hp-note:focus-visible,#msg:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.term input::placeholder,#dom::placeholder,.term-in::placeholder{color:rgba(0,0,0,.5);font-weight:500}
+#msg,.hp-note{background:#fff;border:2px solid var(--ink);color:var(--ink);text-shadow:none;padding:12px 14px;min-height:150px} .hp-note{min-height:84px}
+.term-in.sm{background:#fff;border:2px solid var(--ink);padding:.62em .8em;font-size:1.05rem}
+.term .btn.lime{border-color:var(--ink);color:#000} .term .btn.lime:hover{background:var(--ink);color:var(--lime)}
+.term .chipbtn{border-color:var(--ink)} .term .chipbtn:hover{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.term-note{font-size:.92rem;line-height:1.7;opacity:.78}
+.term-msg{color:var(--ink)}
+.seg{border-color:var(--ink);background:#fff} .seg button{color:var(--ink);padding:.6em 1.1em} .seg button+button{border-inline-start-color:rgba(0,0,0,.3)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.pt-steps b{color:var(--ink);font-weight:700} .pt-steps li{padding-inline-start:12px;border-inline-start:4px solid var(--lime)}
+.result[data-level=idle] .vd-ico{width:42px;height:42px;font-size:1.5rem} .result[data-level=idle] .verdict h3{font-size:1.1rem}
+
+/* ---------- console: a grouped side menu instead of nine tabs in a row ---------- */
+.c-mark{display:block;font-size:30px;line-height:1;color:var(--ink)}
+.c-bar{padding-block:14px;border-bottom:1.5px solid var(--ink);max-width:none;margin:0;padding-inline:max(clamp(16px,4vw,48px),calc((100% - 1240px)/2 + 48px))}
+.v-top .c-mark{font-size:26px} #team .c-bar,#legal .c-bar{padding-inline:0}
+.c-grid{display:grid;grid-template-columns:226px minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:start;padding-top:22px}
+.c-grid.solo{grid-template-columns:1fr} .solo .c-side{display:none}
+.c-side{position:sticky;top:18px} .c-menu{display:none}
+.tabs{display:grid;gap:14px;margin:0;border:0;overflow:visible}
+.tab-g{display:grid;gap:2px} .tab-g p{font:700 .86rem/1.4 var(--body);opacity:.65;padding:0 12px 3px}
+.tab{display:flex;gap:11px;align-items:center;padding:10px 12px} .tab .ic{width:19px;height:19px}
+.ov{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)} .ov .hud{grid-column:1/-1}
+.hud .score-body{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:start;align-items:center;gap:4px clamp(18px,3vw,40px);padding:18px clamp(16px,2.6vw,32px)}
+.hud #s-ring{grid-row:1/span 2} .hud #s-ring svg{display:block;width:148px;height:148px} .hud .grade{align-self:end;font-size:1.9rem} .hud .next{border-top:0;padding-top:0;margin-top:0;align-self:start;font-size:1.08rem}
+.reach{margin-top:0;padding:14px 16px 16px} #wk-panel{margin-top:18px}
+
+@media (max-width:1060px){.ov{grid-template-columns:1fr 1fr}.ov>.panel:last-child{grid-column:auto}.choices{grid-template-columns:1fr 1fr}.bar-nav{margin-inline:10px auto}.bar-nav a{padding-inline:.55em;font-size:.95rem}}
+@media (max-width:900px){.hero-in,.who2,.faq-sec .wrap{grid-template-columns:minmax(0,1fr)}.hero-plate{min-height:300px;order:-1}.doors{grid-template-columns:1fr;gap:12px}
+  .door{grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:12px 16px;padding:20px} .door .ic{width:40px;height:40px} .door-go{grid-column:2}
+  .foot-map{grid-template-columns:1fr 1fr}.desk{grid-template-columns:1fr}.picker{position:static;grid-template-columns:1fr 1fr}.pk-g{display:none}.picker small{display:none}.picker button{padding:11px 12px;gap:10px}.picker .ic{width:22px;height:22px}.picker b{font-size:.98rem}
+  .how{gap:12px}.glyphs{opacity:.16}}
+@media (max-width:820px){.bar-nav{display:none}.bar .langbtn{margin-inline-start:auto}.bar-in{min-height:60px}.logo{font-size:25px}.bar .btn{padding:.55em .9em;font-size:.95rem}
+  /* a phone gets four fixed places at the bottom, in reach of the thumb */
+  .dock{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .dock a{display:grid;justify-items:center;gap:3px;padding:8px 2px 7px;text-decoration:none;font:700 .82rem/1.3 var(--body)} .dock a+a{border-inline-start:1px solid rgba(0,0,0,.2)} .dock .ic{width:23px;height:23px}
+  .dock .is-help{background:var(--signal)} .dock a[aria-current=page]{background:var(--lime)} .dock .is-help[aria-current=page]{background:var(--ink);color:#fff}
+  #site{padding-bottom:64px} html{scroll-padding-top:76px}
+  .c-grid{grid-template-columns:1fr;gap:14px;padding-top:14px}.c-side{position:static}.c-menu{display:flex;width:100%;align-items:center;gap:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--lime);padding:11px 14px;font:700 1.02rem/1.3 var(--body)}.c-menu span{flex:1;text-align:start}
+  .tabs{display:none;border:1.5px solid var(--ink);border-top:0;background:var(--card);padding:12px 6px}.c-side.open .tabs:not([hidden]){display:grid}}
+@media (max-width:720px){.ov{grid-template-columns:1fr}.show-tabs button{flex:1 0 auto;justify-content:start;font-size:.95rem;padding:.8em .9em}}
+@media (max-width:480px){.prom{grid-template-columns:1fr}.prom li{border-inline-end:0!important;border-bottom:1.5px solid var(--ink)!important;grid-template-columns:auto 1fr;column-gap:14px}.prom li:last-child{border-bottom:0!important}.prom .ic{grid-row:1/span 2}.prom p{grid-column:2}
+  .choices small{display:none}.choices button,.choices a{padding:11px;gap:10px}.choices .ic{width:22px;height:22px}.choices b{font-size:.98rem}
+  .hud #s-ring svg{width:104px;height:104px}.hud .grade{font-size:1.5rem}.hud .next{font-size:1rem}.dom-row .btn{padding-inline:1.15em}.hero-scan .btn{padding-inline:1.1em}}
+.langbtn{border:1.5px solid currentColor;background:transparent;padding:.62em .9em;font:700 .84rem/1 var(--mono);letter-spacing:.04em} :lang(en) .langbtn{font-family:var(--body);font-size:.95rem}
+.langbtn:hover{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.site-foot .wrap{justify-content:stretch;align-items:start;grid-template-columns:minmax(0,1fr)}
+.phone-wrap{width:min(100%,276px)}
+.term,.result,.r-block{grid-template-columns:minmax(0,1fr)} .result{min-width:0}
+#check .result[data-level=idle] .verdict h3,#help .result[data-level=idle] .verdict h3{font-size:1.05rem;line-height:1.5}
+.rs-step .n{font-family:var(--body);font-weight:700;font-size:.9rem}
+/* text to copy reads in its own direction: Arabic from the right, English from the left */
+.hp-text{direction:inherit;unicode-bidi:plaintext;text-align:start;font:500 .98rem/1.75 var(--body)}
+@media (min-width:901px){#help .term:not(:has(details[open])){position:sticky;top:92px}}
+.deal>.plans{order:-1}
+/* the weekly summary keeps its text off the border, in the reader's own direction */
+#wk-panel>:not(.panel-h){margin:0;padding-inline:16px} #wk-panel>.dp-note{padding-top:12px} #wk-panel>.wk-text{padding-block:6px 0} #wk-panel>.wk-opt{padding-block:12px 16px}
+:lang(ar) #wk-panel .mono{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.86rem;direction:inherit;unicode-bidi:normal}
+/* the live scan under the hero: the same light box as every other result */
+.hero-live{background:var(--card);color:var(--ink);box-shadow:none;padding:16px 18px 18px;gap:14px}
+.hero-live .hl-v{color:var(--ink)} .hero-live .hl-v.bad{color:var(--red-ink,#C8001E)} .hero-live .hl-t{margin:0;font-size:1rem;line-height:1.75}
+.hero-live .hl-stats{gap:0;border:1.5px solid var(--ink)} .hero-live .hl-stats div{border:0;border-inline-start:1.5px solid var(--ink);background:#fff;padding:10px 12px;align-content:start} .hero-live .hl-stats div:first-child{border-inline-start:0}
+.hero-live .hl-copy{background:#fff} .hero-live .hl-copy p{color:var(--ink);font-weight:700}
+.hero-live .btn{border-color:var(--ink);color:var(--ink)} .hero-live .btn.lime{color:#000} .hero-live .btn:hover{background:var(--ink);color:var(--lime)}
+.hero-live .hl-log li.f{color:var(--ink)}
+.hero-live .hl-log{align-content:start}
+/* the closing band is four tiles high, and the pattern takes whole tiles up to half the width, so it never runs under the words */
+@media (min-width:901px){.closing{padding-block:0;height:392px;display:grid;align-items:center} .closing .wrap{width:100%} .glyph-box{width:490px;width:round(down,50vw,98px)} :lang(en) .closing h2{font-size:clamp(2.6rem,4.2vw,3.9rem);max-width:16ch}}
+.term>.hp-fields:first-child{border-top:0;padding-top:0}
+.hero-copy,.hero-scan,.hero-live{grid-template-columns:minmax(0,1fr)}
+@media (max-width:480px){.foot-map .wa-num{font-size:.9rem;letter-spacing:0;word-spacing:-.3em;white-space:nowrap}}
+@media (max-width:350px){.bar .btn{white-space:nowrap;font-size:.86rem;padding-inline:.7em} .bar-in{gap:8px} .hero-scan .btn{padding-inline:.8em}}
+#app .c-ws[hidden]~.langbtn{margin-inline-start:auto}
 </style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><symbol id="lg" viewBox="0 0 1130.4 240"><path d="M455.4 0H526.4L579.4 128L632.4 0H703.4V240H645.4V100L600.4 208H558.4L513.4 100V240H455.4ZM720.4 102C720.4 45.67 766.07 0 822.4 0C878.73 0 924.4 45.67 924.4 102V138C924.4 194.33 878.73 240 822.4 240C766.07 240 720.4 194.33 720.4 138ZM942.4 0H1051.4C1091.72 0 1124.4 32.68 1124.4 73C1124.4 102.45 1106.96 127.83 1081.85 139.37L1130.4 240H1064.4L1019.05 146H1000.4V240H942.4ZM248.4 0H357.4C397.72 0 430.4 32.68 430.4 73C430.4 102.45 412.96 127.83 387.85 139.37L436.4 240H370.4L325.05 146H306.4V240H248.4ZM198.59 113.4 236 240H163.9L138.02 185.82C142.24 181.09 144.8 174.84 144.8 168C144.8 153.2 132.8 141.2 118 141.2C103.2 141.2 91.2 153.2 91.2 168C91.2 174.84 93.76 181.09 97.98 185.82L72.1 240H0L37.41 113.4ZM778.4 87V153C778.4 177.3 798.1 197 822.4 197C846.7 197 866.4 177.3 866.4 153V87C866.4 62.7 846.7 43 822.4 43C798.1 43 778.4 62.7 778.4 87ZM57.58 45.15C65.49 18.37 90.08 0 118 0C145.92 0 170.51 18.37 178.42 45.15L196.11 105H151.27L137.18 57.33C134.67 48.83 126.86 43 118 43C109.14 43 101.33 48.83 98.82 57.33L84.73 105H39.89ZM306.4 43V103H357.4C373.97 103 387.4 89.57 387.4 73C387.4 56.43 373.97 43 357.4 43ZM1000.4 43V103H1051.4C1067.97 103 1081.4 89.57 1081.4 73C1081.4 56.43 1067.97 43 1051.4 43Z"/></symbol><symbol id="mk" viewBox="0 0 236 240"><path d="M198.59 113.4 236 240H163.9L138.02 185.82C142.24 181.09 144.8 174.84 144.8 168C144.8 153.2 132.8 141.2 118 141.2C103.2 141.2 91.2 153.2 91.2 168C91.2 174.84 93.76 181.09 97.98 185.82L72.1 240H0L37.41 113.4ZM57.58 45.15C65.49 18.37 90.08 0 118 0C145.92 0 170.51 18.37 178.42 45.15L196.11 105H151.27L137.18 57.33C134.67 48.83 126.86 43 118 43C109.14 43 101.33 48.83 98.82 57.33L84.73 105H39.89Z"/></symbol><symbol id="mk-s" viewBox="0 0 236 240"><path d="M201 120 236 240H165.9L142.93 191.69C146.13 186.92 148 181.18 148 175C148 158.43 134.57 145 118 145C101.43 145 88 158.43 88 175C88 181.18 89.87 186.92 93.07 191.69L70.1 240H0L35 120ZM56.56 46.08C64.52 18.77 89.56 0 118 0C146.44 0 171.48 18.77 179.44 46.08L196.33 104H152.58L139.12 57.84C136.38 48.45 127.78 42 118 42C108.22 42 99.62 48.45 96.88 57.84L83.42 104H39.67Z"/></symbol><symbol id="i-open" viewBox="-2 -62 240 304"><path transform="translate(0 -58)" d="M57.58 45.15C65.49 18.37 90.08 0 118 0C145.92 0 170.51 18.37 178.42 45.15L196.11 105H151.27L137.18 57.33C134.67 48.83 126.86 43 118 43C109.14 43 101.33 48.83 98.82 57.33L84.73 105H39.89Z"/><path d="M198.59 113.4 236 240H163.9L138.02 185.82C142.24 181.09 144.8 174.84 144.8 168C144.8 153.2 132.8 141.2 118 141.2C103.2 141.2 91.2 153.2 91.2 168C91.2 174.84 93.76 181.09 97.98 185.82L72.1 240H0L37.41 113.4Z"/></symbol><symbol id="i-nopass" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19ZM5.300 5.300 18.700 18.700"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM5.6 12a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM9.1 12a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0Z"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM5.2 10a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0ZM15.2 17.4l2.200-2.200L23 20.800 20.800 23Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 4h22v16H1ZM4.600 7.200 12 13.200l7.400-6V7H4.600ZM4 10.600V17h16v-6.400l-8 6.500Z"/></symbol><symbol id="i-two" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 1h14v5h-3V4H4v8h2v3H1ZM8 8h15v15H8ZM12.8 13.6a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0ZM10.600 20.400a4.900 4.200 0 0 1 9.800 0Z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 1h14v22H5ZM8 4v13h8V4ZM10.4 18.9h3.2v1.9h-3.2ZM10 11.800l1.500-1.500 1 1 2.600-2.600 1.500 1.500-4.100 4.100Z"/></symbol><symbol id="i-keyhole" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1.5 1.5h21v21h-21ZM9.9 12.3a3.6 3.6 0 1 1 4.2 0L15.9 19H8.1Z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 2h22v15H11l-6 6v-6H1ZM10.5 4.6h3v6h-3ZM10.5 12h3v2.8h-3Z"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1 23.500 22.500H.500ZM10.5 8.4h3v7h-3ZM10.5 17h3v2.8h-3Z"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 4h22v5a3 3 0 0 0 0 6v5H1v-5a3 3 0 0 0 0-6ZM8 7.4h2.4v9.2h-2.4ZM12 7.4h1.4v9.2h-1.4ZM15 7.4h2.4v9.2h-2.4Z"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 3h22v18H1ZM4 9.500V18h16V9.500ZM4 5.2h2v2h-2ZM7.4 5.2h2v2h-2Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 1h6v6h-6ZM9 1h6v6h-6ZM17 1h6v6h-6ZM1 9h6v6h-6ZM9 9h6v6h-6ZM17 9h6v6h-6ZM1 17h6v6h-6ZM9 17h6v6h-6ZM17 17h6v6h-6Z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.600 4.600 10.900 6.900 5.700 12l5.200 5.100-2.300 2.300L1.100 12ZM15.400 4.600 13.100 6.900 18.300 12l-5.200 5.100 2.300 2.300L22.900 12Z"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18v13H3ZM6 6v7h12V6ZM0 18h24v3H0Z"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.8 7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0ZM2 23a10 9 0 0 1 20 0Z"/></symbol><symbol id="i-free" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 12a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM4.4 12a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0ZM12 7.200a4.800 4.800 0 1 1 0 9.600 4.800 4.800 0 0 1 0-9.600Zm0 2.800a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a9 9 0 0 1 9 9c0 6-9 15-9 15S3 15 3 9a9 9 0 0 1 9-9Zm0 5.400a3.600 3.600 0 1 0 0 7.200 3.600 3.600 0 0 0 0-7.200Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 4h20v3h-20ZM2 10.5h20v3h-20ZM2 17h20v3h-20Z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1 23 11v12h-7.500v-8h-7v8H1V11Z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a7.500 7.500 0 0 1 7.500 7.500V15l2.500 3.500H2L4.500 15V8.500A7.500 7.500 0 0 1 12 1ZM8.500 20h7a3.500 3 0 0 1-7 0Z"/></symbol><symbol id="p_arch" viewBox="0 0 240 240"><path d="M20 120C20 64.77 64.77 20 120 20C175.23 20 220 64.77 220 120V220H177V120C177 88.52 151.48 63 120 63C88.52 63 63 88.52 63 120V220H20Z"/></symbol><symbol id="p_key" viewBox="0 0 240 240"><path d="M70 92C70 64.39 92.39 42 120 42C147.61 42 170 64.39 170 92C170 107.36 163.07 121.11 152.17 130.28L176 220H64L87.83 130.28C76.93 121.11 70 107.36 70 92Z"/></symbol><symbol id="p_sq" viewBox="0 0 240 240"><path d="M20 20H220V220H20ZM70 120C70 147.61 92.39 170 120 170C147.61 170 170 147.61 170 120C170 92.39 147.61 70 120 70C92.39 70 70 92.39 70 120Z"/></symbol><symbol id="p_bars" viewBox="0 0 240 240"><path d="M20 20H220V63H20ZM20 177H220V220H20ZM20 98.4H220V141.4H20Z"/></symbol><symbol id="p_eye" viewBox="0 0 240 240"><path d="M20 120C20 64.77 64.77 20 120 20C175.23 20 220 64.77 220 120C220 175.23 175.23 220 120 220C64.77 220 20 175.23 20 120ZM63 120C63 151.48 88.52 177 120 177C151.48 177 177 151.48 177 120C177 88.52 151.48 63 120 63C88.52 63 63 88.52 63 120ZM94 120C94 105.64 105.64 94 120 94C134.36 94 146 105.64 146 120C146 134.36 134.36 146 120 146C105.64 146 94 134.36 94 120Z"/></symbol><symbol id="p_quart" viewBox="0 0 240 240"><path d="M20 220V177C20 90.29 90.29 20 177 20H220V63H177C114.04 63 63 114.04 63 177V220ZM140 140H220V220H140Z"/></symbol></svg>
+<div id="site">
+<header class="bar paper">
+  <div class="wrap bar-in">
+    <a class="logo" href="#" aria-label="Armor"><svg class="lg" aria-hidden="true"><use href="#lg"/></svg></a>
+    <nav class="bar-nav" aria-label="Armor">
+      <a href="#check" data-nav="check" data-en="Free checks">فحص مجاني</a>
+      <a class="is-help" href="#help" data-nav="help" data-en="Something happened?">صار شي؟</a>
+      <a href="#how" data-en="How it works">شلون يشتغل</a>
+      <a href="#pricing" data-en="Price">السعر</a>
+      <a href="#faq" data-en="Questions">الأسئلة</a>
+    </nav>
+    <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+    <a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a>
+  </div>
+</header>
+<main id="home" class="home">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 class="h1" data-en="We guard your pages and your business from theft, copycats and scams.">نحرس صفحاتك ومشروعك من السرقة والتقليد والاحتيال.</h1>
+      <p class="lede" data-en="Instagram, TikTok, WhatsApp and your website: we watch them every day and tell you on your phone the moment something happens.">إنستغرام، تيك توك، واتساب، وموقعك: نراقبها كل يوم، ونبلغك على تلفونك أول ما يصير شي.</p>
+      <form class="hero-scan" id="hero-scan" hidden>
+        <label for="hero-q" data-en="Type your business name, and watch what we find">اكتب اسم مشروعك، وشوف شنو نلگى</label>
+        <div class="hs-row"><input id="hero-q" minlength="2" maxlength="120" dir="auto" autocomplete="organization" required placeholder="قهوة دجلة، أو @صفحتك" data-ph-en="Dijla Coffee, or @yourpage"><button class="btn solid" type="submit" data-en="Find us">دوّر علينا</button></div>
+      </form>
+      <a class="btn solid" id="hero-alt" href="#check" hidden data-en="Check your business">افحص مشروعك</a>
+      <div class="hero-live" id="hero-live" hidden aria-live="polite"></div>
+      <ul class="trust-line"><li data-en="A human on WhatsApp">إنسان يرد على واتساب</li><li data-en="We never ask for your password">ما نطلب كلمة سرّك</li><li data-en="Free during the pilot">مجاني بفترة التجربة</li></ul>
+    </div>
+    <div class="hero-plate"><canvas id="wall" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+<section class="paper doors-sec" aria-labelledby="doors-h">
+  <div class="wrap">
+    <h2 class="h3" id="doors-h" data-en="What do you need right now?">شنو تحتاج هسه؟</h2>
+    <ul class="doors">
+      <li><a class="door plate is-lime" href="#check"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+        <span class="door-t"><b data-en="Check my business">أفحص مشروعي</b><span data-en="Free checks for your page, your site and the messages you get. No sign-up.">فحوصات مجانية لصفحتك وموقعك والرسايل اللي توصلك. بدون تسجيل.</span></span>
+        <span class="door-go" data-en="Start a check">ابدأ الفحص</span></a></li>
+      <li><a class="door plate is-red" href="#help"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg>
+        <span class="door-t"><b data-en="Something happened to my page">صار شي لصفحتي</b><span data-en="Account stolen, or someone copying you? The official steps one by one, and our team follows up with you.">انسرق حسابك، أو أحد يقلّدك؟ الخطوات الرسمية وحدة وحدة، وفريقنا يتابع وياك.</span></span>
+        <span class="door-go" data-en="Help me now">ساعدوني هسه</span></a></li>
+      <li><a class="door plate is-ink" href="#console"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg>
+        <span class="door-t"><b data-en="I want a guard every day">أريد حارس دائم</b><span data-en="We watch your pages, site and devices, and alert you the moment something happens. Free during the pilot.">نراقب صفحاتك وموقعك وأجهزتك، ويوصلك تنبيه أول ما يصير شي. مجاني بفترة التجربة.</span></span>
+        <span class="door-go" data-en="Open your account">افتح حسابك</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="paper sheet" id="story">
+  <div class="wrap">
+    <div class="story-head">
+      <h2 class="h2" data-en="Watch a page get taken.">شوف شلون تروح صفحة.</h2>
+      <span class="mono">Simulation / invented shop</span>
+    </div>
+    <div class="stage" id="stage" data-step="0"></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="paper sheet ruled" id="how">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Three steps, a few minutes.">ثلاث خطوات، دقائق.</h2></div>
+    <ol class="how">
+      <li><b>1</b><h3 data-en="Type your business name">اكتب اسم مشروعك</h3><p data-en="We find your pages and your site ourselves. You never give us a password.">نلقى صفحاتك وموقعك وحدنا. وما تنطينا أي كلمة سر.</p></li>
+      <li><b>2</b><h3 data-en="Pick what to watch">اختار شنو نراقب</h3><p data-en="One tap per page or site. You get a clear report: where the gaps are and how each one closes.">ضغطة وحدة لكل صفحة أو موقع. ويوصلك تقرير واضح: وين الثغرات وشلون تنسد.</p></li>
+      <li><b>3</b><h3 data-en="We guard and tell you">نحرس ونبلّغك</h3><p data-en="An alert on your phone the moment something happens, and a short summary every week.">تنبيه على تلفونك أول ما يصير شي، وملخص قصير كل أسبوع.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="paper sheet" id="tools">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="What Armor guards">شنو يحرس Armor</h2><p class="lead" data-en="Pick what you have, and see what we do for it.">اختار الشي اللي عندك، وشوف شنو نسويله.</p></div>
+    <div class="show">
+      <div class="show-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-show="pages"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Your pages">صفحاتك</span></button>
+        <button type="button" role="tab" aria-selected="false" data-show="site"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg><span data-en="Your site">موقعك</span></button>
+        <button type="button" role="tab" aria-selected="false" data-show="devs"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg><span data-en="Your devices">أجهزتك</span></button>
+        <button type="button" role="tab" aria-selected="false" data-show="tech"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Your code and servers">كودك وخوادمك</span></button>
+      </div>
+      <div class="show-pane" id="show-pages">
+        <div><h3 data-en="Customers know the real page is yours">زبونك يعرف إن الصفحة الحقيقية إلك</h3>
+          <ul><li><span data-en="We catch pages that imitate your name, and give you the steps to take them down">نكشف الصفحات اللي تقلّد اسمك، ونعطيك خطوات شيلها</span></li><li><span data-en="A “Verified by Armor” link for your bio">رابط «موثّق من Armor» تحطه بالبايو</span></li><li><span data-en="See who still has access to your pages: a former employee or an old agency">شوف منو بعده عنده وصول لصفحاتك: موظف سابق أو وكالة قديمة</span></li></ul>
+          <div class="row-btns"><a class="btn solid" href="#check-copy" data-en="See who copies you">شوف منو يقلّدك</a></div></div>
+        <div class="mock" aria-hidden="true"><div class="m-band lime" data-en="Verified. This is the real page.">موثّق. هذي الصفحة الحقيقية.</div>
+          <div class="m-line"><span data-en="Dijla Coffee (example)">قهوة دجلة (مثال)</span><span class="m-code">@dijlacoffee_demo</span></div>
+          <div class="m-line"><span class="m-bad" data-en="Copycat caught">منتحل انكشف</span><span class="m-code">@dijlacofee_demo</span></div></div>
+      </div>
+      <div class="show-pane" id="show-site" hidden>
+        <div><h3 data-en="We find the hole and give you the fix">نلگى الثغرة وننطيك حلها</h3>
+          <ul><li><span data-en="A scan of your site and a clear report: where the holes are and how each one closes">فحص لموقعك، وتقرير واضح: وين الثغرات وشلون كل وحدة تنسد</span></li><li><span data-en="A shield that stops attacks and shows you the latest attackers">درع يوقف الهجمات ويوريك آخر المهاجمين</span></li><li><span data-en="Traps that only an intruder touches, with no false alarms">فخاخ ما يلمسها غير المتسلل، بدون إنذارات كاذبة</span></li></ul>
+          <div class="row-btns"><a class="btn solid" href="#check-dom" data-en="Check your email records">افحص إيميل موقعك</a></div></div>
+        <div class="mock" aria-hidden="true"><div class="m-band" data-en="Your site’s tripwires (example)">فخاخ موقعك (مثال)</div>
+          <div class="m-line"><span class="m-code">armor_decoy_9f2c41d7a0b3</span><span data-en="Untouched">ما انلمس</span></div>
+          <div class="m-line"><span class="m-code">VIP-0000</span><span class="m-bad" data-en="Touched 2 days ago">انلمس قبل يومين</span></div></div>
+      </div>
+      <div class="show-pane" id="show-devs" hidden>
+        <div><h3 data-en="Your PC and phone are a door to your pages too">حاسبتك وتلفونك هم باب لصفحاتك</h3>
+          <ul><li><span data-en="One command checks a Windows, Mac or Linux computer">فحص لحاسبات Windows وMac وLinux بأمر واحد</span></li><li><span data-en="An Android app checks the phone and the Wi-Fi, with clear steps for iPhone">تطبيق للأندرويد يفحص التلفون والواي فاي، وخطوات واضحة للآيفون</span></li><li><span data-en="A list of the devices on your network, such as cameras">قائمة بالأجهزة اللي على شبكتك، مثل الكاميرات</span></li></ul>
+          <div class="row-btns"><a class="btn solid" href="#devices" data-en="Check a device">افحص جهاز</a></div></div>
+        <div class="mock" aria-hidden="true"><div class="m-band" data-en="Shop PC (example)">حاسبة المحل (مثال)</div>
+          <div class="m-line"><span data-en="Protection is on">الحماية شغّالة</span><span class="m-code">OK</span></div>
+          <div class="m-line"><span class="m-bad" data-en="Updates are overdue">التحديثات متأخرة</span><span class="m-pill" data-en="See the fix">شوف الحل</span></div></div>
+      </div>
+      <div class="show-pane" id="show-tech" hidden>
+        <div><h3 data-en="For teams that build and run things">للفرق اللي تبني وتشغّل</h3>
+          <ul><li><span data-en="A code scan inside your own GitHub: libraries with holes and keys written in the code. Your code never comes to us">فحص الكود داخل GitHub مالتك: مكتبات بيها ثغرات ومفاتيح مكتوبة. الكود ما يوصلنا</span></li><li><span data-en="Server monitoring: break-in attempts and machines that go quiet">مراقبة خوادمك: محاولات الاختراق والأجهزة اللي توقف</span></li><li><span data-en="An AI chatbot test: 18 messages that try to make it leak data">اختبار بوت الذكاء الاصطناعي: 18 رسالة تحاول تخلّيه يكشف بيانات</span></li></ul>
+          <div class="row-btns"><a class="btn solid" href="#code" data-en="Open the code scan">افتح فحص الكود</a></div></div>
+        <div class="mock" aria-hidden="true"><div class="m-band" data-en="Code scan (example)">فحص الكود (مثال)</div>
+          <div class="m-line"><span class="m-code">config.js:14</span><span class="m-bad" data-en="A key written in the code">مفتاح مكتوب بالكود</span></div>
+          <div class="m-line"><span class="m-code">lodash 4.17.15</span><span data-en="Update to 4.17.21">حدّثها لـ 4.17.21</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper sheet ruled" id="people">
+  <div class="wrap">
+    <div class="who2">
+      <div class="people-copy">
+        <h2 class="h2" data-en="You talk to a person, not a bot.">تتكلم ويّا إنسان، مو روبوت.</h2>
+        <p class="lead" data-en="Armor is a Radiant service based in Iraq. If something happens to your page, a real person answers you on WhatsApp, in your own dialect.">Armor خدمة من Radiant ومقرها العراق. إذا صار شي بصفحتك، يرد عليك شخص حقيقي على واتساب وبلهجتك.</p>
+        <a class="btn solid" data-wa="hello" href="https://wa.me/9647817647634" data-en="Message us on WhatsApp">راسلنا على واتساب</a>
+        <span class="wa-num">+964 781 764 7634</span>
+      </div>
+      <ul class="prom" aria-label="Promises">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg><h3 data-en="A human answers you">إنسان يرد عليك</h3><p data-en="Support on WhatsApp from a real person.">دعم على واتساب من شخص حقيقي.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-nopass"/></svg><h3 data-en="We never ask for your password">ما نطلب كلمة سرّك أبداً</h3><p data-en="We do not ask for it and we do not store it.">ما نطلبها ولا نخزنها.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-free"/></svg><h3 data-en="Free while we test">مجاني بفترة التجربة</h3><p data-en="No card and no payment.">بدون بطاقة وبدون دفع.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3 data-en="Based in Iraq">مقرّنا العراق</h3><p data-en="A Radiant service, in your own dialect.">خدمة من Radiant، وبلهجتك.</p></li>
+      </ul>
+    </div>
+    <h3 class="h3 fam-h" id="trust" data-en="The same team built these">نفس الفريق بنى هذي المشاريع</h3>
+    <div class="logos">
+      <a class="fam" href="https://freezone-iq.com/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/freezone.webp" width="316" height="360" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>FreeZone</b><small data-en="PC showroom">معرض حاسبات</small></span></a>
+      <a class="fam" href="https://oorr.ai" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/oorr-ai.svg" width="45" height="47" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>OORR AI</b><small data-en="Education">تعليم</small></span></a>
+      <a class="fam" href="https://radiant-iraq.com/hackathon/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/paywell.webp" width="270" height="271" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>PayWell</b><small data-en="Payments">مدفوعات</small></span></a>
+      <a class="fam" href="https://radiant-iraq.com/quantum-minds/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/quantum-minds.webp" width="372" height="360" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>Quantum Minds</b><small data-en="Research">بحث</small></span></a>
+      <a class="fam" href="https://radiant-iraq.com/" target="_blank" rel="noopener"><span class="fam-art"><img src="assets/logos/radiant.webp" width="480" height="289" alt="" loading="lazy" decoding="async"></span><span class="fam-cap"><b>Radiant AI</b><small data-en="Platform">منصة</small></span></a>
+    </div>
+
+  </div>
+</section>
+
+<section class="paper sheet" id="pricing">
+  <div class="wrap">
+    <div class="sheet-head">
+      <h2 class="h2" data-en="What does it cost you?">شكد يكلّفك؟</h2>
+    </div>
+    <div class="deal">
+      <div class="calc">
+        <h3 data-en="If your page goes down">إذا راحت صفحتك</h3>
+        <label for="c-o"><span data-en="Your orders per day">طلباتك باليوم</span><output id="c-o-out" for="c-o">25</output>
+          <input type="range" id="c-o" min="1" max="200" value="25"></label>
+        <label for="c-d"><span data-en="Days without the page">أيام بدون صفحة</span><output id="c-d-out" for="c-d">7</output>
+          <input type="range" id="c-d" min="1" max="30" value="7"></label>
+        <div class="calc-out"><b id="c-lost">175</b><span data-en="orders lost">طلب يروح</span></div>
+      </div>
+      <div class="plans">
+        <div class="plan pilot">
+          <h3 data-en="Free while we test">مجاني بفترة التجربة</h3>
+          <div class="amt"><span dir="ltr">0</span><small data-en="IQD / month">د.ع / شهر</small></div>
+          <p data-en="Every part of Armor, free for the first businesses while we test it together. No card, no payment. Tell us what works and what does not.">كل أجزاء Armor مجانية لأول المشاريع طول ما نجرّبها سوا. بدون بطاقة وبدون دفع. بس گلّنا شنو ينفع وشنو لا.</p>
+          <a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a>
+        </div>
+        <p class="bulk" data-en="Before anything is ever charged, we announce the prices and ask you first. Nothing is charged without your agreement.">قبل ما ندفّع أي شي، نعلن الأسعار ونسألك أول. ما ينحسب عليك شي بدون موافقتك.</p>
+        <p class="pay"><span data-en="Later, payment by">لاحقاً، الدفع بـ</span><i>ZainCash</i><i>FIB</i><i>SuperQi</i><i>Visa</i><i>Mastercard</i></p>
+        <p class="bulk"><span data-en="Incubator or a group of businesses?">حاضنة أو مجموعة مشاريع؟</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="Talk to us">كلّمنا</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="paper sheet faq-sec ruled" id="faq">
+  <div class="wrap">
+    <div class="sheet-head"><h2 class="h2" data-en="Questions people ask">أسئلة يسألوها الناس</h2></div>
+    <div class="faq">
+      <details><summary data-en="Do you need my page password?">تحتاجون كلمة سر صفحتي؟</summary><p data-en="No. We never ask for it and never store it. We work through the access you grant to your accounts, and you can withdraw it at any time.">لا. ما نطلبها ولا نخزنها. نشتغل عبر الصلاحيات اللي تنطيها إنت لحساباتك، وتكدر تسحبها بأي وقت.</p></details>
+      <details><summary data-en="What happens if I get hacked while subscribed?">شنو يصير إذا انخترقت وأنا مشترك؟</summary><p data-en="We alert you at once and work with you on recovery, step by step. Nobody can honestly promise 100% protection. Our job is to make a break-in hard and to catch it fast.">نبلّغك فوراً ونشتغل وياك على الاسترجاع خطوة بخطوة. ماكو أحد يكدر يوعدك بصدق بحماية ١٠٠٪. شغلنا نخلي الاختراق صعب ونكشفه بسرعة.</p></details>
+      <details><summary data-en="I have no website, only an Instagram page. Is this for me?">ما عندي موقع، بس صفحة إنستغرام. يفيدني؟</summary><p data-en="Yes. Pages are covered without a website: an access audit, scam-message checks, and tracking of copycat pages.">إي. الصفحات تنحمي حتى بدون موقع: تدقيق الصلاحيات، فحص الرسائل الاحتيالية، ورصد الصفحات المنتحلة.</p></details>
+      <details><summary data-en="Is it really free?">صدگ مجاني؟</summary><p data-en="Yes, while we test with the first businesses. Before anything is ever charged we announce the prices and ask you, and nothing is charged without your agreement.">إي، طول ما نجرّب ويّا أول المشاريع. قبل ما ندفّع أي شي نعلن الأسعار ونسألك، وما ينحسب عليك شي بدون موافقتك.</p></details>
+      <details><summary data-en="What do you keep about me, and can I delete it?">شنو تحتفظون عني، وأكدر أمسحه؟</summary><p><span data-en="Only what Armor needs to watch for you: your phone number, the pages and sites you add, and what our checks find. Message us and we delete your account and its data.">بس اللي يحتاجه Armor حتى يراقب لك: رقمك، والصفحات والمواقع اللي تضيفها، واللي تلگاه فحوصاتنا. راسلنا ونمسح حسابك وبياناته.</span> <a href="#privacy" data-en="The privacy page">صفحة الخصوصية</a></p></details>
+      <details><summary data-en="Who is behind Armor?">منو ورا Armor؟</summary><p><span data-en="Armor is a service from Radiant (radiant-iraq.com), based in Iraq. You can reach us on WhatsApp:">Armor خدمة من Radiant (radiant-iraq.com) ومقرها العراق. تكدر توصل إلنا على واتساب:</span> <span class="wa-num">+964 781 764 7634</span></p></details>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <div class="glyph-box" aria-hidden="true"><svg class="glyphs" aria-hidden="true" viewBox="0 0 800 400"><use href="#p_eye" x="13" y="13" width="74" height="74"/><use href="#p_sq" x="113" y="13" width="74" height="74"/><use href="#mk" x="213" y="13" width="74" height="74"/><use href="#p_sq" x="313" y="13" width="74" height="74"/><use href="#mk" x="413" y="13" width="74" height="74"/><use href="#p_quart" x="513" y="13" width="74" height="74"/><use href="#mk" x="613" y="13" width="74" height="74"/><use href="#p_eye" x="713" y="13" width="74" height="74"/><use href="#p_arch" x="13" y="113" width="74" height="74"/><use href="#p_quart" x="113" y="113" width="74" height="74"/><use href="#p_key" x="213" y="113" width="74" height="74"/><use href="#p_arch" x="313" y="113" width="74" height="74"/><use href="#p_sq" x="413" y="113" width="74" height="74"/><use href="#p_arch" x="513" y="113" width="74" height="74"/><use href="#p_bars" x="613" y="113" width="74" height="74"/><use href="#p_quart" x="713" y="113" width="74" height="74"/><use href="#p_sq" x="13" y="213" width="74" height="74"/><use href="#p_eye" x="113" y="213" width="74" height="74"/><use href="#mk" x="213" y="213" width="74" height="74"/><use href="#p_key" x="313" y="213" width="74" height="74"/><use href="#mk" x="413" y="213" width="74" height="74"/><use href="#p_sq" x="513" y="213" width="74" height="74"/><use href="#p_arch" x="613" y="213" width="74" height="74"/><use href="#p_sq" x="713" y="213" width="74" height="74"/><use href="#p_eye" x="13" y="313" width="74" height="74"/><use href="#p_sq" x="113" y="313" width="74" height="74"/><use href="#p_key" x="213" y="313" width="74" height="74"/><use href="#p_eye" x="313" y="313" width="74" height="74"/><use href="#p_key" x="413" y="313" width="74" height="74"/><use href="#p_arch" x="513" y="313" width="74" height="74"/><use href="#p_sq" x="613" y="313" width="74" height="74"/><use href="#p_quart" x="713" y="313" width="74" height="74"/></svg></div>
+  <div class="wrap">
+    <h2 data-en="Your page is your hard work. Put a guard on it.">صفحتك تعبك. خلّي عليها حارس.</h2>
+    <div class="cta"><a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a><a class="btn" data-wa="hello" href="https://wa.me/9647817647634" data-en="Ask on WhatsApp">اسأل على واتساب</a></div>
+  </div>
+</section>
+</main>
+
+<main class="page paper" id="check" hidden>
+  <div class="wrap">
+    <div class="pg-head"><h1 class="h1" tabindex="-1" data-en="Check it before something happens.">افحص قبل لا يصير شي.</h1>
+      <p class="lead" data-en="Free checks. No sign-up, and we never ask for a password.">فحوصات مجانية. بدون تسجيل، وما نطلب كلمة سر أبداً.</p></div>
+    <div class="desk">
+      <div class="picker" role="tablist" aria-label="Checks">
+        <p class="pk-g" role="presentation" data-en="Your business">مشروعك</p>
+        <button type="button" role="tab" id="tool-name" aria-controls="pane-name" aria-selected="true" data-tool="name"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span><b data-en="My business name">اسم مشروعي</b><small data-en="Your pages and sites, and who copies you">نلگى صفحاتك ومواقعك، ومنو يقلّدك</small></span></button>
+        <button type="button" role="tab" id="tool-dom" aria-controls="pane-dom" aria-selected="false" data-tool="dom"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><b data-en="My site’s email">إيميل موقعي</b><small data-en="Can someone send email in your name?">يكدر أحد يرسل إيميل باسمك؟</small></span></button>
+        <p class="pk-g" role="presentation" data-en="Your page">صفحتك</p>
+        <button type="button" role="tab" id="tool-copy" aria-controls="pt-copy" aria-selected="false" data-tool="copy"><svg class="ic" aria-hidden="true"><use href="#i-two"/></svg><span><b data-en="Who copies my page">منو يقلّد صفحتي</b><small data-en="Look-alike names on the platforms">أسماء تشبه اسمك على المنصات</small></span></button>
+        <button type="button" role="tab" id="tool-dev" aria-controls="pt-dev" aria-selected="false" data-tool="dev"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b data-en="Who is in my account">منو داخل لحسابي</b><small data-en="We read the device list from a screenshot">نقرأ قائمة الأجهزة من لقطة شاشة</small></span></button>
+        <button type="button" role="tab" id="tool-leak" aria-controls="pt-leak" aria-selected="false" data-tool="leak" hidden><svg class="ic" aria-hidden="true"><use href="#i-keyhole"/></svg><span><b data-en="Leaked password">كلمة سر مسرّبة</b><small data-en="Did your email show up in a leak?">هل ظهر إيميلك بتسريب؟</small></span></button>
+        <p class="pk-g" role="presentation" data-en="Got a message?">وصلتك رسالة؟</p>
+        <button type="button" role="tab" id="tool-msg" aria-controls="pane-msg" aria-selected="false" data-tool="msg"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span><b data-en="A suspicious message">رسالة مشبوهة</b><small data-en="Paste it and we tell you if it is a scam">الصقها ونگلك إذا احتيال</small></span></button>
+      </div>
+      <div class="bench" id="bench">
+    <div class="check-grid" id="pane-name" role="tabpanel">
+      <form class="term" id="ns-form" novalidate>
+        <label for="ns-q" data-en="Your business name, one of your pages, or your site">اسم مشروعك، أو صفحة إلك، أو موقعك</label>
+        <div class="dom-row">
+          <input id="ns-q" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="قهوة دجلة" data-ph-en="Dijla Coffee">
+          <button class="btn lime" type="submit" data-en="Scan">افحص</button>
+        </div>
+        <div class="term-row"><span class="ex" data-en="Or:">أو:</span><button class="chipbtn" type="button" data-nsx="@dijlacoffee">@dijlacoffee</button><button class="chipbtn" type="button" data-nsx="dijlacoffee.com">dijlacoffee.com</button></div>
+        <p class="term-note" data-en="We look only at what is public, like any visitor: your sites and pages, and the accounts imitating you. We do not log in anywhere or try to break in. It takes a minute or two.">نشوف الأشياء العامة بس، مثل أي زائر: مواقعكم وصفحاتكم، والحسابات اللي تقلّدكم. ما ندخل لأي حساب وما نجرّب نخترق شي. ياخذ دقيقة أو دقيقتين.</p>
+      </form>
+      <div class="result" id="ns-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pane-dom" role="tabpanel" hidden>
+      <form class="term" id="dom-form">
+        <label for="dom" data-en="Your business domain">دومين مشروعك</label>
+        <div class="dom-row">
+          <input id="dom" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourshop.iq">
+          <button class="btn lime" type="submit" data-en="Check">افحص</button>
+        </div>
+        <p class="term-note" data-en="We only ask public DNS for your email records. Your site is not touched.">نسأل DNS عام عن سجلات الإيميل فقط. ما نلمس موقعك.</p>
+      </form>
+      <div class="result" id="dom-result" data-level="idle" aria-live="polite">
+        <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
+        <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
+        <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
+        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#pricing" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+      </div>
+    </div>
+    <div class="check-grid" id="pane-msg" role="tabpanel" hidden>
+      <form class="term" id="chk-form">
+        <label for="msg" data-en="Message or link">الرسالة أو الرابط</label>
+        <textarea id="msg" dir="auto" spellcheck="false" autocomplete="off"></textarea>
+        <div class="term-row">
+          <button class="btn lime" type="submit" data-en="Check">افحص</button>
+          <span class="ex" data-en="Examples:">أمثلة:</span>
+          <button class="chipbtn" type="button" data-ex="0" data-en="Fake verification">توثيق مزيف</button>
+          <button class="chipbtn" type="button" data-ex="1" data-en="Code request">طلب رمز التحقق</button>
+          <button class="chipbtn" type="button" data-ex="2" data-en="Normal message">رسالة عادية</button>
+          <a class="chipbtn" id="wa-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on WhatsApp">أو حوّلها لنا على واتساب</a>
+          <a class="chipbtn" id="tg-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on Telegram">أو حوّلها لنا على تيليغرام</a>
+        </div>
+        <div class="term-row" id="mp-row" hidden>
+          <button class="chipbtn" type="button" id="mp-pick" data-en="Upload a screenshot of the message">ارفع لقطة شاشة للرسالة</button>
+          <input type="file" id="mp-file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p class="term-msg" id="mp-msg" role="status"></p>
+          <p class="term-note" data-en="For the second reading, the message text goes to Armor's server and an AI service. We do not keep it.">للقراءة الثانية ينرسل نص الرسالة لخادم Armor ولخدمة ذكاء اصطناعي. ما نحفظه.</p>
+        </div>
+      </form>
+      <div class="result" id="result" aria-live="polite">
+        <div class="verdict"><div id="r-ring"></div><h3 id="r-title"></h3></div>
+        <div class="r-block" id="r-links-b"><h4 data-en="Where the link really goes">وين يودّي الرابط فعلاً</h4><ul id="r-links"></ul></div>
+        <div class="r-block" id="r-ai-b" hidden><span id="r-ai"></span></div>
+        <div class="r-block" id="r-why-b"><h4 data-en="Why">ليش</h4><ul id="r-why"></ul></div>
+        <div class="r-block" id="r-do-b"><h4 data-en="What to do">شنو تسوي</h4><ol id="r-do"></ol></div>
+        <div class="r-block" id="ai-b" hidden>
+          <button class="btn" type="button" id="ai-btn" data-en="Second opinion from Claude (sends the message text)">رأي ثاني من Claude (يرسل نص الرسالة)</button>
+          <p id="ai-out" dir="auto"></p>
+        </div>
+      </div>
+    </div>
+    <div class="check-grid" id="pt-leak" role="tabpanel" hidden>
+      <form class="term" id="lk-form" novalidate>
+        <label for="lk-email" data-en="The email you sign in to your page with">الإيميل اللي تدخل بيه لصفحتك</label>
+        <div class="dom-row">
+          <input class="term-in" id="lk-email" type="email" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com">
+          <button class="btn lime" type="submit" data-en="Test">افحص</button>
+        </div>
+        <p class="term-note" data-en="We ask a public breach database about this address and show you its answer. We do not keep the address, and nobody here ever sees a password.">نسأل قاعدة تسريبات عامة عن هذا الإيميل ونعرض لك جوابها. ما نحتفظ بالإيميل، وماكو أحد هنا يشوف أي كلمة سر.</p>
+      </form>
+      <div class="result" id="lk-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pt-dev" role="tabpanel" hidden>
+      <form class="term" id="dv-form">
+        <label for="dv-pick" data-en="A screenshot of the devices in your account">لقطة شاشة لأجهزة حسابك</label>
+        <ul class="pt-steps">
+          <li><b dir="ltr">Instagram / Facebook</b><span data-en="Profile &gt; menu &gt; Accounts Center &gt; Password and security &gt; Where you're logged in">الملف الشخصي ← القائمة ← مركز الحسابات ← كلمة السر والأمان ← أين سجّلت الدخول</span></li>
+          <li><b dir="ltr">TikTok</b><span data-en="Profile &gt; menu &gt; Settings and privacy &gt; Security &amp; permissions &gt; Manage devices">الملف الشخصي ← القائمة ← الإعدادات والخصوصية ← الأمان والأذونات ← إدارة الأجهزة</span></li>
+        </ul>
+        <div class="term-row">
+          <button class="btn lime" type="button" id="dv-pick" data-en="Upload the screenshot">ارفع لقطة الشاشة</button>
+          <input id="dv-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <p class="term-note" data-en="The picture is read by an AI service run by another company, and Armor does not save it. That screen shows device names and cities, never your password.">الصورة تنقرأ بخدمة ذكاء اصطناعي عند شركة ثانية، و Armor ما يحفظها. هذي الشاشة بيها أسماء أجهزة ومدن، وما بيها كلمة سرك.</p>
+      </form>
+      <div class="result" id="dv-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="pt-copy" role="tabpanel" hidden>
+      <form class="term" id="cc-form" novalidate>
+        <label for="cc-handle" data-en="Your page name">اسم صفحتك</label>
+        <div class="dom-row">
+          <input class="term-in" id="cc-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="@yourshop">
+          <button class="btn lime" type="submit" data-en="Search">ابحث</button>
+        </div>
+        <p class="term-note" data-en="We work out the names an imitator would pick, then check them on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry. Instagram and Facebook let no outside tool search, so for those you get the names to open yourself.">نطلّع الأسماء اللي يختارها المنتحل، ونفحصها على تيك توك وتيليغرام ويوتيوب وسناب شات ولينكتري وبسجل Armor. انستغرام وفيسبوك ما يسمحون لأي أداة خارجية تبحث، فهناك نعطيك الأسماء تفتحها بنفسك.</p>
+      </form>
+      <div class="result" id="cc-result" data-level="idle" aria-live="polite"></div>
+    </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="page paper" id="help" hidden>
+  <div class="wrap">
+    <div class="pg-head"><h1 class="h1" tabindex="-1" data-en="Something happened? Start here.">صار شي؟ ابدأ من هنا.</h1>
+      <p class="lead" data-en="We never ask for a password or a code. Anyone who does is a scammer.">ما نطلب كلمة سر ولا أي رمز. وأي أحد يطلبهم منك محتال.</p></div>
+    <div class="choices" role="tablist" aria-label="Help">
+      <button type="button" role="tab" id="hpt-stolen" aria-controls="hp-stolen" aria-selected="true" data-hp="stolen"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><span><b data-en="My account was stolen">انسرق حسابي</b><small data-en="The official steps to get it back">الخطوات الرسمية حتى ترجّعه</small></span></button>
+      <button type="button" role="tab" id="hpt-fake" aria-controls="hp-fake" aria-selected="false" data-hp="fake"><svg class="ic" aria-hidden="true"><use href="#i-two"/></svg><span><b data-en="A page is copying me">صفحة تقلّدني</b><small data-en="How to report it and have it removed">شلون تبلّغ عنها وتنشال</small></span></button>
+      <button type="button" role="tab" id="hpt-track" aria-controls="hp-track" aria-selected="false" data-hp="track"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><span><b data-en="I have a case number">عندي رقم حالة</b><small data-en="See where your case stands">شوف وين وصلت حالتك</small></span></button>
+      <a href="#check-msg"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span><b data-en="A message worries me">وصلتني رسالة تخوّف</b><small data-en="Check it before you answer">افحصها قبل لا ترد</small></span></a>
+    </div>
+    <div class="check-grid" id="hp-stolen" role="tabpanel">
+      <form class="term" id="hs-form" novalidate>
+        <span class="lbl" data-en="Where is the account?">وين الحساب؟</span>
+        <div class="seg seg-wrap" id="hs-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button><button type="button" data-v="whatsapp" aria-pressed="false">WhatsApp</button><button type="button" data-v="telegram" aria-pressed="false">Telegram</button><button type="button" data-v="google" aria-pressed="false">Gmail</button></div>
+        <span class="lbl" data-en="Can you still get into it?">بعدك تكدر تدخل له؟</span>
+        <div class="seg" id="hs-login" role="group"><button type="button" data-v="no" aria-pressed="true" data-en="No">لا</button><button type="button" data-v="yes" aria-pressed="false" data-en="Yes">إي</button></div>
+        <details class="hs-team" id="hs-team">
+          <summary data-en="Have the Armor team follow it with you on WhatsApp">خلّي فريق Armor يتابع وياك على واتساب</summary>
+          <div class="hp-fields">
+            <label for="hs-handle" id="hs-handle-l" data-en="Page name">اسم الصفحة</label>
+            <input class="term-in sm" id="hs-handle" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
+            <label for="hs-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
+            <input class="term-in sm" id="hs-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
+            <label for="hs-note" data-en="What happened? (optional)">شنو صار؟ (اختياري)</label>
+            <textarea class="hp-note" id="hs-note" dir="auto" maxlength="600"></textarea>
+          </div>
+          <div class="term-row"><button class="btn lime" type="submit" data-en="Get the Armor team on it">خلّي فريق Armor يتابع وياي</button></div>
+        </details>
+        <p class="term-note" data-en="Do not type a password or a code here. Only the platform can give an account back: you do its official steps here one by one, and the team follows up. We do not promise a result.">لا تكتب هنا كلمة سر ولا رمز. بس المنصة تكدر ترجّع الحساب: تسوي خطواتها الرسمية هنا وحدة وحدة، والفريق يتابع وياك. ما نوعد بنتيجة.</p>
+      </form>
+      <div class="result" id="hs-result" data-level="danger" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="hp-fake" role="tabpanel" hidden>
+      <form class="term" id="hf-form" novalidate>
+        <div class="hp-fields">
+          <label for="hf-fake" data-en="The fake page: its link or name">الصفحة المزيفة: رابطها أو اسمها</label>
+          <input class="term-in sm" id="hf-fake" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="https://instagram.com/…">
+        </div>
+        <span class="lbl" data-en="If you typed a name, where is it?">إذا كتبت اسم، وين هي؟</span>
+        <div class="seg" id="hf-plat" role="group"><button type="button" data-v="instagram" aria-pressed="true">Instagram</button><button type="button" data-v="facebook" aria-pressed="false">Facebook</button><button type="button" data-v="tiktok" aria-pressed="false">TikTok</button></div>
+        <div class="hp-fields">
+          <label for="hf-real" data-en="Your real page">صفحتك الحقيقية</label>
+          <input class="term-in sm" id="hf-real" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="@yourshop">
+          <label for="hf-phone" data-en="Your WhatsApp number">رقم واتسابك</label>
+          <input class="term-in sm" id="hf-phone" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="07XX XXX XXXX">
+        </div>
+        <div class="term-row"><button class="btn lime" type="submit" data-en="Open a report">افتح بلاغ</button></div>
+        <p class="term-note" data-en="We first confirm that you own the real page. Only the platform can remove a page: we show you how to report it and follow the report up.">نتأكد أول إنك صاحب الصفحة الحقيقية. بس المنصة تكدر تشيل صفحة: نبيّن لك شلون تبلّغ عنها ونتابع البلاغ.</p>
+      </form>
+      <div class="result" id="hf-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="check-grid" id="hp-track" role="tabpanel" hidden>
+      <form class="term" id="ht-form" novalidate>
+        <label for="ht-code" data-en="Your case number">رقم حالتك</label>
+        <div class="dom-row">
+          <input class="term-in" id="ht-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="AR-XXXXXXXX">
+          <button class="btn lime" type="submit" data-en="Show">اعرض</button>
+        </div>
+        <p class="term-note" data-en="The number you were given when you opened the case.">الرقم اللي أخذته لما فتحت الحالة.</p>
+      </form>
+      <div class="result" id="ht-result" data-level="idle" aria-live="polite"></div>
+    </div>
+    <div class="callus plate is-lime"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg><p><b data-en="Rather talk to a person?">تريد تحچي ويّا إنسان؟</b> <span data-en="Message us on WhatsApp and a real person answers.">راسلنا على واتساب ويرد عليك شخص حقيقي.</span></p><a class="btn solid" data-wa="hello" href="https://wa.me/9647817647634" data-en="WhatsApp">واتساب</a></div>
+  </div>
+</main>
+
+<footer class="paper site-foot">
+  <div class="wrap">
+    <nav class="foot-map" aria-label="Site map">
+      <div><h3 data-en="Free checks">الفحوصات</h3><ul><li><a href="#check-name" data-en="My business name">اسم مشروعي</a></li><li><a href="#check-copy" data-en="Who copies my page">منو يقلّد صفحتي</a></li><li><a href="#check-dev" data-en="Who is in my account">منو داخل لحسابي</a></li><li><a href="#check-msg" data-en="A suspicious message">رسالة مشبوهة</a></li><li><a href="#check-dom" data-en="My site’s email">إيميل موقعي</a></li></ul></div>
+      <div><h3 data-en="Something happened?">صار شي؟</h3><ul><li><a href="#help-stolen" data-en="My account was stolen">انسرق حسابي</a></li><li><a href="#help-fake" data-en="A page is copying me">صفحة تقلّدني</a></li><li><a href="#help-track" data-en="I have a case number">عندي رقم حالة</a></li></ul></div>
+      <div><h3 data-en="Armor">Armor</h3><ul><li><a href="#how" data-en="How it works">شلون يشتغل</a></li><li><a href="#pricing" data-en="Price">السعر</a></li><li><a href="#faq" data-en="Questions">الأسئلة</a></li><li><a href="#about" data-en="Who runs Armor">منو ورا Armor</a></li><li><a href="#privacy" data-en="Privacy">الخصوصية</a></li><li><a href="#terms" data-en="Terms">الشروط</a></li></ul></div>
+      <div><h3 data-en="Talk to us">كلّمنا</h3><ul><li><a href="https://wa.me/9647817647634" data-wa="hello" data-en="WhatsApp">واتساب</a></li><li><span class="wa-num">+964 781 764 7634</span></li></ul><a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a></div>
+    </nav>
+    <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
+    <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-24.1">build 2026-12-24.1</span>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick links">
+  <a href="#" data-dock="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-en="Home">الرئيسية</span></a>
+  <a href="#check" data-dock="check"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span data-en="Check">افحص</span></a>
+  <a href="#help" data-dock="help" class="is-help"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><span data-en="Help">صار شي؟</span></a>
+  <a href="#console" data-dock="console"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg><span data-en="Account">حسابي</span></a>
+</nav>
+</div>
+
 <div id="app" class="paper" hidden>
   <header>
-    <div class="wrap c-bar">
-      <a class="c-mark" href="#" aria-label="Armor">ARMOR</a>
+    <div class="c-bar">
+      <a class="c-mark" href="#" aria-label="Armor"><svg class="lg" aria-hidden="true"><use href="#lg"/></svg></a>
       <div class="c-ws"><b id="c-name"></b><span class="mono" id="c-status"></span></div>
       <button class="btn" type="button" id="c-auth" hidden></button>
       <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
       <a class="btn" href="#" data-en="Back to site">رجوع للموقع</a>
     </div>
-    <nav class="wrap" aria-label="Console"><div class="tabs">
-      <a class="tab" data-tab="console" href="#console" data-en="Overview">نظرة عامة</a>
-      <a class="tab" data-tab="security" href="#security" data-en="Security center">مركز الأمان</a>
-      <a class="tab" data-tab="shield" href="#shield" data-en="Shield">الدرع</a>
-      <a class="tab" data-tab="access" href="#access" data-en="Access">الصلاحيات</a>
-      <a class="tab" data-tab="tripwires" href="#tripwires" data-en="Tripwires">الفخاخ</a>
-      <a class="tab" data-tab="registry" href="#registry" data-en="Registry">السجل</a>
-      <a class="tab" data-tab="code" href="#code" data-en="Code scan">فحص الكود</a>
-      <a class="tab" data-tab="monitor" href="#monitor" data-en="Monitoring">المراقبة</a>
-      <a class="tab" data-tab="devices" href="#devices" data-en="Devices">الأجهزة</a>
-    </div></nav>
     <p class="wrap form-msg c-sync" id="c-sync" role="status" hidden></p>
   </header>
-  <main class="wrap">
+  <div class="wrap c-grid">
+  <nav class="c-side" id="c-side" aria-label="Console">
+    <button class="c-menu" type="button" id="c-menu" aria-expanded="false" aria-controls="c-tabs"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span id="c-here"></span></button>
+    <div class="tabs" id="c-tabs"><div class="tab-g"><a class="tab" data-tab="console" href="#console"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span data-en="Overview">نظرة عامة</span></a><a class="tab" data-tab="security" href="#security"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span data-en="Security center">مركز الأمان</span></a></div><div class="tab-g"><p data-en="Your pages">صفحاتك</p><a class="tab" data-tab="registry" href="#registry"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Verified names">التوثيق</span></a><a class="tab" data-tab="access" href="#access"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg><span data-en="Access">الصلاحيات</span></a></div><div class="tab-g"><p data-en="Your site">موقعك</p><a class="tab" data-tab="shield" href="#shield"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg><span data-en="Shield">الدرع</span></a><a class="tab" data-tab="tripwires" href="#tripwires"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><span data-en="Tripwires">الفخاخ</span></a></div><div class="tab-g"><p data-en="Your devices">أجهزتك</p><a class="tab" data-tab="devices" href="#devices"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg><span data-en="Devices">الأجهزة</span></a></div><div class="tab-g"><p data-en="For tech teams">للفرق التقنية</p><a class="tab" data-tab="code" href="#code"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code scan">فحص الكود</span></a><a class="tab" data-tab="monitor" href="#monitor"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg><span data-en="Monitoring">المراقبة</span></a></div></div>
+  </nav>
+  <main>
     <section class="pane" id="pane-gate" hidden>
       <div class="panel gate">
         <div class="panel-h"><h2 data-en="Sign in to your console">ادخل للوحة التحكم</h2></div>
@@ -1032,16 +1147,15 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
           </div>
         </div>
         <div class="panel">
-          <div class="panel-h"><h2 data-en="Hardening checklist">قائمة التحصين</h2><span class="mono" id="ck-count"></span></div>
-          <div id="ck-list"></div>
-        </div>
-        <div class="panel">
           <div class="panel-h"><h2 data-en="Alerts">التنبيهات</h2></div>
           <ul class="al-list" id="al-list"></ul>
           <div class="reach live-only" id="reach" hidden></div>
         </div>
+        <div class="panel">
+          <div class="panel-h"><h2 data-en="Hardening checklist">قائمة التحصين</h2><span class="mono" id="ck-count"></span></div>
+          <div id="ck-list"></div>
+        </div>
       </div>
-      <div class="panel live-only" id="wk-panel" hidden></div>
       <div class="panel live-only" id="sites-panel" hidden>
         <div class="panel-h"><h2 data-en="Your website">موقعك</h2><span class="mono" id="st-count"></span></div>
         <div id="st-list"></div>
@@ -1052,6 +1166,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
           <span class="form-msg" id="st-msg" role="status"></span>
         </form>
       </div>
+      <div class="panel live-only" id="wk-panel" hidden></div>
       <div class="panel live-only" id="lw-panel" hidden>
         <div class="panel-h"><h2 data-en="Leak watch">مراقبة التسريبات</h2><span class="mono" id="lw-count"></span></div>
         <p class="lw-note" data-en="Add the emails your pages are registered with. We check them every week and alert you when one shows up in a new leak.">أضف الإيميلات المسجّلة بيها صفحاتك. نفحصها كل أسبوع وننبّهك إذا طلع واحد منها بتسريب جديد.</p>
@@ -1192,18 +1307,19 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
       </div>
     </section>
   </main>
+  </div>
 </div>
 
 <div id="vpage" class="paper" hidden>
   <div class="wrap vwrap">
-    <div class="v-top"><a class="c-mark" href="./" aria-label="Armor">ARMOR</a><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
+    <div class="v-top"><a class="c-mark" href="./" aria-label="Armor"><svg class="lg" aria-hidden="true"><use href="#lg"/></svg></a><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
     <div id="v-out" aria-live="polite"></div>
   </div>
 </div>
 
 <div id="team" class="paper" hidden>
   <div class="wrap">
-    <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor">ARMOR</a><div class="c-ws"><b data-en="Team">الفريق</b></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
+    <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor"><svg class="lg" aria-hidden="true"><use href="#lg"/></svg></a><div class="c-ws"><b data-en="Team">الفريق</b></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
     <form class="panel c-form" id="tm-gate"><label for="tm-token" data-en="Team token">رمز الفريق</label><input id="tm-token" type="password" autocomplete="off" required><button class="btn lime" type="submit" data-en="Open">افتح</button><span class="form-msg" id="tm-msg" role="status"></span></form>
     <div id="tm-body" hidden>
       <p class="form-msg" id="tm-act" role="status" hidden></p>
@@ -1219,7 +1335,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 
 <div id="legal" class="paper" hidden>
   <div class="wrap legal">
-    <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor">ARMOR</a><div class="c-ws"><b data-en="About, privacy and terms">منو إحنا، الخصوصية والشروط</b><span class="mono">Pilot / 2026-12-19</span></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
+    <div class="c-bar"><a class="c-mark" href="#" aria-label="Armor"><svg class="lg" aria-hidden="true"><use href="#lg"/></svg></a><div class="c-ws"><b data-en="About, privacy and terms">منو إحنا، الخصوصية والشروط</b><span class="mono">Pilot / 2026-12-19</span></div><button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button></div>
     <nav class="legal-nav" aria-label="Pages"><a href="#about" data-en="Who runs Armor">منو ورا Armor</a><a href="#privacy" data-en="Privacy">الخصوصية</a><a href="#terms" data-en="Terms">الشروط</a></nav>
 
     <article id="doc-about" class="doc">
@@ -1489,7 +1605,7 @@ const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.
 function fit(cv){const r=cv.getBoundingClientRect();if(!r.width)return null;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,r.width,r.height);return{c,W:r.width,H:r.height}}
 
 /* ---------- hero: a solid object drawn in characters, lit from the top corner, turning on its own.
-   It cycles shield, ring wall, padlock; a scan line sweeps it, and named threats floating around it are stopped at its surface. ---------- */
+   It is the logo, a lock that is an A, and it turns into a shield and a ring wall and back; a scan line sweeps it, and named threats floating around it are stopped at its surface. ---------- */
 const banner=(()=>{
   const cv=$('#wall'),ctx=cv.getContext('2d'),G=['·',':','+','x','X','#'],MONO='"Azeret Mono",ui-monospace,monospace',LOAD=1.7;
   const THREATS=[['رابط تصيّد','PHISHING LINK'],['صفحة مزيفة','FAKE PAGE'],['مفتاح مسرّب','LEAKED KEY'],['طلب رمز','CODE REQUEST'],['أدمن قديم','OLD ADMIN'],['إعلان منتحل','COPYCAT AD']];
@@ -1498,20 +1614,23 @@ const banner=(()=>{
   const shield=(x,y,z)=>{y+=.09;const d2=Math.max(-.84-y,Math.hypot(x+.55,y+.1)-1.25,Math.hypot(x-.55,y+.1)-1.25),body=Math.max(d2,Math.hypot(x,y,z-1.62)-1.86,z-.1);
     return Math.max(body,-Math.max(Math.abs(d2+.16)-.03,z+.02))};
   const ringWall=(x,y,z)=>Math.hypot(Math.hypot(x,y)-.68,z)-.21;
-  const lock=(x,y,z)=>{y+=.15;const qx=Math.abs(x)-.5,qy=Math.abs(y-.42)-.36,qz=Math.abs(z)-.16,
-    box=Math.hypot(Math.max(qx,0),Math.max(qy,0),Math.max(qz,0))+Math.min(Math.max(qx,qy,qz),0)-.06,
-    key=Math.max(Math.min(Math.hypot(x,y-.34)-.1,Math.max(Math.abs(x)-.045,Math.abs(y-.5)-.14)),z+.08),
-    sy=y+.1,sh=(sy<0?Math.hypot(Math.hypot(x,sy)-.34,z):Math.hypot(Math.abs(x)-.34,z))-.085;
-    return Math.min(Math.max(box,-key),Math.max(sh,y-.2))};
-  const shapes=[shield,ringWall,lock];
+  // The logo as a solid: its outline is drawn once, small, and turned into a table of distances (inside is negative); depth is added with a sloped edge.
+  const MN=112,MS=2.3/MN,md=(()=>{const c=document.createElement('canvas');c.width=c.height=MN;const x=c.getContext('2d',{willReadFrequently:true}),k=1.92/240/MS;x.translate(MN/2-118*k,MN/2-120*k);x.scale(k,k);x.fill(new Path2D($('#mk path').getAttribute('d')));
+    const a=x.getImageData(0,0,MN,MN).data,edt=inside=>{const f=new Float64Array(MN*MN).map((_,i)=>(a[i*4+3]>127)===inside?0:1e6),line=(o,st)=>{const v=[0],z=[-1e9,1e9],g=[];let k=0;for(let q=0;q<MN;q++)g[q]=f[o+q*st];
+        for(let q=1;q<MN;q++){let m;while((m=((g[q]+q*q)-(g[v[k]]+v[k]*v[k]))/(2*q-2*v[k]))<=z[k])k--;v[++k]=q;z[k]=m;z[k+1]=1e9}
+        k=0;for(let q=0;q<MN;q++){while(z[k+1]<q)k++;f[o+q*st]=(q-v[k])**2+g[v[k]]}};
+      for(let i=0;i<MN;i++)line(i,MN);for(let i=0;i<MN;i++)line(i*MN,1);return f};
+    const out=edt(true),inn=edt(false);return new Float32Array(MN*MN).map((_,i)=>(Math.sqrt(out[i])-Math.sqrt(inn[i]))*MS)})();
+  const lockA=(x,y,z)=>{const u=x/MS+MN/2-.5,w=y/MS+MN/2-.5,i=Math.max(0,Math.min(MN-2,u|0)),j=Math.max(0,Math.min(MN-2,w|0)),p=Math.max(0,Math.min(1,u-i)),q=Math.max(0,Math.min(1,w-j)),o=j*MN+i,
+    d=(md[o]*(1-p)+md[o+1]*p)*(1-q)+(md[o+MN]*(1-p)+md[o+MN+1]*p)*q;return Math.max(d,(Math.abs(z)-.1-Math.min(.16,Math.max(0,-d)*1.1))*.68)};
+  const shapes=[lockA,shield,lockA,ringWall];
   const map=(x,y,z)=>{const x1=ca*x+sa*z,z1=ca*z-sa*x;return sdf(x1,cb*y-sb*z1,sb*y+cb*z1)};
   function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
-    const narrow=W<860,rtl=root.dir==='rtl',g=rtl?-1:1;cell=narrow?10:13;
-    if(narrow){cx=W*.5;cy=182;S=Math.min(W*.34,122)}else{cx=W*(rtl?.25:.75);cy=H*.41;S=Math.min(W*.19,H*.33)}
+    const narrow=W<520||H<380;cell=narrow?9:11;cx=W*.5;cy=H*.5;S=Math.min(W*.4,H*.43);
     const half=Math.ceil(S*1.12/cell);c0=Math.floor(cx/cell)-half;r0=Math.floor(cy/cell)-half;n=half*2+1;mask=new Uint8Array(n*n);
-    // threat tags float in the free space around the object: three on the page side, two on the edge side
-    const spots=narrow?[[-1.2,-.62],[1.2,-.1],[-1.2,.5]]:[[-1.38,-.72],[-1.62,-.16],[-1.3,.2],[1,-.78],[1.08,.12]];
-    tags=spots.map((a,i)=>({ax:cx+a[0]*g*S,ay:cy+a[1]*S,ph:i*1.7,name:THREATS[(ti+i)%THREATS.length],st:'float',t0:t,alpha:1,x:cx+a[0]*g*S,y:cy+a[1]*S,hx:0,hy:0}));ti+=spots.length;
+    // threat tags float in the free space around the object
+    const ex=Math.max(1,(W/2-46)/S),spots=narrow?[[-ex,-.72],[ex,-.3],[-ex,.3],[ex,.74]]:[[-ex,-.86],[ex,-.62],[-ex,-.05],[ex,.2],[-ex,.8],[ex,.92]].map(a=>[Math.max(-1.45,Math.min(1.45,a[0])),a[1]]);
+    tags=spots.map((a,i)=>({ax:cx+a[0]*S,ay:cy+a[1]*S,ph:i*1.7,name:THREATS[(ti+i)%THREATS.length],st:'float',t0:t,alpha:1,x:cx+a[0]*S,y:cy+a[1]*S,hx:0,hy:0}));ti+=spots.length;
     if(still)t=LOAD+1.2;frame()}
   function drawTag(k,fade){const en=state.lang==='en',hit=k.st==='blocked',txt=hit?(en?'BLOCKED':'محظور'):k.name[en?1:0];
     ctx.font=en?'700 9px '+MONO:'700 12px "Tajawal",sans-serif';ctx.direction=en?'ltr':'rtl';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -1523,7 +1642,7 @@ const banner=(()=>{
   function frame(){
     if(!W)return;ctx.clearRect(0,0,W,H);ctx.direction='ltr';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`500 ${cell-2}px ${MONO}`;
     const a=Math.sin(t*.55)*.72,b=.2+Math.sin(t*.38)*.12;ca=Math.cos(a);sa=Math.sin(a);cb=Math.cos(b);sb=Math.sin(b);
-    const ph=(t/6.6)%3,i=Math.floor(ph),f=ph-i,e=f<.8?0:(f-.8)/.2,A=shapes[i],B=shapes[(i+1)%3],intro=Math.min(1,t/LOAD),flick=(t*3)|0;
+    const ph=(t/6.6)%4,i=Math.floor(ph),f=ph-i,e=f<.8?0:(f-.8)/.2,A=shapes[i],B=shapes[(i+1)%4],intro=Math.min(1,t/LOAD),flick=(t*3)|0;
     const scanY=cy+S*(-1.15+2.3*((t*.2)%1));let minX=1e9,maxX=-1e9;
     for(let gy=0;gy<n;gy++)for(let gx=0;gx<n;gx++){
       const c=c0+gx,r=r0+gy,X=c*cell+cell/2,Y=r*cell+cell/2,x=(X-cx)/S,y=(Y-cy)/S,hc=hash(c,r);mask[gy*n+gx]=0;
@@ -1534,7 +1653,7 @@ const banner=(()=>{
       if(d<.012){
         mask[gy*n+gx]=1;if(X<minX)minX=X;if(X>maxX)maxX=X;
         const nx=map(x+.02,y,z)-d,ny=map(x,y+.02,z)-d,nz=map(x,y,z+.02)-d,nl=Math.hypot(nx,ny,nz)||1,lit=Math.min(1,Math.max(0,(-.42*nx-.58*ny-.7*nz)/nl));
-        v=.2+.8*Math.pow(1-lit,1.25)+(hash(c*7+flick,r*13)-.5)*.1;
+        v=.26+.74*Math.pow(1-lit,1.1)+(hash(c*7+flick,r*13)-.5)*.1;
         if(Math.abs(Y-scanY)<cell*.6||(e&&Math.abs(hc-e)<.06))v=1;
       }else{if(dm>.07)continue;v=.1+(.07-dm)*2.2}
       let red=0;for(const p of pulses){const q=1-Math.hypot(X-p.x,Y-p.y)/(cell*5.5);if(q>0)red=Math.max(red,q*(1-(t-p.t0)/1.2))}
@@ -1574,14 +1693,14 @@ function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=
   $$('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
   $$('[data-ph-en]').forEach(e=>{if(e.dataset.phAr==null)e.dataset.phAr=e.placeholder;e.placeholder=en?e.dataset.phEn:e.dataset.phAr});
   $$('[data-lang-toggle]').forEach(b=>b.textContent=en?'عربي':'EN');
-  renderAll();redraw()}
+  document.title=onPage?L(...PAGE_TITLE[onPage]):$('#app').hidden?'Armor':L('لوحة التحكم | Armor','Console | Armor');sayTab();renderAll();redraw()}
 function redraw(){requestAnimationFrame(()=>banner.size())}
 
 /* ---------- soft scroll-in: only what starts below the fold is held back; anything at or above the viewport is shown, so a jump never leaves a gap ---------- */
 function countUp(x){const num=x.querySelector('.amt span[dir=ltr]');if(!num)return;const to=+num.textContent.replace(/\D/g,''),t0=performance.now();
-  (function step(now){const p=Math.min(1,(now-t0)/800);num.textContent='$'+Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0)}
+  (function step(now){const p=Math.min(1,(now-t0)/800);num.textContent=String(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)})(t0)}
 function reveals(){if(still)return;
-  const held=$$('#site .sheet-head>*,#site .prom li,#site .how li,#site .show,#site .tabs2,#site .term,#site .result,#site .shots,#site .people-copy,#site .logos,#site .calc,#site .plan,#site .faq details,#site .closing .wrap>*').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
+  const held=$$('#home .sheet-head>*,#home .doors li,#home .how li,#home .show,#home .people-copy,#home .prom li,#home .logos,#home .calc,#home .plan,#home .faq details,#home .closing .wrap>*').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
   held.forEach(x=>{x.style.setProperty('--d',Math.min([...x.parentElement.children].indexOf(x),5)*70+'ms');x.classList.add('rv')});
   let queued=false;const show=()=>{queued=false;if($('#site').hidden)return;
     for(let i=held.length-1;i>=0;i--){const x=held[i];if(x.getBoundingClientRect().top<innerHeight*.92){held.splice(i,1);x.classList.add('on');countUp(x);setTimeout(()=>x.classList.remove('rv','on'),1300)}}
@@ -2093,9 +2212,9 @@ function renderConsole(){
   $('#c-name').textContent=inn?(live.ov.business.name||L('مشروعك','Your business')):wait?'':L('قهوة دجلة (مثال)','Dijla Coffee (example)');
   showSync();
   $('#c-status').textContent=inn?'\u2066'+live.ov.business.phone+'\u2069 / '+live.ov.business.plan.toUpperCase():wait?'…':live.mode==='out'?'Example data':'Demo data / backend not connected';
-  const a=$('#c-auth');a.hidden=!(inn||live.mode==='out');a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
+  const a=$('#c-auth');a.hidden=!(inn||live.mode==='out'&&live.example);a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
-  if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait}
+  if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait;$('.c-grid').classList.toggle('solo',gate||wait);$('#app .c-ws').hidden=gate}
   if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveBegin();liveReach();liveWeek();liveSites();liveWatch();liveSec();liveShield();liveAccess();liveWires();liveRegistry();liveCode();liveMonitor();liveDevices()}
   else if(!wait){renderScore();renderChecklist();renderAlerts();demoShield();renderAccess();renderWires();renderRegistry()}
 }
@@ -2426,7 +2545,7 @@ function picText(x,text,{y,font,color='#000',w=PIC.W-160,lh=1.35,align,dir}){x.f
 function picQR(x,url,cx,cy,size,dark='#000',light='#fff'){const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),cell=Math.floor(size/(n+8)),full=cell*(n+8),x0=Math.round(cx-full/2),y0=Math.round(cy-full/2);
   x.fillStyle=light;x.fillRect(x0,y0,full,full);x.fillStyle=dark;for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(x0+(c+4)*cell,y0+(r+4)*cell,cell,cell);return full}
 function picBase(h,bg){const c=document.createElement('canvas');c.width=PIC.W;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,PIC.W,h);x.strokeStyle='#000';x.lineWidth=12;x.strokeRect(30,30,PIC.W-60,h-60);return[c,x]}
-function picMark(x,y,color='#000'){x.font='400 96px Anton';x.fillStyle=color;x.direction='ltr';x.textAlign='left';x.fillText('ARMOR',80,y)}
+function picMark(x,y,color='#000'){const h=74;x.save();x.translate(80,y-h);x.scale(h/240,h/240);x.fillStyle=color;x.fill(new Path2D($('#lg path').getAttribute('d')));x.restore()}
 /* The security card from a name scan: what Armor found, in numbers, never a made-up score. */
 async function picScan(r,id){await picFonts();const[c,x]=picBase(1350,PIC.lime),k=r.counts,bad=k.danger+k.warn,own=p=>p.how==='given'||p.how==='linked';
   picMark(x,170);x.font='500 30px "Azeret Mono"';x.direction='ltr';x.textAlign='right';x.fillText(new Date().toISOString().slice(0,10),PIC.W-80,165);
@@ -2492,7 +2611,7 @@ function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||
       el('li',{'data-kit':'warn'},el('b',{text:L('حذّر متابعينك','Warn your followers')}),el('p',{text:L('صورة ستوري جاهزة باسم الحساب المزيف وحسابك الحقيقي. شاركها من حسابك.','A ready story picture with the fake account and your real one. Share it from your account.')}),
         el('button',{class:'btn lime',type:'button','data-kit':'story',text:L('سوّي الصورة','Make the picture'),onclick:async()=>picShow(await picWarn('fake',{fake,real:real||c.name||'',platform:pn,verify,name:c.name}),'armor-warning.png',L('تحذير لمتابعينك','A warning for your followers'))})),
       c.team!==false?el('li',{'data-kit':'team'},el('b',{text:L('خلّي فريقنا يتابعه','Have our team follow it up')}),el('p',{text:L('نفتح حالة ونتابع البلاغ وياك على واتساب.','We open a case and follow the report with you on WhatsApp.')}),
-        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();if($('#site').hidden)location.hash='help';setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,'')),80)}})):null));
+        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,'')),80)}})):null));
   if(!d.open)d.showModal()}
 
 /* ---------- alerts on this phone or computer (the browser's own push; sw.js shows them) ---------- */
@@ -2553,7 +2672,7 @@ function liveReach(){const box=$('#reach'),c=live.ch,d=live.dev;if(!c){box.repla
 function liveWeek(){const box=$('#wk-panel'),w=live.wk;if(!w){box.replaceChildren();box.hidden=true;return}
   box.replaceChildren(el('div',{class:'panel-h'},el('h2',{text:L('ملخص أسبوعك','Your week')}),el('span',{class:'mono',text:w.lastAt?L('آخر واحد ','Last one ')+ago(w.lastAt):L('أول واحد بعد أسبوع من التسجيل','First one a week after you joined')})),
     el('p',{class:'dp-note',text:L('هذا اللي راح يوصلك لو انبعث هسه:','This is what you would get if it went out now:')}),
-    el('p',{class:'wk-text',dir:'auto','data-wk':'preview',text:B(w.preview)}),
+    el('p',{class:'wk-text','data-wk':'preview',text:B(w.preview)}),
     el('label',{class:'wk-opt'},el('input',{type:'checkbox',checked:w.weekly,'data-wk':'toggle',onchange:async e=>{try{live.wk.weekly=(await api('POST','/api/summary',{weekly:e.target.checked})).weekly}catch(x){}liveWeek()}}),
       el('span',{text:L('أرسله لي كل أسبوع، لكل مكان توصلني بيه التنبيهات.','Send it to me every week, everywhere my alerts reach me.')})));
   box.hidden=false}
@@ -2935,6 +3054,11 @@ async function runCopycat(){const v=$('#cc-handle').value.trim();if(!v){PT.copy=
 function renderPageTests(){renderLeak();renderDev();renderCopy()}
 
 /* ---------- the name scan: one box, a live log while it works, then the report. Public, like any visitor. ---------- */
+const TOOLS={name:'#pane-name',dom:'#pane-dom',msg:'#pane-msg',leak:'#pt-leak',dev:'#pt-dev',copy:'#pt-copy'};
+function pickTool(k){if(!TOOLS[k])return;$$('[data-tool]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tool===k));for(const n in TOOLS)$(TOOLS[n]).hidden=n!==k}
+function pickHelp(k){$$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x.dataset.hp===k));for(const n of['stolen','fake','track'])$('#hp-'+n).hidden=n!==k}
+const setHash=h=>history.replaceState(null,'',location.pathname+location.search+'#'+h);
+function goPage(h){if(location.hash!=='#'+h)history.pushState(null,'',location.pathname+location.search+'#'+h);route()}
 const NS={phase:'idle',id:(new URLSearchParams(location.search).get('scan')||'').match(/^ns_[0-9a-f]{24}$/)?.[0]||null,view:null,err:'',timer:null};
 const NPN={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',x:'X',telegram:'Telegram',youtube:'YouTube',snapchat:'Snapchat',linktree:'Linktree'};
 const nsLink=(p,h)=>(p==='linktree'?'https://linktr.ee/':PLINK[p]||'')+h;
@@ -2945,10 +3069,10 @@ const NLIMIT={outside_only:['فحصنا الموقع من برّه بس. أثب�
   time:['الفحص وقف قبل ما يكمل كل الخطوات لأن وقته خلص.','The scan stopped before every step because it ran out of time.']};
 async function runName(v,hero){v=(v||'').trim();clearTimeout(NS.timer);NS.hero=!!hero;NS.q=v;if(!v){NS.phase='err';NS.err='bad_query';return renderName()}
   NS.phase='busy';NS.view={status:'running',log:[]};NS.err='';renderName();
-  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+'#check');pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
+  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+(hero?'':'#check'));pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
 async function pollName(){try{NS.view=await api('GET','/api/namescan/'+NS.id)}catch(x){NS.phase='err';NS.err=x.code;return renderName()}
   NS.phase=NS.view.status==='running'?'busy':'done';renderName();if(NS.phase==='busy')NS.timer=setTimeout(pollName,1100);else ptPop('#ns-result')}
-function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x.dataset.pane==='name'));for(const k of['name','dom','msg'])$('#pane-'+k).hidden=k!=='name';renderName();pollName()}
+function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};pickTool('name');renderName();pollName()}
 function nsLog(log,live){return el('ol',{class:'ns-log'},log.map((l,i)=>el('li',{'data-k':l.kind,class:live&&i===log.length-1?'now':''},el('span',{class:'t',dir:'ltr',text:(l.t/1000).toFixed(1)+'s'}),el('span',{text:L(l.ar,l.en)}))))}
 /* The hero's live view: the same name scan, shown line by line where the visitor typed, then what it means and what to do. */
 function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;return}box.hidden=false;const v=NS.view;
@@ -2959,16 +3083,20 @@ function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;retur
   const found=r.pages.filter(own).length+r.sites.filter(x=>x.how==='given'||x.how==='named').length,looks=r.copycats.reduce((n,c)=>n+c.platforms.reduce((m,p)=>m+p.found.length,0),0);
   const real=(r.pages.find(p=>own(p)&&p.platform==='instagram')||r.pages.find(own)||{}).handle||'';
   const cp=r.problems.find(p=>p.area==='copycat'&&p.about.includes(':@'));const[cplat,cat]=cp?cp.about.split(':@'):[null,null];
+  if(!found&&!bad&&!looks){const again=()=>{const i=$('#hero-q');i.focus();i.select()};
+    box.replaceChildren(el('p',{class:'hl-v','data-hl':'verdict',text:L('ما لقينا صفحاتكم بهذا الاسم.','We did not find your pages under this name.')}),
+      el('p',{class:'hl-t',text:L('هذا مو معناه إنكم بأمان: ما لقينا شي نفحصه. اكتب اسم صفحتك بالإنجليزي مثل ما هو بالرابط، أو عنوان موقعك.','This does not mean you are safe: we found nothing to check. Type your page name in English the way it is in its link, or your site address.')}),
+      el('div',{class:'row-btns'},el('button',{class:'btn lime',type:'button','data-hl':'again',text:L('جرّب اسم ثاني','Try another name'),onclick:again}),el('a',{class:'btn',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report')})));return}
   box.replaceChildren(el('p',{class:'hl-v'+(k.danger?' bad':''),'data-hl':'verdict',text:bad?L('لقينا '+bad+' شغلة تحتاج انتباهكم'+(k.danger?'، منها '+k.danger+' خطيرة.':'.'),bad+(bad===1?' thing needs':' things need')+' your attention'+(k.danger?', '+k.danger+' serious.':'.')):L('ما لقينا شي خطير من برّه.','Nothing serious from outside.')}),
     el('div',{class:'hl-stats'},el('div',{},el('b',{text:String(found)}),el('span',{text:L('صفحاتكم ومواقعكم لقيناها','your pages and sites found')})),
       el('div',{},el('b',{text:String(looks)}),el('span',{text:L('أسماء تشبه اسمكم','look-alike names')})),el('div',{},el('b',{text:String(bad)}),el('span',{text:L('تحتاج انتباه','need attention')}))),
     cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('شيله بخطوات جاهزة','Take it down, step by step'),
-      onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):null,
-    el('div',{class:'row-btns'},el('button',{class:'btn lime',type:'button','data-hl':'card',text:L('بطاقة الفحص للمشاركة','Your card to share'),onclick:async()=>picShow(await picScan(r,NS.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
-      el('a',{class:'btn',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report')}),el('a',{class:'btn',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')})))}
+      onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):'',
+    el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report')}),el('a',{class:'btn',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
+      el('button',{class:'btn',type:'button','data-hl':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,NS.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))})))}
 /* A fake-page report on the help form, filled in from the report: the copycat's link and the business's own page. */
-function reportFake(platform,handle,real){$$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x.dataset.hp==='fake'));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=k!=='fake';
-  $('#hf-fake').value=nsLink(platform,handle);if(real)$('#hf-real').value='@'+real;HP.fake.res=null;HP.fake.err='';renderFake();$('#help').scrollIntoView({behavior:still?'auto':'smooth'});setTimeout(()=>$('#hf-phone').focus(),400)}
+function reportFake(platform,handle,real){goPage('help-fake');
+  $('#hf-fake').value=nsLink(platform,handle);if(real)$('#hf-real').value='@'+real;HP.fake.res=null;HP.fake.err='';renderFake();setTimeout(()=>$('#hf-phone').focus(),400)}
 function renderName(){heroLive();const s=NS,v=s.view;
   if(s.phase==='idle')return ptBox('#ns-result','idle',vd('?',L('اكتب اسم مشروعك. نلاقي مواقعكم وصفحاتكم، ونشوف منو يقلّدكم وشنو المكشوف.','Type your business name. We find your sites and pages, who imitates you, and what is exposed.')));
   if(s.phase==='err')return ptBox('#ns-result','idle',vd('×',errText(s.err)));
@@ -2976,9 +3104,9 @@ function renderName(){heroLive();const s=NS,v=s.view;
     rb(null,nsLog(v.log,true)),rb(null,el('div',{class:'kv'},copyBtn(location.origin+location.pathname+'?scan='+(s.id||'')+'#check'),el('span',{class:'term-note',text:L('رابط التقرير','Report link')}))));
   const r=v.report;
   if(v.status!=='done'||!r)return ptBox('#ns-result','idle',vd('×',L('الفحص انقطع قبل ما يكمل. جرّب مرة ثانية.','The scan was cut off before it finished. Try again.')),v.log.length?rb(null,nsLog(v.log,false)):null);
-  const c=r.counts,serious=c.danger+c.warn,own=p=>p.how==='given'||p.how==='linked';
+  const c=r.counts,serious=c.danger+c.warn,none=!serious&&!r.sites.length&&!r.pages.length&&!r.copycats.length,own=p=>p.how==='given'||p.how==='linked';
   const head=serious?L('لقينا '+serious+' شغلة تحتاج انتباهكم'+(c.danger?'، منها '+c.danger+' خطيرة.':'.'),serious+(serious===1?' thing needs':' things need')+' your attention'+(c.danger?', '+c.danger+' of them serious.':'.'))
-    :L('ما لقينا شي خطير بالأشياء اللي نكدر نشوفها من برّه.','Nothing serious in what we can see from outside.');
+    :none?L('ما لقينا صفحاتكم بهذا الاسم، فما فحصنا شي.','We did not find your pages under this name, so nothing was checked.'):L('ما لقينا شي خطير بالأشياء اللي نكدر نشوفها من برّه.','Nothing serious in what we can see from outside.');
   const mySites=r.sites.filter(x=>x.how==='given'||x.how==='named'),myPages=r.pages.filter(own),named=r.pages.filter(x=>x.how==='named'),other=r.pages.filter(x=>x.how==='other');
   const real=(r.pages.find(p=>own(p)&&p.platform==='instagram')||r.pages.find(own)||{}).handle||'';
   const chip=(href,label,note)=>el('a',{href,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},label,note?el('small',{dir:'auto',text:note}):null);
@@ -2991,7 +3119,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
       el('span',{class:'ttl',dir:'auto',text:L(p.title.ar,p.title.en)}),p.fix?el('span',{class:'fix',text:L(p.fix.ar,p.fix.en)}):null,
       plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'takedown',text:L('شيله','Take it down'),onclick:()=>takeDown({platform:plat,fake:at,real,name:r.query.input,url:nsLink(plat,at)})}):null):null)});
   const limits=r.limits.filter(k=>NLIMIT[k]);
-  ptBox('#ns-result',c.danger?'danger':serious?'warn':'clear',vd(c.danger?'!':serious?'!':'✓',head),
+  ptBox('#ns-result',c.danger?'danger':serious?'warn':none?'idle':'clear',vd(c.danger?'!':serious?'!':none?'?':'✓',head),
     rb(L('وين لقيناكم','Where we found you'),where),
     named.length||other.length?rb(null,el('details',{},el('summary',{text:L('حسابات تستخدم اسمكم أو اسم يشبهه ('+(named.length+other.length)+')','Accounts using your name or one like it ('+(named.length+other.length)+')')}),
       el('div',{class:'ns-found'},[...named,...other].map(p=>chip(nsLink(p.platform,p.handle),NPN[p.platform]+' @'+p.handle,p.title?p.title:(p.how==='other'?L('مو إلكم على الأغلب','likely not yours'):'')))))):null,
@@ -2999,17 +3127,16 @@ function renderName(){heroLive();const s=NS,v=s.view;
     r.instagram?rb(L('انستغرام','Instagram'),el('p',{text:L('انستغرام ما يسمح لأحد يسأله من برّه. افتح هذي الأسماء وشوف إذا أحد ينتحل @'+r.instagram.handle+':','Instagram lets nobody ask it from outside. Open these names and see whether anyone poses as @'+r.instagram.handle+':')}),
       el('div',{class:'ns-ig'},r.instagram.names.map(n=>el('a',{href:'https://www.instagram.com/'+n+'/',target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:'@'+n})))):null,
     limits.length?rb(L('اللي ما شفناه','What we could not see'),doList(limits.map(k=>L(...NLIMIT[k])))):null,
-    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
+    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),none?null:el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
       copyBtn(location.origin+location.pathname+'?scan='+s.id+'#check'),el('span',{class:'term-note',text:L('انسخ رابط التقرير وشاركه','Copy the report link to share it')}))),
     rb(null,el('details',{},el('summary',{text:L('شلون اشتغل الفحص ('+v.log.length+' خطوة، '+Math.round(r.took/1000)+' ثانية)','How the scan worked ('+v.log.length+' steps, '+Math.round(r.took/1000)+' seconds)')}),nsLog(v.log,false))))}
 function pageTestsStart(){
-  $$('[data-pt]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['leak','dev','copy'])$('#pt-'+k).hidden=b.dataset.pt!==k}));
   $('#lk-form').addEventListener('submit',e=>{e.preventDefault();runLeak()});
   $('#dv-form').addEventListener('submit',e=>e.preventDefault());
   $('#dv-pick').addEventListener('click',()=>$('#dv-file').click());
   $('#dv-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runDevices(f)});
   $('#cc-form').addEventListener('submit',e=>{e.preventDefault();runCopycat()});
-  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();/* the leak test is offered only while it is switched on */$('[data-pt=leak]').hidden=j.leak!==true;if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
+  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();/* the leak test is offered only while it is switched on */$('[data-tool=leak]').hidden=j.leak!==true;if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
     if(j.telegram){const a=$('#tg-bot');a.href='https://t.me/'+j.telegram;a.hidden=false}$('#mp-row').hidden=!j.ai;if(AIX.phase==='off')AIX.key=null}).catch(()=>{})}
 
 /* ---------- help: a stolen page, a fake page, following a case. The steps are the platforms' own; Armor's team follows up on WhatsApp. ---------- */
@@ -3144,7 +3271,7 @@ async function submitStolen(){const s=HP.stolen,handle=$('#hs-handle').value.tri
 function rsResume(c){const s=HP.stolen;if(!RS[c.platform])return;s.plat=c.platform;s.login='no';s.made=c.code;s.err='';const r=c.rescue||{steps:{},secured:[],back:false};
   s.steps={...r.steps};s.secured=[...r.secured];s.back=!!r.back;const ids=RS[s.plat].steps.map(x=>x.id);s.i=ids.findIndex(id=>!s.steps[id]);if(s.i<0)s.i=ids.length;
   $$('#hs-plat button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===s.plat));$$('#hs-login button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='no'));
-  $$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x.dataset.hp==='stolen'));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=k!=='stolen';renderStolen();$('#help').scrollIntoView({block:'start'})}
+  goPage('help-stolen');renderStolen()}
 
 function renderFake(){const s=HP.fake,r=s.res;
   if(!r)return ptBox('#hf-result','idle',vd(s.err?'×':'?',s.err?errText(s.err):L('اكتب الصفحة المزيفة. تاخذ خطوات الإبلاغ عنها، وبلاغ يتابعه الفريق.','Type the fake page. You get the steps to report it, and a case the team follows up.')));
@@ -3267,7 +3394,7 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
       z.plan!=='free'?act(L('رجّعه مجاني','Back to free'),'/api/admin/businesses/'+z.id+'/plan',{plan:'free',days:1}):null))):empty(L('ماكو زبائن بعد.','No customers yet.'))))}
 
 function helpStart(){
-  $$('[data-hp]').forEach(b=>b.addEventListener('click',()=>{$$('[data-hp]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['stolen','fake','track'])$('#hp-'+k).hidden=b.dataset.hp!==k}));
+  $$('[data-hp]').forEach(b=>b.addEventListener('click',()=>{pickHelp(b.dataset.hp);setHash('help-'+b.dataset.hp)}));
   seg('hs-plat',HP.stolen,'plat',()=>{rsReset();renderStolen()});seg('hs-login',HP.stolen,'login',()=>{rsReset();renderStolen()});seg('hf-plat',HP.fake,'plat',()=>{});
   $('#hs-form').addEventListener('submit',e=>{e.preventDefault();submitStolen()});$('#hf-form').addEventListener('submit',e=>{e.preventDefault();submitFake()});$('#ht-form').addEventListener('submit',e=>{e.preventDefault();submitTrack()});
   $('#tm-gate').addEventListener('submit',e=>{e.preventDefault();TM.token=$('#tm-token').value.trim();$('#tm-token').value='';teamLoad()});$('#tm-refresh').addEventListener('click',teamLoad);
@@ -3275,15 +3402,29 @@ function helpStart(){
 
 function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderCalc();renderWa();runCheck();renderConsole()}
 
-/* ---------- views: the site, and the console tabs, by plain #name ---------- */
-const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'];
+/* ---------- views, by plain #name. The site has three pages: home (and its parts: #how, #tools, #pricing, #faq...), #check and #help.
+   #check-msg opens one check and #help-fake one kind of help. Every address the site has ever used still lands in the right place. ---------- */
+const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'],OLD={pagetest:'check-dev',tech:'tools'};
+const PAGE_TITLE={home:['Armor','Armor'],check:['الفحوصات | Armor','Checks | Armor'],help:['صار شي؟ | Armor','Something happened? | Armor']};
+let onPage=null;
 function route(){if(VP.slug){$('#site').hidden=$('#app').hidden=$('#team').hidden=$('#legal').hidden=true;$('#vpage').hidden=false;return}
-  const name=location.hash.slice(1),inApp=TABS.includes(name),team=name==='team',doc=['about','privacy','terms'].includes(name);$('#site').hidden=inApp||team||doc;$('#app').hidden=!inApp;$('#team').hidden=!team;$('#legal').hidden=!doc;
-  if(doc){$$('#legal .doc').forEach(d=>{d.hidden=d.id!=='doc-'+name});$$('.legal-nav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});scrollTo(0,0);return}
-  if(team){scrollTo(0,0);if(TM.token)teamLoad();return}
+  let name=location.hash.slice(1);if(Object.hasOwn(OLD,name))name=OLD[name];
+  const inApp=TABS.includes(name),team=name==='team',doc=['about','privacy','terms'].includes(name),top=()=>scrollTo({top:0,behavior:'instant'});$('#site').hidden=inApp||team||doc;$('#app').hidden=!inApp;$('#team').hidden=!team;$('#legal').hidden=!doc;
+  if(inApp||team||doc)onPage=null;
+  if(doc){$$('#legal .doc').forEach(d=>{d.hidden=d.id!=='doc-'+name});$$('.legal-nav a').forEach(a=>{if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});top();return}
+  if(team){top();if(TM.token)teamLoad();return}
   if(name!=='devices')devStop();
-  if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});scrollTo(0,0);liveEnter()}
-  else{redraw();const target=name&&document.getElementById(name);if(target)target.scrollIntoView();else if(!name)scrollTo(0,0)}}
+  if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('#c-side').classList.remove('open');$('#c-menu').setAttribute('aria-expanded','false');
+    $$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});document.title=L('لوحة التحكم | Armor','Console | Armor');sayTab();top();liveEnter();return}
+  const [,page,part]=/^(check|help)(?:-([a-z]+))?$/.exec(name)||[0,'home',''],moved=onPage!==null&&onPage!==page;onPage=page;
+  for(const p of['home','check','help'])$('#'+p).hidden=p!==page;
+  $$('[data-nav],[data-dock]').forEach(a=>{if((a.dataset.nav||a.dataset.dock)===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=L(...PAGE_TITLE[page]);redraw();
+  if(page==='check'&&!part&&NS.hero&&NS.phase==='done'){NS.hero=false;pickTool('name');if(innerWidth<=900)setTimeout(()=>$('#ns-result').scrollIntoView({behavior:'instant',block:'start'}),0)}
+  if(page==='check'&&part)pickTool(part);if(page==='help'&&['stolen','fake','track'].includes(part))pickHelp(part);
+  const target=page==='home'&&name&&document.getElementById(name);if(target&&$('#home').contains(target))target.scrollIntoView({behavior:moved?'instant':'auto'});
+  else{top();if(moved&&page!=='home')$('#'+page+' .h1').focus({preventScroll:true})}}
+function sayTab(){const t=$('.tab[aria-current=page] span');$('#c-here').textContent=t?t.textContent:''}
 
 /* A browser may keep showing an old copy of this page for ten minutes after a release. Ask which build is current
    (never from the cache) and, when it is not this one, load a fresh copy once. */
@@ -3305,15 +3446,17 @@ function start(saved){
   $('#ai-btn').addEventListener('click',askClaude);
   $('#dom').value=state.dom;$('#dom').addEventListener('input',e=>{state.dom=e.target.value});
   $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});
-  $$('[data-pane]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const k of['name','dom','msg'])$('#pane-'+k).hidden=b.dataset.pane!==k}));
+  // Choosing a check keeps its own address, so it can be shared or reopened. On a phone the form comes up to the reader.
+  $$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{pickTool(b.dataset.tool);setHash('check-'+b.dataset.tool);if(innerWidth<=900)$('#bench').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}));
+  $('#c-menu').addEventListener('click',()=>{const o=$('#c-side').classList.toggle('open');$('#c-menu').setAttribute('aria-expanded',o)});
+  // Every link that names a page or a part of one goes through the router, even when the address already says so.
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&a.getAttribute('href')===(location.hash||'#'))route()});
   $('#ns-form').addEventListener('submit',e=>{e.preventDefault();runName($('#ns-q').value)});
   if(API){const hf=$('#hero-scan');hf.hidden=false;
-    hf.addEventListener('submit',e=>{e.preventDefault();const v=$('#hero-q').value.trim();if(v.length<2)return;$('#ns-q').value=v;$$('[data-pane]').forEach(x=>x.setAttribute('aria-selected',x.dataset.pane==='name'));for(const k of['name','dom','msg'])$('#pane-'+k).hidden=k!=='name';runName(v,true)})}
-  // "Hacked?" stays in reach on the landing page, except at the top (the hero has it) and at the help section itself.
-  if('IntersectionObserver' in window){const sf=$('#sos-float'),seen={hero:true,help:false},upd=()=>{sf.hidden=seen.hero||seen.help};
-    const io=new IntersectionObserver(es=>{for(const e of es)seen[e.target.id==='help'?'help':'hero']=e.isIntersecting;upd()});io.observe($('header.hero'));io.observe($('#help'))}
+    hf.addEventListener('submit',e=>{e.preventDefault();const v=$('#hero-q').value.trim();if(v.length<2)return;$('#ns-q').value=v;pickTool('name');runName(v,true);if(innerWidth<=900){hf.querySelector('input').blur();hf.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}})}
+  else $('#hero-alt').hidden=false;
   $$('[data-nsx]').forEach(b=>b.addEventListener('click',()=>{$('#ns-q').value=b.dataset.nsx;runName(b.dataset.nsx)}));
-  if(NS.id)openNameReport(NS.id);
+  if(NS.id){if(!location.hash)setHash('check');openNameReport(NS.id);if(innerWidth<=900)setTimeout(()=>$('#ns-result').scrollIntoView({behavior:'instant',block:'start'}),60)}
   $('#c-o').addEventListener('input',renderCalc);$('#c-d').addEventListener('input',renderCalc);
   $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{$$('[data-show]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.show-pane').forEach(q=>{q.hidden=q.id!=='show-'+b.dataset.show})}));
   $('#tw-form').addEventListener('submit',e=>{e.preventDefault();submitWire()});
