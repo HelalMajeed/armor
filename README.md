@@ -21,7 +21,7 @@ The site has three pages, so a visitor always knows where they are. One bar at t
 
 | Page | Address | What it is for |
 | --- | --- | --- |
-| Home | `#` | What Armor is: one box to look for your business, the logos, the film of an attack with and without Armor, three doors ("check", "something happened", "a guard every day"), how it works, what Armor guards (by what you own), who answers, the price, the questions. |
+| Home | `#` | What Armor is: one box to look for your business, the logos, the film of an attack with and without Armor, three doors ("check", "something happened", "a guard every day"), how it works, what Armor guards (by what you own), the price, the questions. |
 | Checks | `#check`, or one check: `#check-name`, `#check-dom`, `#check-copy`, `#check-dev`, `#check-leak`, `#check-msg` | Every free check in one place, one open at a time. |
 | Something happened? | `#help`, or `#help-stolen`, `#help-fake`, `#help-track` | A stolen account, a page that copies you, a case number. |
 
