@@ -188,6 +188,13 @@ async def main():
         ok(await pg.evaluate("document.querySelectorAll('.hero h1,.hero input,.hero button,.hero a:not([hidden]),.hero p').length") == 3, 'the banner holds one line, one box and one button')
         ok(await visible(pg, '#hero-a svg') and await pg.evaluate("getComputedStyle(document.querySelector('#hero-a svg')).visibility") == 'visible' and not pg.errs, 'without WebGL the plain logo stands on the banner')
 
+        # the section about who answers was removed; what it promised is still said in the questions, where its old address now leads
+        pg = await page('#people')
+        await pg.wait_for_timeout(400)
+        await at(pg, 'home', 'the old address of the removed section still opens the home page')
+        ok(await pg.evaluate("!document.getElementById('people')&&Math.abs(document.getElementById('faq').getBoundingClientRect().top)<innerHeight/2"), 'and lands on the questions')
+        ok(await pg.evaluate("(t=>/764 7634/.test(t)&&/كلمة سر صفحتي؟\\s*لا\\. ما نطلبها ولا نخزنها/.test(t)&&/مقرها العراق/.test(t)&&/مجاني/.test(t))(document.getElementById('faq').textContent)"), 'the questions say who we are, how to reach us, that it is free and that no password is asked for')
+
         # the names under the banner: two lines, both ways, every logo file there; still when less motion is asked for
         c = await b.new_context(viewport={'width': 1280, 'height': 800})
         pg = await c.new_page()
