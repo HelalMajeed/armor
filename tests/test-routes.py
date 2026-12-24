@@ -209,6 +209,35 @@ async def main():
         a = await pg.evaluate("[...document.querySelectorAll('.nm-track canvas')].filter(x=>{const r=x.getBoundingClientRect();return r.left<0||r.right>innerWidth}).length")
         ok(a == 0, 'with less motion the names stand still, all in view')
 
+        # the film: plays by itself, stops on a click, says it is a simulation, and shows one still picture with less motion
+        c = await b.new_context(viewport={'width': 1280, 'height': 800})
+        pg = await c.new_page()
+        pg.errs = []
+        pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+        await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        await pg.goto(base + '#story')
+        await pg.wait_for_timeout(900)
+        now = "document.querySelector('.fm-world').getAnimations()[0].currentTime"
+        a = await pg.evaluate(now)
+        await pg.wait_for_timeout(500)
+        z = await pg.evaluate(now)
+        ok(z - a > 250, 'the film plays by itself')
+        ok(len({round(x / 60) for x in await pg.evaluate("document.querySelector('#stage').getAnimations({subtree:true}).map(x=>x.currentTime)")}) == 1, 'everything in it runs on one clock')
+        await pg.click('#stage')
+        a = await pg.evaluate(now)
+        await pg.wait_for_timeout(300)
+        ok(await pg.evaluate(now) == a, 'a click stops it')
+        await pg.focus('#stage-stop')
+        await pg.keyboard.press('Enter')
+        await pg.wait_for_timeout(300)
+        ok(await pg.evaluate(now) > a, 'the keyboard starts it again')
+        ok('محاكاة' in await pg.inner_text('.fm-note') and not await pg.query_selector_all('.steps button') and not pg.errs, 'it says it is a simulation, and has no step buttons ' + str(pg.errs or ''))
+        ok(await pg.evaluate("document.querySelector('#story').compareDocumentPosition(document.querySelector('.doors-sec'))&4"), 'the three cards come after the film')
+        pg = await page('#story')
+        a = await pg.evaluate(now)
+        await pg.wait_for_timeout(300)
+        ok(await pg.evaluate(now) == a and await visible(pg, '.fm-took'), 'with less motion one picture stands still, showing how both sides end')
+
         # a phone: the box is on the first screen, and the bar covers nothing that has the focus
         for h in (664, 780):
             pg = await page(w=390, h=h)
