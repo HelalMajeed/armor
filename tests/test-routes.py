@@ -143,11 +143,15 @@ async def main():
         ok('ما لقينا شي خطير' in t and 'null' not in t and lv == 'clear', 'own page found, nothing wrong: says so')
         await pg.go_back()
         await pg.wait_for_timeout(200)
-        await pg.click('.bar [data-lang-toggle]')
-        await pg.wait_for_timeout(200)
+        spot = "document.querySelector('.hero').getBoundingClientRect().top"
+        y = await pg.evaluate(spot)
+        ok(await pg.evaluate("(r=>r.top>=0&&r.top<innerHeight*.8)(document.querySelector('#hero-live').getBoundingClientRect())"), 'Back from the report goes to the answer on the banner')
+        # pressed in the page: a click from outside would scroll to the bar's own place first
+        await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+        await pg.wait_for_timeout(400)
+        ok(abs(await pg.evaluate(spot) - y) < 4, 'switching the language keeps the visitor at the same place')
         ok('Nothing serious' in await pg.inner_text('#hero-live'), 'the result is still there after Back and a language switch')
-        # over the banner the big name stands in for the small logo, so leave from another page
-        ok(not await visible(pg, '.bar .logo') and await visible(pg, '#hero-word'), 'the name is on the banner once, not twice')
+        ok(await visible(pg, '.bar .logo'), 'the logo is in the bar on the home page too')
         await pg.click('.bar-nav [data-nav=check]')
         await pg.wait_for_timeout(200)
         await pg.click('.bar .logo')
@@ -187,20 +191,39 @@ async def main():
 
         # the banner stays simple, and works without a graphics chip
         pg = await page(init="HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return k==='webgl2'?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)")
-        ok(await pg.evaluate("document.querySelectorAll('.hero h1,.hero input,.hero button,.hero a:not([hidden]),.hero p').length") == 3, 'the banner holds one line, one box and one button')
+        ok(await pg.evaluate("document.querySelectorAll('.hero h2,.hero input,.hero button,.hero a:not([hidden]),.hero p').length") == 3, 'the banner holds one line, one box and one button')
         ok(await visible(pg, '#hero-a svg') and await pg.evaluate("getComputedStyle(document.querySelector('#hero-a svg')).visibility") == 'visible' and not pg.errs, 'without WebGL the plain logo stands on the banner')
+
+        # the home page opens with the film; the banner comes later, right before the questions
+        pg = await page()
+        a = await pg.evaluate("[...document.querySelectorAll('#home>section')].map(x=>x.id||x.className.split(' ').pop())")
+        ok(a == ['story', 'trust', 'doors-sec', 'how', 'tools', 'pricing', 'hero', 'faq', 'closing'], 'the film is first and the banner stands above the questions: ' + ' '.join(a))
+        ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page')
+        for w, h in ((1366, 660), (1440, 900), (390, 664), (390, 780)):
+            pg = await page(w=w, h=h)
+            d = await pg.evaluate("(k=>(getComputedStyle(k).display==='none'?innerHeight:k.getBoundingClientRect().top)-document.querySelector('#stage').getBoundingClientRect().bottom)(document.querySelector('.dock'))")
+            ok(0 <= d < 130, f'{w} by {h}: the title and the whole film are on the first screen ({d:.0f} px to spare)')
 
         # the banner's story: one object after another, a black moment that the lock ends, and only the lock while the visitor uses the box
         g = await p.chromium.launch(executable_path=CHROME, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         pg = await page(on=g)
-        ok(await pg.evaluate("(w=>w.width<innerWidth*.3&&w.left>innerWidth/2&&w.top>innerHeight*.6)(document.querySelector('#hero-word').getBoundingClientRect())"), 'the name is small, at the bottom on the right')
-        seen, words, black, dim = [], {}, False, "[...document.querySelectorAll('.hero h1,#hero-word,.bar,.hs-row')].filter(x=>x.classList.contains('on-dark')).length"
+        for i in range(14): await pg.clock.run_for(500)
+        ok(await pg.evaluate("document.querySelector('.hero').dataset.act") in (None, 'lock'), 'the story waits until the visitor gets there')
+
+        async def down(pg):
+            await pg.evaluate("document.querySelector('.hero').scrollIntoView({block:'end',behavior:'instant'})")
+            for i in range(3):
+                await pg.wait_for_timeout(120)
+                await pg.clock.run_for(40)
+        await down(pg)
+        ok(await pg.evaluate("((w,h)=>w.width<innerWidth*.3&&w.left>innerWidth/2&&w.top>h.top+h.height*.75)(document.querySelector('#hero-word').getBoundingClientRect(),document.querySelector('.hero').getBoundingClientRect())"), 'the name is small, at the bottom on the right')
+        seen, words, black, dim = [], {}, False, "[...document.querySelectorAll('.hero h2,#hero-word,.hs-row')].filter(x=>x.classList.contains('on-dark')).length"
         for i in range(56):
             await pg.clock.run_for(400)
             a, t, d = await pg.evaluate(f"[document.querySelector('.hero').dataset.act,document.querySelector('.hero-tag.on b')?.textContent||'',{dim}]")
             if not seen or seen[-1] != a: seen.append(a)
             words.setdefault(a, set()).add(t)
-            black = black or (a == 'robot' and d == 4)
+            black = black or (a == 'robot' and d == 3)
             if len(seen) == 8: break
         ok(seen == ['lock', 'phone', 'laptop', 'shield', 'server', 'robot', 'lock', 'phone'], 'the banner shows what is guarded, one after another: ' + ' '.join(map(str, seen)))
         ok(words.get('laptop', set()) >= {'نفحص أجهزتك'} and words.get('shield', set()) >= {'نكشف الرسايل المزيفة'} and words.get('lock', set()) >= {'انصدّ الهجوم'}, 'each has its own line of words')
@@ -214,9 +237,8 @@ async def main():
         ok(await pg.evaluate("document.querySelector('.hero').dataset.act") == 'phone' and not pg.errs, 'then the story goes on ' + str(pg.errs or ''))
         for w, h in ((1366, 660), (1440, 900), (390, 780)):
             pg = await page(w=w, h=h, on=g)
-            await pg.clock.run_for(4600)
-            d = await pg.evaluate("Math.min(document.querySelector('.dock').offsetParent===null&&getComputedStyle(document.querySelector('.dock')).display==='none'?innerHeight:document.querySelector('.dock').getBoundingClientRect().top,innerHeight)-Math.max(...['.hero-tag','#hero-word','.hs-row'].map(q=>document.querySelector(q).getBoundingClientRect().bottom))")
-            ok(d >= 0, f'{w} by {h}: the box, the words and the name are all on the first screen ({d:.0f} px to spare)')
+            d = await pg.evaluate("(k=>(getComputedStyle(k).display==='none'?innerHeight:innerHeight-k.offsetHeight)-document.querySelector('.bar').offsetHeight-document.querySelector('.hero').offsetHeight)(document.querySelector('.dock'))")
+            ok(d >= -2, f'{w} by {h}: the whole banner fits on one screen ({d:.0f} px to spare)')
         await g.close()
 
         # the section about who answers was removed; what it promised is still said in the questions, where its old address now leads
@@ -276,11 +298,9 @@ async def main():
         await pg.wait_for_timeout(300)
         ok(await pg.evaluate(now) == a and await visible(pg, '.fm-took'), 'with less motion one picture stands still, showing how both sides end')
 
-        # a phone: the box is on the first screen, and the bar covers nothing that has the focus
-        for h in (664, 780):
-            pg = await page(w=390, h=h)
-            d = await pg.evaluate("document.querySelector('.dock').getBoundingClientRect().top-document.querySelector('#hero-scan .hs-row').getBoundingClientRect().bottom")
-            ok(d >= 0, f'390 by {h}: the search box is above the bar ({d:.0f} px to spare)')
+        # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus
+        pg = await page(w=390, h=664)
+        ok(await visible(pg, '.dock [data-dock=check]'), 'a phone has the way to the checks on the first screen')
         for a in ('#help-stolen', '#check-msg', '#help-fake', ''):
             pg = await page(a, w=390, h=780)
             hid = []
