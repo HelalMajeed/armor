@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, work out orders lost, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), prices and questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), compare the plans, read the questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -84,7 +84,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 @media (max-width:760px){.show-pane{grid-template-columns:1fr}}
 @media (max-width:560px){.show-tabs button{flex:1;padding:.6em .5em;font-size:.92rem}.show-tabs button:last-child{border-inline-end:0}}
 
-.check-sec,#pricing{border-top:1.5px solid var(--ink)}
+.check-sec,#plans{border-top:1.5px solid var(--ink)}
 .tabs2{display:flex;gap:0;margin-bottom:18px;border:1.5px solid var(--ink);width:max-content;max-width:100%}
 .tabs2 button{border:0;background:transparent;padding:.55em 1.2em;font:700 1rem/1.3 var(--body);transition:background-color .22s,color .22s}
 .tabs2 button[aria-selected=true]{background:var(--ink);color:var(--lime)}
@@ -186,7 +186,6 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .foot-links{display:flex;gap:16px;flex-wrap:wrap;font-weight:700}
 .people.solo{grid-template-columns:1fr;max-width:760px}
 .how.tech h3{margin-top:2px}
-.plan.pilot{grid-template-columns:1fr}.plan.pilot .btn{grid-column:1;grid-row:auto;justify-self:start}
 .vwrap{max-width:720px;display:grid;gap:18px}
 .v-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .v-card{border:1.5px solid var(--ink);background:var(--card);--lv:var(--lime)}
@@ -226,31 +225,6 @@ a.chipbtn{text-decoration:none;color:inherit}
 .trust-sec{padding-top:0}
 @media (max-width:820px){.people{grid-template-columns:1fr}.fam{flex-basis:calc((100% - 24px)/3)}}
 @media (max-width:480px){.fam{flex-basis:calc((100% - 12px)/2)}}
-
-.deal{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:start}
-.calc{border:1.5px solid var(--ink);background:var(--card);padding:clamp(18px,2.6vw,28px);display:grid;gap:16px;align-content:start}
-.calc h3{font:900 1.3rem/1.3 var(--body)}
-.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:700;align-items:baseline}
-.calc output{font:400 1.6rem/1 var(--display);direction:ltr}
-.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:#000;height:28px}
-.calc-out{border-top:1.5px solid var(--ink);padding-top:14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.calc-out b{font:400 clamp(4rem,11vw,8rem)/.9 var(--display);color:var(--redink);direction:ltr;font-variant-numeric:tabular-nums}
-.calc-out span{font:900 1.3rem/1.2 var(--body)}
-.plans{display:grid;gap:14px;align-content:start}
-.plan{border:1.5px solid var(--ink);background:var(--lime);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
-.plan:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-.plan.alt{background:var(--card)}
-.plan h3{font:900 1.2rem/1.3 var(--body)} .plan p{font-size:.95rem;grid-column:1}
-.amt{font:400 clamp(2.8rem,6vw,4.4rem)/.92 var(--display);display:flex;align-items:baseline;gap:8px;grid-column:1}
-.amt small{font:700 .95rem/1 var(--body)}
-.plan .btn{grid-column:2;grid-row:1/span 3}
-.pay{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;font-weight:700}
-.pay i{font-style:normal;border:1.5px solid var(--ink);background:#fff;padding:.15em .7em;direction:ltr}
-.bulk{font-size:.95rem;font-weight:500}
-.foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px 28px;flex-wrap:wrap;margin-top:clamp(36px,6vw,64px);border-top:1.5px solid var(--ink);padding-top:16px}
-.foot .say{font:900 1.05rem/1.4 var(--body)}
-@media (max-width:860px){.deal{grid-template-columns:1fr}}
-@media (max-width:420px){.plan{grid-template-columns:1fr}.plan .btn{grid-column:1;grid-row:auto;justify-self:start}}
 
 .faq-sec{padding-top:0}
 .faq{border-top:1.5px solid var(--ink);max-width:880px}
@@ -490,8 +464,8 @@ html{scroll-padding-top:88px}
   linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/96px 96px,
   linear-gradient(to bottom,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/96px 96px,var(--lime)}
 #wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero-in{direction:ltr;display:grid;grid-template-columns:minmax(0,.48fr) minmax(0,.52fr);grid-template-rows:1fr auto;column-gap:clamp(12px,3vw,48px);min-height:max(500px,min(calc(100svh - 76px),70vw,820px));padding-block:clamp(26px,3vw,44px) clamp(26px,2.6vw,38px)}
-.hero-a{grid-area:1/1/3/2;align-self:center;justify-self:end;position:relative;width:min(112%,640px,max(400px,calc(96svh - 156px)));aspect-ratio:1/1.04} .hero-a svg{display:block;width:100%;height:88%} .hero.live .hero-a svg{visibility:hidden}
+.hero-in{direction:ltr;display:grid;grid-template-columns:minmax(0,.48fr) minmax(0,.52fr);grid-template-rows:1fr auto;column-gap:clamp(12px,3vw,48px);min-height:max(500px,min(calc(100vh - 76px),70vw,820px));min-height:max(500px,min(calc(100svh - 76px),70vw,820px));padding-block:clamp(26px,3vw,44px) clamp(26px,2.6vw,38px)}
+.hero-a{grid-area:1/1/3/2;align-self:center;justify-self:end;position:relative;width:min(112%,640px,max(400px,calc(96vh - 156px)));width:min(112%,640px,max(400px,calc(96svh - 156px)));aspect-ratio:1/1.04} .hero-a svg{display:block;width:100%;height:88%} .hero.live .hero-a svg{visibility:hidden}
 .hero-word{grid-area:2/2;justify-self:end;display:block;width:clamp(210px,23vw,320px);height:auto;overflow:visible;fill:currentColor;clip-path:inset(-20px 0 0);transition:color .16s} .hero-word path{animation:up .8s cubic-bezier(.2,.8,.2,1) backwards} .hero-word path:nth-child(2){animation-delay:0.07s} .hero-word path:nth-child(3){animation-delay:0.14s} .hero-word path:nth-child(4){animation-delay:0.21s} .hero-word path:nth-child(5){animation-delay:0.28s} .hero-word path:nth-child(6){animation-delay:0.35s}
 @keyframes up{from{transform:translateY(105%)}}
 .hero-copy{grid-area:1/2;align-self:center;display:grid;gap:24px;margin-block:18px 26px} :lang(ar) .hero-copy{direction:rtl}
@@ -620,7 +594,6 @@ html{scroll-padding-top:88px}
 /* text to copy reads in its own direction: Arabic from the right, English from the left */
 .hp-text{direction:inherit;unicode-bidi:plaintext;text-align:start;font:500 .98rem/1.75 var(--body)}
 @media (min-width:901px){#help .term:not(:has(details[open])){position:sticky;top:92px}}
-.deal>.plans{order:-1}
 /* the weekly summary keeps its text off the border, in the reader's own direction */
 #wk-panel>:not(.panel-h){margin:0;padding-inline:16px} #wk-panel>.dp-note{padding-top:12px} #wk-panel>.wk-text{padding-block:6px 0} #wk-panel>.wk-opt{padding-block:12px 16px}
 :lang(ar) #wk-panel .mono{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.86rem;direction:inherit;unicode-bidi:normal}
@@ -645,7 +618,7 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:820px){/* a phone shows the line, the box and the object, all on one screen */
   .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;padding-block:34px 26px;row-gap:22px} .hero-copy{grid-area:1/1;margin:0;gap:18px} .hero-word{display:none}
-  .hero-a{grid-area:2/1;justify-self:center;aspect-ratio:auto;width:100%;height:clamp(250px,44svh,360px)} .hero .h1{font-size:clamp(2.05rem,9.4vw,3.2rem)} :lang(en) .hero .h1{font-size:clamp(2.5rem,11.5vw,4rem)} .hero-tag{font-size:1.08rem}}
+  .hero-a{grid-area:2/1;justify-self:center;aspect-ratio:auto;width:100%;height:clamp(250px,44vh,360px);height:clamp(250px,44svh,360px)} .hero .h1{font-size:clamp(2.05rem,9.4vw,3.2rem)} :lang(en) .hero .h1{font-size:clamp(2.5rem,11.5vw,4rem)} .hero-tag{font-size:1.08rem}}
 @media (prefers-reduced-motion:reduce){.hero-word path,.hero-copy>*{animation:none}}
 .hero.wait .hero-word path,.hero.wait .hero-copy>*{animation-play-state:paused}
 :lang(ar) .hero-scan input:placeholder-shown{direction:rtl}
@@ -660,7 +633,7 @@ html{scroll-padding-top:88px}
 /* the film: a stage as wide as the page, two phones drawn at 300 by 610 and a camera that moves over them */
 .fm{position:relative} .fm-note{position:absolute;top:18px;inset-inline-end:18px;z-index:3;pointer-events:none;font:700 .82rem/1.3 var(--body);background:#000;color:#fff;padding:.25em .7em}
 .fm-stop{position:absolute;inset-inline-start:16px;bottom:16px;z-index:5;border:1.5px solid var(--ink);background:var(--card);padding:.5em 1em;font:700 .95rem/1.3 var(--body);opacity:0;pointer-events:none} .fm-stop:focus-visible{opacity:1;pointer-events:auto}
-.fm-stage{position:relative;height:clamp(420px,calc(100svh - 124px),860px);overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--paper) var(--grain);cursor:pointer;user-select:none;-webkit-user-select:none;contain:strict}
+.fm-stage{position:relative;height:clamp(290px,43vh,420px);height:clamp(290px,43svh,420px);overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--paper) var(--grain);cursor:pointer;user-select:none;-webkit-user-select:none;contain:strict}
 .fm-stage.held::after{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;background:var(--ink) linear-gradient(var(--lime),var(--lime)) 34px 24px/8px 0 no-repeat;clip-path:polygon(22% 10%,88% 50%,22% 90%)}
 .fm-bg,.fm-whip,.fm-card,.fm-end{position:absolute;inset:0} .b-ink{background:#000} .b-red{background:var(--signal);opacity:0} .b-lime{background:var(--lime) linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/72px 72px;background-image:linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.09) 1px,transparent 1px);background-size:72px 72px}
 .b-l,.b-r{width:50%} .b-l{inset-inline:0 auto;background:#000} .b-r{inset-inline:auto 0;background:var(--lime)}
@@ -691,12 +664,26 @@ html{scroll-padding-top:88px}
 .fm-scan{position:absolute;z-index:5;inset:0 0 auto;height:44px;background:linear-gradient(to bottom,transparent,rgba(196,255,0,.85));border-bottom:4px solid #000;opacity:0}
 .fm-found{position:absolute;z-index:5;left:24px;right:24px;display:grid;justify-items:center;gap:6px;text-align:center;background:#000;color:var(--lime);border:3px solid var(--lime);padding:18px 14px;opacity:0} .fm-found b{font:900 25px/1.3 var(--body)} .fm-found strong{font:400 74px/.95 var(--display);color:var(--signal)} .f1{top:200px} .f2{top:226px} .f2 .ic{width:58px;height:58px;color:var(--signal)} .f2 b{font-size:20px} .f2 span{margin-top:6px;background:var(--lime);color:#000;font:900 19px/1.3 var(--body);padding:.35em 1.4em}
 .fm-shut{position:absolute;z-index:5;inset:0;display:grid;place-items:center;opacity:0} .fm-shut .ic{width:168px;height:171px;background:var(--lime);padding:30px;box-sizing:content-box;margin:-30px;border:5px solid #000}
-.fm-cap{position:absolute;inset:auto 0 clamp(20px,5%,44px);margin:0;text-align:center;opacity:0;z-index:3} .fm-cap b{display:inline-block;font:900 clamp(1.9rem,5.4vw,4.4rem)/1.25 var(--body);background:#fff;color:#000;padding:.08em .42em;border:3px solid #000} .fm-cap.red b{color:#C8001E} .fm-cap.ink b{background:#000;color:var(--lime)} .fm-cap.lime b{background:var(--lime)}
+.fm-cap{position:absolute;inset:auto 0 clamp(20px,5%,44px);margin:0;text-align:center;opacity:0;z-index:3} .fm-cap b{display:inline-block;font:900 clamp(1.5rem,min(5.4vw,5.6vh),3.2rem)/1.25 var(--body);font:900 clamp(1.5rem,min(5.4vw,5.6svh),3.2rem)/1.25 var(--body);background:#fff;color:#000;padding:.08em .42em;border:3px solid #000} .fm-cap.red b{color:#C8001E} .fm-cap.ink b{background:#000;color:var(--lime)} .fm-cap.lime b{background:var(--lime)}
 :lang(en) .fm-cap b,:lang(en) .fm-card b,:lang(en) .fm-end b{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.12;padding-block:.14em}
-.fm-card{background:#000;color:var(--lime);display:grid;place-items:center;clip-path:inset(50% 0);z-index:4} .fm-card b{font:900 clamp(3.2rem,12vw,10rem)/1.2 var(--body)}
-.fm-end{inset:auto 0 clamp(20px,5%,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;z-index:3;pointer-events:none} .fm-end b{font:900 clamp(1.7rem,5.4vw,4.4rem)/1.25 var(--body);background:#fff;color:#000;border:3px solid #000;padding:.06em .4em;opacity:0} .fm-end b+b{background:var(--lime)}
+.fm-card{background:#000;color:var(--lime);display:grid;place-items:center;clip-path:inset(50% 0);z-index:4} .fm-card b{font:900 clamp(3rem,min(12vw,15vh),7rem)/1.2 var(--body);font:900 clamp(3rem,min(12vw,15svh),7rem)/1.2 var(--body)}
+.fm-end{inset:auto 0 clamp(20px,5%,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;z-index:3;pointer-events:none} .fm-end b{font:900 clamp(1.4rem,min(5.4vw,5.6vh),3.2rem)/1.25 var(--body);font:900 clamp(1.4rem,min(5.4vw,5.6svh),3.2rem)/1.25 var(--body);background:#fff;color:#000;border:3px solid #000;padding:.06em .4em;opacity:0} .fm-end b+b{background:var(--lime)}
 .nm-names+.doors-sec{border-top:0} .hero+.ruled{border-top:0}
-@media (max-width:820px){.fm-stage{height:clamp(420px,calc(100svh - 156px),760px)} .fm-note{top:12px;inset-inline-end:12px;font-size:.76rem}}
+@media (max-width:820px){.fm-stage{height:clamp(290px,43vh,400px);height:clamp(290px,43svh,400px)} .fm-note{top:12px;inset-inline-end:12px;font-size:.76rem}}
+/* the plans: three cards, one button each */
+.plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{display:grid;grid-template-rows:auto auto auto 1fr auto;gap:12px;border:1.5px solid var(--ink);background:var(--card);padding:26px 24px 24px;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s} .plan:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.plan.is-lime{background:var(--lime)} .plan.is-ink{background:var(--ink);color:#fff} .plan.is-ink:hover{box-shadow:6px 6px 0 var(--lime),6px 6px 0 1.5px var(--ink)}
+.plan h3{font:900 1.7rem/1.25 var(--body)} .plan.is-ink h3,.plan.is-ink .amt{color:var(--lime)} .plan>p{margin:0;font-size:1rem;line-height:1.6}
+.plan .amt{display:flex;align-items:center;gap:10px;height:4.3rem;border-block:1.5px solid currentColor;font:700 1rem/1.3 var(--body)} .plan .amt b{font:900 1.5rem/1.5 var(--body)} .plan .amt .num{font:400 2.9rem/.9 var(--display)}
+.plan ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:9px;align-content:start} .plan li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-weight:500;line-height:1.55} .plan li::before{content:"";width:9px;height:9px;background:currentColor;margin-top:.5em}
+.plan .btn{justify-content:center;text-align:center} .plan.is-ink .btn{border-color:var(--lime)}
+.plans-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin:20px 0 0;line-height:1.7} .plans-note a{font-weight:700;color:inherit;text-underline-offset:4px}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)} .plan{grid-template-rows:none}}
+/* the ring around what is in use is never the colour it stands on */
+.btn.solid:focus-visible{outline-color:var(--ink)} .plan.is-ink .btn:focus-visible{outline-color:var(--lime)}
+.bar .btn{white-space:nowrap} @media (min-width:821px) and (max-width:1100px){.bar-nav{margin-inline:8px auto} .bar-nav a{padding-inline:.42em;font-size:.93rem;white-space:nowrap} .bar .btn{padding-inline:.9em}}
+@media (min-width:821px) and (max-width:980px){.bar .logo{font-size:24px} .bar-in{gap:8px} .bar-nav{margin-inline:2px auto;gap:0} .bar-nav a{padding-inline:.32em;font-size:.84rem} .bar-nav .is-help::before{margin-inline-end:5px} .bar .btn,.bar .langbtn{padding-inline:.65em;font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -709,11 +696,11 @@ html{scroll-padding-top:88px}
       <a href="#check" data-nav="check" data-en="Free checks">فحص مجاني</a>
       <a class="is-help" href="#help" data-nav="help" data-en="Something happened?">صار شي؟</a>
       <a href="#how" data-en="How it works">شلون يشتغل</a>
-      <a href="#pricing" data-en="Price">السعر</a>
+      <a href="#plans" data-en="Plans">الباقات</a>
       <a href="#faq" data-en="Questions">الأسئلة</a>
     </nav>
     <button class="langbtn" type="button" data-lang-toggle aria-label="Switch language">EN</button>
-    <a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a>
+    <a class="btn solid" href="#console" data-en="Get started">ابدأ هسه</a>
   </div>
 </header>
 <main id="home" class="home">
@@ -739,9 +726,9 @@ html{scroll-padding-top:88px}
       <li><a class="door plate is-red" href="#help"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg>
         <span class="door-t"><b data-en="Something happened to my page">صار شي لصفحتي</b><span data-en="Account stolen, or someone copying you? The official steps one by one, and our team follows up with you.">انسرق حسابك، أو أحد يقلّدك؟ الخطوات الرسمية وحدة وحدة، وفريقنا يتابع وياك.</span></span>
         <span class="door-go" data-en="Help me now">ساعدوني هسه</span></a></li>
-      <li><a class="door plate is-ink" href="#console"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg>
+      <li><a class="door plate is-ink" href="#plans"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg>
         <span class="door-t"><b data-en="I want a guard every day">أريد حارس دائم</b><span data-en="We watch your pages, site and devices, and alert you the moment something happens. Free during the pilot.">نراقب صفحاتك وموقعك وأجهزتك، ويوصلك تنبيه أول ما يصير شي. مجاني بفترة التجربة.</span></span>
-        <span class="door-go" data-en="Open your account">افتح حسابك</span></a></li>
+        <span class="door-go" data-en="See the plans">شوف الباقات</span></a></li>
     </ul>
   </div>
 </section>
@@ -802,32 +789,24 @@ html{scroll-padding-top:88px}
   </div>
 </section>
 
-<section class="paper sheet" id="pricing">
+<section class="paper sheet" id="plans">
   <div class="wrap">
-    <div class="sheet-head">
-      <h2 class="h2" data-en="What does it cost you?">شكد يكلّفك؟</h2>
-    </div>
-    <div class="deal">
-      <div class="calc">
-        <h3 data-en="If your page goes down">إذا راحت صفحتك</h3>
-        <label for="c-o"><span data-en="Your orders per day">طلباتك باليوم</span><output id="c-o-out" for="c-o">25</output>
-          <input type="range" id="c-o" min="1" max="200" value="25"></label>
-        <label for="c-d"><span data-en="Days without the page">أيام بدون صفحة</span><output id="c-d-out" for="c-d">7</output>
-          <input type="range" id="c-d" min="1" max="30" value="7"></label>
-        <div class="calc-out"><b id="c-lost">175</b><span data-en="orders lost">طلب يروح</span></div>
-      </div>
-      <div class="plans">
-        <div class="plan pilot">
-          <h3 data-en="Free while we test">مجاني بفترة التجربة</h3>
-          <div class="amt"><span dir="ltr">0</span><small data-en="IQD / month">د.ع / شهر</small></div>
-          <p data-en="Every part of Armor, free for the first businesses while we test it together. No card, no payment. Tell us what works and what does not.">كل أجزاء Armor مجانية لأول المشاريع طول ما نجرّبها سوا. بدون بطاقة وبدون دفع. بس گلّنا شنو ينفع وشنو لا.</p>
-          <a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a>
-        </div>
-        <p class="bulk" data-en="Before anything is ever charged, we announce the prices and ask you first. Nothing is charged without your agreement.">قبل ما ندفّع أي شي، نعلن الأسعار ونسألك أول. ما ينحسب عليك شي بدون موافقتك.</p>
-        <p class="pay"><span data-en="Later, payment by">لاحقاً، الدفع بـ</span><i>ZainCash</i><i>FIB</i><i>SuperQi</i><i>Visa</i><i>Mastercard</i></p>
-        <p class="bulk"><span data-en="Incubator or a group of businesses?">حاضنة أو مجموعة مشاريع؟</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="Talk to us">كلّمنا</a></p>
-      </div>
-    </div>
+    <div class="sheet-head"><h2 class="h2" data-en="Pick your plan">اختار باقتك</h2></div>
+    <ul class="plans">
+      <li class="plan "><h3 data-en="Free">المجاني</h3><p data-en="To try Armor.">للي يريد يجرّب.</p>
+        <div class="amt"><b class="num">0</b> <span data-en="IQD / month">د.ع / شهر</span></div>
+        <ul><li><span data-en="All the free checks">كل الفحوصات المجانية</span></li><li><span data-en="1 site, scanned when you ask">موقع واحد، نفحصه لما تطلب</span></li><li><span data-en="3 traps that catch an intruder">٣ فخاخ تكشف المتسلل</span></li><li><span data-en="Alerts in your console and your browser">تنبيهات باللوحة وعلى متصفحك</span></li></ul>
+        <a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a></li>
+      <li class="plan is-lime"><h3 data-en="Starter">البداية</h3><p data-en="For a business that wants a guard every day.">لمشروع يريد حارس كل يوم.</p>
+        <div class="amt"><b data-en="Price soon">السعر قريباً</b></div>
+        <ul><li><span data-en="Everything in Free">كل اللي بالمجاني</span></li><li><span data-en="3 sites, scanned every day">٣ مواقع، نفحصها كل يوم</span></li><li><span data-en="10 traps">١٠ فخاخ</span></li><li><span data-en="Alerts on WhatsApp, soon">تنبيهات على واتساب، قريباً</span></li></ul>
+        <a class="btn solid" data-wa="starter" href="https://wa.me/9647817647634" data-en="Subscribe">اشترك</a></li>
+      <li class="plan is-ink"><h3 data-en="Growth">النمو</h3><p data-en="For more than one site.">للي عنده أكثر من موقع.</p>
+        <div class="amt"><b data-en="Price soon">السعر قريباً</b></div>
+        <ul><li><span data-en="Everything in Starter">كل اللي بالبداية</span></li><li><span data-en="10 sites, scanned every 6 hours">١٠ مواقع، نفحصها كل ٦ ساعات</span></li><li><span data-en="50 traps">٥٠ فخ</span></li></ul>
+        <a class="btn lime" data-wa="growth" href="https://wa.me/9647817647634" data-en="Subscribe">اشترك</a></li>
+    </ul>
+    <p class="plans-note"><span data-en="All plans are free for the first businesses while we test: press Subscribe, message us, and we turn yours on. Before anything is ever charged, we announce the prices and ask you.">كل الباقات مجانية لأول المشاريع بفترة التجربة: اضغط اشترك وراسلنا، ونفعّلها إلك. قبل ما ندفّع أي شي، نعلن الأسعار ونسألك.</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="An incubator or a group of businesses? Talk to us">حاضنة أو مجموعة مشاريع؟ كلّمنا</a></p>
   </div>
 </section>
 <section class="hero" id="hero">
@@ -910,7 +889,7 @@ html{scroll-padding-top:88px}
         <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
         <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
         <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
-        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#pricing" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#plans" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
       </div>
     </div>
     <div class="check-grid" id="pane-msg" aria-labelledby="tool-msg" role="tabpanel" hidden>
@@ -1059,12 +1038,12 @@ html{scroll-padding-top:88px}
     <nav class="foot-map" aria-label="خريطة الموقع" data-al-en="Site map">
       <div><h3 data-en="Free checks">الفحوصات</h3><ul><li><a href="#check-name" data-en="My business name">اسم مشروعي</a></li><li><a href="#check-copy" data-en="Who copies my page">منو يقلّد صفحتي</a></li><li><a href="#check-dev" data-en="Who is in my account">منو داخل لحسابي</a></li><li><a href="#check-msg" data-en="A suspicious message">رسالة مشبوهة</a></li><li><a href="#check-dom" data-en="My site’s email">إيميل موقعي</a></li></ul></div>
       <div><h3 data-en="Something happened?">صار شي؟</h3><ul><li><a href="#help-stolen" data-en="My account was stolen">انسرق حسابي</a></li><li><a href="#help-fake" data-en="A page is copying me">صفحة تقلّدني</a></li><li><a href="#help-track" data-en="I have a case number">عندي رقم حالة</a></li></ul></div>
-      <div><h3 data-en="Armor">Armor</h3><ul><li><a href="#how" data-en="How it works">شلون يشتغل</a></li><li><a href="#pricing" data-en="Price">السعر</a></li><li><a href="#faq" data-en="Questions">الأسئلة</a></li><li><a href="#about" data-en="Who runs Armor">منو ورا Armor</a></li><li><a href="#privacy" data-en="Privacy">الخصوصية</a></li><li><a href="#terms" data-en="Terms">الشروط</a></li></ul></div>
+      <div><h3 data-en="Armor">Armor</h3><ul><li><a href="#how" data-en="How it works">شلون يشتغل</a></li><li><a href="#plans" data-en="Plans">الباقات</a></li><li><a href="#faq" data-en="Questions">الأسئلة</a></li><li><a href="#about" data-en="Who runs Armor">منو ورا Armor</a></li><li><a href="#privacy" data-en="Privacy">الخصوصية</a></li><li><a href="#terms" data-en="Terms">الشروط</a></li></ul></div>
       <div><h3 data-en="Talk to us">كلّمنا</h3><ul><li><a href="https://wa.me/9647817647634" data-wa="hello" data-en="WhatsApp">واتساب</a></li><li><span class="wa-num">+964 781 764 7634</span></li></ul><a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a></div>
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-24.5">build 2026-12-24.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.1">build 2026-12-25.1</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1094,7 +1073,7 @@ html{scroll-padding-top:88px}
   <main>
     <section class="pane" id="pane-gate" hidden>
       <div class="panel gate">
-        <div class="panel-h"><h2 data-en="Sign in to your console">ادخل للوحة التحكم</h2></div>
+        <div class="panel-h"><h2 data-en="Sign in, or open an account">ادخل، أو افتح حساب</h2></div>
         <form class="c-form" id="gate-phone">
           <label for="g-phone" data-en="Your phone number">رقم هاتفك</label>
           <input id="g-phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" required>
@@ -1767,12 +1746,12 @@ const banner=(()=>{
     gl.uniformMatrix3fv(U1.R,false,[ca,sa*sb,-sa*cb,0,cb,sb,sa,-ca*sb,ca*cb]);gl.uniform4fv(U1.W,w);gl.uniform4fv(U1.B,q);gl.uniform4fv(U1.V,v);gl.uniform4f(U1.K,...quiet);gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(B);gl.bindTexture(gl.TEXTURE_2D,sceneT);gl.uniform1i(U2.A,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,glyphT);gl.uniform1i(U2.Y,1);
     gl.uniform1f(U2.P,P);gl.uniform1f(U2.Z,Z);gl.uniform1f(U2.T,t);gl.uniform2f(U2.G,cols,rows);gl.uniform2f(U2.H,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0)}
-  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);if(!vis||document.hidden||now-last<15){if(!vis||document.hidden)last=now;return}last=now;if(!W||!seen)return;move(dt);draw()}
+  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);if(!vis||document.hidden||now-last<15){if(!vis||document.hidden)last=now;return}last=now;if(!W||!seen||gl.isContextLost())return;move(dt);draw()}
   if('IntersectionObserver'in window){if(!still)hero.classList.add('wait');new IntersectionObserver(x=>{const e=x[x.length-1];vis=e.isIntersecting;if(e.intersectionRatio>=.3||e.intersectionRect.height>innerHeight*.45)begun()},{threshold:[0,.1,.2,.3,.4]}).observe(hero);
     const io=new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting){io.disconnect();wake()}},{rootMargin:'700px 0px'});io.observe(hero)}else{vis=true;wake();begun()}
   if('ResizeObserver'in window)new ResizeObserver(()=>requestAnimationFrame(size)).observe(hero);
   if(document.fonts&&document.fonts.load)document.fonts.load('600 12px "Azeret Mono"').then(()=>{if(W){glyphs();if(still)draw()}},()=>{});
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();hero.classList.remove('live');flips.forEach(f=>f.el.classList.remove('on-dark'))});cv.addEventListener('webglcontextrestored',()=>{if(ready&&setup()){hero.classList.add('live');size()}});
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();hero.classList.remove('live');say(null);flips.forEach(f=>{f.on=false;f.el.classList.remove('on-dark')})});cv.addEventListener('webglcontextrestored',()=>{if(!ready)wake();else if(setup()){hero.classList.add('live');size()}});
   hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();ptr=[Math.max(-1,Math.min(1,(e.clientX-r.left-cx)/(W*.55))),Math.max(-1,Math.min(1,(e.clientY-r.top-cy)/(H*.6)))]});
   hero.addEventListener('pointerleave',()=>{ptr=[0,0]});
   if(!still){later(1.6,snap);hero.dataset.act='lock';requestAnimationFrame(loop)}
@@ -1793,13 +1772,11 @@ function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=
 function redraw(){requestAnimationFrame(()=>banner.size())}
 
 /* ---------- soft scroll-in: only what starts below the fold is held back; anything at or above the viewport is shown, so a jump never leaves a gap ---------- */
-function countUp(x){const num=x.querySelector('.amt span[dir=ltr]');if(!num)return;const to=+num.textContent.replace(/\D/g,''),t0=performance.now();
-  (function step(now){const p=Math.min(1,(now-t0)/800);num.textContent=String(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)})(t0)}
 function reveals(){if(still)return;
-  const held=$$('#home .sheet-head>*,#home .doors li,#home .how li,#home .show,#home .calc,#home .plan,#home .faq details,#home .closing .wrap>*').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
+  const held=$$('#home .sheet-head>*,#home .doors li,#home .how li,#home .show,#home .plan,#home .faq details,#home .closing .wrap>*').filter(x=>x.getBoundingClientRect().top>=innerHeight*.95);if(!held.length)return;
   held.forEach(x=>{x.style.setProperty('--d',Math.min([...x.parentElement.children].indexOf(x),5)*70+'ms');x.classList.add('rv')});
   let queued=false;const show=()=>{queued=false;if($('#site').hidden)return;
-    for(let i=held.length-1;i>=0;i--){const x=held[i];if(x.getBoundingClientRect().top<innerHeight*.92){held.splice(i,1);x.classList.add('on');countUp(x);setTimeout(()=>x.classList.remove('rv','on'),1300)}}
+    for(let i=held.length-1;i>=0;i--){const x=held[i];if(x.getBoundingClientRect().top<innerHeight*.92){held.splice(i,1);x.classList.add('on');setTimeout(()=>x.classList.remove('rv','on'),1300)}}
     if(!held.length)removeEventListener('scroll',onScroll)},onScroll=()=>{if(!queued){queued=true;requestAnimationFrame(show)}};
   addEventListener('scroll',onScroll,{passive:true})}
 
@@ -1837,7 +1814,7 @@ const belts=(()=>{
     for(const k of['pointerup','pointercancel'])l.b.addEventListener(k,()=>{if(l.drag){l.drag=null;l.v=Math.max(-1400,Math.min(1400,l.v))}})}
   if(still)box.classList.add('calm');if('ResizeObserver'in window)new ResizeObserver(()=>{if(box.clientWidth!==W){fill();draw()}}).observe(box);draw();
   if(still)return{};
-  if('IntersectionObserver'in window)new IntersectionObserver(x=>{vis=x[0].isIntersecting;sy=scrollY}).observe(box);else vis=true;
+  if('IntersectionObserver'in window)new IntersectionObserver(x=>{vis=x[x.length-1].isIntersecting;sy=scrollY}).observe(box);else vis=true;
   requestAnimationFrame(loop);return{};
 })();
 
@@ -1884,11 +1861,11 @@ const story=(()=>{
       ${cap(5,'تحديث مزيف.','A fake update.','')}${cap(6,'صار يشوف كلشي.','Now it sees everything.','red')}${cap(7,'Armor فحص الجهاز.','Armor checked the phone.','ink')}${cap(8,'انكشف وانحذف.','Found and removed.','lime')}
       <div class="fm-end"><b>${L('نفس الهجمة.','Same attack.')}</b><b>${L('نتيجتين.','Two endings.')}</b></div>`;
     stage.style.setProperty('--posts',`url("${POSTS}")`);const g=s=>stage.querySelector(s),all=s=>[...stage.querySelectorAll(s)];q={bad:g('.bad canvas'),good:g('.good canvas'),name:g('.q-name'),n:g('.q-n')};
-    if(!stage.animate)return;lens();cuts(g,all);A.forEach(a=>{a.pause();a.currentTime=still?sh(6.7)*1000:at});if(still)return;if(on&&!held)go();else tick()}
+    said='';label();if(!stage.animate)return;lens();cuts(g,all);A.forEach(a=>{a.pause();a.currentTime=still?sh(6.7)*1000:at});if(still)return tick();if(on&&!held)go();else tick()}
   /* the camera. A shot is [second, whose phone, size, which height of the phone is in the middle, tilt] */
-  function lens(){const w=stage.clientWidth,h=stage.clientHeight,small=w<760,rtl=root.dir==='rtl',gap=small?34:Math.min(230,w*.13),x0=(150+gap/2)*(rtl?1:-1),wide=Math.min((w-(small?20:120))/(600+gap),h*.80/610),near=small?Math.min(w*.86/300,h*.94/610):h*1.04/610,close=near*(small?1.16:1.24);
+  function lens(){const w=stage.clientWidth,h=stage.clientHeight,small=w<760,rtl=root.dir==='rtl',gap=small?34:Math.min(230,w*.13),x0=(150+gap/2)*(rtl?1:-1),wide=Math.min((w-(small?20:120))/(600+gap),h*(small?.70:.80)/610),near=small?Math.min(w*.86/300,h*.94/610):h*1.04/610,close=near*(small?1.16:1.24);
     stage.style.setProperty('--gap',gap+'px');const s=(who,z,f=.5,r=0)=>{const x=who?(who==='a'?x0:-x0):0,y=(f-.5)*610;return{transform:`rotate(${r}deg) scale(${z}) translate(${-x}px,${-y}px)`}};
-    const e=g=>stage.querySelector(g),up=small?.53:.5;
+    const e=g=>stage.querySelector(g),up=small?.42:.5;
     an(e('.fm-world'),[[0,s(0,wide*.9,up),OUT],[.7,s(0,wide,up),IO],[1.35,s(0,wide*1.03,up),OUT],[1.65,s('a',near,.42,-1.5),OUT],[2.3,s('a',near*1.03,.42,-1),OUT],[2.45,s('a',close,.62,1.5),OUT],[2.95,s('a',close*1.02,.6,1),OUT],[3.15,s('a',near,.5,-1),'linear'],[4.35,s('a',near*1.05,.5,0),IO],
       [4.62,s('b',near,.42,1.5),OUT],[5.2,s('b',near*1.03,.42,1),OUT],[5.38,s('b',close,.4,-1.5),'linear'],[5.95,s('b',close*1.03,.42,-1),IO],[6.25,s(0,wide*1.06,up),OUT],[7.35,s(0,wide,up),ST],
       [8.05,s(0,wide*1.12,up),OUT],[8.5,s(0,wide,up),IO],[8.95,s('a',near,.42,1.5),OUT],[9.6,s('a',near*1.03,.44,1),OUT],[9.78,s('a',close,.66,-1.5),OUT],[10.15,s('a',close*1.02,.64,-1),OUT],[10.35,s('a',near*.94,.46,1),'linear'],[11.55,s('a',near*.99,.46,0),IO],
@@ -1939,9 +1916,10 @@ const story=(()=>{
   function loop(){tick();raf=requestAnimationFrame(loop)}
   function go(){if(still||!A.length)return;const c=A[0].currentTime||0,s=document.timeline.currentTime-c;/* one start for all of them: left to themselves some begin a frame or more late */A.forEach(a=>{a.play();a.startTime=s});cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);stage.classList.remove('held')}
   function halt(){cancelAnimationFrame(raf);A.forEach(a=>a.pause());const c=A[0]&&A[0].currentTime;A.forEach(a=>{a.currentTime=c})}
-  const flip=()=>{if(still)return;held=!held;if(held)halt();else go();stage.classList.toggle('held',held);$('#stage-stop').textContent=held?L('كمّل العرض','Play the film'):L('أوقف العرض','Pause the film')};
+  const flip=()=>{if(still)return;held=!held;if(held)halt();else go();stage.classList.toggle('held',held);label()};
+  function label(){const b=$('#stage-stop');b.hidden=still;b.textContent=held?L('كمّل العرض','Play the film'):L('أوقف العرض','Pause the film')}
   stage.addEventListener('click',flip);$('#stage-stop').addEventListener('click',flip);
-  if('IntersectionObserver'in window)new IntersectionObserver(x=>{on=x[0].isIntersecting;if(on&&!held){if(!seen){seen=true;A.forEach(a=>{a.currentTime=0})}go()}else if(!on)halt()},{threshold:.3}).observe(stage);else on=true;
+  if('IntersectionObserver'in window)new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;if(still)return;if(on&&!held){if(!seen){seen=true;A.forEach(a=>{a.currentTime=0})}go()}else if(!on)halt()},{threshold:.3}).observe(stage);else on=true;
   if('ResizeObserver'in window){let w=0,h=0;new ResizeObserver(()=>{const a=stage.clientWidth,b=stage.clientHeight;if(!a||(a===w&&Math.abs(b-h)<90))return;if(w)build();w=a;h=b}).observe(stage)}
   return{build,seek(s){held=true;halt();A.forEach(a=>{a.currentTime=s*1000});tick()}};
 })();
@@ -2022,11 +2000,10 @@ async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&
   catch(e){domState.phase='net'}
   renderDomain();box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 
-/* ---------- pricing: lost orders from the visitor's own numbers, and where Subscribe goes ---------- */
+/* ---------- where Subscribe goes ---------- */
 const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر عن Armor.','Hello, I would like to know more about Armor.'],starter:['مرحبا، أريد أشترك بباقة البداية من Armor.','Hello, I want to subscribe to the Armor Starter plan.'],
   growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
 function renderWa(){$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L(...WA_MSG[a.dataset.wa]))})}
-function renderCalc(){const o=+$('#c-o').value,d=+$('#c-d').value;$('#c-o-out').textContent=o;$('#c-d-out').textContent=d;$('#c-lost').textContent=(o*d).toLocaleString('en-US')}
 
 /* ---------- checker ---------- */
 function runCheck(ask){const text=$('#msg').value;state.msg=text;const r=Engine.analyze(text),box=$('#result');
@@ -3269,7 +3246,7 @@ const NLIMIT={outside_only:['فحصنا الموقع من برّه بس. أثب�
   time:['الفحص وقف قبل ما يكمل كل الخطوات لأن وقته خلص.','The scan stopped before every step because it ran out of time.']};
 async function runName(v,hero){v=(v||'').trim();clearTimeout(NS.timer);NS.hero=!!hero;NS.q=v;if(!v){NS.phase='err';NS.err='bad_query';return renderName()}
   NS.phase='busy';NS.view={status:'running',log:[]};NS.err='';renderName();
-  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+(location.hash||(hero?'':'#check')));pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
+  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+(hero&&onPage==='home'?'':location.hash||'#check'));routed=location.hash;pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
 async function pollName(){try{NS.view=await api('GET','/api/namescan/'+NS.id)}catch(x){NS.phase='err';NS.err=x.code;return renderName()}
   NS.phase=NS.view.status==='running'?'busy':'done';renderName();if(NS.phase==='busy')NS.timer=setTimeout(pollName,1100);else ptPop('#ns-result')}
 function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};pickTool('name');renderName();pollName()}
@@ -3303,7 +3280,7 @@ function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;banne
     cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('شيله بخطوات جاهزة','Take it down, step by step'),
       onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):'',
     ...missed,
-    el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
+    el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
       el('button',{class:'btn',type:'button','data-hl':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,NS.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))})))}
 /* A fake-page report on the help form, filled in from the report: the copycat's link and the business's own page. */
 function reportFake(platform,handle,real){goPage('help-fake');
@@ -3336,7 +3313,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
     r.instagram?rb(L('انستغرام','Instagram'),el('p',{text:L('انستغرام ما يسمح لأحد يسأله من برّه. افتح هذي الأسماء وشوف إذا أحد ينتحل @'+r.instagram.handle+':','Instagram lets nobody ask it from outside. Open these names and see whether anyone poses as @'+r.instagram.handle+':')}),
       el('div',{class:'ns-ig'},r.instagram.names.map(n=>el('a',{href:'https://www.instagram.com/'+n+'/',target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:'@'+n})))):null,
     limits.length?rb(L('اللي ما شفناه','What we could not see'),doList(limits.map(k=>L(...NLIMIT[k])))):null,
-    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#console',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),none?null:el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
+    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),none?null:el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
       copyBtn(location.origin+location.pathname+'?scan='+s.id+'#check'),el('span',{class:'term-note',text:L('انسخ رابط التقرير وشاركه','Copy the report link to share it')}))),
     rb(null,el('details',{},el('summary',{text:L('شلون اشتغل الفحص ('+v.log.length+' خطوة، '+Math.round(r.took/1000)+' ثانية)','How the scan worked ('+v.log.length+' steps, '+Math.round(r.took/1000)+' seconds)')}),nsLog(v.log,false))))}
 function pageTestsStart(){
@@ -3609,11 +3586,11 @@ function helpStart(){
   $('#tm-gate').addEventListener('submit',e=>{e.preventDefault();TM.token=$('#tm-token').value.trim();$('#tm-token').value='';teamLoad()});$('#tm-refresh').addEventListener('click',teamLoad);
   if(VP.slug)api('GET','/api/verified/'+encodeURIComponent(VP.slug)).then(j=>{VP.res=j;VP.phase='ok'}).catch(x=>{VP.err=x.code;VP.phase='err'}).finally(renderVerified)}
 
-function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderCalc();renderWa();runCheck();renderConsole()}
+function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderWa();runCheck();renderConsole()}
 
-/* ---------- views, by plain #name. The site has three pages: home (and its parts: #how, #tools, #pricing, #faq...), #check and #help.
+/* ---------- views, by plain #name. The site has three pages: home (and its parts: #how, #tools, #plans, #faq...), #check and #help.
    #check-msg opens one check and #help-fake one kind of help. Every address the site has ever used still lands in the right place. ---------- */
-const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'],OLD={pagetest:'check-dev',tech:'tools',people:'faq'};
+const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'],OLD={pagetest:'check-dev',tech:'tools',people:'faq',pricing:'plans'};
 const PAGE_TITLE={home:['Armor','Armor'],check:['الفحوصات | Armor','Checks | Armor'],help:['صار شي؟ | Armor','Something happened? | Armor']};
 const sayTitle=()=>{const doc=$('.legal-nav [aria-current=page]');document.title=onPage?L(...PAGE_TITLE[onPage]):!$('#app').hidden?L('لوحة التحكم | Armor','Console | Armor'):!$('#team').hidden?L('الفريق | Armor','Team | Armor'):!$('#legal').hidden&&doc?doc.textContent+' | Armor':'Armor'};
 let onPage=null;
@@ -3665,7 +3642,7 @@ function start(saved){
   // Every link that names a page or a part of one goes through the router, even when the address already says so.
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;
     // going home leaves the report's address behind, so a reload shows home
-    if(a.getAttribute('href')==='#'&&/[?&]scan=/.test(location.search)){e.preventDefault();NS.hero=false;heroLive();history.pushState(null,'',location.pathname);route()}
+    if(a.getAttribute('href')==='#'&&(NS.hero||/[?&]scan=/.test(location.search))){e.preventDefault();NS.hero=false;heroLive();history.pushState(null,'',location.pathname);route()}
     else if(a.getAttribute('href')===(location.hash||'#'))route()});
   // Arrow keys, Home and End move between tabs, in the reading direction.
   document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[role=tab]'),l=t&&t.closest('[role=tablist]');if(!l||e.altKey||e.ctrlKey||e.metaKey)return;const all=[...l.querySelectorAll('[role=tab]')].filter(x=>!x.hidden),i=all.indexOf(t),rtl=root.dir==='rtl',
@@ -3676,7 +3653,7 @@ function start(saved){
   else $('#hero-alt').hidden=false;
   $$('[data-nsx]').forEach(b=>b.addEventListener('click',()=>{$('#ns-q').value=b.dataset.nsx;runName(b.dataset.nsx)}));
   if(NS.id){if(!location.hash)setHash('check');openNameReport(NS.id);if(innerWidth<=900)setTimeout(()=>$('#ns-result').scrollIntoView({behavior:'instant',block:'start'}),60)}
-  $('#c-o').addEventListener('input',renderCalc);$('#c-d').addEventListener('input',renderCalc);
+  
   $$('[data-show]').forEach(b=>b.addEventListener('click',()=>pickShow(b.dataset.show)));
   $('#tw-form').addEventListener('submit',e=>{e.preventDefault();submitWire()});
   $('#rg-form').addEventListener('submit',e=>{e.preventDefault();submitLookup()});
