@@ -198,11 +198,12 @@ async def main():
         pg = await page()
         a = await pg.evaluate("[...document.querySelectorAll('#home>section')].map(x=>x.id||x.className.split(' ').pop())")
         ok(a == ['story', 'trust', 'doors-sec', 'how', 'tools', 'pricing', 'hero', 'faq', 'closing'], 'the film is first and the banner stands above the questions: ' + ' '.join(a))
-        ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page')
+        ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page, for screen readers and search')
+        ok(await pg.evaluate("document.querySelector('#stage').getBoundingClientRect().top-document.querySelector('.bar').getBoundingClientRect().bottom") < 2, 'the film starts right under the bar, with no line of words between them')
         for w, h in ((1366, 660), (1440, 900), (390, 664), (390, 780)):
             pg = await page(w=w, h=h)
             d = await pg.evaluate("(k=>(getComputedStyle(k).display==='none'?innerHeight:k.getBoundingClientRect().top)-document.querySelector('#stage').getBoundingClientRect().bottom)(document.querySelector('.dock'))")
-            ok(0 <= d < 130, f'{w} by {h}: the title and the whole film are on the first screen ({d:.0f} px to spare)')
+            ok(0 <= d < 130, f'{w} by {h}: the whole film is on the first screen ({d:.0f} px to spare)')
 
         # the banner's story: one object after another, a black moment that the lock ends, and only the lock while the visitor uses the box
         g = await p.chromium.launch(executable_path=CHROME, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
