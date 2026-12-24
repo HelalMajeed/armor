@@ -484,29 +484,29 @@ html{scroll-padding-top:88px}
 .bar-nav .is-help[aria-current=page]{background:var(--signal);color:#000}
 .dock{display:none}
 
-/* the banner: one lime field, the name ARMOR across it with the living lock as its A, one line and one box */
-.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1.5px solid var(--ink);background:
+/* the banner: one lime field where what Armor guards goes by, one line and one box, and the name in the corner */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-block:1.5px solid var(--ink);background:
   linear-gradient(to bottom,transparent 46%,rgba(62,74,0,.55)),
   linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/96px 96px,
   linear-gradient(to bottom,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/96px 96px,var(--lime)}
 #wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero-in{direction:ltr;display:grid;grid-template-columns:minmax(0,.437fr) minmax(0,.563fr);grid-template-rows:1fr auto;column-gap:12px;min-height:max(560px,min(calc(100svh - 104px),74vw,860px));padding-block:104px clamp(28px,3vw,44px)}
-.hero-a{grid-area:1/1/3/2;align-self:end;aspect-ratio:236/240} .hero-a svg{display:block;width:100%;height:100%} .hero.live .hero-a svg{visibility:hidden}
-.hero-word{grid-area:2/2;display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-20px 0 0)} .hero-word path{animation:up .8s cubic-bezier(.2,.8,.2,1) backwards} .hero-word path:nth-child(2){animation-delay:.08s} .hero-word path:nth-child(3){animation-delay:.16s} .hero-word path:nth-child(4){animation-delay:.24s}
+.hero-in{direction:ltr;display:grid;grid-template-columns:minmax(0,.48fr) minmax(0,.52fr);grid-template-rows:1fr auto;column-gap:clamp(12px,3vw,48px);min-height:max(500px,min(calc(100svh - 76px),70vw,820px));padding-block:clamp(26px,3vw,44px) clamp(26px,2.6vw,38px)}
+.hero-a{grid-area:1/1/3/2;align-self:center;justify-self:end;position:relative;width:min(112%,640px,max(400px,calc(96svh - 156px)));aspect-ratio:1/1.04} .hero-a svg{display:block;width:100%;height:88%} .hero.live .hero-a svg{visibility:hidden}
+.hero-word{grid-area:2/2;justify-self:end;display:block;width:clamp(210px,23vw,320px);height:auto;overflow:visible;fill:currentColor;clip-path:inset(-20px 0 0);transition:color .16s} .hero-word path{animation:up .8s cubic-bezier(.2,.8,.2,1) backwards} .hero-word path:nth-child(2){animation-delay:0.07s} .hero-word path:nth-child(3){animation-delay:0.14s} .hero-word path:nth-child(4){animation-delay:0.21s} .hero-word path:nth-child(5){animation-delay:0.28s} .hero-word path:nth-child(6){animation-delay:0.35s}
 @keyframes up{from{transform:translateY(105%)}}
-.hero-copy{grid-area:1/2;align-self:end;display:grid;gap:22px;margin-bottom:clamp(28px,3.4vw,46px)} :lang(ar) .hero-copy{direction:rtl}
+.hero-copy{grid-area:1/2;align-self:center;display:grid;gap:24px;margin-block:18px 26px} :lang(ar) .hero-copy{direction:rtl}
 .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards} .hero-copy>:nth-child(n+2){animation-delay:.12s}
-.hero h1{font-size:clamp(2.3rem,4.7vw,4.3rem);line-height:1.16;max-width:none;text-wrap:balance} :lang(en) .hero h1{font-size:clamp(2.7rem,5.6vw,5.2rem);line-height:.98}
+.hero .h1{font-size:clamp(2.4rem,4.75vw,4.4rem);line-height:1.16;max-width:none;text-wrap:balance;transition:color .16s} :lang(en) .hero .h1{font-size:clamp(2.7rem,5.7vw,5.3rem);line-height:.98}
 .hero-scan,.hero-live{width:100%;max-width:none;margin:0}
 .hero-scan .hs-row{border:2.5px solid var(--ink);background:#fff;transition:box-shadow .2s} .hero-scan .hs-row:focus-within{box-shadow:0 0 0 4px rgba(0,0,0,.22)}
 .hero-scan input{padding:1.02em 1.1em;font-size:1.16rem} .hero-scan input:focus-visible{box-shadow:none;outline:0}
 .hero-scan .btn{border:0;background:var(--ink);color:var(--lime);padding-inline:1.7em;font-size:1.12rem;white-space:nowrap} .hero-scan .btn:hover{background:#262b00;color:var(--lime);transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.hero-tag{position:absolute;top:0;left:0;z-index:1;opacity:0;pointer-events:none;display:flex;gap:7px;align-items:center;background:var(--lime);border:1.5px solid var(--ink);padding:.34em .7em;font:700 .92rem/1.3 var(--body);white-space:nowrap}
-.hero-tag i{width:9px;height:9px;background:var(--signal)} .hero-tag b{font-weight:700} .hero-tag.no{background:var(--ink);color:var(--lime)} .hero-tag.no i{display:none}
-/* over the banner the bar has no ground of its own; the big name below stands in for the small logo */
-.bar{transition:background-color .25s,border-color .25s} .bar.on-home{margin-bottom:-69.5px}
-.bar.over{background:var(--lime);border-color:transparent} .bar.over.top{background:transparent}
+/* the one line that says what is on the banner now */
+.hero-tag{position:absolute;left:50%;bottom:0;translate:-50% 0;opacity:0;display:flex;gap:.55em;align-items:center;background:var(--ink);color:var(--lime);box-shadow:0 0 0 1.5px var(--lime);padding:.42em .85em;font:900 1.32rem/1.35 var(--body);white-space:nowrap} .hero-tag.on{opacity:1} :lang(ar) .hero-tag{direction:rtl}
+.hero-tag i{width:.55em;height:.55em;background:var(--lime)} .hero-tag b{font-weight:900} .hero-tag.bad{background:var(--signal);color:#000;box-shadow:none} .hero-tag.bad i{background:#000}
+/* while the banner is black, the words on it are lime */
+.hero .h1.on-dark,.hero-word.on-dark{color:var(--lime)} .hero-scan .hs-row.on-dark{border-color:var(--lime)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 
 .doors-sec{border-block:1.5px solid var(--ink);padding-block:clamp(24px,3.2vw,40px) clamp(28px,3.6vw,46px)} .doors-sec .h3{margin-bottom:16px}
@@ -643,11 +643,11 @@ html{scroll-padding-top:88px}
 .ch-tabs{display:contents}
 .hero-live .hl-t+.hl-t{font-size:.92rem;opacity:.8}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (min-width:821px){.logo{overflow:hidden;max-width:150px;transition:max-width .35s cubic-bezier(.2,.7,.2,1),opacity .25s} .bar-nav{transition:margin .35s cubic-bezier(.2,.7,.2,1)} .bar.over .logo{max-width:0;opacity:0;visibility:hidden} .bar.over .bar-nav{margin-inline-start:-25px}}
-@media (max-width:820px){.bar.on-home{margin-bottom:-61.5px} /* a phone shows the line, the box and the lock, all on the first screen */
-  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;padding-block:84px 26px;row-gap:22px} .hero-copy{grid-area:1/1;margin:0;gap:18px} .hero-word{display:none}
-  .hero-a{grid-area:2/1;justify-self:center;aspect-ratio:auto;width:100%;height:clamp(230px,42svh,330px)} .hero h1{font-size:clamp(2.05rem,9.4vw,3.2rem)} :lang(en) .hero h1{font-size:clamp(2.5rem,11.5vw,4rem)} .hero-tag{font-size:.84rem}}
+@media (max-width:820px){/* a phone shows the line, the box and the object, all on one screen */
+  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;padding-block:34px 26px;row-gap:22px} .hero-copy{grid-area:1/1;margin:0;gap:18px} .hero-word{display:none}
+  .hero-a{grid-area:2/1;justify-self:center;aspect-ratio:auto;width:100%;height:clamp(250px,44svh,360px)} .hero .h1{font-size:clamp(2.05rem,9.4vw,3.2rem)} :lang(en) .hero .h1{font-size:clamp(2.5rem,11.5vw,4rem)} .hero-tag{font-size:1.08rem}}
 @media (prefers-reduced-motion:reduce){.hero-word path,.hero-copy>*{animation:none}}
+.hero.wait .hero-word path,.hero.wait .hero-copy>*{animation-play-state:paused}
 :lang(ar) .hero-scan input:placeholder-shown{direction:rtl}
 /* the names: two lines of dots, nothing else */
 .nm-names{overflow:hidden;padding-block:clamp(20px,2.4vw,32px)} 
@@ -658,9 +658,9 @@ html{scroll-padding-top:88px}
 .belts.calm .belt{height:auto;cursor:default} .belts.calm .nm-track{width:auto;height:auto;flex-wrap:wrap;justify-content:center;gap:20px 0;padding-block:12px}
 @media (max-width:820px){.belts{--bh:60px;gap:4px}}
 /* the film: a stage as wide as the page, two phones drawn at 300 by 610 and a camera that moves over them */
-.fm{position:relative;padding-top:clamp(10px,1.4vw,18px)} .fm-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 28px;flex-wrap:wrap;margin-bottom:clamp(16px,2vw,26px)} .fm-note{font:700 .95rem/1.4 var(--body);opacity:.72}
+.fm{position:relative} .fm-note{position:absolute;top:18px;inset-inline-end:18px;z-index:3;pointer-events:none;font:700 .82rem/1.3 var(--body);background:#000;color:#fff;padding:.25em .7em}
 .fm-stop{position:absolute;inset-inline-start:16px;bottom:16px;z-index:5;border:1.5px solid var(--ink);background:var(--card);padding:.5em 1em;font:700 .95rem/1.3 var(--body);opacity:0;pointer-events:none} .fm-stop:focus-visible{opacity:1;pointer-events:auto}
-.fm-stage{position:relative;height:clamp(520px,82svh,740px);overflow:hidden;border-block:1.5px solid var(--ink);background:var(--paper) var(--grain);cursor:pointer;user-select:none;-webkit-user-select:none;contain:strict}
+.fm-stage{position:relative;height:clamp(420px,calc(100svh - 124px),860px);overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--paper) var(--grain);cursor:pointer;user-select:none;-webkit-user-select:none;contain:strict}
 .fm-stage.held::after{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;background:var(--ink) linear-gradient(var(--lime),var(--lime)) 34px 24px/8px 0 no-repeat;clip-path:polygon(22% 10%,88% 50%,22% 90%)}
 .fm-bg,.fm-whip,.fm-card,.fm-end{position:absolute;inset:0} .b-ink{background:#000} .b-red{background:var(--signal);opacity:0} .b-lime{background:var(--lime) linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px) 0 0/72px 72px;background-image:linear-gradient(to right,rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.09) 1px,transparent 1px);background-size:72px 72px}
 .b-l,.b-r{width:50%} .b-l{inset-inline:0 auto;background:#000} .b-r{inset-inline:auto 0;background:var(--lime)}
@@ -695,7 +695,8 @@ html{scroll-padding-top:88px}
 :lang(en) .fm-cap b,:lang(en) .fm-card b,:lang(en) .fm-end b{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.12;padding-block:.14em}
 .fm-card{background:#000;color:var(--lime);display:grid;place-items:center;clip-path:inset(50% 0);z-index:4} .fm-card b{font:900 clamp(3.2rem,12vw,10rem)/1.2 var(--body)}
 .fm-end{inset:auto 0 clamp(20px,5%,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;z-index:3;pointer-events:none} .fm-end b{font:900 clamp(1.7rem,5.4vw,4.4rem)/1.25 var(--body);background:#fff;color:#000;border:3px solid #000;padding:.06em .4em;opacity:0} .fm-end b+b{background:var(--lime)}
-.fm+.doors-sec{border-top:0}
+.nm-names+.doors-sec{border-top:0} .hero+.ruled{border-top:0}
+@media (max-width:820px){.fm-stage{height:clamp(420px,calc(100svh - 156px),760px)} .fm-note{top:12px;inset-inline-end:12px;font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -716,33 +717,17 @@ html{scroll-padding-top:88px}
   </div>
 </header>
 <main id="home" class="home">
-<section class="hero" id="hero">
-  <canvas id="wall" aria-hidden="true"></canvas>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <h1 class="h1" data-en="We guard your page from theft and copycats.">نحرس صفحتك من السرقة والتقليد.</h1>
-      <form class="hero-scan" id="hero-scan" hidden>
-        <label class="sr" for="hero-q" data-en="Your business name or your page">اسم مشروعك أو صفحتك</label>
-        <div class="hs-row"><input id="hero-q" minlength="2" maxlength="120" dir="auto" autocomplete="organization" required placeholder="اسم مشروعك" data-ph-en="Your business name"><button class="btn solid" type="submit" data-en="Check it free">افحص مجاناً</button></div>
-      </form>
-      <a class="btn solid" id="hero-alt" href="#check" hidden data-en="Check it free">افحص مجاناً</a>
-      <div class="hero-live" id="hero-live" hidden aria-live="polite"></div>
-    </div>
-    <div class="hero-a" id="hero-a" aria-hidden="true"><svg viewBox="0 0 236 240"><use href="#mk"/></svg></div>
-    <svg class="hero-word" id="hero-word" viewBox="248.4 0 882 240" aria-hidden="true"><path d="M248.4 0H357.4C397.72 0 430.4 32.68 430.4 73C430.4 102.45 412.96 127.83 387.85 139.37L436.4 240H370.4L325.05 146H306.4V240H248.4V0ZM306.4 43V103H357.4C373.97 103 387.4 89.57 387.4 73C387.4 56.43 373.97 43 357.4 43H306.4Z"/><path d="M455.4 0H526.4L579.4 128L632.4 0H703.4V240H645.4V100L600.4 208H558.4L513.4 100V240H455.4V0Z"/><path d="M720.4 102C720.4 45.67 766.07 0 822.4 0C878.73 0 924.4 45.67 924.4 102V138C924.4 194.33 878.73 240 822.4 240C766.07 240 720.4 194.33 720.4 138V102ZM778.4 87V153C778.4 177.3 798.1 197 822.4 197C846.7 197 866.4 177.3 866.4 153V87C866.4 62.7 846.7 43 822.4 43C798.1 43 778.4 62.7 778.4 87Z"/><path d="M942.4 0H1051.4C1091.72 0 1124.4 32.68 1124.4 73C1124.4 102.45 1106.96 127.83 1081.85 139.37L1130.4 240H1064.4L1019.05 146H1000.4V240H942.4V0ZM1000.4 43V103H1051.4C1067.97 103 1081.4 89.57 1081.4 73C1081.4 56.43 1067.97 43 1051.4 43H1000.4Z"/></svg>
-  </div>
-  <span class="hero-tag" id="hero-tag" aria-hidden="true"><i></i><b></b></span>
+<section class="paper fm" id="story">
+  <h1 class="sr" data-en="Watch a page get taken.">شوف شلون تروح الصفحة.</h1>
+  <p class="sr" data-en="A short film with two phones. First a fake support message: without Armor the page is lost, with Armor the message is caught and the page stays. Then a fake update: without Armor an app reads the messages, with Armor the check finds it and it is removed.">عرض قصير بتلفونين. أول شي رسالة دعم مزيفة: بدون Armor تروح الصفحة، ويّا Armor تنكشف الرسالة وتبقى الصفحة. بعدها تحديث مزيف: بدون Armor تطبيق يقرا الرسائل، ويّا Armor الفحص يكشفه وينحذف.</p>
+  <button class="fm-stop" id="stage-stop" type="button" data-en="Pause the film">أوقف العرض</button>
+  <div class="fm-stage" id="stage" aria-hidden="true"></div>
+  <span class="fm-note" data-en="Simulation">محاكاة</span>
 </section>
 <section class="paper nm-names" id="trust" aria-labelledby="names-h">
   <h2 class="sr" id="names-h" data-en="Companies and technology we work with, and what we built">شركات وتقنيات نشتغل وياها، واللي بنيناه إحنا</h2>
   <p class="sr" id="belts-names" lang="en"></p>
   <div class="belts" id="belts" aria-hidden="true"><div class="belt"></div><div class="belt"></div></div>
-</section>
-<section class="paper fm" id="story">
-  <div class="wrap fm-head"><h2 class="h2" data-en="Watch a page get taken.">شوف شلون تروح الصفحة.</h2><span class="fm-note" data-en="A simulation, on our own page">محاكاة على صفحتنا</span></div>
-  <p class="sr" data-en="A short film with two phones. First a fake support message: without Armor the page is lost, with Armor the message is caught and the page stays. Then a fake update: without Armor an app reads the messages, with Armor the check finds it and it is removed.">عرض قصير بتلفونين. أول شي رسالة دعم مزيفة: بدون Armor تروح الصفحة، ويّا Armor تنكشف الرسالة وتبقى الصفحة. بعدها تحديث مزيف: بدون Armor تطبيق يقرا الرسائل، ويّا Armor الفحص يكشفه وينحذف.</p>
-  <button class="fm-stop" id="stage-stop" type="button" data-en="Pause the film">أوقف العرض</button>
-  <div class="fm-stage" id="stage" aria-hidden="true"></div>
 </section>
 <section class="paper doors-sec" aria-labelledby="doors-h">
   <div class="wrap">
@@ -843,6 +828,22 @@ html{scroll-padding-top:88px}
         <p class="bulk"><span data-en="Incubator or a group of businesses?">حاضنة أو مجموعة مشاريع؟</span> <a data-wa="bulk" href="https://wa.me/9647817647634" data-en="Talk to us">كلّمنا</a></p>
       </div>
     </div>
+  </div>
+</section>
+<section class="hero" id="hero">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h2 class="h1" data-en="Cybersecurity that guards your business.">أمن سيبراني يحرس مشروعك.</h2>
+      <form class="hero-scan" id="hero-scan" hidden>
+        <label class="sr" for="hero-q" data-en="Your business name or your page">اسم مشروعك أو صفحتك</label>
+        <div class="hs-row"><input id="hero-q" minlength="2" maxlength="120" dir="auto" autocomplete="organization" required placeholder="اسم مشروعك" data-ph-en="Your business name"><button class="btn solid" type="submit" data-en="Check it free">افحص مجاناً</button></div>
+      </form>
+      <a class="btn solid" id="hero-alt" href="#check" hidden data-en="Check it free">افحص مجاناً</a>
+      <div class="hero-live" id="hero-live" hidden aria-live="polite"></div>
+    </div>
+    <div class="hero-a" id="hero-a" aria-hidden="true"><svg viewBox="0 0 236 240"><use href="#mk"/></svg><span class="hero-tag" id="hero-tag"><i></i><b></b></span></div>
+    <svg class="hero-word" id="hero-word" viewBox="0 0 1130.4 240" aria-hidden="true"><path d="M57.58 45.15C65.49 18.37 90.08 0 118 0C145.92 0 170.51 18.37 178.42 45.15L196.11 105H151.27L137.18 57.33C134.67 48.83 126.86 43 118 43C109.14 43 101.33 48.83 98.82 57.33L84.73 105H39.89Z"/><path d="M198.59 113.4 236 240H163.9L138.02 185.82C142.24 181.09 144.8 174.84 144.8 168C144.8 153.2 132.8 141.2 118 141.2C103.2 141.2 91.2 153.2 91.2 168C91.2 174.84 93.76 181.09 97.98 185.82L72.1 240H0L37.41 113.4Z"/><path d="M248.4 0H357.4C397.72 0 430.4 32.68 430.4 73C430.4 102.45 412.96 127.83 387.85 139.37L436.4 240H370.4L325.05 146H306.4V240H248.4V0ZM306.4 43V103H357.4C373.97 103 387.4 89.57 387.4 73C387.4 56.43 373.97 43 357.4 43H306.4Z"/><path d="M455.4 0H526.4L579.4 128L632.4 0H703.4V240H645.4V100L600.4 208H558.4L513.4 100V240H455.4V0Z"/><path d="M720.4 102C720.4 45.67 766.07 0 822.4 0C878.73 0 924.4 45.67 924.4 102V138C924.4 194.33 878.73 240 822.4 240C766.07 240 720.4 194.33 720.4 138V102ZM778.4 87V153C778.4 177.3 798.1 197 822.4 197C846.7 197 866.4 177.3 866.4 153V87C866.4 62.7 846.7 43 822.4 43C798.1 43 778.4 62.7 778.4 87Z"/><path d="M942.4 0H1051.4C1091.72 0 1124.4 32.68 1124.4 73C1124.4 102.45 1106.96 127.83 1081.85 139.37L1130.4 240H1064.4L1019.05 146H1000.4V240H942.4V0ZM1000.4 43V103H1051.4C1067.97 103 1081.4 89.57 1081.4 73C1081.4 56.43 1067.97 43 1051.4 43H1000.4Z"/></svg>
   </div>
 </section>
 <section class="paper sheet faq-sec ruled" id="faq">
@@ -1063,7 +1064,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-24.2">build 2026-12-24.2</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-24.5">build 2026-12-24.5</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1583,127 +1584,205 @@ function ring(v,col,size){const r=44,c=2*Math.PI*r;
 const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
 function fit(cv){const r=cv.getBoundingClientRect();if(!r.width)return null;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,r.width,r.height);return{c,W:r.width,H:r.height}}
 
-/* ---------- hero: the giant A of ARMOR is the logo itself, a solid lock drawn in characters over the whole banner.
-   Two small programs on the graphics chip: the first works out one value per character cell (the lock, the waves, the attacks), the second draws the characters.
-   Attacks fly in, stop at the lock's surface, and send a wave through the banner. The lock leans toward the pointer, and follows the scan: it turns while a scan runs, opens on a danger, snaps shut when all is well.
+/* ---------- hero: what Armor guards, drawn in characters over the whole banner.
+   One object after another in the same place: a phone, a laptop, a shield in a stream of messages, a server under attack; then the whole banner goes black with a robot in it, and the lock (the A of ARMOR) snaps shut and brings the lime back. One short line says what each one is.
+   Two small programs on the graphics chip: the first works out one value per character cell (the object, the field around it, the attacks), the second draws the characters.
+   It follows the visitor: while the box is in use or a scan runs, only the lock is there. It turns while a scan runs, opens on a danger, snaps shut when all is well.
    Without WebGL 2 the plain logo stands in its place. With less motion asked for, one still picture is drawn. ---------- */
 const banner=(()=>{
-  const hero=$('.hero'),cv=$('#wall'),spot=$('#hero-a'),tag=$('#hero-tag'),letters=$$('#hero-word path'),none={size(){},mood(){},tap(){}};
+  const hero=$('.hero'),cv=$('#wall'),spot=$('#hero-a'),tag=$('#hero-tag'),box=$('#hero-scan'),livebox=$('#hero-live'),letters=$$('#hero-word path'),none={size(){},mood(){},tap(){}};
   const gl=cv.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'});if(!gl)return none;
-  const THREATS=[['صفحة مزيفة','Fake page'],['رابط تصيّد','Phishing link'],['طلب رمز','Code request'],['أدمن قديم','Old admin'],['إعلان منتحل','Copycat ad'],['مفتاح مسرّب','Leaked key']];
-  const VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',HEAD='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;out vec4 o;\n';
-  const SCENE=HEAD+`uniform sampler2D D;uniform vec2 C,G;uniform float S,P,T,I,L,Q,M,F,E;uniform mat3 R;uniform vec4 W[6],B[3],K;
-  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  // the objects, by number, and the order they come in: how long each stays, what the line under it says, and when attacks reach it
+  const LOCK=0,PHONE=1,LAPTOP=2,SHIELD=3,SERVER=4,ROBOT=5;
+  const ACTS=[{s:PHONE,d:3.1,say:['نحرس صفحاتك','We guard your pages'],hits:[1.15]},{s:LAPTOP,d:3.1,say:['نفحص أجهزتك','We check your devices'],hits:[1.2]},{s:SHIELD,d:4.3,say:['نكشف الرسايل المزيفة','We catch fake messages']},
+    {s:SERVER,d:2.9,say:['نراقب خوادمك','We watch your servers'],hits:[.8,1.2,1.5,1.75]},{s:ROBOT,d:2.5,say:['هجوم','Under attack'],bad:true},{s:LOCK,d:3.7,say:['انصدّ الهجوم','Attack blocked']}];
+  // half the width and height of each object, and how it stands: turn, lean, and how far it sways
+  const HALF=[[.95,.95],[.5,.98],[.95,.8],[.66,.8],[.78,.96],[.85,1]],STAND=[[-.12,.1,.42],[-.36,-.08,.24],[.5,-.42,.16],[-.1,.08,.4],[-.56,-.2,.16],[0,.02,.3]];
+  const VS='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',HEAD='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;out vec4 o;\nfloat h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n';
+  const SCENE=HEAD+`uniform sampler2D D,Y;uniform vec2 C,G,N;uniform float t0,S,P,T,I,L,Q,M,F,E,J,O,X1,X2;uniform int s0,s1;uniform mat3 R;uniform vec4 W[6],B[6],K,V[14];
   float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-  // distance to the two flat parts of the logo: x is the shackle, y is the body
-  vec2 flat2(vec2 p){vec2 u=p/2.3+.5,q=clamp(u,.005,.995);float e=length(u-q)*2.3;vec2 d=texture(D,q).rg;return e>0.?sqrt(max(d,0.)*max(d,0.)+e*e):d;}
-  float solid(float d,float z){return max(d,(abs(z)-.15-min(.09,max(0.,-d)*1.4))*.74);}
-  float map(vec3 p){p=R*p;float b=solid(flat2(p.xy).y,p.z);vec3 s=p;s.y+=L;s.x-=.46;float c=cos(Q),n=sin(Q);s.xz=vec2(c*s.x+n*s.z,c*s.z-n*s.x);s.x+=.46;return min(b,solid(flat2(s.xy).x,s.z));}
+  // distances to the flat drawings: shackle, body of the lock, shield, check mark
+  vec4 flat4(vec2 p){vec2 u=p/2.3+.5,q=clamp(u,.005,.995);float e=length(u-q)*2.3;vec4 d=texture(D,q);return e>0.?sqrt(max(d,0.)*max(d,0.)+e*e):d;}
+  float solid(float d,float z,float k){return max(d,(abs(z)-k-min(.09,max(0.,-d)*1.4))*.74);}
+  float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+  vec3 lid(vec3 p){p-=vec3(0,.5,.6);float c=cos(O),s=sin(O);p.yz=vec2(c*p.y-s*p.z,s*p.y+c*p.z);return p;}
+  float thing(int k,vec3 p){
+    if(k==0){float b=solid(flat4(p.xy).y,p.z,.15);vec3 s=p;s.y+=L;s.x-=.46;float c=cos(Q),n=sin(Q);s.xz=vec2(c*s.x+n*s.z,c*s.z-n*s.x);s.x+=.46;return min(b,solid(flat4(s.xy).x,s.z,.15));}
+    if(k==1)return bx(p,vec3(.52,.99,.075),.1);
+    if(k==2){p*=1.16;vec3 s=lid(p);return .86*min(bx(p-vec3(0,.56,0),vec3(.99,.055,.64),.03),bx(s-vec3(0,-.62,-.02),vec3(.96,.62,.035),.03));}
+    if(k==3){p*=1.22;return .82*solid(flat4(p.xy).z,p.z+dot(p.xy,p.xy)*.1,.1);}
+    if(k==4){float d=9.;for(int i=0;i<4;i++){float f=float(i),u=.16*pow(max(0.,sin(T*1.3+f*1.9)),12.);d=min(d,bx(p-vec3(0,-.735+.49*f,-u),vec3(.78,.215,.5),.035));}return d;}
+    float d=bx(p-vec3(0,-.26,0),vec3(.6,.47,.46),.15);d=min(d,bx(vec3(abs(p.x)-.66,p.y+.26,p.z),vec3(.09,.17,.17),.04));d=min(d,bx(p-vec3(0,-.82,0),vec3(.035,.14,.035),.02));d=min(d,length(p-vec3(0,-.98,0))-.085);
+    d=min(d,bx(p-vec3(0,.3,0),vec3(.2,.14,.2),.04));return min(d,bx(p-vec3(0,.76,.04),vec3(.86,.34,.36),.16));}
+  float map(vec3 p){p=R*p;return J<=0.?thing(s0,p):J>=1.?thing(s1,p):mix(thing(s0,p),thing(s1,p),J);}
+  // what is drawn on each object: 1 is ink, 0 is the light ground, y is red. n is the direction the surface faces, k its plain shade
+  vec2 skin(int s,vec3 p,vec3 n,float k,vec2 cell){float face=step(n.z,-.6);
+    if(s==1){if(face<.5||abs(p.x)>.44||abs(p.y)>.9)return vec2(face>.5?.98:max(k,.62),0);float v=.09;
+      if(p.y<-.8)v=abs(p.x)<.13?1.:.09;else if(length(p.xy-vec2(-.24,-.56))<.15)v=1.;else if(p.x>-.02&&p.x<.36&&abs(p.y+.63)<.035)v=1.;else if(p.x>-.02&&p.x<.2&&abs(p.y+.5)<.03)v=.6;else if(abs(p.x)<.38&&abs(p.y+.28)<.055)v=1.;
+      else if(p.y>-.16&&p.y<.84){vec2 g=(p.xy+vec2(.4,.16))/.2667,f=fract(g);if(f.x>.1&&f.x<.92&&f.y>.1&&f.y<.92&&abs(p.x)<.4)v=.45+.55*step(.45,h(floor(g)+3.));}
+      return vec2(v,0);}
+    if(s==2){p*=1.16;vec3 q=lid(p);if(q.y<-.04&&q.y>-1.2&&abs(q.x)<.88&&abs(q.z+.02)<.08&&p.y<.49&&n.y>-.8){float v=1.,row=floor((q.y+1.12)/.115),f=fract((q.y+1.12)/.115),x=q.x+.76,a=floor(h(vec2(row,3.))*3.)*.14,l=.35+h(vec2(row,7.))*.95,w=h(vec2(floor(x/.07),row));
+        if(row>=0.&&row<9.&&f>.3&&f<.85&&x>a&&x<a+min(l,max(0.,(T-t0)*3.4-1.7-row*.3))&&w>.16)v=0.;return vec2(v,0);}
+      if(n.y<-.6&&p.y<.56&&abs(p.x)<.88){if(p.z>-.18&&p.z<.46){vec2 g=vec2(p.x,p.z)/.125,f=fract(g);return vec2(f.x>.2&&f.y>.2?(h(floor(g)+floor(T*6.))>.93?.1:.92):.2,0);}if(abs(p.x)<.26&&p.z<-.28&&p.z>-.56)return vec2(.62,0);return vec2(.2,0);}return vec2(max(k,.55),0);}
+    if(s==3){p*=1.22;vec4 d=flat4(p.xy);if(face<.5&&n.z>-.35)return vec2(k,0);float b=(p.x*.8+p.y*.55)-F;return vec2(d.w<0.?0.:abs(d.z+.115)<.024?.12:.99-exp(-b*b*14.)*.5,0);}
+    if(s==4){if(face<.5)return vec2(k,0);float y=p.y+.98,u=floor(y/.49),f=fract(y/.49),a=0.;vec2 r=vec2(1,0);
+      if(f>.3&&f<.72){if(p.x>-.12&&p.x<.66)r.x=step(.42,fract(p.x/.1));for(int i=0;i<3;i++){float x=-.64+.15*float(i);if(abs(p.x-x)<.042){a=step(.4,h(vec2(u*3.+float(i),floor(T*7.+u))));r=vec2(M>.2?1.:1.-a,M>.2?a:0.);}}}
+      return r;}
+    return vec2(k,0);}
+  // the field around the object, one kind for each: x is how strong, y is 1 where the character is a piece of code
+  vec2 field(int s,vec2 cell,vec2 X,float r){vec2 d=(X-C)/S;float l=length(d);
+    if(s==1){float v=sin(length(d*vec2(1.,.82))*8.-T*5.);return vec2(smoothstep(.3,1.,v)*(.2+.62*exp(-l*.6)),0);}
+    if(s==2){float y=cell.y+floor(T*5.);if(mod(y,2.)>.5)return vec2(0);y=floor(y/2.);float w=38.,c=floor(cell.x/w),x=cell.x-c*w,a=floor(h(vec2(y,c))*6.)*2.;return vec2(x>a&&x<a+6.+h(vec2(y+.3,c))*24.&&h(vec2(floor(x/2.3),y+c*7.))>.2?.2+.42*smoothstep(.3,.75,vn(cell*.05+vec2(T*.2,0))):0.,1);}
+    if(s==3){float q=dot(d,d);if(q<.74)return vec2(0);float y=floor(d.y*(1.-.74/q)*S/P+400.),v=16.+h(vec2(y,1.))*54.,n=9.+h(vec2(y,5.))*26.,x=cell.x-T*v,u=fract(x/n);return vec2(h(vec2(floor(x/n),y))>.52&&u>.3?.14+.7*smoothstep(.3,1.,u):0.,step(.5,h(vec2(y,9.))));}
+    if(s==4){vec2 g=floor(cell/9.),u=cell-g*9.-4.;float a=h(g+7.),b=h(g+31.),w=pow(.5+.5*sin((abs(X.x-C.x)+abs(X.y-C.y))/P*.2-T*8.),5.),on=0.;if(u.y==0.&&a>.34)on=1.;if(u.x==0.&&b>.6)on=1.;if(max(abs(u.x),abs(u.y))<1.5&&a>.34&&b>.6)on=1.2;return vec2(on*(.16+.72*w),0);}
+    if(s==5)return vec2(0);
+    return vec2(smoothstep(.58,.95,vn(cell*.075+vec2(T*.16,-T*.1)))*.33,0);}
   void main(){
     vec2 k=floor(gl_FragCoord.xy),cell=vec2(k.x,G.y-1.-k.y),X=(cell+.5)*P;float r=h(cell+1.7),wave=0.;vec2 push=vec2(0);
     for(int i=0;i<6;i++){vec4 w=W[i];if(w.w<=0.)continue;float a=T-w.z;vec2 d=X-w.xy;float l=length(d),q=(l-a*S*2.6)/(S*(.13+a*.1)),v=exp(-q*q)*w.w*exp(-a*1.05);wave+=v;push+=d/max(l,1.)*v;}
-    vec2 p=(X-C)/S-push*.13;float e=1.-I,ink=0.,red=0.,obj=0.;
-    p+=(vec2(h(cell+3.),h(cell+9.))-.5)*e*e*3.4;
-    if(abs(p.x)<1.4&&abs(p.y)<1.6&&r>e*1.05-.05){
-      vec3 q=vec3(p,-1.5);float d=1.;for(int i=0;i<56;i++){d=map(q);if(d<.006||q.z>1.5)break;q.z+=d*.92;}
-      if(d<.012){vec2 u=vec2(.014,0);vec3 n=normalize(vec3(map(q+u.xyy)-d,map(q+u.yxy)-d,map(q+u.yyx)-d)),l=normalize(vec3(-.55,-.7,-.45));
-        float face=abs((R*n).z),lit=clamp(dot(n,l),0.,1.),side=.86-.62*lit;obj=1.;
-        // the front is solid ink with a band of light passing over it; the sides are lighter, so the letter reads at a glance
-        float band=(p.x*.8+p.y*.55)-F,sh=exp(-band*band*16.)*.6+exp(-pow(band+.34,2.)*90.)*.25;
-        ink=mix(side,.985-sh,smoothstep(.55,.95,face))+(h(cell+floor(T*5.))-.5)*.07;ink=max(ink,.12);
-        ink=mix(ink,1.,clamp(wave*.9,0.,1.));
-        float line=abs(p.y-E);if(line<P/S*.8){ink=1.;red=max(red,M*.9);}
-        red=max(red,M*step(.52,vn(cell*.2+vec2(0,-T*1.8))));
+    // black grows out of the object, and lime grows back the same way
+    float e=1.-I,ink=0.,red=0.,kind=0.,far=length(X-C)+(vn(cell*.11)-.5)*S*.7+(r-.5)*S*.22,dark=N.x>.5&&far<N.x&&(N.y<.5||far>N.y)?1.:0.,edge=max(exp(-abs(far-N.x)/P*.35)*step(1.,N.x),exp(-abs(far-N.y)/P*.35)*step(1.,N.y));
+    vec2 p=(X-C)/S-push*.13;p+=(vec2(h(cell+3.),h(cell+9.))-.5)*e*e*3.4;
+    // between two objects the rows slide apart like torn data, or the cells fly
+    float bell=4.*J*(1.-J),row=h(vec2(floor(cell.y/3.),floor(T*11.)));p.x+=(row-.5)*bell*bell*X1;p+=(vec2(h(cell+3.),h(cell+9.))-.5)*bell*X2;
+    int s=J>.5?s1:s0;float obj=0.;
+    if(abs(p.x)<1.45&&abs(p.y)<1.45&&r>e*1.05-.05&&r>bell*X2*.22){
+      vec3 dir=normalize(vec3(p,3.6)),q=vec3(0,0,-3.6)+dir*2.1;float d=1.;for(int i=0;i<60;i++){d=map(q);if(d<.006||q.z>1.5)break;q+=dir*d*.9;}
+      if(d<.014){vec2 u=vec2(.012,0);vec3 n=normalize(vec3(map(q+u.xyy)-d,map(q+u.yxy)-d,map(q+u.yyx)-d)),m=R*n,at=R*q;float lit=clamp(dot(n,normalize(vec3(-.55,-.7,-.45))),0.,1.),side=.86-.62*lit;obj=1.;kind=1.;
+        if(s==0){float band=(p.x*.8+p.y*.55)-F,sh=exp(-band*band*16.)*.6+exp(-pow(band+.34,2.)*90.)*.25;ink=mix(side,.985-sh,smoothstep(.55,.95,abs(m.z)));}
+        else if(s==5){// the robot is seen by the light on it: a face plate with two red eyes, and a mouth that moves
+          float rim=pow(1.-abs(n.z),2.2);ink=clamp(.16+lit*.62+rim*.55,.1,.9);if(m.z<-.5){float a=abs(at.x),y=at.y+.33+(a-.25)*.42;if(a<.47&&at.y>-.56&&at.y<-.1)ink=.0;if(abs(a-.25)<.135&&abs(y)<.075*(fract(T*.61)>.95?.2:1.)){ink=1.;red=1.;}
+            if(abs(at.x)<.36&&at.y>-.04&&at.y<.17){float b=floor((at.x+.33)/.094),f=fract((at.x+.33)/.094);ink=b>=0.&&b<7.&&f>.4&&abs(at.y-.065)<.03+.06*h(vec2(b,floor(T*10.)))?1.:0.;}if(at.y>.6&&at.y<.92&&abs(at.x)<.3){ink=.05;if(length(at.xy-vec2(0,.76))<.09){ink=1.;red=step(.3,fract(T*2.2));}}}}
+        else{vec2 v=skin(s,at,m,side,cell);ink=v.x;red=v.y;}
+        ink=clamp(ink+(h(cell+floor(T*5.))-.5)*.06,0.,1.);if(dark<.5&&ink<.1&&s!=5&&red<.5)ink=.1;
+        ink=mix(ink,1.,clamp(wave*.8,0.,1.)*(s==0?1.:.35));if(s==0){float line=abs(p.y-E);if(line<P/S*.8){ink=1.;red=max(red,M*.9);}red=max(red,M*step(.52,vn(cell*.2+vec2(0,-T*1.8))));}
       }}
-    // the banner around it breathes in faint dots, and the waves run through them
-    float bg=smoothstep(.58,.95,vn(cell*.075+vec2(T*.16,-T*.1)))*.33+smoothstep(.08,.7,wave)*.95,quiet=(X.x>K.x&&X.x<K.z&&X.y>K.y&&X.y<K.w)||X.y<72.?.3:1.;
-    if(obj<.5)ink=max(ink,bg*quiet*(.35+.65*I));
+    // the field around it, quiet behind the words
+    float quiet=X.x>K.x&&X.x<K.z&&X.y>K.y&&X.y<K.w?.26:1.;
+    if(obj<.5){vec2 v=dark>.5?vec2(0):mix(field(s0,cell,X,r),field(s1,cell,X,r),step(r,J));
+      if(dark>.5){float c=h(vec2(cell.x,2.)),sp=9.+c*26.,len=6.+h(vec2(cell.x,4.))*20.,y=mod(T*sp+c*311.,G.y*1.7)-cell.y;v=vec2(h(vec2(cell.x,8.))>.6&&y>=0.&&y<len?pow(1.-y/len,1.4)*(y<1.?1.:.72):0.,1);}
+      ink=max(v.x*(.35+.65*I),smoothstep(.08,.7,wave)*.95)*quiet;kind=v.y*.5;if(wave>.3)kind=0.;
+      // messages, links, files and keys that fly by
+      for(int i=0;i<14;i++){vec4 b=V[i];if(b.z<=0.)continue;vec2 g=cell-floor(b.xy);if(g.x<0.||g.y<0.||g.x>12.||g.y>10.||r>b.z)continue;float t=mod(b.w,8.),m=texelFetch(Y,ivec2(g.x+t*13.,g.y),0).r;if(m>.2){ink=m>.7?1.:0.;red=b.w>7.5?ink:0.;kind=1.;}}}
+    // where the black or the lime is growing, its edge burns
+    if(edge>.45&&red<.5){ink=max(ink,edge*(.4+.6*r));if(obj<.5)kind=0.;}
     // an attack: a red head with a broken tail; where it is stopped, red cells scatter and fade
-    for(int i=0;i<3;i++){vec4 b=B[i];if(b.z==0.&&b.w==0.)continue;vec2 d=X-b.xy;
+    for(int i=0;i<6;i++){vec4 b=B[i];if(b.z==0.&&b.w==0.)continue;vec2 d=X-b.xy;
       if(b.w>=9.){float a=b.z,l=length(d)/S,s=smoothstep(.1,0.,abs(l-a*.55))*(1.-a);if(s*h(cell+floor(a*9.))>.22){red=1.;ink=max(ink,.75+.25*s);}}
       else{vec2 v=normalize(b.zw);float al=-dot(d,v),pe=abs(dot(d,vec2(-v.y,v.x))),len=S*1.05;if(al>-P*1.6&&al<len){float f=1.-max(al,0.)/len;if(pe<P*(.6+1.5*f)&&h(vec2(cell.x+cell.y*7.,floor(T*16.)))<f*1.25){red=1.;ink=max(ink,.35+.65*f);}}}}
-    o=vec4(clamp(ink,0.,1.),red,obj,1.);}`;
-  const DRAW=HEAD+`uniform sampler2D A,Y;uniform float P,Z;uniform vec2 G,H;
-  void main(){vec2 X=vec2(gl_FragCoord.x,H.y-gl_FragCoord.y)/Z,c=floor(X/P),f=X/P-c;vec4 s=texelFetch(A,ivec2(c.x,G.y-1.-c.y),0);float i=floor(min(s.r,.999)*11.);if(i<1.){o=vec4(0);return;}
-    float a=texelFetch(Y,ivec2((i+f.x)*P*Z,f.y*P*Z),0).a*(s.b>.5||s.g>.4?mix(.62,1.,s.r):mix(.28,.8,s.r));o=vec4(s.g>.4?vec3(1.,.13,.2)*a:vec3(0),a);}`;
-  let W=0,H=0,P=10,Z=1,cx=0,cy=0,S=200,cols=1,rows=1,A,B,buf,t=0,last=0,vis=true,shut=false,mood='idle',U1={},U2={},sceneT,fbo,glyphT,distT,quiet=[0,0,0,0];
+    o=vec4(clamp(ink,0.,1.),red,kind,dark);}`;
+  const DRAW=HEAD+`uniform sampler2D A,Y;uniform float P,Z,T;uniform vec2 G,H;
+  void main(){vec2 X=vec2(gl_FragCoord.x,H.y-gl_FragCoord.y)/Z,c=floor(X/P),f=X/P-c;vec4 s=texelFetch(A,ivec2(c.x,G.y-1.-c.y),0);float i=floor(min(s.r,.999)*11.),y=0.;bool dark=s.a>.5;vec3 col=s.g>.4?vec3(1.,.13,.2):dark?vec3(.769,1.,0.):vec3(0);float a=0.;
+    if(i>=1.){if(s.b>.3&&s.b<.7){i=floor(h(c+floor(T*3.+h(c)*9.))*16.);y=1.;}a=texelFetch(Y,ivec2((i+f.x)*P*Z,(y+f.y)*P*Z),0).a*(s.b>.7||s.g>.4?mix(.62,1.,s.r):mix(.28,.86,s.r));}
+    o=dark?vec4(col*a,1.):vec4(col*a,a);}`;
+  let W=0,H=0,P=8,Z=1,cx=0,cy=0,S=200,cols=1,rows=1,A,B,buf,t=0,last=0,vis=false,mood='idle',U1={},U2={},sceneT,fbo,glyphT,distT,iconT,quiet=[0,0,0,0],word=[0,0,0,0],plate=[0,0,0,0],flips=[];
   const prog=fs=>{const p=gl.createProgram();for(const[k,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(p,s)}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);return gl.getProgramParameter(p,gl.LINK_STATUS)?p:null};
   const names=(p,l)=>Object.fromEntries(l.split(' ').map(k=>[k,gl.getUniformLocation(p,k)]));
   const tex=f=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,f],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
-  // each part of the logo, drawn once and turned into a table of distances (inside is negative)
-  const N=160,U=2.3/N,part=el=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),k=2/240/U;x.translate(N/2-118*k,N/2-120*k);x.scale(k,k);x.fill(new Path2D(el.getAttribute('d')));
+  // a flat drawing, made once and turned into a table of distances (inside is negative)
+  const N=160,U=2.3/N,dists=paint=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});paint(x);
     const a=x.getImageData(0,0,N,N).data,far=want=>{const f=new Float64Array(N*N).map((_,i)=>(a[i*4+3]>127)===want?0:1e6),line=(o,st)=>{const v=[0],z=[-1e9,1e9],g=[];let k=0;for(let q=0;q<N;q++)g[q]=f[o+q*st];
         for(let q=1;q<N;q++){let m;while((m=((g[q]+q*q)-(g[v[k]]+v[k]*v[k]))/(2*q-2*v[k]))<=z[k])k--;v[++k]=q;z[k]=m;z[k+1]=1e9}
         k=0;for(let q=0;q<N;q++){while(z[k+1]<q)k++;f[o+q*st]=(q-v[k])**2+g[v[k]]}};
       for(let i=0;i<N;i++)line(i,N);for(let i=0;i<N;i++)line(i*N,1);return f};
     const out=far(true),inn=far(false);return i=>(Math.sqrt(out[i])-Math.sqrt(inn[i]))*U};
-  const[top,low]=$$('#mk path').map(part),dist=new Float32Array(N*N*2);for(let i=0;i<N*N;i++){dist[i*2]=top(i);dist[i*2+1]=low(i)}
-  const near=(x,y)=>{const i=Math.round((x/2.3+.5)*N),j=Math.round((y/2.3+.5)*N);return i<0||j<0||i>=N||j>=N?1:Math.min(dist[(j*N+i)*2],dist[(j*N+i)*2+1])};
-  function setup(){A=prog(SCENE);B=prog(DRAW);if(!A||!B)return false;U1=names(A,'D C G S P T I L Q M F E R W B K');U2=names(B,'A Y P Z G H');
+  const logo=el=>dists(x=>{const k=2/240/U;x.translate(N/2-118*k,N/2-120*k);x.scale(k,k);x.fill(new Path2D(el.getAttribute('d')))}),own1=d=>dists(x=>{x.translate(N/2,N/2);x.scale(1/U,1/U);d(x)});
+  let dist;const tables=()=>{const parts=[...$$('#mk path').map(logo),own1(x=>x.fill(new Path2D('M0-1C.28-.82.56-.75.82-.74V.02C.82.5.46.84 0 1.04-.46.84-.82.5-.82.02V-.74C-.56-.75-.28-.82 0-1Z'))),own1(x=>{x.lineWidth=.2;x.stroke(new Path2D('M-.38.02-.1.3.4-.3'))})];
+  dist=new Float32Array(N*N*4);for(let i=0;i<N*N;i++)parts.forEach((f,k)=>{dist[i*4+k]=f(i)})};
+  // how far a point is from the object that is showing
+  const near=(x,y)=>{if(to!==LOCK){const[w,h]=HALF[to];return Math.max(Math.abs(x)-w,Math.abs(y)-h)}const i=Math.round((x/2.3+.5)*N),j=Math.round((y/2.3+.5)*N);return i<0||j<0||i>=N||j>=N?1:Math.min(dist[(j*N+i)*4],dist[(j*N+i)*4+1])};
+  // what flies by, 13 by 11 cells each: a letter, a message, a link, a file, a picture, a key ('#' is a line, 'o' is its ground)
+  const ICONS=['|#############|##ooooooooo##|#o#ooooooo#o#|#oo#ooooo#oo#|#ooo#ooo#ooo#|#oooo###oooo#|#ooooooooooo#|#############|','|#############|#ooooooooooo#|#o##o##o##oo#|#ooooooooooo#|#o####o###oo#|#ooooooooooo#|#####o#######|   #o#|   ##|','#############|#ooooooooooo#|#o##ooooo##o#|#oo##ooo##oo#|#ooo##o##ooo#|#oooo###oooo#|#ooo##o##ooo#|#oo##ooo##oo#|#o##ooooo##o#|#ooooooooooo#|#############','  ########|  #oooooo##|  #ooooooo##|  #o####ooo#|  #oooooooo#|  #o######o#|  #oooooooo#|  #o####ooo#|  #oooooooo#|  ##########|','|#############|#ooooooooooo#|#ooooooo##oo#|#oo#oooo##oo#|#o###ooooooo#|#o####o##ooo#|#o#########o#|#ooooooooooo#|#############|','|  #####|#ooooo#|##oo#oo########|#oo###oooooooo#|##oo#oo####o#o#|#ooooo#  # # #|  #####  ### ##||'];
+  function icons(){const a=new Uint8Array(78*11);ICONS.forEach((s,k)=>s.split('|').slice(0,11).forEach((l,y)=>[...l].forEach((c,x)=>{a[y*78+k*13+x]=c==='#'?255:c==='o'?120:0})));iconT=tex(gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,78,11,0,gl.RED,gl.UNSIGNED_BYTE,a)}
+  function setup(){if(!dist)tables();A=prog(SCENE);B=prog(DRAW);if(!A||!B)return false;U1=names(A,'D Y C G N t0 S P T I L Q M F E J O X1 X2 s0 s1 R W B K V');U2=names(B,'A Y P Z T G H');
     buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    distT=tex(gl.LINEAR);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,N,N,0,gl.RG,gl.FLOAT,dist);sceneT=tex(gl.NEAREST);glyphT=tex(gl.NEAREST);fbo=gl.createFramebuffer();return true}
-  if(!setup())return none;hero.classList.add('live');
-  // the characters, from a dot to a full block, drawn at the exact size they are shown
-  function glyphs(){const n=Math.round(P*Z),c=document.createElement('canvas');c.width=n*11;c.height=n;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.font=`600 ${n*.92}px "Azeret Mono",ui-monospace,monospace`;
-    [...' ·:+=x#'].forEach((g,i)=>x.fillText(g,(i+.5)*n,n*.53));[.46,.62,.78,.9].forEach((k,i)=>{const s=Math.max(1,Math.round(n*k)),o=Math.floor((n-s)/2);x.fillRect((7+i)*n+o,o,s,s)});
-    gl.bindTexture(gl.TEXTURE_2D,glyphT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}
-  function size(){const r=cv.getBoundingClientRect(),a=spot.getBoundingClientRect();if(!r.width||!a.width||gl.isContextLost())return;W=r.width;H=r.height;Z=Math.min(devicePixelRatio||1,2);S=a.height/2;P=Math.round(Math.max(7,Math.min(10,S/24))*Z)/Z;cx=a.left-r.left+a.width/2;cy=a.top-r.top+a.height/2;
-    // the cells line up with the lock's foot, so its edge stays sharp
-    cv.width=Math.round(W*Z);cv.height=Math.round(H*Z);cols=Math.ceil(W/P);rows=Math.ceil(H/P);const q=$('#home .hero-copy').getBoundingClientRect(),n=$('#hero-word').getBoundingClientRect();quiet=[q.left-r.left-14,q.top-r.top-10,q.right-r.left+14,(n.height?n.bottom:q.bottom)-r.top+10];
-    gl.bindTexture(gl.TEXTURE_2D,sceneT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cols,rows,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,sceneT,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    glyphs();if(still){t=9;pose.lift.x=0;draw()}}
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);distT=tex(gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,N,N,0,gl.RGBA,gl.FLOAT,dist);icons();sceneT=tex(gl.NEAREST);glyphT=tex(gl.NEAREST);fbo=gl.createFramebuffer();return true}
   // springs: a value, its speed, where it wants to be
-  const sp=(x,k,d)=>({x,v:0,to:x,k,d}),pose={yaw:sp(-.5,38,7),pitch:sp(.1,38,7),lift:sp(.3,150,13),open:sp(.9,60,10),red:sp(0,30,11)};
+  const sp=(x,k,d)=>({x,v:0,to:x,k,d}),pose={yaw:sp(-.5,38,7),pitch:sp(.1,38,7),lift:sp(.3,150,13),open:sp(.9,60,10),lid:sp(0,26,7),red:sp(0,30,11)};
   const step=(s,dt)=>{s.v+=((s.to-s.x)*s.k-s.v*s.d)*dt;s.x+=s.v*dt};
-  let waves=[],hits=[],shot=null,next=3.6,turns=0,turnAt=13,ptr=[0,0],light=-2,scan=9;
+  // where the story is: the object before, the one now, how far between them, and when this part began
+  let from=LOCK,to=LOCK,mix=1,pace=.75,rip=[0,0],act=-1,at0=0,ends=3.4,held=false,fired=0,black=[0,0],flood=0;
+  let waves=[],hits=[],shots=[],flying=[],spawn=0,sent=0,due=[],turns=0,ptr=[0,0],light=-2,scan=9;
+  // made ready when the visitor comes near; the story begins when a third of the banner is in sight
+  let ready=false,seen=false;
+  function wake(){if(ready)return;if(!setup()){hero.classList.remove('wait');return}ready=true;hero.classList.add('live');size()}
+  function begun(){seen=true;hero.classList.remove('wait')}
+  // the characters, from a dot to a full block, and under them pieces of code, drawn at the exact size they are shown
+  function glyphs(){const n=Math.round(P*Z),c=document.createElement('canvas');c.width=n*16;c.height=n*2;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.font=`600 ${n*.92}px "Azeret Mono",ui-monospace,monospace`;
+    [...' ·:+=x#'].forEach((g,i)=>x.fillText(g,(i+.5)*n,n*.53));[...'0110{}<>/$&@#=;%'].forEach((g,i)=>x.fillText(g,(i+.5)*n,n*1.53));[.46,.62,.78,.9].forEach((k,i)=>{const s=Math.max(1,Math.round(n*k)),o=Math.floor((n-s)/2);x.fillRect((7+i)*n+o,o,s,s)});
+    gl.bindTexture(gl.TEXTURE_2D,glyphT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}
+  function size(){if(!ready)return;const r=cv.getBoundingClientRect(),a=spot.getBoundingClientRect();if(!r.width||!a.width||gl.isContextLost())return;W=r.width;H=r.height;Z=Math.min(devicePixelRatio||1,2);S=Math.min(a.height*.94,a.width)/2.22;P=Math.round(Math.max(5.5,Math.min(8,S/33))*Z)/Z;cx=a.left-r.left+a.width/2;cy=a.top-r.top+a.height*.455;
+    cv.width=Math.round(W*Z);cv.height=Math.round(H*Z);cols=Math.ceil(W/P);rows=Math.ceil(H/P);const q=$('#home .hero-copy').getBoundingClientRect();quiet=[q.left-r.left-14,q.top-r.top-10,q.right-r.left+14,q.bottom-r.top+12];const at=el=>{const b=el.getBoundingClientRect();return b.width?[b.left-r.left,b.top-r.top,b.right-r.left,b.bottom-r.top]:[-99,-99,-99,-99]};word=at($('#hero-word'));plate=[cx-120,at(tag)[1],cx+120,H];
+    // the words turn lime when the black reaches them
+    flips=[$('.hero .h1'),$('#hero-word'),$('#hero-scan .hs-row')].map(el=>{const b=el.getBoundingClientRect();return{el,far:Math.hypot(b.left+b.width/2-r.left-cx,b.top+b.height/2-r.top-cy)}});
+    gl.bindTexture(gl.TEXTURE_2D,sceneT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cols,rows,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,sceneT,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    glyphs();if(still){t=9;pose.lift.x=pose.open.x=0;draw()}}
+  const later=(s,f)=>due.push([t+s,f]);
   const wave=(x,y,p)=>{waves.push([x,y,t,p]);if(waves.length>6)waves.shift()};
   const jolt=p=>letters.forEach((l,i)=>l.animate&&!still&&l.animate([{transform:'none'},{transform:`translateY(${-p}px)`,offset:.3},{transform:`translateY(${p*.25}px)`,offset:.65},{transform:'none'}],{duration:520,delay:60+i*55,easing:'cubic-bezier(.3,.7,.3,1)'}));
-  function snap(){pose.open.to=0;pose.lift.to=0;pose.lift.k=420;pose.lift.d=26;shut=true;setTimeout(()=>{wave(cx,cy,1.15);jolt(13);light=-1.6;pose.yaw.v+=1.6},150)}
-  function openUp(){pose.lift.k=150;pose.lift.d=13;pose.lift.to=.27;pose.open.to=.8;shut=false}
-  // an attack comes from any edge, on a line that never crosses the words
-  function fire(){const n=THREATS[next2++%THREATS.length],free=(x,y,u,v)=>{for(let k=0;k<=1;k+=.04){const a=x+(u-x)*k,b=y+(v-y)*k;if(a>quiet[0]-50&&a<quiet[2]+30&&b>quiet[1]-24&&b<quiet[3]+40)return false}return true};
-    let x=cx,y=-30,ax=cx,ay=cy-S*.5,hx=cx,hy=cy;for(let k=0;k<40;k++){const e=Math.random(),u=e<.55?W+30:e<.75?-30:cx+(Math.random()-.4)*W*.8,v=e<.75?H*Math.random()*.8:-30,g=cx+(Math.random()-.5)*S*.8,h=cy+(Math.random()-.6)*S*1.3;if(free(u,v,g,h)){[x,y,ax,ay]=[u,v,g,h];break}}
-    for(let k=0;k<=1;k+=.004){hx=x+(ax-x)*k;hy=y+(ay-y)*k;if(near((hx-cx)/S,(hy-cy)/S)<.03)break}
-    shot={x,y,hx,hy,t0:t,d:Math.max(.9,Math.hypot(hx-x,hy-y)/Math.max(620,W*.62)),n,st:'fly'};tag.className='hero-tag';tag.lastElementChild.textContent=n[state.lang==='en'?1:0]}
-  let next2=0;
-  const place=(x,y,o)=>{const w=tag.offsetWidth/2+10;tag.style.opacity=o;tag.style.transform=`translate(${Math.max(w,Math.min(W-w,x))}px,${Math.max(74,y)}px) translate(-50%,-50%)`};
-  function attack(){if(!shot){if(t>next&&shut&&mood==='idle')fire();else return}
-    const s=shot,a=t-s.t0;if(s.st==='fly'){const k=Math.min(1,a/s.d),e=k*k*(1.6-.6*k);s.px=s.x+(s.hx-s.x)*e;s.py=s.y+(s.hy-s.y)*e;place(s.px,s.py-30,Math.min(1,a*5));
-      if(k>=1){s.st='hit';s.t1=t;hits.push([s.hx,s.hy,t]);wave(s.hx,s.hy,1);const dx=(s.hx-cx)/S;pose.yaw.v+=-dx*7-2.2;pose.pitch.v+=((s.hy-cy)/S)*4+1;pose.lift.v+=1.1;jolt(8);tag.className='hero-tag no';tag.lastElementChild.textContent=state.lang==='en'?'Blocked':'محظور'}}
-    else{const b=t-s.t1;place(s.hx,s.hy-30-Math.min(1,b*3)*14,b>1.3?Math.max(0,1-(b-1.3)*3):1);if(b>1.7){shot=null;tag.style.opacity=0;next=t+1.6+Math.random()*1.4}}}
-  function move(dt){t+=dt;if(!shut&&mood!=='bad'&&t>1.75)snap();attack();
-    // a full turn now and then: the lock opens, goes round, and snaps shut
-    if(t>turnAt&&!shot&&mood==='idle'){turns++;openUp();turnAt=1e9;setTimeout(()=>{if(mood==='idle')snap();turnAt=t+15},1250);next=t+3.4}
-    if(mood==='busy'){turns+=dt*.42;scan+=dt*1.5;if(scan>1.3)scan=-1.3}else if(scan<9)scan+=scan>1.3?9:dt*1.5;
-    pose.yaw.to=turns*Math.PI*2+Math.sin(t*.62)*.42+ptr[0]*.55-.12;pose.pitch.to=.1+Math.sin(t*.47)*.09+ptr[1]*.32;light+=dt*.85;if(light>3.4)light=-1.8;
-    pose.red.to=mood==='bad'?.5+Math.sin(t*5)*.25:0;for(let n=Math.ceil(dt/.012),i=0;i<n;i++)for(const k in pose)step(pose[k],dt/n);
+  function say(a,cls=''){tag.className='hero-tag'+(a?' on ':'')+cls;if(!a)return;const b=tag.lastElementChild;b.dataset.en=a[1];b.dataset.ar=a[0];b.textContent=a[state.lang==='en'?1:0];const rtl=state.lang!=='en';if(tag.animate)tag.animate([{clipPath:rtl?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  // the lock shuts: everything shakes, and if the banner was black, the lime comes back
+  function snap(){pose.open.to=0;pose.lift.to=0;pose.lift.k=420;pose.lift.d=26;later(.15,()=>{wave(cx,cy,1.15);jolt(9);light=-1.6;pose.yaw.v+=1.6;if(black[0]>0)flood=-1})}
+  function openUp(){pose.lift.k=150;pose.lift.d=13;pose.lift.to=.19;pose.open.to=.8}
+  // from one object to the next: some melt with a turn, some tear into rows, some fly apart
+  function become(s,sec,slide,fly){if(mix<1&&mix>.5||mix>=1)from=to;to=s;mix=0;pace=sec;rip=[slide,fly]}
+  function begin(i){act=i;at0=t;fired=0;flying=[];shots=[];const a=ACTS[i];ends=t+a.d;hero.dataset.act=['lock','phone','laptop','shield','server','robot'][a.s];
+    if(a.s===PHONE){become(PHONE,.7,.35,0);turns++}
+    if(a.s===LAPTOP){become(LAPTOP,.75,2.6,0);pose.lid.x=-1.45;pose.lid.v=0;pose.lid.to=-1.45;later(.35,()=>{pose.lid.to=.24})}
+    if(a.s===SHIELD){become(SHIELD,.8,.8,1.5);spawn=sent=0;turns++}
+    if(a.s===SERVER)become(SERVER,.7,2.2,.5);
+    if(a.s===ROBOT){become(ROBOT,.7,3.4,0);flood=1;black=[1,0]}
+    if(a.s===LOCK){become(LOCK,.5,.6,2.2);pose.lift.x=.34;pose.open.x=.9;openUp();later(.62,snap);later(.75,()=>say(a.say,'ok'));if(black[0]>0)return}
+    else say(a.say,a.bad?'bad':'')}
+  // only the lock: while the box is in use and while a scan runs or its answer is on the screen
+  function hold(on){if(on===held)return;held=on;if(on){due=[];flying=[];shots=[];say(null);if(to!==LOCK){become(LOCK,.45,1.4,.6);pose.lift.x=.3;openUp()}act=-1;hero.dataset.act='lock';if(black[0]>0)flood=-1;if(mood!=='bad')later(.35,snap)}else ends=t+2.2}
+  function fire(){const free=(x,y,u,v)=>{for(let k=0;k<=1;k+=.04){const a=x+(u-x)*k,b=y+(v-y)*k;if(a>quiet[0]-50&&a<quiet[2]+30&&b>quiet[1]-24&&b<quiet[3]+40)return false}return true},[w,h]=HALF[to];
+    let x=cx-S*2.4,y=-30,ax=cx,ay=cy-S*.4;for(let k=0;k<40;k++){const e=Math.random(),u=e<.3?W+30:e<.7?-30:cx+(Math.random()-.5)*W*.8,v=e<.7?H*Math.random()*.85:-30,g=cx+(Math.random()-.5)*S*w*1.3,j=cy+(Math.random()-.5)*S*h*1.3;if(free(u,v,g,j)){[x,y,ax,ay]=[u,v,g,j];break}}
+    let hx=ax,hy=ay;for(let k=0;k<=1;k+=.004){hx=x+(ax-x)*k;hy=y+(ay-y)*k;if(near((hx-cx)/S,(hy-cy)/S)<.03)break}shots.push({x,y,hx,hy,px:x,py:y,t0:t,d:.5})}
+  function strike(x,y,p){hits.push([x,y,t]);wave(x,y,p);const k=to===SERVER?.3:1;pose.yaw.v+=(-(x-cx)/S*6-1.4)*k;pose.pitch.v+=(((y-cy)/S)*3+.8)*k*k;jolt(5)}
+  // the stream: things fly in from the left and round the shield; the red ones aim at it and break on it
+  function stream(dt){const v=Math.max(24,S*1.45/P),w=13,h=11,x0=-w-2;spawn-=dt;
+    if(spawn<0&&t<ends-.5&&flying.length<14){spawn=.14;const red=sent%4===1,i=sent>>2;sent++;flying.push({x:x0-Math.random()*6,lane:red?(Math.random()-.5)*.6:(sent%2?-1:1)*(.35+Math.random()*.65),k:red?[0,1,3][i%3]:[0,1,3,4,5][sent%5],red,v:v*(.85+Math.random()*.4),a:1})}
+    flying=flying.filter(f=>{f.x+=f.v*dt;const x=(f.x+w/2)*P,X=(x-cx)/S;let y=f.lane;if(!f.red)for(let i=0;i<8;i++)y=(y+f.lane/Math.max(.2,1-.25/Math.max(.3,X*X+y*y)))/2;f.y=(cy+y*S)/P-h/2;
+      // nothing flies over the words
+      const q=f.y*P,hit=z=>x+w*P/2>z[0]-8&&x-w*P/2<z[2]+8&&q+h*P>z[1]-6&&q<z[3]+6,over=hit(quiet)||hit(word)||hit(plate)||q<4||q+h*P>H-4;f.a=t>ends-.35?f.a-dt*4:Math.max(0,Math.min(1,f.a+dt*(over?-7:7)));
+      if(f.red&&X>-.8){strike((f.x+w)*P,cy+y*S,.7);return false}return f.x<cols+2})}
+  function move(dt){t+=dt;due.filter(d=>d[0]<=t).forEach(d=>d[1]());due=due.filter(d=>d[0]>t);
+    const busy=mood!=='idle'||(box&&box.contains(document.activeElement))||!livebox.hidden;hold(busy);
+    if(!held&&t>ends)begin((act+1)%ACTS.length);
+    if(act>=0){const a=ACTS[act];while(a.hits&&fired<a.hits.length&&t-at0>a.hits[fired]-.3){fired++;fire()}if(a.s===SHIELD)stream(dt)}
+    shots=shots.filter(s=>{const k=Math.min(1,(t-s.t0)/s.d),e=k*k*(1.6-.6*k);s.px=s.x+(s.hx-s.x)*e;s.py=s.y+(s.hy-s.y)*e;if(k<1)return true;strike(s.hx,s.hy,.8);return false});
+    // black out, and lime again
+    if(flood){const v=Math.hypot(W,H)*1.55*dt,i=flood>0?0:1;black[i]+=v*(flood>0?1:1.15);const max=Math.hypot(W,H)+S;if(black[i]>max){if(flood>0){black[0]=1e5;flood=0}else{black=[0,0];flood=0}}}
+    for(const f of flips){const on=black[0]>f.far&&black[1]<=f.far;if(on!==f.on){f.on=on;f.el.classList.toggle('on-dark',on)}}
+    if(mix<1)mix=Math.min(1,mix+dt/pace);if(mood==='busy'){turns+=dt*.42;scan+=dt*1.5;if(scan>1.3)scan=-1.3}else if(scan<9)scan+=scan>1.3?9:dt*1.5;
+    const[y0,p0,sw]=STAND[to],face=to===LOCK?.55:.3;pose.yaw.to=turns*Math.PI*2+y0+Math.sin(t*(to===ROBOT?1.7:.8))*sw+ptr[0]*face;pose.pitch.to=p0+Math.sin(t*.47)*.07+ptr[1]*.25;light+=dt*(to===SHIELD?1.6:.85);if(light>3.4)light=-1.8;
+    pose.red.to=mood==='bad'?.5+Math.sin(t*5)*.25:act>=0&&ACTS[act].s===SERVER&&fired>1?1:0;for(let n=Math.ceil(dt/.012),i=0;i<n;i++)for(const k in pose)step(pose[k],dt/n);
     waves=waves.filter(w=>t-w[2]<3);hits=hits.filter(h=>t-h[2]<.9)}
-  function draw(){if(!W)return;const a=pose.yaw.x,b=pose.pitch.x,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),w=new Float32Array(24),q=new Float32Array(12);waves.forEach((v,i)=>w.set(v,i*4));
-    if(shot&&shot.st==='fly'&&shot.px!==undefined){const l=Math.hypot(shot.hx-shot.x,shot.hy-shot.y)||1;q.set([shot.px,shot.py,(shot.hx-shot.x)/l,(shot.hy-shot.y)/l])}
-    hits.slice(-2).forEach((h,i)=>q.set([h[0],h[1],(t-h[2])/.9+.001,9],4+i*4));
-    gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,cols,rows);gl.useProgram(A);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,distT);gl.uniform1i(U1.D,0);
-    gl.uniform2f(U1.C,cx,cy);gl.uniform2f(U1.G,cols,rows);for(const[k,v]of Object.entries({S,P,T:t,I:still?1:Math.min(1,t/1.5)**.7,L:pose.lift.x,Q:pose.open.x,M:pose.red.x,F:light,E:scan}))gl.uniform1f(U1[k],v);
-    // columns of the rotation that takes a point on the screen back to the logo's own space
-    gl.uniformMatrix3fv(U1.R,false,[ca,sa*sb,-sa*cb,0,cb,sb,sa,-ca*sb,ca*cb]);gl.uniform4fv(U1.W,w);gl.uniform4fv(U1.B,q);gl.uniform4f(U1.K,...quiet);gl.drawArrays(gl.TRIANGLES,0,3);
+  function draw(){if(!W)return;const a=pose.yaw.x,b=pose.pitch.x,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),w=new Float32Array(24),q=new Float32Array(24),v=new Float32Array(56),e=mix<1?mix*mix*(3-2*mix):1;waves.forEach((x,i)=>w.set(x,i*4));
+    shots.slice(-3).forEach((s,i)=>{const l=Math.hypot(s.hx-s.x,s.hy-s.y)||1;q.set([s.px,s.py,(s.hx-s.x)/l,(s.hy-s.y)/l],i*4)});hits.slice(-3).forEach((h,i)=>q.set([h[0],h[1],(t-h[2])/.9+.001,9],12+i*4));flying.slice(0,14).forEach((f,i)=>v.set([f.x,f.y,f.a,f.k+(f.red?8:0)],i*4));
+    gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,cols,rows);gl.useProgram(A);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,iconT);gl.uniform1i(U1.Y,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,distT);gl.uniform1i(U1.D,0);
+    gl.uniform2f(U1.C,cx,cy);gl.uniform2f(U1.G,cols,rows);gl.uniform2f(U1.N,...black);gl.uniform1i(U1.s0,from);gl.uniform1i(U1.s1,to);for(const[k,x]of Object.entries({t0:at0,S,P,T:t,I:still?1:Math.min(1,t/1.5)**.7,L:pose.lift.x,Q:pose.open.x,M:pose.red.x,F:light,E:scan,J:e,O:pose.lid.x,X1:rip[0],X2:rip[1]}))gl.uniform1f(U1[k],x);
+    // columns of the rotation that takes a point on the screen back to the object's own space
+    gl.uniformMatrix3fv(U1.R,false,[ca,sa*sb,-sa*cb,0,cb,sb,sa,-ca*sb,ca*cb]);gl.uniform4fv(U1.W,w);gl.uniform4fv(U1.B,q);gl.uniform4fv(U1.V,v);gl.uniform4f(U1.K,...quiet);gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(B);gl.bindTexture(gl.TEXTURE_2D,sceneT);gl.uniform1i(U2.A,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,glyphT);gl.uniform1i(U2.Y,1);
-    gl.uniform1f(U2.P,P);gl.uniform1f(U2.Z,Z);gl.uniform2f(U2.G,cols,rows);gl.uniform2f(U2.H,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0)}
-  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);if(!vis||document.hidden||now-last<15){if(!vis||document.hidden)last=now;return}last=now;if(!W)return;move(dt);draw()}
-  if('IntersectionObserver'in window)new IntersectionObserver(x=>{vis=x[0].isIntersecting}).observe(hero);
+    gl.uniform1f(U2.P,P);gl.uniform1f(U2.Z,Z);gl.uniform1f(U2.T,t);gl.uniform2f(U2.G,cols,rows);gl.uniform2f(U2.H,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0)}
+  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);if(!vis||document.hidden||now-last<15){if(!vis||document.hidden)last=now;return}last=now;if(!W||!seen)return;move(dt);draw()}
+  if('IntersectionObserver'in window){if(!still)hero.classList.add('wait');new IntersectionObserver(x=>{const e=x[x.length-1];vis=e.isIntersecting;if(e.intersectionRatio>=.3||e.intersectionRect.height>innerHeight*.45)begun()},{threshold:[0,.1,.2,.3,.4]}).observe(hero);
+    const io=new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting){io.disconnect();wake()}},{rootMargin:'700px 0px'});io.observe(hero)}else{vis=true;wake();begun()}
   if('ResizeObserver'in window)new ResizeObserver(()=>requestAnimationFrame(size)).observe(hero);
   if(document.fonts&&document.fonts.load)document.fonts.load('600 12px "Azeret Mono"').then(()=>{if(W){glyphs();if(still)draw()}},()=>{});
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();hero.classList.remove('live')});cv.addEventListener('webglcontextrestored',()=>{if(setup()){hero.classList.add('live');size()}});
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();hero.classList.remove('live');flips.forEach(f=>f.el.classList.remove('on-dark'))});cv.addEventListener('webglcontextrestored',()=>{if(ready&&setup()){hero.classList.add('live');size()}});
   hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();ptr=[Math.max(-1,Math.min(1,(e.clientX-r.left-cx)/(W*.55))),Math.max(-1,Math.min(1,(e.clientY-r.top-cy)/(H*.6)))]});
   hero.addEventListener('pointerleave',()=>{ptr=[0,0]});
-  if(!still)requestAnimationFrame(loop);
+  if(!still){later(1.6,snap);hero.dataset.act='lock';requestAnimationFrame(loop)}
   return{size,
     // a touch in the search box sends a small wave out of it
     tap(){if(still||!W)return;const r=cv.getBoundingClientRect(),b=$('#hero-scan .hs-row').getBoundingClientRect();wave(b.left-r.left+b.width/2,b.top-r.top+b.height/2,.42)},
     // idle, busy (a scan runs), bad (something serious), ok
-    mood(m){if(m===mood||still)return;const was=mood;mood=m;if(m==='busy'){scan=-1.3;if(shot){shot=null;tag.style.opacity=0}}else turns=Math.round(turns);
-      if(m==='bad'){openUp();wave(cx,cy,1)}else if(m==='ok'||was==='bad'){openUp();setTimeout(snap,500)}
-      if(m==='ok'){mood='idle';next=t+4}}};
+    mood(m){if(m===mood||still)return;const was=mood;mood=m;if(m!=='idle')hold(true);if(m==='busy')scan=-1.3;else turns=Math.round(turns);
+      if(m==='bad'){openUp();wave(cx,cy,1)}else if(m==='ok'||was==='bad'){openUp();later(.5,snap)}}};
 })();
-
 /* ---------- language ---------- */
 function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';
   $$('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
@@ -3550,13 +3629,11 @@ function route(){routed=location.hash;if(VP.slug){$('#site').hidden=$('#app').hi
   const [,page,part]=/^(check|help)(?:-([a-z]+))?$/.exec(name)||[0,'home',''],moved=onPage!==null&&onPage!==page;onPage=page;
   for(const p of['home','check','help'])$('#'+p).hidden=p!==page;
   $$('[data-nav],[data-dock]').forEach(a=>{if((a.dataset.nav||a.dataset.dock)===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  sayTitle();barLook();redraw();
+  sayTitle();redraw();
   if(page==='check'&&!part&&NS.jump){NS.jump=false;pickTool('name');if(innerWidth<=900)setTimeout(()=>$('#ns-result').scrollIntoView({behavior:'instant',block:'start'}),0)}
   if(page==='check'&&part)pickTool(part);if(page==='help'&&['stolen','fake','track'].includes(part))pickHelp(part);
-  const target=page==='home'&&name&&document.getElementById(name);if(target&&$('#home').contains(target))target.scrollIntoView({behavior:moved?'instant':'auto'});
+  const target=page==='home'&&(name?document.getElementById(name):NS.hero&&$('#hero'));if(target&&$('#home').contains(target))target.scrollIntoView({behavior:moved?'instant':'auto'});
   else{top();if(moved&&page!=='home')$('#'+page+' .h1').focus({preventScroll:true})}}
-/* The bar lies over the banner while the banner is behind it. */
-function barLook(){const b=$('.bar'),home=onPage==='home',y=scrollY;b.classList.toggle('on-home',home);b.classList.toggle('over',home&&y<$('.hero').offsetHeight-80);b.classList.toggle('top',home&&y<8)}
 function pickShow(k){$$('[data-show]').forEach(x=>x.setAttribute('aria-selected',x.dataset.show===k));$$('.show-pane').forEach(q=>{q.hidden=q.id!=='show-'+k})}
 function sayTab(){const t=$('.tab[aria-current=page] span');$('#c-here').textContent=t?t.textContent:''}
 
@@ -3571,7 +3648,9 @@ function start(saved){
   if(saved&&typeof saved==='object')for(const k of['lang','checks','revoked','wires','msg','regq','dom'])if(saved[k]!=null)state[k]=saved[k];
   state.wires=state.wires.filter(w=>WTYPE[w.type]);
   if(state.msg==null)state.msg=EX[0];$('#msg').value=state.msg;$('#rg-q').value=state.regq;
-  $$('[data-lang-toggle]').forEach(b=>b.addEventListener('click',()=>{state.lang=state.lang==='en'?'ar':'en';applyLang()}));
+  $$('[data-lang-toggle]').forEach(b=>b.addEventListener('click',()=>{const at=$$('#home>section').find(x=>x.offsetParent&&x.getBoundingClientRect().bottom>innerHeight*.4),y=at&&at.getBoundingClientRect().top;state.lang=state.lang==='en'?'ar':'en';applyLang();
+    // the browser's own correction would come on top of this one, so it waits a moment
+    if(at&&scrollY>0){root.style.overflowAnchor='none';const keep=()=>scrollBy({top:at.getBoundingClientRect().top-y,behavior:'instant'});keep();requestAnimationFrame(()=>{keep();setTimeout(()=>{root.style.overflowAnchor=''},200)})}}));
   $('#chk-form').addEventListener('submit',e=>{e.preventDefault();runCheck(true)});
   $('#mp-pick').addEventListener('click',()=>$('#mp-file').click());$('#mp-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runMsgPicture(f)});
   $('#lw-form').addEventListener('submit',e=>{e.preventDefault();const v=$('#lw-email').value.trim();watchAct(async()=>{await api('POST','/api/leakwatch',{email:v});$('#lw-email').value=''})});
@@ -3602,7 +3681,7 @@ function start(saved){
   $('#tw-form').addEventListener('submit',e=>{e.preventDefault();submitWire()});
   $('#rg-form').addEventListener('submit',e=>{e.preventDefault();submitLookup()});
   $$('[data-rq]').forEach(b=>b.addEventListener('click',()=>{$('#rg-q').value=state.regq=b.dataset.rq;renderRegistry()}));
-  addEventListener('hashchange',follow);addEventListener('scroll',barLook,{passive:true});/* after the browser's own jump, which would take the focus back from the title */addEventListener('popstate',()=>setTimeout(follow));addEventListener('resize',redraw);
+  addEventListener('hashchange',follow);/* after the browser's own jump, which would take the focus back from the title */addEventListener('popstate',()=>setTimeout(follow));addEventListener('resize',redraw);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
   pageTestsStart();helpStart();liveStart();applyLang();route();reveals();
   window.claude?.use?.('sample').then(s=>{if(s){sample=s;$('#ai-b').hidden=false}}).catch(()=>{});
