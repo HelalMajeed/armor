@@ -231,6 +231,36 @@ async def main():
         ok(a == ['story', 'trust', 'doors-sec', 'how', 'tools', 'plans', 'hero', 'faq', 'closing'], 'the film is first and the banner stands above the questions: ' + ' '.join(a))
         ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page, for screen readers and search')
         ok(await pg.evaluate("document.querySelector('#stage').getBoundingClientRect().top-document.querySelector('.bar').getBoundingClientRect().bottom") < 2, 'the film starts right under the bar, with no line of words between them')
+        # the film stands on pictures: rendered phones, and a real page as it is on their screens
+        pg = await page()
+        look = '''(()=>{const u=x=>getComputedStyle(x).backgroundImage.split('/').pop().replace(/["')]+$/,''),inside=[...document.querySelectorAll('.fm-ph')].every(p=>{const a=p.querySelector('.fm-dev').getBoundingClientRect(),b=p.querySelector('.fm-scr').getBoundingClientRect();return b.left>a.left&&b.right<a.right&&b.top>a.top&&b.bottom<a.bottom&&b.height>a.height*.75});
+          return[[...document.querySelectorAll('.fm-ph.bad .fm-dev,.fm-ph.good .fm-dev')].map(u),[...document.querySelectorAll('.fm-prof,.fm-took')].map(u),inside,document.querySelector('.fm-ph.bad').getBoundingClientRect().left<document.querySelector('.fm-ph.good').getBoundingClientRect().left]})()'''
+        a = await pg.evaluate(look)
+        await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+        b2 = await pg.evaluate(look)
+        ok(a[0] == ['phone-r.webp', 'phone-l.webp'] and b2[0] == ['phone-l.webp', 'phone-r.webp'] and not a[3] and b2[3], 'the phones are pictures turned to each other, in both languages ' + str(a[0] + b2[0]))
+        ok(set(a[1]) == {'page.webp'} and len(a[1]) == 3 and a[2] and b2[2], 'the real page is on their screens, and the screens lie on the phones')
+        ok(await pg.evaluate("Promise.all(['page','wall','phone-l','phone-r'].map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(i.width);i.onerror=()=>r(0);i.src='/assets/film/'+n+'.webp'}))).then(x=>x.every(Boolean))"), 'every picture of the film is there')
+
+        # what Armor says in the film is what its checks say, and the owner is the one who removes the app
+        ok(await pg.evaluate("document.querySelector('.f1').textContent.includes('Danger. Do not tap and do not reply.')&&/Android/.test(document.querySelector('.f2').textContent)&&!document.querySelector('.fm-msg.arm .fm-del')"), 'the film says what the checks say')
+        # switching the language on another page does not break the film
+        pg = await page('#check')
+        await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+        await pg.wait_for_timeout(150)
+        await pg.evaluate("location.hash=''")
+        await pg.wait_for_timeout(400)
+        h = await pg.evaluate("[document.querySelector('.fm-ph.bad .fm-scr').getBoundingClientRect().height/document.querySelector('#stage').offsetHeight,document.querySelector('#stage').classList.contains('slim')]")
+        ok(h[0] > .5 and not h[1], f'the film has its size after a language switch on another page ({h[0]:.0%} of its height)')
+        # at the seam of the loop both phones are out of the picture
+        for w, h in ((1440, 900), (390, 780)):
+            pg = await page(w=w, h=h)
+            d = await pg.evaluate("(()=>{const A=document.querySelector('#stage').getAnimations({subtree:true}),T=A[0].effect.getTiming().duration,b=document.querySelector('#stage').getBoundingClientRect().bottom;return[0,T-1].map(t=>{A.forEach(a=>{a.pause();a.currentTime=t});return Math.min(...[...document.querySelectorAll('.fm-ph .fm-dev,.fm-tag')].map(x=>x.getBoundingClientRect().top))-b})})()")
+            ok(min(d) >= -30, f'{w} by {h}: the film begins and ends with an empty stage ({d[0]:.0f}, {d[1]:.0f} px)')
+        # a very old browser gets no broken film
+        pg = await page(init="delete Element.prototype.animate")
+        ok(not await visible(pg, '#stage') and not await visible(pg, '.fm-note') and not await visible(pg, '#stage-stop'), 'without animations there is no broken film')
+
         # one way in, and the plans
         pg = await page()
         ok(await pg.get_attribute('.doors li:last-child a', 'href') == '#plans', 'a guard every day leads to the plans: a free account is not scanned every day')
@@ -249,7 +279,7 @@ async def main():
             pg = await page(w=w, h=h, on=g)
             await pg.clock.run_for(300)
             d, f = await pg.evaluate("(k=>[(getComputedStyle(k).display==='none'?innerHeight:k.getBoundingClientRect().top)-document.querySelector('#trust').getBoundingClientRect().bottom,document.querySelector('#stage').offsetHeight/innerHeight])(document.querySelector('.dock'))")
-            ok(d >= 0 and f < .47, f'{w} by {h}: the film is short and the logos are on the first screen under it ({d:.0f} px to spare, film {f:.0%})')
+            ok(d >= 0 and f < .42, f'{w} by {h}: the film is short and the logos are on the first screen under it ({d:.0f} px to spare, film {f:.0%})')
         pg = await page(on=g)
         for i in range(14): await pg.clock.run_for(500)
         ok(await pg.evaluate("document.querySelector('.hero').dataset.act") in (None, 'lock'), 'the story waits until the visitor gets there')
@@ -296,6 +326,25 @@ async def main():
         await pg.wait_for_timeout(200)
         for i in range(20): await pg.clock.run_for(400)
         ok(await pg.evaluate("document.querySelector('.hero').classList.contains('live')") and not pg.errs, 'and the banner comes back with it ' + str(pg.errs or ''))
+        # the film waits for its pictures
+        pg = await page(on=g)
+        gate = asyncio.Event()
+
+        async def slow(q):
+            await gate.wait()
+            await q.fallback()
+        await pg.route('**/assets/film/*', slow)
+        await pg.reload(wait_until='domcontentloaded')
+        state = "(document.querySelector('.fm-world')?.getAnimations()[0]||{}).playState"
+        for i in range(8):
+            await pg.clock.run_for(100)
+            await pg.wait_for_timeout(100)
+        a = await pg.evaluate(state)
+        gate.set()
+        for i in range(8):
+            await pg.wait_for_timeout(100)
+            await pg.clock.run_for(50)
+        ok(a == 'paused' and await pg.evaluate(state) == 'running', f'the film waits for its pictures, then plays ({a})')
         # a change of language in the middle of the film keeps what has happened in it, and the button keeps telling the truth
         pg = await page(on=g)
         for i in range(40):
