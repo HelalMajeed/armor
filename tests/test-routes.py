@@ -43,9 +43,13 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
 
+        opened = []   # only the last three pages stay open: sixty of them at once slow the browser until pages stop loading
+
         async def page(path='', w=1440, h=900, result=None, leak=False, delay=0, init=None, on=None):
             # on: a browser with a graphics chip (a drawn one), where things move by a clock the test turns
             c = await (on or b).new_context(viewport={'width': w, 'height': h}, reduced_motion='no-preference' if on else 'reduce')
+            opened.append(c)
+            while len(opened) > 3: await opened.pop(0).close()
             pg = await c.new_page()
             pg.errs = []
             pg.on('pageerror', lambda e: pg.errs.append(str(e)))
