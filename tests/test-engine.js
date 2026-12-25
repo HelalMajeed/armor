@@ -38,6 +38,10 @@ t('email is not a link','راسلني على ahmed@gmail.com','clear');
 t('legit otp keep-private','رمز التحقق 123456. لا تشارك هذا الرمز مع أي أحد.','clear');
 t('ordinary payment talk','حوّل المبلغ على زين كاش وأرسل صورة الوصل','clear');
 t('sentence dots are not links','وصلت.شكرا جزيلا','clear');
+// the two messages in the film at the top of the page: our own check must say what the film says
+for(const k of['m1','m2']){const m=html.match(new RegExp("msg\\('"+k+"',.*?L\\('([^']+)','([^']+)'\\),now\\(\\),L\\('([^']+)','([^']+)'\\),link\\('([^']+)'\\)"));
+  if(!m){fail++;console.log('FAIL film message',k,'not found');continue}
+  t('film '+k+' in Arabic',[m[1],m[3],m[5]].join('\n'),'danger');t('film '+k+' in English',[m[2],m[4],m[5]].join('\n'),'danger')}
 console.log('empty =>',Engine.analyze('   ').level);
 // registry
 const REG=[{h:'dijlacoffee_demo',ph:'07700000101'},{h:'nakhlastudio_demo',ph:'07800000202'}];
