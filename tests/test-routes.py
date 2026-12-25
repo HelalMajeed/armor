@@ -43,7 +43,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
 
-        async def page(path='', w=1440, h=900, result=None, leak=False, delay=0, init=None, on=None):
+        async def page(path='', w=1440, h=900, result=None, leak=False, delay=0, init=None, on=None, apis=None, sent=None):
             # on: a browser with a graphics chip (a drawn one), where things move by a clock the test turns
             c = await (on or b).new_context(viewport={'width': w, 'height': h}, reduced_motion='no-preference' if on else 'reduce')
             pg = await c.new_page()
@@ -54,8 +54,12 @@ async def main():
                 u = r.request.url
                 if u.startswith(base): return await r.continue_()
                 if ':3100/' not in u: return await r.abort()
-                h = {'access-control-allow-origin': base[:-1], 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type'}
+                h = {'access-control-allow-origin': base[:-1], 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE'}
                 if r.request.method == 'OPTIONS': return await r.fulfill(status=204, headers=h)
+                q = u.split(':3100')[1].split('?')[0]
+                if apis is not None and r.request.method != 'GET': sent.append(r.request.method + ' ' + q)
+                if apis and q in apis: return await r.fulfill(status=200 if apis[q] != 'broken' else 500, json=apis[q] if apis[q] != 'broken' else {'error': 'server'}, headers=h)
+                if apis: return await r.fulfill(status=404, json={'error': 'not_found'}, headers=h)
                 if u.endswith('/api/checkup'): return await r.fulfill(json={'leak': leak, 'ai': False}, headers=h)
                 if u.endswith('/api/namescan'):
                     await asyncio.sleep(delay)
@@ -298,6 +302,55 @@ async def main():
         a = await pg.evaluate(now)
         await pg.wait_for_timeout(300)
         ok(await pg.evaluate(now) == a and await visible(pg, '.fm-took'), 'with less motion one picture stands still, showing how both sides end')
+
+        # the leak watch: while it is off the console says so, takes no email, and still lets the owner remove the ones saved before
+        async def owner(watch, tab='#console', en=False):
+            sent = []
+            pg = await page(tab, sent=sent, apis={
+                '/api/leakwatch': watch, '/api/checkup': {'leak': False, 'ai': False}, '/api/tripwires': {'tripwires': []},
+                '/api/overview': {'business': {'name': 'Dijla', 'phone': '+9647800000000', 'plan': 'free', 'planUntil': None, 'limits': {'sites': 1, 'tripwires': 3, 'watchEmails': 1}}, 'score': 40, 'parts': {'site': None, 'hygiene': 40}, 'next': None,
+                                  'checklist': [], 'alerts': [], 'counts': {'sites': 0, 'verified': 0, 'tripwires': 0, 'access': 1, 'stale': 1, 'unread': 0}},
+                '/api/sites': {'sites': [], 'deepscan': 'off'},
+                '/api/registry': {'entries': [], 'link': None, 'copycats': [{'kind': 'handle', 'platform': 'tiktok', 'value': 'dijla.x', 'real': 'dijla', 'seen': 2, 'lastAt': 1}]},
+                '/api/access': {'platforms': {'instagram': {'name': T('انستغرام', 'Instagram'), 'steps': [T('افتح الإعدادات', 'Open the settings')], 'url': 'https://example.com'}},
+                                'people': [{'id': 'p1', 'person': 'Ali', 'role': 'editor', 'platform': 'instagram', 'asset': '@dijla', 'status': 'active', 'stale': True, 'confirmedAt': 1}]}})
+            await pg.wait_for_timeout(500)
+            if en:
+                await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                await pg.wait_for_timeout(200)
+            return pg, sent
+        LW = "(p=>({shown:!p.hidden,note:p.querySelector('.lw-note').textContent,form:!document.querySelector('#lw-form').hidden,count:document.querySelector('#lw-count').textContent,rows:document.querySelectorAll('#lw-list .row').length,text:p.innerText}))(document.querySelector('#lw-panel'))"
+        pg, sent = await owner(None)
+        v = await pg.evaluate(LW)
+        ok(await visible(pg, '#ov-score,#pane-console') and not pg.errs, 'the stand-in owner is signed in ' + str(pg.errs[:2]))
+        ok(v['shown'] and 'متوقفة مؤقتاً' in v['note'] and not v['form'], 'leak watch off: the console says it is paused and asks for no email')
+        ok('أسبوع' not in v['text'], 'leak watch off: no word about a weekly check')
+        await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+        await pg.wait_for_timeout(200)
+        v = await pg.evaluate(LW)
+        ok('temporarily unavailable' in v['note'] and 'two-step' in v['note'] and 'week' not in v['text'], 'leak watch off: the same in English, with what to do until it is back')
+        pg, sent = await owner({'watching': False, 'limit': 0, 'emails': [{'id': 'lw1', 'email': 'a@b.iq', 'total': 0, 'withPasswords': 0, 'level': 'pending', 'checkedAt': None}]})
+        v = await pg.evaluate(LW)
+        ok(v['rows'] == 1 and not v['form'] and 'متوقفة مؤقتاً' in v['note'] and 'بانتظار' not in v['text'] and '/' not in v['count'], 'leak watch off with an email saved: it is listed, not shown as waiting for a check')
+        await pg.evaluate("document.querySelector('[data-lw-act=remove]').click()")
+        await pg.wait_for_timeout(300)
+        ok(sent == ['DELETE /api/leakwatch/lw1'], 'leak watch off: a saved email can still be removed ' + str(sent))
+        pg, sent = await owner({'watching': True, 'limit': 5, 'emails': []})
+        v = await pg.evaluate(LW)
+        ok(v['shown'] and v['form'] and v['count'] == '0 / 5' and 'متوقفة' not in v['text'], 'leak watch on: the form is back by itself')
+        pg, sent = await owner('broken')
+        ok(not (await pg.evaluate(LW))['shown'], 'when the server gives no answer about the leak watch, the console claims nothing')
+
+        # taking a page or a person off is done by the platform or the owner; Armor gives the steps and follows up
+        pg, sent = await owner(None)
+        ok('خطوات' in await pg.evaluate("document.querySelector('[data-acc=steps]').textContent"), 'the access list offers steps, not a removal')
+        await pg.evaluate("document.querySelector('[data-acc=steps]').click()")
+        ok('فالإزالة تسويها إنت' in await pg.evaluate("document.querySelector('#ac-list').textContent"), 'and says that the owner does the removal')
+        for en in (False, True):
+            pg, sent = await owner(None, '#registry', en)
+            await pg.evaluate("document.querySelector('[data-cc=takedown]').click()")
+            v = await pg.evaluate("document.querySelector('dialog[open]').innerText")
+            ok(('Report @dijla.x on TikTok' in v and 'made and carried out by TikTok' in v) if en else ('الإبلاغ عن @dijla.x' in v and 'بيد' in v and 'شيل @' not in v), 'the report kit says who removes the page, in ' + ('English' if en else 'Arabic'))
 
         # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus
         pg = await page(w=390, h=664)
