@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (whether an email's password was in a known leak, an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), compare the plans, read the questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, a weekly watch on chosen emails for new leaks, firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), compare the plans, read the questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, an email leak watch (temporarily unavailable), firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -349,6 +349,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .pic-dlg .pic-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--card);z-index:1}
 .pic-dlg img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:var(--paper);border-bottom:1.5px solid var(--ink)}
 .pic-dlg .row-btns{padding:12px 16px}
+.pic-dlg .kit-who{margin:0;padding:12px 16px 0;line-height:1.7;font-size:.94rem}
 .pic-dlg .kit{margin:0;padding:14px 16px 16px;padding-inline-start:2.2em;display:grid;gap:16px}
 .pic-dlg .kit li{display:grid;gap:8px;justify-items:start} .pic-dlg .kit li>b{font:900 1.05rem/1.4 var(--body)} .pic-dlg .kit p{margin:0;line-height:1.7}
 .pic-dlg .kit .hp-text{background:#fff;border:1.5px solid var(--ink);padding:8px 10px;font-size:.88rem;justify-self:stretch;overflow-wrap:anywhere}
@@ -766,7 +767,7 @@ html{scroll-padding-top:88px}
       </div>
       <div class="show-pane" id="show-pages" role="tabpanel" aria-labelledby="st-pages">
         <div><h3 data-en="Customers know the real page is yours">زبونك يعرف إن الصفحة الحقيقية إلك</h3>
-          <ul><li><span data-en="We catch pages that imitate your name, and give you the steps to take them down">نكشف الصفحات اللي تقلّد اسمك، ونعطيك خطوات شيلها</span></li><li><span data-en="A “Verified by Armor” link for your bio">رابط «موثّق من Armor» تحطه بالبايو</span></li><li><span data-en="See who still has access to your pages: a former employee or an old agency">شوف منو بعده عنده وصول لصفحاتك: موظف سابق أو وكالة قديمة</span></li></ul>
+          <ul><li><span data-en="We catch pages that imitate your name, and guide you through reporting them to the platform">نكشف الصفحات اللي تقلّد اسمك، ونمشي وياك بخطوات الإبلاغ عنها للمنصة</span></li><li><span data-en="A “Verified by Armor” link for your bio">رابط «موثّق من Armor» تحطه بالبايو</span></li><li><span data-en="See who still has access to your pages: a former employee or an old agency">شوف منو بعده عنده وصول لصفحاتك: موظف سابق أو وكالة قديمة</span></li></ul>
           <div class="row-btns"><a class="btn solid" href="#check-copy" data-en="See who copies you">شوف منو يقلّدك</a></div></div>
         <div class="mock" aria-hidden="true"><div class="m-band lime" data-en="Verified. This is the real page.">موثّق. هذي الصفحة الحقيقية.</div>
           <div class="m-line"><span data-en="Dijla Coffee (example)">قهوة دجلة (مثال)</span><span class="m-code">@dijlacoffee_demo</span></div>
@@ -983,7 +984,7 @@ html{scroll-padding-top:88px}
       <p class="lead" data-en="We never ask for a password or a code. Anyone who does is a scammer.">ما نطلب كلمة سر ولا أي رمز. وأي أحد يطلبهم منك محتال.</p></div>
     <div class="choices"><div class="ch-tabs" role="tablist" aria-label="المساعدة" data-al-en="Help">
       <button type="button" role="tab" id="hpt-stolen" aria-controls="hp-stolen" aria-selected="true" data-hp="stolen"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><span><b data-en="My account was stolen">انسرق حسابي</b><small data-en="The official steps to get it back">الخطوات الرسمية حتى ترجّعه</small></span></button>
-      <button type="button" role="tab" id="hpt-fake" aria-controls="hp-fake" aria-selected="false" data-hp="fake"><svg class="ic" aria-hidden="true"><use href="#i-two"/></svg><span><b data-en="A page is copying me">صفحة تقلّدني</b><small data-en="How to report it and have it removed">شلون تبلّغ عنها وتنشال</small></span></button>
+      <button type="button" role="tab" id="hpt-fake" aria-controls="hp-fake" aria-selected="false" data-hp="fake"><svg class="ic" aria-hidden="true"><use href="#i-two"/></svg><span><b data-en="A page is copying me">صفحة تقلّدني</b><small data-en="The official steps to report it">الخطوات الرسمية حتى تبلّغ عنها</small></span></button>
       <button type="button" role="tab" id="hpt-track" aria-controls="hp-track" aria-selected="false" data-hp="track"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><span><b data-en="I have a case number">عندي رقم حالة</b><small data-en="See where your case stands">شوف وين وصلت حالتك</small></span></button>
     </div>
       <a href="#check-msg"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span><b data-en="A message worries me">وصلتني رسالة تخوّف</b><small data-en="Check it before you answer">افحصها قبل لا ترد</small></span></a>
@@ -1054,7 +1055,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.4">build 2026-12-25.4</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.5">build 2026-12-25.5</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1139,7 +1140,8 @@ html{scroll-padding-top:88px}
       <div class="panel live-only" id="wk-panel" hidden></div>
       <div class="panel live-only" id="lw-panel" hidden>
         <div class="panel-h"><h2 data-en="Leak watch">مراقبة التسريبات</h2><span class="mono" id="lw-count"></span></div>
-        <p class="lw-note" data-en="Add the emails your pages are registered with. We check them every week and alert you when one shows up in a new leak.">أضف الإيميلات المسجّلة بيها صفحاتك. نفحصها كل أسبوع وننبّهك إذا طلع واحد منها بتسريب جديد.</p>
+        <p class="lw-note" id="lw-off" data-en="Email leak watch is temporarily unavailable, so no emails are being checked right now. Armor’s other checks keep working. Until it is back, the best step is to turn on two-step login for your email and your pages.">مراقبة تسريبات الإيميل متوقفة مؤقتاً، فما ينفحص أي إيميل هسه. باقي فحوصات Armor شغّالة مثل ما هي. ولحد ما ترجع، أحسن خطوة: فعّل التحقق بخطوتين على إيميلك وصفحاتك.</p>
+        <p class="lw-note" id="lw-on" data-en="Add the emails your pages are registered with. We alert you when one shows up in a new leak." hidden>أضف الإيميلات المسجّلة بيها صفحاتك، وننبّهك إذا طلع واحد منها بتسريب جديد.</p>
         <div id="lw-list"></div>
         <form class="c-form" id="lw-form">
           <label for="lw-email" data-en="Email to watch">إيميل للمراقبة</label>
@@ -1336,7 +1338,7 @@ html{scroll-padding-top:88px}
         <li data-en="Check a site before you prove it is yours, or test anything you did not allow.">نفحص موقع قبل ما تثبت إنه إلك، أو نختبر شي ما سمحت بيه.</li>
       </ul>
       <h2 data-en="Who else touches it">منو غيرنا يوصله</h2>
-      <p data-en="To do the work we use: WhatsApp (Meta) to send codes and alerts; the push services named above; an AI model service, only for the checks that use AI; and a leak database to look up the emails you add. Each gets only what that one step needs.">حتى نشتغل نستخدم: واتساب (Meta) لإرسال الرموز والتنبيهات؛ خدمات الإشعارات اللي فوق؛ خدمة نموذج ذكاء اصطناعي، بس للفحوصات اللي تحتاجه؛ وقاعدة بيانات تسريبات حتى ندوّر على الإيميلات اللي تضيفها. كل وحدة توصلها بس اللي تحتاجه هذيچ الخطوة.</p>
+      <p data-en="To do the work we use: WhatsApp (Meta) to send codes and alerts; the push services named above; an AI model service, only for the checks that use AI; and a leak database to look up the emails you add (this check is paused for now, so nothing is sent to it). Each gets only what that one step needs.">حتى نشتغل نستخدم: واتساب (Meta) لإرسال الرموز والتنبيهات؛ خدمات الإشعارات اللي فوق؛ خدمة نموذج ذكاء اصطناعي، بس للفحوصات اللي تحتاجه؛ وقاعدة بيانات تسريبات حتى ندوّر على الإيميلات اللي تضيفها (هذا الفحص متوقف مؤقتاً، فما ينرسل لها شي هسه). كل وحدة توصلها بس اللي تحتاجه هذيچ الخطوة.</p>
       <h2 data-en="How long">لمتى</h2>
       <p data-en="As long as your account is open. A name scan report is open to anyone with its link and is deleted after 30 days. To delete your account and everything in it, message us on WhatsApp from your number.">طول ما حسابك مفتوح. تقرير الفحص بالاسم يفتحه أي أحد عنده الرابط، وينمسح بعد 30 يوم. حتى نمسح حسابك وكل اللي بيه، راسلنا على واتساب من رقمك.</p>
     </article>
@@ -2064,16 +2066,16 @@ function renderScore(){const s=Engine.score(state.checks,ITEMS),lv=s<40?'danger'
 function renderChecklist(){$('#ck-list').replaceChildren(...ITEMS.map(i=>el('label',{class:'ck'},
   el('input',{type:'checkbox',id:'ck-'+i.id,checked:!!state.checks[i.id],onchange:e=>{state.checks[i.id]=e.target.checked;renderScore()}}),
   el('span',{text:L(i.ar,i.en)}),el('span',{class:'w',text:'+'+i.w}))))}
-function renderAlerts(){const own=PEOPLE.filter(p=>state.revoked[p.id]).map(p=>({sev:'info',ar:'انقطع وصول '+p.ar,en:'Access revoked for '+p.en,t:['هسه','Just now']}));
+function renderAlerts(){const own=PEOPLE.filter(p=>state.revoked[p.id]).map(p=>({sev:'info',ar:'مسجّل إن وصول '+p.ar+' انشال',en:'Marked as removed: '+p.en,t:['هسه','Just now']}));
   $('#al-list').replaceChildren(...[...own,...ALERTS].map(a=>el('li',{class:'al',style:'--sev:'+SEV[a.sev][0]+';--sevt:'+SEV[a.sev][1]},
     el('div',{class:'meta'},el('span',{class:'sev',text:SEV[a.sev][2]}),el('span',{text:L(...a.t)})),el('p',{text:L(a.ar,a.en)}))))}
 function renderAccess(focusId){const open=PEOPLE.filter(p=>p.risk&&!state.revoked[p.id]).length;
-  const sum=$('#ac-sum');sum.textContent=open?L(open+' وصول لازم ينقطع اليوم','Access to revoke today: '+open):L('ماكو وصول زايد.','No leftover access.');sum.style.setProperty('--sumc',open?C.danger:C.clear);
+  const sum=$('#ac-sum');sum.textContent=open?L(open+' وصول لازم تشيله اليوم','Access for you to remove today: '+open):L('ماكو وصول زايد.','No leftover access.');sum.style.setProperty('--sumc',open?C.danger:C.clear);
   $('#ac-list').replaceChildren(...PEOPLE.map(p=>{const off=!!state.revoked[p.id];return el('div',{class:'row'+(off?' off':'')},
     el('div',{class:'who'},el('b',{text:L(p.ar,p.en)}),el('span',{text:L(...p.r)}),p.risk&&!off?el('span',{class:'risk',text:L(...p.risk)}):null),
     el('div',{class:'tags'},p.acc.map(a=>el('span',{class:'tag',text:a}))),
-    el('div',{class:'last',text:off?L('الوصول مقطوع','Access revoked'):L(...p.last)}),
-    el('div',{class:'act'},el('button',{class:'btn'+(p.risk&&!off?' solid':''),type:'button','data-p':p.id,text:off?L('رجّع الوصول','Restore access'):L('اقطع الوصول','Revoke access'),
+    el('div',{class:'last',text:off?L('مسجّل إن الوصول انشال','Marked as removed'):L(...p.last)}),
+    el('div',{class:'act'},el('button',{class:'btn'+(p.risk&&!off?' solid':''),type:'button','data-p':p.id,text:off?L('تراجع','Undo'):L('شلته، سجّلها','Mark as removed'),
       onclick:()=>{state.revoked[p.id]=!off;renderAccess(p.id);renderAlerts()}})))}));
   if(focusId){const b=$('[data-p="'+focusId+'"]');b&&b.focus()}}
 function renderWires(){$('#tw-list').replaceChildren(...[...WIRES,...state.wires].map(w=>el('div',{class:'row'},
@@ -2282,9 +2284,11 @@ function liveSec(){const s=live.sec,box=$('#sec-live');if(!box)return;const old=
 function secSpot(e){const own=['data-do','data-status','data-which','data-inc'].find(k=>e.hasAttribute(k));if(!own)return null;const card=e.closest('[data-act]');return(card?'[data-act="'+CSS.escape(card.dataset.act)+'"] ':'')+'['+own+'="'+CSS.escape(e.getAttribute(own))+'"]'}
 
 /* ---------- console: leak watch ---------- */
-function liveWatch(){const w=live.watch,p=$('#lw-panel');if(!w){p.hidden=true;return}
-  $('#lw-count').textContent=w.emails.length+' / '+w.limit;$('#lw-form').hidden=w.emails.length>=w.limit;
-  const say=e=>e.level==='pending'?L('بانتظار أول فحص','Waiting for the first check'):e.level==='clear'?L('ما طلع بأي تسريب معروف','Not in any known leak'):e.level==='warn'?L('طلع بتسريبات، بدون كلمات سر','In leaks, with no passwords'):L(e.withPasswords+' من التسريبات بيها كلمة سره. بدّل كلمة السر.',e.withPasswords+' of the leaks hold its password. Change the password.');
+/* The API answers null, or watching:false with the emails saved before, while the leak watch is off. No answer at all: nothing is said about it. */
+function liveWatch(){const w=live.watch||{watching:false,emails:[],limit:0},p=$('#lw-panel'),on=w.watching!==false;p.hidden=live.watch===undefined;if(p.hidden)return;
+  $('#lw-off').hidden=on;$('#lw-on').hidden=!on;
+  $('#lw-count').textContent=on?w.emails.length+' / '+w.limit:L('متوقفة مؤقتاً','Paused for now');$('#lw-form').hidden=!on||w.emails.length>=w.limit;
+  const say=e=>e.level==='pending'?on?L('بانتظار أول فحص','Waiting for the first check'):L('محفوظ، وما انفحص بعد','Saved, not checked yet'):e.level==='clear'?L('ما طلع بأي تسريب معروف','Not in any known leak'):e.level==='warn'?L('طلع بتسريبات، بدون كلمات سر','In leaks, with no passwords'):L(e.withPasswords+' من التسريبات بيها كلمة سره. بدّل كلمة السر.',e.withPasswords+' of the leaks hold its password. Change the password.');
   $('#lw-list').replaceChildren(...w.emails.map(e=>el('div',{class:'row','data-lw':e.level},
     el('div',{class:'who'},el('b',{dir:'ltr',text:e.email}),el('span',{text:say(e)})),
     el('div',{class:'tags'},e.level==='pending'?null:el('span',{class:'tag','data-level':e.level,text:L(e.total+' تسريب',e.total+(e.total===1?' leak':' leaks'))})),
@@ -2309,7 +2313,7 @@ async function liveEnter(){
 /* Read again only when older than this: a full load is many requests, and the API limits them per address. */
 const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
 async function loadAll(){live.loading=performance.now()||1;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
-  try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>null)]);
+  try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>undefined)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
     {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
@@ -2614,7 +2618,7 @@ function liveAccess(){const P=live.access.platforms,people=live.access.people,st
       el('div',{class:'tags'},el('span',{class:'tag',text:pl?pl.name.en:p.platform}),p.asset?el('span',{class:'tag',text:p.asset}):null),
       el('div',{class:'last',text:off?L('انشال وصوله ','Access removed ')+ago(p.revokedAt):L('تأكدت منه ','Confirmed ')+ago(p.confirmedAt)}),
       el('div',{class:'act'},off?el('button',{class:'chipbtn',type:'button',text:L('احذف من القائمة','Delete from the list'),onclick:()=>accAct(p,'delete')})
-        :[el('button',{class:'btn'+(p.stale?' solid':''),type:'button','data-acc':'steps',text:open?L('سكّر','Close'):L('شيل وصوله','Remove access'),onclick:()=>{live.openSteps=open?null:p.id;liveAccess()}}),' ',
+        :[el('button',{class:'btn'+(p.stale?' solid':''),type:'button','data-acc':'steps',text:open?L('سكّر','Close'):L('خطوات إزالة وصوله','Steps to remove access'),onclick:()=>{live.openSteps=open?null:p.id;liveAccess()}}),' ',
           p.stale?el('button',{class:'chipbtn',type:'button',text:L('بعده يحتاجه','Still needed'),onclick:()=>accAct(p,'confirm')}):null]));
     const steps=open&&!off&&pl?el('div',{class:'proof'},
       el('p',{text:L('Armor ما يملك كلمات سرّك، فالإزالة تسويها إنت. الخطوات على ','Armor never holds your passwords, so the removal is done by you. The steps on ')+B(pl.name)+':'}),
@@ -2663,7 +2667,7 @@ function liveRegistry(){const out=$('#rg-out'),r=live.reg;
   const at=c=>(c.kind==='handle'?'@':'');
   $('#rg-copy').replaceChildren(...(live.copycats.length?[el('h3',{class:'sub',text:L('أسماء تقلّدك، بحث عنها الناس','Names imitating you that people looked up')}),...live.copycats.map(c=>el('div',{class:'row'},
     el('div',{class:'who'},el('b',{dir:'ltr',text:at(c)+c.value}),el('span',{class:'risk',text:L('يقلّد ','Imitates ')+'\u2066'+at(c)+c.real+'\u2069'})),el('div',{class:'tags'},el('span',{class:'tag',text:c.platform||c.kind})),
-    el('div',{class:'last',text:L('انبحث عنه '+c.seen+' مرة، آخرها ','Looked up '+c.seen+' times, last ')+ago(c.lastAt)}),el('div',{class:'act'},c.kind==='handle'?el('button',{class:'btn','data-cc':'takedown',type:'button',text:L('شيله','Take it down'),onclick:()=>takeDown({platform:c.platform,fake:c.value,real:c.real,name:live.ov.business.name,verify:verifiedUrl(),url:nsLink(c.platform,c.value),team:false})}):null)))]:[]));liveLink()}
+    el('div',{class:'last',text:L('انبحث عنه '+c.seen+' مرة، آخرها ','Looked up '+c.seen+' times, last ')+ago(c.lastAt)}),el('div',{class:'act'},c.kind==='handle'?el('button',{class:'btn','data-cc':'takedown',type:'button',text:L('بلّغ عنه','Report it'),onclick:()=>takeDown({platform:c.platform,fake:c.value,real:c.real,name:live.ov.business.name,verify:verifiedUrl(),url:nsLink(c.platform,c.value),team:false})}):null)))]:[]));liveLink()}
 
 /* ---------- shield: the firewall file inside the customer's site, and who it caught ---------- */
 const SHDEMO=[{ip:'203.0.113.24',n:212,k:['sqli','scanner'],t:['قبل ٦ دقايق','6 min ago']},{ip:'198.51.100.7',n:38,k:['brute'],t:['قبل ساعتين','2 h ago']},{ip:'192.0.2.61',n:5,k:['probe'],t:['أمس','Yesterday']}];
@@ -2781,7 +2785,7 @@ async function picShow(canvas,name,title){const d=picDlg(),blob=await new Promis
       el('a',{class:canShare?'btn':'btn solid',href:url,download:name,'data-pic':'save',text:L('احفظ الصورة','Save the picture')})));
   if(!d.open)d.showModal()}
 
-/* ---------- a copycat: everything to take it down, in one place ---------- */
+/* ---------- a copycat: everything to report it, in one place ---------- */
 const G_FAKE_EXTRA={telegram:[['افتح بوت تيليغرام الرسمي @NoToScam وارسله اسم الحساب المزيف وشرح قصير.','Open Telegram\'s official bot @NoToScam and send it the fake account\'s name with a short explanation.']],
   youtube:[['افتح القناة المزيفة ← تبويب «حول» ← علم الإبلاغ ← الإبلاغ عن المستخدم ← انتحال الشخصية.','Open the fake channel > About > the report flag > Report user > Impersonation.']]};
 /* A function, not a value: IG_FORM is declared further down the page. */
@@ -2790,7 +2794,8 @@ function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||
   const text='This account ('+fake+')'+(pn?' on '+pn:'')+' is impersonating my business'+(c.name?' ('+c.name+')':'')+'. It copies our name to deceive our customers.'+(real?' Our only official account is '+real+'.':'')+(verify?' Our accounts verified by Armor: '+verify:'')+' Please remove the impersonating account.';
   const steps=(G_FAKE[plat]||G_FAKE_EXTRA[plat]||[['افتح الحساب المزيف، ومن قائمته اختار «إبلاغ»، وبعدين «ينتحل شخصية».','Open the fake account, choose Report from its menu, then impersonation (pretending to be someone).']]).map(t=>L(...t));
   const link=KIT_LINK()[plat];
-  d.replaceChildren(el('div',{class:'pic-h'},el('b',{dir:'auto',text:pn?L('شيل '+fake+' من '+pn,'Take down '+fake+' on '+pn):L('شيل '+fake,'Take down '+fake)}),el('button',{class:'chipbtn',type:'button','data-pic':'close',text:L('سد','Close'),onclick:()=>d.close()})),
+  d.replaceChildren(el('div',{class:'pic-h'},el('b',{dir:'auto',text:pn?L('الإبلاغ عن \u2066'+fake+'\u2069 على '+pn,'Report \u2066'+fake+'\u2069 on '+pn):L('الإبلاغ عن \u2066'+fake+'\u2069','Report \u2066'+fake+'\u2069')}),el('button',{class:'chipbtn',type:'button','data-pic':'close',text:L('سد','Close'),onclick:()=>d.close()})),
+    el('p',{class:'kit-who',text:L('Armor يعطيك الخطوات الرسمية ونص بلاغ جاهز وصورة تحذّر متابعينك. قرار الحذف وتنفيذه بيد '+(pn||'المنصة')+'.','Armor gives you the official steps, a report text ready to send and a picture to warn your followers. The decision to remove the account is made and carried out by '+(pn||'the platform')+'.')}),
     el('ol',{class:'kit'},
       el('li',{'data-kit':'evidence'},el('b',{text:L('صوّره أول','Screenshot it first')}),el('p',{text:L('صوّر الحساب ورسائله قبل لا يغيّر اسمه أو ينحذف: هذا دليلك.','Screenshot the account and its messages before it changes its name or disappears: that is your evidence.')}),
         c.url&&plat?outLink(c.url,L('افتح الحساب المزيف','Open the fake account'),'btn'):null),
@@ -3290,7 +3295,7 @@ function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;banne
   box.replaceChildren(el('p',{class:'hl-v'+(k.danger?' bad':''),'data-hl':'verdict',text:say.head}),
     el('div',{class:'hl-stats'},el('div',{},el('b',{text:String(found)}),el('span',{text:L('صفحاتكم ومواقعكم لقيناها','your pages and sites found')})),
       el('div',{},el('b',{text:String(looks)}),el('span',{text:L('أسماء تشبه اسمكم','look-alike names')})),el('div',{},el('b',{text:String(bad)}),el('span',{text:L('تحتاج انتباه','need attention')}))),
-    cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('شيله بخطوات جاهزة','Take it down, step by step'),
+    cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('بلّغ عنه خطوة بخطوة','Report it, step by step'),
       onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):'',
     ...missed,
     el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
@@ -3316,7 +3321,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
   const plist=r.problems.map(p=>{const [plat,at]=p.about.includes(':@')?p.about.split(':@'):[null,null];
     return el('li',{style:sevStyle(sevOf(p.level)),'data-level':p.level,'data-area':p.area,'data-about':p.about},
       el('span',{class:'ttl',dir:'auto',text:L(p.title.ar,p.title.en)}),p.fix?el('span',{class:'fix',text:L(p.fix.ar,p.fix.en)}):null,
-      plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'takedown',text:L('شيله','Take it down'),onclick:()=>takeDown({platform:plat,fake:at,real,name:r.query.input,url:nsLink(plat,at)})}):null):null)});
+      plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'takedown',text:L('بلّغ عنه','Report it'),onclick:()=>takeDown({platform:plat,fake:at,real,name:r.query.input,url:nsLink(plat,at)})}):null):null)});
   const limits=r.limits.filter(k=>NLIMIT[k]);
   ptBox('#ns-result',c.danger?'danger':serious?'warn':none?'idle':'clear',vd(c.danger?'!':serious?'!':none?'?':'✓',head),
     rb(L('وين لقيناكم','Where we found you'),where),
