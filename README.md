@@ -28,7 +28,7 @@ The site has three pages, so a visitor always knows where they are. One bar at t
 - The colours mean something: **lime** is check or go, **red** is something happened, **black** is your account. The paper grey is the background everywhere.
 - Under the film, two lines of logos move opposite ways, drawn in dots (`belts` in the script): the companies and technology we work with, then what we built. There is no heading on the page; the names are written for screen readers. The lines can be dragged, and stand still when less motion is asked for. Say "trusted by" only over a company that uses Armor and agreed to be named.
 - The home page opens with the film (`story` in the script), right under the bar. It is short, so that the logos under it are on the first screen too. Its title is there for screen readers and search only; the small word "simulation" in its corner stays, because it shows a real page being taken. Two phones, one attack each time, without Armor and with it. First a fake support message on FreeZone's page (ours, and a real screenshot), then a fake update on the phone. The phones are pictures, and the screens are ordinary elements laid on them at the angle the phones were rendered at (the two `matrix3d` in the styles). When the page is taken, only what a thief changes is painted over the screenshot. It plays by itself, a click stops it, and it is marked as a simulation. Its times are written once, in seconds, in `lens` (camera and ground) and `cuts` (everything else), and all of it runs on one clock. What the side with Armor shows must stay true to the product: the card shows the message check's own answer, and `tests/test-engine.js` reads the film's two messages and runs them through that check; the device check (Android) finds an app and tells the owner to remove it, and the owner removes it. The film waits for its pictures, for three seconds at most. `story.seek(seconds)` stops on a moment.
-- The free test comes right after the logos; its first question is on the first screen of a computer. The three cards ("What do you need right now?") come after the questions.
+- The free test comes right after the logos; its field is on the first screen of a computer. The three cards ("What do you need right now?") come after the questions.
 - The button in the bar says "Get started" and opens the sign-in, which opens an account for a new number. The console keeps its name in the footer, for people who have one.
 - **Plans** (`#plans`; the old `#pricing` leads there): Free, Starter and Growth, the three plans the API knows. What each card says follows the limits in the API's `src/config.ts`; change both together. No price is decided yet, so the cards say "price soon" and that all plans are free for now. Subscribe opens WhatsApp with the name of the plan; the team switches it on from the team page.
 - The console menu is grouped by what the business owns: overview and security center, your pages, your site, your devices, for technical teams. On a phone it is one button that says where you are.
@@ -77,11 +77,20 @@ The console reads the code scan and monitoring only when their tab is open, and 
 
 ## The free test (`#try`)
 
-Five questions about how easily a page could be stolen, one tap each, right under the logos. Each letter of ARMOR is one question: the right answer fills it, a wrong one leaves it red, "not sure" leaves it dashed. The result counts what to close and what to check apart, lists the most important first, and leads to a free account or to a real check.
+"How easy is your page to steal?", right under the logos. It is the first thing a visitor can do on the page.
 
-- It runs in the browser only: the answers are sent nowhere and kept nowhere.
+**The field.** Type a business name, an @page or a site address and the name scan runs right there (the same scan as on the banner and on the checks page; `NS.hero` says which section shows its answer). Beside the field stands an example report, called an example.
+
+- While it runs: its live log, and an offer to answer the five questions in the meantime.
+- The answer: the verdict, three numbers, the three worst things (a copycat with "Report it"), how many more there are, and the full report. Then a strip that offers to keep watch and leads to the plans.
+- When nothing of the business was found it says that this does not mean it is safe, offers another name, and does not show the strip.
+- When the scan cannot run (too many scans, no answer) it says so under the field, keeps what was typed, and the questions still work.
+
+**The five questions.** What a scan cannot see from outside, one tap each. Each letter of ARMOR is one question: the right answer fills it, a wrong one leaves it red, "not sure" leaves it dashed. The result counts what to close and what to check apart, lists the most important first, and leads to a free account or back to the field.
+
+- They run in the browser only: the answers are sent nowhere and kept nowhere.
 - One tap answers one question: for a moment after each answer the buttons take no second tap.
-- There is nothing to type. The question about a password asks for yes or no and says never to tell anyone the password itself.
+- The question about a password asks for yes or no and says never to tell anyone the password itself.
 - The result always says that it comes from the answers and is not a scan. With all five right it also says that this does not mean there is no risk.
 - One question shows a fake message. `tests/test-engine.js` makes sure that Armor's own check calls it dangerous too.
 
