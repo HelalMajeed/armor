@@ -1055,7 +1055,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.6">build 2026-12-25.6</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-26.2">build 2026-12-26.2</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -2153,7 +2153,10 @@ const ERR={
   too_large:['الصورة كبيرة. ارفع لقطة شاشة عادية.','The picture is too large. Upload an ordinary screenshot.'],
   bad_handle:['اكتب اسم الصفحة بهذا الشكل: @yourshop','Type the page name like this: @yourshop'],
   bad_platform:['اختر المنصة، أو الصق رابط الصفحة كامل.','Choose the platform, or paste the full link to the page.'],
-  bad_fake:['اكتب رابط الصفحة المزيفة أو اسمها.','Type the fake page\'s link or name.'],
+  bad_fake:['اكتب رابط الصفحة المزيفة أو اسمها على انستغرام أو فيسبوك أو تيك توك.','Type the link or name of the fake page on Instagram, Facebook or TikTok.'],
+  fake_else:['هذا النموذج ياخذ صفحات انستغرام وفيسبوك وتيك توك بس، وهذا الرابط من مكان ثاني. راسلنا على واتساب ونمشي وياك بخطوات الإبلاغ.','This form takes pages on Instagram, Facebook and TikTok only, and this link is from somewhere else. Message us on WhatsApp and we go through the report steps with you.'],
+  real_else:['حتى تفتح بلاغ من هنا، لازم صفحتك الحقيقية تكون على انستغرام أو فيسبوك أو تيك توك، وهذا الرابط من مكان ثاني. راسلنا على واتساب ونساعدك.','To open a report here, your real page has to be on Instagram, Facebook or TikTok, and this link is from somewhere else. Message us on WhatsApp and we help you.'],
+  same_name:['الصفحتين بنفس الاسم. إذا كل وحدة على منصة، الصق الرابط الكامل للصفحتين حتى نميّز بيناتهم.','Both pages have the same name. If each is on a different platform, paste the full link of both pages so we can tell them apart.'],
   same_page:['الصفحة المزيفة وصفحتك نفس الاسم. تأكد من الاسمين.','The fake page and your page have the same name. Check both names.'],
   no_case:['ما لقينا حالة بهذا الرقم. تأكد منه.','No case has this number. Check it.'],
   bad_slug:['اسم الرابط حروف إنجليزية وأرقام وشرطة، من ٣ إلى ٣٠.','A link name is English letters, digits and dashes, 3 to 30 long.'],
@@ -2794,8 +2797,13 @@ const G_FAKE_EXTRA={telegram:[['افتح بوت تيليغرام الرسمي @N
 const KIT_LINK=()=>({instagram:[IG_FORM,['استمارة انستغرام الرسمية لانتحال الشخصية','Instagram\'s official impersonation form']],telegram:['https://t.me/notoscam',['افتح @NoToScam','Open @NoToScam']],youtube:['https://support.google.com/youtube/answer/2801947',['سياسة يوتيوب لانتحال الشخصية','YouTube\'s impersonation policy']]});
 /* Where the server opens a fake page case: CASE_PLATFORMS in the API's cases.ts, and the choices on the help form. It refuses a page from anywhere else. */
 const CASE_ON=['instagram','facebook','tiktok'];
-function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||NPN[plat]||plat):'',fake=atName(c.fake),real=c.real?atName(c.real):'',verify=c.verify||'';
-  const text='This account ('+fake+')'+(pn?' on '+pn:'')+' is impersonating my business'+(c.name?' ('+c.name+')':'')+'. It copies our name to deceive our customers.'+(real?' Our only official account is '+real+'.':'')+(verify?' Our accounts verified by Armor: '+verify:'')+' Please remove the impersonating account.';
+/* A link the fake page form does not take: a site, or a page anywhere but on those three. Their own short links (fb.me) are left for the server to answer. */
+const CASE_HOST=/(^|\.)(instagram\.com|instagr\.am|facebook\.com|fb\.com|fb\.me|fb\.watch|tiktok\.com)$/;
+function linkElsewhere(v){if(!v.includes('/'))return false;try{const h=new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname;return h.includes('.')&&!CASE_HOST.test(h)}catch(e){return false}}
+function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||NPN[plat]||plat):'',fake=atName(c.fake),real=c.real?atName(c.real):'',verify=c.verify||'',
+    // a copycat with exactly the owner's name: only the platform tells the two pages apart
+    twin=real&&c.realOn&&c.realOn!==plat&&real.toLowerCase()===fake.toLowerCase()?NPN[c.realOn]||'':'';
+  const text='This account ('+fake+')'+(pn?' on '+pn:'')+' is impersonating my business'+(c.name?' ('+c.name+')':'')+'. It copies our name to deceive our customers.'+(real?' Our only official account is '+real+(twin?' on '+twin:'')+'.':'')+(verify?' Our accounts verified by Armor: '+verify:'')+' Please remove the impersonating account.';
   const steps=(G_FAKE[plat]||G_FAKE_EXTRA[plat]||[['افتح الحساب المزيف، ومن قائمته اختار «إبلاغ»، وبعدين «ينتحل شخصية».','Open the fake account, choose Report from its menu, then impersonation (pretending to be someone).']]).map(t=>L(...t));
   const link=KIT_LINK()[plat];
   d.replaceChildren(el('div',{class:'pic-h'},el('b',{dir:'auto',text:pn?L('الإبلاغ عن \u2066'+fake+'\u2069 على '+pn,'Report \u2066'+fake+'\u2069 on '+pn):L('الإبلاغ عن \u2066'+fake+'\u2069','Report \u2066'+fake+'\u2069')}),el('button',{class:'chipbtn',type:'button','data-pic':'close',text:L('سد','Close'),onclick:()=>d.close()})),
@@ -2806,11 +2814,11 @@ function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||
       el('li',{'data-kit':'report'},el('b',{text:pn?L('بلّغ '+pn,'Report it to '+pn):L('بلّغ المنصة','Report it to the platform')}),doList(steps),link?outLink(link[0],L(...link[1]),'btn solid'):null,
         el('p',{class:'hp-text',dir:'ltr',text}),copyBtn(text)),
       el('li',{'data-kit':'warn'},el('b',{text:L('حذّر متابعينك','Warn your followers')}),el('p',{text:L('صورة ستوري جاهزة باسم الحساب المزيف وحسابك الحقيقي. شاركها من حسابك.','A ready story picture with the fake account and your real one. Share it from your account.')}),
-        el('button',{class:'btn lime',type:'button','data-kit':'story',text:L('سوّي الصورة','Make the picture'),onclick:async()=>picShow(await picWarn('fake',{fake,real:real||c.name||'',platform:pn,verify,name:c.name}),'armor-warning.png',L('تحذير لمتابعينك','A warning for your followers'))})),
+        el('button',{class:'btn lime',type:'button','data-kit':'story',text:L('سوّي الصورة','Make the picture'),onclick:async()=>picShow(await picWarn('fake',{fake,real:twin?real+' ('+twin+')':real||c.name||'',platform:pn,verify,name:c.name}),'armor-warning.png',L('تحذير لمتابعينك','A warning for your followers'))})),
       c.team===false?null:!CASE_ON.includes(plat)?el('li',{'data-kit':'team'},el('b',{text:L('تحتاج مساعدة؟','Need help?')}),el('p',{text:L('فريقنا يفتح حالات للحسابات المزيفة على انستغرام وفيسبوك وتيك توك بس. لهذا الحساب راسلنا على واتساب، ونمشي وياك بخطوات الإبلاغ.','Our team opens cases for fake accounts on Instagram, Facebook and TikTok only. For this account, message us on WhatsApp and we go through the report steps with you.')}),
         el('a',{class:'btn','data-kit':'ask',href:waLink('report'),target:'_blank',rel:'noopener noreferrer',text:L('راسلنا على واتساب','Message us on WhatsApp')}))
       :el('li',{'data-kit':'team'},el('b',{text:L('خلّي فريقنا يتابعه','Have our team follow it up')}),el('p',{text:L('نفتح حالة ونتابع البلاغ وياك على واتساب.','We open a case and follow the report with you on WhatsApp.')}),
-        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,'')),80)}}))));
+        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,''),c.realOn),80)}}))));
   if(!d.open)d.showModal()}
 
 /* ---------- alerts on this phone or computer (the browser's own push; sw.js shows them) ---------- */
@@ -3277,6 +3285,8 @@ function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',l
 function nsLog(log,live){return el('ol',{class:'ns-log'},log.map((l,i)=>el('li',{'data-k':l.kind,class:live&&i===log.length-1?'now':''},el('span',{class:'t',dir:'ltr',text:(l.t/1000).toFixed(1)+'s'}),el('span',{text:L(l.ar,l.en)}))))}
 /* One reading of a scan's report, for the hero and the full report alike. A scan that confirmed nothing of yours is never good news, whatever else it saw. */
 const nsOwn=p=>p.how==='given'||p.how==='linked';
+/* The page to call the real one: Instagram first, then any other of the business's own. */
+const nsMain=r=>r.pages.find(p=>nsOwn(p)&&p.platform==='instagram')||r.pages.find(nsOwn)||{handle:'',platform:''};
 function nsSay(r){const c=r.counts,bad=c.danger+c.warn,mine=r.pages.filter(nsOwn).length+r.sites.filter(x=>x.how==='given'||x.how==='named').length,looks=r.copycats.reduce((n,c)=>n+c.platforms.reduce((m,p)=>m+p.found.length,0),0),
     seen=r.pages.length+r.sites.length+looks,none=!bad&&!mine;
   return{bad,mine,looks,none,missed:r.limits.filter(k=>k!=='instagram'&&k!=='outside_only'&&own(NLIMIT,k)).map(k=>L(...NLIMIT[k])),
@@ -3296,19 +3306,21 @@ function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;banne
   const r=v.report,say=nsSay(r),k=r.counts,bad=say.bad,found=say.mine,looks=say.looks,own=nsOwn,missed=say.missed.map(t=>el('p',{class:'hl-t','data-hl':'missed',text:t}));
   if(say.none){box.replaceChildren(el('p',{class:'hl-v','data-hl':'verdict',text:say.head}),el('p',{class:'hl-t',text:say.sub}),...missed,
       el('div',{class:'row-btns'},el('button',{class:'btn lime',type:'button','data-hl':'again',text:L('جرّب اسم ثاني','Try another name'),onclick:again}),more()));return}
-  const real=(r.pages.find(p=>own(p)&&p.platform==='instagram')||r.pages.find(own)||{}).handle||'';
+  const {handle:real,platform:realOn}=nsMain(r);
   const cp=r.problems.find(p=>p.area==='copycat'&&p.about.includes(':@'));const[cplat,cat]=cp?cp.about.split(':@'):[null,null];
   box.replaceChildren(el('p',{class:'hl-v'+(k.danger?' bad':''),'data-hl':'verdict',text:say.head}),
     el('div',{class:'hl-stats'},el('div',{},el('b',{text:String(found)}),el('span',{text:L('صفحاتكم ومواقعكم لقيناها','your pages and sites found')})),
       el('div',{},el('b',{text:String(looks)}),el('span',{text:L('أسماء تشبه اسمكم','look-alike names')})),el('div',{},el('b',{text:String(bad)}),el('span',{text:L('تحتاج انتباه','need attention')}))),
     cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('بلّغ عنه خطوة بخطوة','Report it, step by step'),
-      onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):'',
+      onclick:()=>takeDown({platform:cplat,fake:cat,real,realOn,name:r.query.input,url:nsLink(cplat,cat)})})):'',
     ...missed,
     el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
       el('button',{class:'btn',type:'button','data-hl':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,NS.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))})))}
 /* A fake-page report on the help form, filled in from the report: the copycat's link and the business's own page. */
-function reportFake(platform,handle,real){goPage('help-fake');
-  $('#hf-fake').value=nsLink(platform,handle);if(real)$('#hf-real').value='@'+real;HP.fake.res=null;HP.fake.err='';renderFake();setTimeout(()=>$('#hf-phone').focus(),400)}
+function reportFake(platform,handle,real,realOn){goPage('help-fake');
+  // with one name on both pages the server needs the full link of each
+  const twin=real&&real.toLowerCase()===handle.toLowerCase()&&realOn!==platform&&CASE_ON.includes(realOn);
+  $('#hf-fake').value=nsLink(platform,handle);if(real)$('#hf-real').value=twin?nsLink(realOn,real):'@'+real;HP.fake.res=null;HP.fake.err='';renderFake();setTimeout(()=>$('#hf-phone').focus(),400)}
 function renderName(){heroLive();const s=NS,v=s.view;
   if(s.phase==='idle')return ptBox('#ns-result','idle',vd('?',L('اكتب اسم مشروعك. نلاقي مواقعكم وصفحاتكم، ونشوف منو يقلّدكم وشنو المكشوف.','Type your business name. We find your sites and pages, who imitates you, and what is exposed.')));
   if(s.phase==='err')return ptBox('#ns-result','idle',vd('×',errText(s.err)));
@@ -3318,7 +3330,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
   if(v.status!=='done'||!r)return ptBox('#ns-result','idle',vd('×',L('الفحص انقطع قبل ما يكمل. جرّب مرة ثانية.','The scan was cut off before it finished. Try again.')),v.log.length?rb(null,nsLog(v.log,false)):null);
   const c=r.counts,say=nsSay(r),serious=say.bad,none=say.none,head=say.head,own=nsOwn;
   const mySites=r.sites.filter(x=>x.how==='given'||x.how==='named'),myPages=r.pages.filter(own),named=r.pages.filter(x=>x.how==='named'),other=r.pages.filter(x=>x.how==='other');
-  const real=(r.pages.find(p=>own(p)&&p.platform==='instagram')||r.pages.find(own)||{}).handle||'';
+  const {handle:real,platform:realOn}=nsMain(r);
   const chip=(href,label,note)=>el('a',{href,target:'_blank',rel:'noopener noreferrer',dir:'ltr'},label,note?el('small',{dir:'auto',text:note}):null);
   const where=mySites.length||myPages.length?el('div',{class:'ns-found'},
       mySites.map(x=>chip('https://'+x.final+'/',x.final,x.how==='given'?'':L('يبين إنه إلكم','looks like yours'))),
@@ -3327,7 +3339,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
   const plist=r.problems.map(p=>{const [plat,at]=p.about.includes(':@')?p.about.split(':@'):[null,null];
     return el('li',{style:sevStyle(sevOf(p.level)),'data-level':p.level,'data-area':p.area,'data-about':p.about},
       el('span',{class:'ttl',dir:'auto',text:L(p.title.ar,p.title.en)}),p.fix?el('span',{class:'fix',text:L(p.fix.ar,p.fix.en)}):null,
-      plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'takedown',text:L('بلّغ عنه','Report it'),onclick:()=>takeDown({platform:plat,fake:at,real,name:r.query.input,url:nsLink(plat,at)})}):null):null)});
+      plat?el('div',{class:'acts'},chip(nsLink(plat,at),L('افتحه','Open it')),p.area==='copycat'?el('button',{class:'chipbtn',type:'button','data-ns':'takedown',text:L('بلّغ عنه','Report it'),onclick:()=>takeDown({platform:plat,fake:at,real,realOn,name:r.query.input,url:nsLink(plat,at)})}):null):null)});
   const limits=r.limits.filter(k=>NLIMIT[k]);
   ptBox('#ns-result',c.danger?'danger':serious?'warn':none?'idle':'clear',vd(c.danger?'!':serious?'!':none?'?':'✓',head),
     rb(L('وين لقيناكم','Where we found you'),where),
@@ -3484,15 +3496,16 @@ function rsResume(c){const s=HP.stolen;if(!RS[c.platform])return;s.plat=c.platfo
   goPage('help-stolen');renderStolen()}
 
 function renderFake(){const s=HP.fake,r=s.res;
-  if(!r)return ptBox('#hf-result','idle',vd(s.err?'×':'?',s.err?errText(s.err):L('اكتب الصفحة المزيفة. تاخذ خطوات الإبلاغ عنها، وبلاغ يتابعه الفريق.','Type the fake page. You get the steps to report it, and a case the team follows up.')));
+  if(!r)return ptBox('#hf-result','idle',vd(s.err?'×':'?',s.err?errText(s.err):L('اكتب الصفحة المزيفة. تاخذ خطوات الإبلاغ عنها، وبلاغ يتابعه الفريق.','Type the fake page. You get the steps to report it, and a case the team follows up.')),
+    ['fake_else','real_else','same_name'].includes(s.err)?rb(null,el('a',{class:'btn','data-hf':'ask',style:'justify-self:start',href:waLink('report'),target:'_blank',rel:'noopener noreferrer',text:L('راسلنا على واتساب','Message us on WhatsApp')})):null);
   const p=r.platform,fake=atName(r.target),real=atName(r.real),text='This account ('+fake+') is impersonating my business ('+real+'). It copies our name and content to deceive our customers. '+real+' is the original account. Please remove the impersonating account.';
   ptBox('#hf-result','warn',vd('!',L('انفتح البلاغ. بلّغ عنها هسه بهذي الخطوات.','The case is open. Report the page now with these steps.')),
     rb(L('حالتك عند الفريق','Your case is with the team'),codeBlock(r.code,L('حالة Armor '+r.code+': صفحة مزيفة '+fake+' على '+PNAME[p]+' تنتحل صفحتي '+real+'.','Armor case '+r.code+': a fake page '+fake+' on '+PNAME[p]+' is posing as my page '+real+'.'))),
     r.seen===null?null:rb(null,el('p',{text:r.seen?L('تيك توك يقول هذا الحساب موجود هسه. نفحصه كل يوم، وحالتك تنغلق لحالها أول ما يختفي.','TikTok says this account exists right now. We check it daily, and your case closes by itself once it is gone.'):L('تيك توك يقول ماكو حساب بهذا الاسم هسه. تأكد إنك كتبت الاسم صح.','TikTok says no account has this name right now. Check that you typed the name correctly.')})),
     rb(L('شلون تبلّغ على ','How to report on ')+PNAME[p],doList([...G_FAKE[p],...G_FAKE_MORE].map(t=>L(...t))),p==='instagram'?outLink(IG_FORM,L('أو استمارة انستغرام الرسمية لانتحال الشخصية','Or Instagram\'s official impersonation form')):null),
     rb(L('نص جاهز تلصقه بالبلاغ','Ready text to paste into the report'),el('p',{class:'hp-text',text}),copyBtn(text)))}
-async function submitFake(){const s=HP.fake,fake=$('#hf-fake').value.trim(),real=$('#hf-real').value.trim(),phone=$('#hf-phone').value.trim();s.res=null;s.err=!fake?'bad_fake':!real?'bad_handle':!phone?'bad_phone':'';
-  if(!s.err)try{s.res={...(await api('POST','/api/help/fake',{fake,handle:real,phone,platform:s.plat})),real}}catch(x){s.err=x.code}
+async function submitFake(){const s=HP.fake,fake=$('#hf-fake').value.trim(),real=$('#hf-real').value.trim(),phone=$('#hf-phone').value.trim();s.res=null;s.err=!fake?'bad_fake':linkElsewhere(fake)?'fake_else':!real?'bad_handle':linkElsewhere(real)?'real_else':!phone?'bad_phone':'';
+  if(!s.err)try{s.res={...(await api('POST','/api/help/fake',{fake,handle:real,phone,platform:s.plat})),real}}catch(x){s.err=x.code==='same_page'&&x.data&&x.data.reason==='link'?'same_name':x.code}
   renderFake();ptPop('#hf-result');$('#hf-result').scrollIntoView({block:'nearest'})}
 
 function renderTrack(){const s=HP.track;
@@ -3585,7 +3598,7 @@ function renderTeam(){$('#tm-msg').textContent=TM.msg?errText(TM.msg):'';if(!TM.
     const st=el('select',{'aria-label':L('الحالة','Status')},['new','working','waiting','done','closed'].map(v=>el('option',{value:v,selected:v===c.status,text:v}))),
       pub=el('input',{maxlength:400,dir:'auto',placeholder:L('رسالة يشوفها صاحب الحالة','A note the owner sees'),value:c.publicNote}),prv=el('input',{maxlength:1000,dir:'auto',placeholder:L('ملاحظة للفريق فقط','A note for the team only'),value:c.teamNote});
     return el('div',{class:'tm-case'},el('div',{class:'tm-h'},el('b',{text:c.code}),el('span',{class:'pt-tag '+(c.kind==='stolen'?'red':c.kind==='pentest'?'me':'bad'),text:c.kind==='pentest'?L('طلب اختبار اختراق','Test request'):c.kind==='stolen'?L('صفحة مسروقة','Stolen page'):L('صفحة مزيفة','Fake page')}),el('span',{class:'pt-tag',text:PNAME[c.platform]||c.platform}),el('span',{text:ago(c.createdAt)})),
-      el('dl',{class:'hp-dl'},dt(L('الصفحة','Page')),dd(c.handle),c.target?[dt(L('المزيفة','Fake page')),dd(c.target+(c.targetSeen===null?'':c.targetSeen?L(' (موجودة على تيك توك)',' (on TikTok now)'):L(' (اختفت من تيك توك)',' (gone from TikTok)')))]:null,
+      el('dl',{class:'hp-dl'},dt(L('الصفحة','Page')),dd(c.handle+(c.answers&&c.answers.realPlatform?' ('+(PNAME[c.answers.realPlatform]||c.answers.realPlatform)+')':'')),c.target?[dt(L('المزيفة','Fake page')),dd(c.target+(c.targetSeen===null?'':c.targetSeen?L(' (موجودة على تيك توك)',' (on TikTok now)'):L(' (اختفت من تيك توك)',' (gone from TikTok)')))]:null,c.kind==='fake'&&c.target===c.handle?[dt(L('انتبه','Note')),dd(L('نفس الاسم على منصتين. تأكد أي صفحة هي الحقيقية قبل أي خطوة.','The same name on two platforms: confirm which page is real before you act.'))]:null,
         dt(L('واتساب','WhatsApp')),el('dd',{},outLink('https://wa.me/'+c.phone.replace(/\D/g,''),c.phone)),
         c.kind==='pentest'?[dt(L('سمح بالاختبار','Allowed by')),dd(String(c.answers.name||'')+(c.answers.authorizedAt?' ('+ago(c.answers.authorizedAt)+')':''))]:null,
         c.kind==='stolen'?[dt(L('يكدر يدخل','Can log in')),dd(c.answers.canLogin),dt(L('خطوات جربها','Steps tried')),el('dd',{dir:'ltr','data-tm':'rescue',text:Object.entries((c.answers.rescue||{}).steps||{}).map(([k,v])=>k+(v==='worked'?' ✓':' ×')).join('  ')||'-'}),
