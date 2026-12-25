@@ -2,6 +2,7 @@
 Needs Playwright (pip install playwright) and Chrome. The API is a stand-in inside this test; nothing leaves the computer.
 Run: python3 tests/test-routes.py [path to Chrome]"""
 import asyncio, functools, http.server, os, re, shutil, sys, threading
+from urllib.parse import unquote
 from playwright.async_api import async_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -484,7 +485,67 @@ async def main():
             v = v.replace('\u2066', '').replace('\u2069', '')
             ok(('Report @dijla.x on TikTok' in v and 'made and carried out by TikTok' in v) if en else ('الإبلاغ عن @dijla.x' in v and 'بيد' in v and 'شيل @' not in v), 'the report kit says who removes the page, in ' + ('English' if en else 'Arabic'))
             ok('\u2066@dijla.x\u2069' in title, 'the account name keeps its @ in front, in ' + ('English' if en else 'Arabic'))
+            ok(await pg.evaluate("!document.querySelector('dialog[open] [data-kit=case],dialog[open] [data-kit=ask]')"), 'in the console the kit offers no case and no WhatsApp help, as before, in ' + ('English' if en else 'Arabic'))
             ok(not re.search('prepares your evidence|يجهّز دليلك|follows? the report|يتابع', v), 'in the console the kit promises only what is in it: no evidence prepared, no follow-up, in ' + ('English' if en else 'Arabic'))
+        # a case is offered only where the server opens one (CASE_PLATFORMS in the API's cases.ts); for every other platform the site searches, help on WhatsApp
+        CASES = ('instagram', 'facebook', 'tiktok')
+        # the number that the page itself prints
+        NUMBER = 'https://wa.me/' + re.sub(r'\D', '', re.search(r'class="wa-num">([^<]+)<', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read())[1]) + '?text='
+        KIT = "(d=>({kase:!!d.querySelector('[data-kit=case]'),ask:(d.querySelector('[data-kit=ask]')||{}).href||'',team:(d.querySelector('[data-kit=team]')||{}).innerText||'',report:!!d.querySelector('[data-kit=report] li')}))(document.querySelector('dialog[open]'))"
+        def fake(plat): return scan(pages=[MINE], problems=[{'area': 'copycat', 'level': 'danger', 'about': plat + ':@dijla_x', 'title': T('حساب يقلّدك', 'An account copies you'), 'fix': T('بلّغ عنه', 'Report it')}], counts={'danger': 1, 'warn': 0, 'info': 0})
+        # every platform the page knows by name, read from the page, so a new one is tested the day it is added
+        plats = re.findall(r"(\w+):'", re.search(r'const NPN=\{([^}]*)\}', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read())[1])
+        ok(set(plats) >= {*CASES, 'telegram', 'youtube', 'snapchat', 'linktree', 'x'}, f'{len(plats)} platforms are checked: ' + ' '.join(plats))
+        for plat in plats:
+            for en in (False, True):
+                pg = await page('?scan=' + SID + '#check', result=fake(plat))
+                await pg.wait_for_selector('[data-ns=takedown]')
+                if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                await pg.evaluate("document.querySelector('[data-ns=takedown]').click()")
+                v, lang = await pg.evaluate(KIT), 'English' if en else 'Arabic'
+                if plat in CASES:
+                    await pg.evaluate("(document.querySelector('dialog[open] [data-kit=case]')||document.body).click()")
+                    await pg.wait_for_timeout(300)
+                    f = await pg.evaluate("[location.hash,document.querySelector('#hf-fake').value]")
+                    ok(v['kase'] and not v['ask'] and f[0] == '#help-fake' and plat in f[1] and f[1].endswith('dijla_x'), f'{plat}: a case can be opened, and the form has the account filled in, in {lang}')
+                else:
+                    said = unquote(v['ask'])
+                    ok(not v['kase'] and said.startswith(NUMBER) and ('need help reporting' in said if en else 'أحتاج مساعدة بالإبلاغ' in said) and v['report'], f'{plat}: no case button, the report steps stay, and WhatsApp offers help, in {lang}')
+                    ok(all(x in v['team'] for x in (('Instagram', 'Facebook', 'TikTok', 'WhatsApp') if en else ('انستغرام', 'فيسبوك', 'تيك توك', 'واتساب'))), f'{plat}: it says where a case can be opened, in {lang}')
+        for plat in ('tiktok', 'telegram'):
+            pg = await page('', result=fake(plat))
+            await pg.fill('#hero-q', 'dijla')
+            await pg.evaluate("document.querySelector('#hero-scan').requestSubmit()")
+            await pg.wait_for_selector('[data-hl=takedown]')
+            await pg.evaluate("document.querySelector('[data-hl=takedown]').click()")
+            v = await pg.evaluate(KIT)
+            ok(v['kase'] == (plat in CASES) and bool(v['ask']) == (plat not in CASES), f'{plat}: the same from the answer on the banner')
+
+        # the domain check: the owner makes the change, Armor shows what to change and offers help, and nothing says that Armor does it
+        DOM = "(c=>({level:document.querySelector('#dom-result').dataset.level,shown:c.offsetParent!==null,text:c.innerText,href:(c.querySelector('a')||{}).href||'',apart:(a=>a.target==='_blank'&&/noopener/.test(a.rel))(c.querySelector('a')||{})}))(document.querySelector('#dom-cta'))"
+        SPF, REJECT, NONE = '"v=spf1 include:_spf.google.com -all"', '"v=DMARC1; p=reject"', '"v=DMARC1; p=none"'
+        for name, spf, dmarc, level in (('open to anyone', None, None, 'danger'), ('half closed', SPF, NONE, 'warn'), ('closed', SPF, REJECT, 'clear')):
+            pg = await page('#check-dom')
+
+            async def dns(r):
+                u = r.request.url
+                a = None if 'type=MX' in u else dmarc if '_dmarc' in u else spf
+                await r.fulfill(json={'Status': 0, 'Answer': [{'type': 16, 'data': a}] if a else []}, headers={'access-control-allow-origin': '*'})
+            await pg.route('https://dns.google/**', dns)
+            await pg.fill('#dom', 'dijla.iq')
+            await pg.evaluate("document.querySelector('#dom-form').requestSubmit()")
+            await pg.wait_for_function("document.querySelector('#dom-result').dataset.level!=='idle'")
+            for en in (False, True):
+                if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                v, lang = await pg.evaluate(DOM), 'English' if en else 'Arabic'
+                if level == 'clear':
+                    ok(v['level'] == 'clear' and not v['shown'], f'domain {name}: no change is asked for, in {lang}')
+                    continue
+                said = unquote(v['href'])
+                ok(v['level'] == level and v['shown'] and all(x in v['text'] for x in (("domain’s owner", 'manages it', 'explains what needs to change', 'cannot change it for you') if en else ('صاحب الدومين', 'يديره', 'يشرحلك شنو لازم يتغيّر', 'ما يكدر يغيّره بدالك'))), f'domain {name}: it says who makes the change, in {lang}')
+                ok(said.startswith(NUMBER) and v['apart'] and ('need help with the change' in said if en else 'أحتاج مساعدة بالتعديل' in said) and ('WhatsApp' in v['text'] if en else 'واتساب' in v['text']), f'domain {name}: help is on WhatsApp, in {lang}')
+                ok(not re.search('Let Armor|automatic|(?:Armor|[Oo]ur team|[Ww]e)(?: will| can)? (?:close|fix|change|add|do)|خلّي Armor|يسدّها|تلقائي|لحاله|فريقنا', v['text']), f'domain {name}: nothing says that Armor makes the change, in {lang}')
+
         # the example console teaches the same thing: the owner removes the person, Armor records it
         for en in (False, True):
             pg = await page('#console')

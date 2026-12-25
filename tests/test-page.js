@@ -29,5 +29,8 @@ ok(!enless.length,'every Arabic line has its English'+(enless.length?': '+enless
 const said=(re,m)=>{const x=s.match(re);ok(!x,m+(x?': "'+x[0].slice(0,70)+'"':''))};
 said(/weekly watch|check them (?:every|once a) week|leaks? (?:checks?|watch) (?:run|runs) (?:every week|weekly)|نفحصها كل أسبوع|كل أسبوع[^<'"]{0,40}تسريب|تسريب[^<'"]{0,40}كل أسبوع/i,'nothing says email leaks are checked every week');
 said(/one tap removes|ضغطة وحدة تشيل|take (?:it|them) down|'Take down '|'شيله بخطوات|have it removed|L\('شيل وصوله'|L\('شيل '\+fake|Revoke access|Access revoked|اقطع الوصول|prepares your evidence|يجهّز دليلك/i,'nothing promises that Armor removes a page or a person by itself');
+said(/Let Armor (?:close|fix|do) it|خلّي Armor (?:يسدّها|يصلّحها|يسوّيها)/i,'nothing promises that Armor changes a domain by itself');
+const caseOn=(script.match(/const CASE_ON=(\[[^\]]*\])/)||[])[1],picks=[...(html.match(/id="hf-plat"[\s\S]*?<\/div>/)||[''])[0].matchAll(/data-v="(\w+)"/g)].map(m=>m[1]);
+ok(!!caseOn&&picks.length>0&&JSON.stringify(JSON.parse(caseOn.replace(/'/g,'"')).sort())===JSON.stringify([...picks].sort()),'a case is offered for the platforms the fake page form takes, and no other ('+picks+')');
 ok(/temporarily unavailable/.test(html)&&/متوقفة مؤقتاً/.test(html),'the leak watch says it is temporarily unavailable, in both languages');
 console.log(n-bad+' passed, '+bad+' failed');process.exit(bad?1:0);

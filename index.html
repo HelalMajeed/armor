@@ -901,7 +901,7 @@ html{scroll-padding-top:88px}
         <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
         <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
         <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
-        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#plans" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+        <div class="r-block" id="dom-cta" hidden><p style="margin:0" data-en="The domain’s owner, or the person who manages it, makes this change in the domain settings. Armor explains what needs to change, and cannot change it for you.">هذا التعديل يسوّيه صاحب الدومين أو الشخص اللي يديره، من إعدادات الدومين. Armor يشرحلك شنو لازم يتغيّر، وما يكدر يغيّره بدالك.</p><a class="btn solid" data-wa="domain" href="https://wa.me/9647817647634" target="_blank" rel="noopener noreferrer" style="justify-self:start" data-en="Need help? Message us on WhatsApp">تحتاج مساعدة؟ راسلنا على واتساب</a></div>
       </div>
     </div>
     <div class="check-grid" id="pane-msg" aria-labelledby="tool-msg" role="tabpanel" hidden>
@@ -1055,7 +1055,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.5">build 2026-12-25.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.6">build 2026-12-25.6</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -2017,8 +2017,10 @@ async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&
 
 /* ---------- where Subscribe goes ---------- */
 const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر عن Armor.','Hello, I would like to know more about Armor.'],starter:['مرحبا، أريد أشترك بباقة البداية من Armor.','Hello, I want to subscribe to the Armor Starter plan.'],
-  growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
-function renderWa(){$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L(...WA_MSG[a.dataset.wa]))})}
+  growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],domain:['مرحبا، فحصت دوميني على Armor وأحتاج مساعدة بالتعديل.','Hello, I checked my domain on Armor and need help with the change.'],report:['مرحبا، أكو حساب يقلّد مشروعي وأحتاج مساعدة بالإبلاغ عنه.','Hello, an account is copying my business and I need help reporting it.'],
+  bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
+const waLink=k=>'https://wa.me/'+WA+'?text='+encodeURIComponent(L(...WA_MSG[k]));
+function renderWa(){$$('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa)})}
 
 /* ---------- checker ---------- */
 function runCheck(ask){const text=$('#msg').value;state.msg=text;const r=Engine.analyze(text),box=$('#result');
@@ -2790,6 +2792,8 @@ const G_FAKE_EXTRA={telegram:[['افتح بوت تيليغرام الرسمي @N
   youtube:[['افتح القناة المزيفة ← تبويب «حول» ← علم الإبلاغ ← الإبلاغ عن المستخدم ← انتحال الشخصية.','Open the fake channel > About > the report flag > Report user > Impersonation.']]};
 /* A function, not a value: IG_FORM is declared further down the page. */
 const KIT_LINK=()=>({instagram:[IG_FORM,['استمارة انستغرام الرسمية لانتحال الشخصية','Instagram\'s official impersonation form']],telegram:['https://t.me/notoscam',['افتح @NoToScam','Open @NoToScam']],youtube:['https://support.google.com/youtube/answer/2801947',['سياسة يوتيوب لانتحال الشخصية','YouTube\'s impersonation policy']]});
+/* Where the server opens a fake page case: CASE_PLATFORMS in the API's cases.ts, and the choices on the help form. It refuses a page from anywhere else. */
+const CASE_ON=['instagram','facebook','tiktok'];
 function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||NPN[plat]||plat):'',fake=atName(c.fake),real=c.real?atName(c.real):'',verify=c.verify||'';
   const text='This account ('+fake+')'+(pn?' on '+pn:'')+' is impersonating my business'+(c.name?' ('+c.name+')':'')+'. It copies our name to deceive our customers.'+(real?' Our only official account is '+real+'.':'')+(verify?' Our accounts verified by Armor: '+verify:'')+' Please remove the impersonating account.';
   const steps=(G_FAKE[plat]||G_FAKE_EXTRA[plat]||[['افتح الحساب المزيف، ومن قائمته اختار «إبلاغ»، وبعدين «ينتحل شخصية».','Open the fake account, choose Report from its menu, then impersonation (pretending to be someone).']]).map(t=>L(...t));
@@ -2803,8 +2807,10 @@ function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||
         el('p',{class:'hp-text',dir:'ltr',text}),copyBtn(text)),
       el('li',{'data-kit':'warn'},el('b',{text:L('حذّر متابعينك','Warn your followers')}),el('p',{text:L('صورة ستوري جاهزة باسم الحساب المزيف وحسابك الحقيقي. شاركها من حسابك.','A ready story picture with the fake account and your real one. Share it from your account.')}),
         el('button',{class:'btn lime',type:'button','data-kit':'story',text:L('سوّي الصورة','Make the picture'),onclick:async()=>picShow(await picWarn('fake',{fake,real:real||c.name||'',platform:pn,verify,name:c.name}),'armor-warning.png',L('تحذير لمتابعينك','A warning for your followers'))})),
-      c.team!==false?el('li',{'data-kit':'team'},el('b',{text:L('خلّي فريقنا يتابعه','Have our team follow it up')}),el('p',{text:L('نفتح حالة ونتابع البلاغ وياك على واتساب.','We open a case and follow the report with you on WhatsApp.')}),
-        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,'')),80)}})):null));
+      c.team===false?null:!CASE_ON.includes(plat)?el('li',{'data-kit':'team'},el('b',{text:L('تحتاج مساعدة؟','Need help?')}),el('p',{text:L('فريقنا يفتح حالات للحسابات المزيفة على انستغرام وفيسبوك وتيك توك بس. لهذا الحساب راسلنا على واتساب، ونمشي وياك بخطوات الإبلاغ.','Our team opens cases for fake accounts on Instagram, Facebook and TikTok only. For this account, message us on WhatsApp and we go through the report steps with you.')}),
+        el('a',{class:'btn','data-kit':'ask',href:waLink('report'),target:'_blank',rel:'noopener noreferrer',text:L('راسلنا على واتساب','Message us on WhatsApp')}))
+      :el('li',{'data-kit':'team'},el('b',{text:L('خلّي فريقنا يتابعه','Have our team follow it up')}),el('p',{text:L('نفتح حالة ونتابع البلاغ وياك على واتساب.','We open a case and follow the report with you on WhatsApp.')}),
+        el('button',{class:'btn',type:'button','data-kit':'case',text:L('افتح حالة','Open a case'),onclick:()=>{d.close();setTimeout(()=>reportFake(plat,String(c.fake).replace(/^@/,''),String(c.real||'').replace(/^@/,'')),80)}}))));
   if(!d.open)d.showModal()}
 
 /* ---------- alerts on this phone or computer (the browser's own push; sw.js shows them) ---------- */
