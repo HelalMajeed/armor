@@ -362,9 +362,9 @@ async def main():
             await pg.evaluate("document.querySelector('#gate-demo').click()")
             await pg.wait_for_timeout(300)
             before = await pg.evaluate("document.querySelector('#ac-list').textContent")
-            await pg.evaluate("document.querySelector('#ac-list [data-p]').click()")
+            await pg.evaluate("document.querySelectorAll('#ac-list [data-p]')[1].click()")
             after = await pg.evaluate("document.querySelector('#ac-list').textContent+document.querySelector('#al-list').textContent")
-            ok(('Mark as removed' in before and 'Marked as removed' in after) if en else ('شلته، سجّلها' in before and 'مسجّل إنه انشال' in after), 'example console: removing a person is recorded, in ' + ('English' if en else 'Arabic'))
+            ok(('Mark as removed' in before and 'Marked as removed' in after) if en else ('شلته، سجّلها' in before and 'مسجّل إن وصول وكالة الإعلانات السابقة انشال' in after), 'example console: removing a person is recorded, in ' + ('English' if en else 'Arabic'))
             ok(not re.search('Revoke access|Access revoked|Restore access|اقطع الوصول|الوصول مقطوع|انقطع وصول|رجّع الوصول', before + after), 'example console: no tap cuts a person off, in ' + ('English' if en else 'Arabic'))
 
         # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus

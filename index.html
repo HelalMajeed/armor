@@ -1065,7 +1065,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.3">build 2026-12-25.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.4">build 2026-12-25.4</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -2076,7 +2076,7 @@ function renderScore(){const s=Engine.score(state.checks,ITEMS),lv=s<40?'danger'
 function renderChecklist(){$('#ck-list').replaceChildren(...ITEMS.map(i=>el('label',{class:'ck'},
   el('input',{type:'checkbox',id:'ck-'+i.id,checked:!!state.checks[i.id],onchange:e=>{state.checks[i.id]=e.target.checked;renderScore()}}),
   el('span',{text:L(i.ar,i.en)}),el('span',{class:'w',text:'+'+i.w}))))}
-function renderAlerts(){const own=PEOPLE.filter(p=>state.revoked[p.id]).map(p=>({sev:'info',ar:'مسجّل إنه انشال: '+p.ar,en:'Marked as removed: '+p.en,t:['هسه','Just now']}));
+function renderAlerts(){const own=PEOPLE.filter(p=>state.revoked[p.id]).map(p=>({sev:'info',ar:'مسجّل إن وصول '+p.ar+' انشال',en:'Marked as removed: '+p.en,t:['هسه','Just now']}));
   $('#al-list').replaceChildren(...[...own,...ALERTS].map(a=>el('li',{class:'al',style:'--sev:'+SEV[a.sev][0]+';--sevt:'+SEV[a.sev][1]},
     el('div',{class:'meta'},el('span',{class:'sev',text:SEV[a.sev][2]}),el('span',{text:L(...a.t)})),el('p',{text:L(a.ar,a.en)}))))}
 function renderAccess(focusId){const open=PEOPLE.filter(p=>p.risk&&!state.revoked[p.id]).length;
@@ -2084,7 +2084,7 @@ function renderAccess(focusId){const open=PEOPLE.filter(p=>p.risk&&!state.revoke
   $('#ac-list').replaceChildren(...PEOPLE.map(p=>{const off=!!state.revoked[p.id];return el('div',{class:'row'+(off?' off':'')},
     el('div',{class:'who'},el('b',{text:L(p.ar,p.en)}),el('span',{text:L(...p.r)}),p.risk&&!off?el('span',{class:'risk',text:L(...p.risk)}):null),
     el('div',{class:'tags'},p.acc.map(a=>el('span',{class:'tag',text:a}))),
-    el('div',{class:'last',text:off?L('مسجّل إنه انشال','Marked as removed'):L(...p.last)}),
+    el('div',{class:'last',text:off?L('مسجّل إن الوصول انشال','Marked as removed'):L(...p.last)}),
     el('div',{class:'act'},el('button',{class:'btn'+(p.risk&&!off?' solid':''),type:'button','data-p':p.id,text:off?L('تراجع','Undo'):L('شلته، سجّلها','Mark as removed'),
       onclick:()=>{state.revoked[p.id]=!off;renderAccess(p.id);renderAlerts()}})))}));
   if(focusId){const b=$('[data-p="'+focusId+'"]');b&&b.focus()}}
@@ -2805,7 +2805,7 @@ function takeDown(c){const d=picDlg(),plat=c.platform||'',pn=plat?(PNAME[plat]||
   const steps=(G_FAKE[plat]||G_FAKE_EXTRA[plat]||[['افتح الحساب المزيف، ومن قائمته اختار «إبلاغ»، وبعدين «ينتحل شخصية».','Open the fake account, choose Report from its menu, then impersonation (pretending to be someone).']]).map(t=>L(...t));
   const link=KIT_LINK()[plat];
   d.replaceChildren(el('div',{class:'pic-h'},el('b',{dir:'auto',text:pn?L('الإبلاغ عن \u2066'+fake+'\u2069 على '+pn,'Report \u2066'+fake+'\u2069 on '+pn):L('الإبلاغ عن \u2066'+fake+'\u2069','Report \u2066'+fake+'\u2069')}),el('button',{class:'chipbtn',type:'button','data-pic':'close',text:L('سد','Close'),onclick:()=>d.close()})),
-    el('p',{class:'kit-who',text:L('Armor يعطيك الخطوات الرسمية ونص بلاغ جاهز وصورة تحذّر متابعينك'+(c.team!==false?'، وفريقنا يقدر يتابع البلاغ وياك':'')+'. قرار الحذف وتنفيذه بيد '+(pn||'المنصة')+'.','Armor gives you the official steps, a report text ready to send and a picture to warn your followers'+(c.team!==false?', and our team can follow the report with you':'')+'. The decision to remove the account is made and carried out by '+(pn||'the platform')+'.')}),
+    el('p',{class:'kit-who',text:L('Armor يعطيك الخطوات الرسمية ونص بلاغ جاهز وصورة تحذّر متابعينك. قرار الحذف وتنفيذه بيد '+(pn||'المنصة')+'.','Armor gives you the official steps, a report text ready to send and a picture to warn your followers. The decision to remove the account is made and carried out by '+(pn||'the platform')+'.')}),
     el('ol',{class:'kit'},
       el('li',{'data-kit':'evidence'},el('b',{text:L('صوّره أول','Screenshot it first')}),el('p',{text:L('صوّر الحساب ورسائله قبل لا يغيّر اسمه أو ينحذف: هذا دليلك.','Screenshot the account and its messages before it changes its name or disappears: that is your evidence.')}),
         c.url&&plat?outLink(c.url,L('افتح الحساب المزيف','Open the fake account'),'btn'):null),
