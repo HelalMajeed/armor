@@ -357,6 +357,120 @@ async def main():
                 ok(await visible(pg, '#try [data-tl=verdict]'), who + ': its answer is one tap away')
             except Exception as x: ok(False, who + ': the scan in the free test can be taken to its end (' + str(x).split('\n')[0][:140] + ')')
 
+        # what a second review found in the field: each of these failed before
+        HD = {'access-control-allow-origin': base[:-1], 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type'}
+        def view(state, r=None, q='dijla'): return {**(r or bad4), 'id': SID, 'query': q, 'status': state, 'report': (r or bad4)['report'] if state == 'done' else None}
+        async def held(w=390, h=780, en=False, **k):
+            """a page whose scan answers what the test says, when it says it"""
+            pg = await page(w=w, h=h, **k)
+            pg.say, pg.polls = view('running'), 0
+            async def polled(r):
+                pg.polls += 1
+                if pg.say is None: return await r.abort()
+                if isinstance(pg.say, int): return await r.fulfill(status=pg.say, json={'error': 'server'}, headers=HD)
+                await r.fulfill(json=pg.say, headers=HD)
+            await pg.route('**/api/namescan/ns_*', polled)
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            return pg
+        async def typed(pg, q='dijla'):
+            await pg.fill('#try-q', q)
+            await pg.press('#try-q', 'Enter')
+            await pg.wait_for_timeout(300)
+        try:
+            for w, h in ((1366, 680), (390, 780)):
+                pg = await held(w, h)
+                await typed(pg)
+                await pg.evaluate("document.querySelector('#plans').scrollIntoView({behavior:'instant'})")
+                await pg.wait_for_timeout(100)
+                y = await pg.evaluate('scrollY')
+                pg.say = view('done')
+                await pg.wait_for_selector('#try [data-tl=verdict]', state='attached', timeout=6000)
+                await pg.wait_for_timeout(500)
+                off = await pg.evaluate("Math.round(document.querySelector('#plans').getBoundingClientRect().top)")
+                ok(-40 <= off <= 160, f'{w}: a scan that ends does not pull the reader back from further down ({off} px off)')
+            for w in (320, 360, 390):
+                for q in ('https://www.instagram.com/dijla.coffee', 'www.dijlacoffeeshop.com', 'https://www.instagram.com/' + 'd' * 80):
+                    pg = await held(w)
+                    await typed(pg, q)
+                    a = await pg.evaluate('document.documentElement.scrollWidth-innerWidth')
+                    pg.say = view('done', q=q)
+                    await pg.wait_for_selector('#try [data-tl=verdict]', timeout=6000)
+                    ok(a <= 0 and await pg.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, f'{w}: a link of {len(q)} letters does not push the page wider')
+            for en in (False, True):
+                who = 'English' if en else 'Arabic'
+                pg = await held(en=en)
+                ok(('link' if en else 'رابط') in await pg.inner_text('#try-hint'), who + ': the hint asks for the link of the page, which works for an Instagram page too')
+                await typed(pg)
+                off = scan(pages=[MINE], limits=['instagram', 'platforms_off'])
+                pg.say = view('done', off)
+                await pg.wait_for_selector('#try [data-tl=verdict]', timeout=6000)
+                v = await pg.inner_text('#try')
+                ok(await pg.evaluate("document.querySelectorAll('#try .try-stats b')[1].textContent") == '–', who + ': no zero for look-alikes that nobody looked for')
+                ok(('Instagram cannot be checked' if en else 'انستغرام ما ينفحص') in v and 'dijla' in await pg.inner_text('#try .try-n'), who + ': it says that Instagram was not checked, and whose result this is')
+                pg.say = None
+            # the answer comes in the order it is seen
+            pg = await held()
+            await typed(pg)
+            pg.say = view('done')
+            await pg.wait_for_selector('#try [data-tl=verdict]', timeout=6000)
+            ys = await pg.evaluate("[...document.querySelectorAll('#try a,#try button')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().top))")
+            ok(len(ys) > 4 and all(b2 >= a2 - 14 for a2, b2 in zip(ys, ys[1:])), 'on a phone Tab goes down the answer, never back up ' + str(ys))
+            await pg.click('#try [data-tl=again]')
+            await pg.click('#try-form [data-try=result]')
+            ok(await visible(pg, '#try [data-tl=verdict]'), 'from "another name" there is a way back to the answer')
+            # a lost answer is not a lost scan
+            pg = await held()
+            await typed(pg)
+            pg.say = None
+            await pg.wait_for_timeout(1800)
+            pg.say = view('done')
+            await pg.wait_for_timeout(3500)
+            ok(await visible(pg, '#try [data-tl=verdict]') and '4' in await pg.inner_text('#try [data-tl=verdict]'), 'a dropped connection for a moment does not end the scan')
+            # a scan that stops while the questions are open
+            for how in (view('failed'), 404):
+                pg = await held()
+                await typed(pg)
+                await pg.click('#try-main [data-try=quiz]')
+                if how == 404: await pg.route('**/api/namescan/ns_*', lambda r: r.fulfill(status=404, json={'error': 'not_found'}, headers=HD))
+                pg.say = how
+                await pg.wait_for_selector('#try-wait button', timeout=8000)
+                t = await pg.inner_text('#try-wait')
+                await pg.click('#try-wait button')
+                await pg.wait_for_timeout(200)
+                ok('خلص' not in t and not pg.errs, 'a scan that stopped is not called done ' + t + str(pg.errs or ''))
+            # an error leaves the focus on the field, and says what is wrong with it
+            pg = await page(apis={'/api/namescan': 'broken'}, sent=[])
+            await typed(pg)
+            ok(await pg.evaluate("document.activeElement.id==='try-q'&&document.activeElement.getAttribute('aria-invalid')==='true'"), 'after an error the focus is back on the field')
+            await pg.fill('#try-q', '   ')
+            await pg.press('#try-q', 'Enter')
+            ok(len(await pg.inner_text('#try-err')) > 9, 'spaces alone get an answer too')
+            # two scans at once: the last one typed is the one shown
+            pg = await held()
+            first = asyncio.Event()
+            async def started(r):
+                if r.request.method != 'POST': return await r.fallback()
+                q = r.request.post_data
+                if 'first' in q: await first.wait()
+                await r.fulfill(json={'id': 'ns_' + ('1' if 'first' in q else '2') * 24}, headers=HD)
+            async def which(r):
+                n1 = '1' * 24 in r.request.url
+                await r.fulfill(json=view('done', scan(pages=[MINE]) if n1 else bad4, 'first' if n1 else 'second'), headers=HD)
+            await pg.route('**/api/namescan', started)
+            await pg.route('**/api/namescan/ns_*', which)
+            await pg.evaluate("(i=>{i.value='first';i.form.requestSubmit()})(document.querySelector('#hero-q'))")
+            await typed(pg, 'second')
+            await pg.wait_for_selector('#try [data-tl=verdict]', timeout=6000)
+            first.set()
+            await pg.wait_for_timeout(1500)
+            ok('4' in await pg.inner_text('#try [data-tl=verdict]') and '222222' in pg.url, 'an older scan that answers late does not replace the newer one')
+            # the report's address opens the answer in its place, and the count is the scan's own
+            many = scan(pages=[MINE], problems=[{'level': 'warn', 'area': 'site', 'about': 'x', 'title': T(f'م{k}', f'P{k}'), 'fix': None} for k in range(40)], counts={'danger': 0, 'warn': 62, 'info': 0})
+            pg = await page('?scan=' + SID + '#try', result={**many, 'query': 'dijla'})
+            await pg.wait_for_selector('#try [data-tl=verdict]', timeout=6000)
+            ok('59' in await pg.inner_text('#try'), 'a shared address with #try shows the answer there, with the right count of what is left')
+        except Exception as x: ok(False, 'the checks of the field after the second review can be taken to their end (' + str(x).split('\n')[0][:160] + ')')
+
         # the free test: five taps, no typing, nothing sent, and an honest result
         for en in (False, True):
             pg = await page(w=390 if en else 1440, h=780 if en else 900)

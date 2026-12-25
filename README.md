@@ -82,8 +82,10 @@ The console reads the code scan and monitoring only when their tab is open, and 
 **The field.** Type a business name, an @page or a site address and the name scan runs right there (the same scan as on the banner and on the checks page; `NS.hero` says which section shows its answer). Beside the field stands an example report, called an example.
 
 - While it runs: its live log, and an offer to answer the five questions in the meantime.
-- The answer: the verdict, three numbers, the three worst things (a copycat with "Report it"), how many more there are, and the full report. Then a strip that offers to keep watch and leads to the plans.
+- The answer: whose result it is, the verdict, three numbers (a dash, not a zero, for look-alikes when no platform could be asked), a line that Instagram cannot be checked from outside, the three worst things (a copycat with "Report it"), how many more there are, and the full report. Then a strip that offers to keep watch and leads to the plans.
 - When nothing of the business was found it says that this does not mean it is safe, offers another name, and does not show the strip.
+- An answer that comes back does not move a reader who has gone further down the page. A lost connection is tried again for about half a minute, because the server goes on scanning and a new scan counts against the visitor. Of two scans the one started last is shown.
+- `?scan=<id>#try` opens a report's answer in this section.
 - When the scan cannot run (too many scans, no answer) it says so under the field, keeps what was typed, and the questions still work.
 
 **The five questions.** What a scan cannot see from outside, one tap each. Each letter of ARMOR is one question: the right answer fills it, a wrong one leaves it red, "not sure" leaves it dashed. The result counts what to close and what to check apart, lists the most important first, and leads to a free account or back to the field.
