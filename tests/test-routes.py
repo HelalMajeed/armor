@@ -489,6 +489,8 @@ async def main():
             ok(not re.search('prepares your evidence|يجهّز دليلك|follows? the report|يتابع', v), 'in the console the kit promises only what is in it: no evidence prepared, no follow-up, in ' + ('English' if en else 'Arabic'))
         # a case is offered only where the server opens one (CASE_PLATFORMS in the API's cases.ts); for every other platform the site searches, help on WhatsApp
         CASES = ('instagram', 'facebook', 'tiktok')
+        # the number that the page itself prints
+        NUMBER = 'https://wa.me/' + re.sub(r'\D', '', re.search(r'class="wa-num">([^<]+)<', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read())[1]) + '?text='
         KIT = "(d=>({kase:!!d.querySelector('[data-kit=case]'),ask:(d.querySelector('[data-kit=ask]')||{}).href||'',team:(d.querySelector('[data-kit=team]')||{}).innerText||'',report:!!d.querySelector('[data-kit=report] li')}))(document.querySelector('dialog[open]'))"
         def fake(plat): return scan(pages=[MINE], problems=[{'area': 'copycat', 'level': 'danger', 'about': plat + ':@dijla_x', 'title': T('حساب يقلّدك', 'An account copies you'), 'fix': T('بلّغ عنه', 'Report it')}], counts={'danger': 1, 'warn': 0, 'info': 0})
         # every platform the page knows by name, read from the page, so a new one is tested the day it is added
@@ -508,7 +510,7 @@ async def main():
                     ok(v['kase'] and not v['ask'] and f[0] == '#help-fake' and plat in f[1] and f[1].endswith('dijla_x'), f'{plat}: a case can be opened, and the form has the account filled in, in {lang}')
                 else:
                     said = unquote(v['ask'])
-                    ok(not v['kase'] and said.startswith('https://wa.me/') and ('need help reporting' in said if en else 'أحتاج مساعدة بالإبلاغ' in said) and v['report'], f'{plat}: no case button, the report steps stay, and WhatsApp offers help, in {lang}')
+                    ok(not v['kase'] and said.startswith(NUMBER) and ('need help reporting' in said if en else 'أحتاج مساعدة بالإبلاغ' in said) and v['report'], f'{plat}: no case button, the report steps stay, and WhatsApp offers help, in {lang}')
                     ok(all(x in v['team'] for x in (('Instagram', 'Facebook', 'TikTok', 'WhatsApp') if en else ('انستغرام', 'فيسبوك', 'تيك توك', 'واتساب'))), f'{plat}: it says where a case can be opened, in {lang}')
         for plat in ('tiktok', 'telegram'):
             pg = await page('', result=fake(plat))
@@ -520,7 +522,7 @@ async def main():
             ok(v['kase'] == (plat in CASES) and bool(v['ask']) == (plat not in CASES), f'{plat}: the same from the answer on the banner')
 
         # the domain check: the owner makes the change, Armor shows what to change and offers help, and nothing says that Armor does it
-        DOM = "(c=>({level:document.querySelector('#dom-result').dataset.level,shown:c.offsetParent!==null,text:c.innerText,href:(c.querySelector('a')||{}).href||''}))(document.querySelector('#dom-cta'))"
+        DOM = "(c=>({level:document.querySelector('#dom-result').dataset.level,shown:c.offsetParent!==null,text:c.innerText,href:(c.querySelector('a')||{}).href||'',apart:(a=>a.target==='_blank'&&/noopener/.test(a.rel))(c.querySelector('a')||{})}))(document.querySelector('#dom-cta'))"
         SPF, REJECT, NONE = '"v=spf1 include:_spf.google.com -all"', '"v=DMARC1; p=reject"', '"v=DMARC1; p=none"'
         for name, spf, dmarc, level in (('open to anyone', None, None, 'danger'), ('half closed', SPF, NONE, 'warn'), ('closed', SPF, REJECT, 'clear')):
             pg = await page('#check-dom')
@@ -540,9 +542,9 @@ async def main():
                     ok(v['level'] == 'clear' and not v['shown'], f'domain {name}: no change is asked for, in {lang}')
                     continue
                 said = unquote(v['href'])
-                ok(v['level'] == level and v['shown'] and all(x in v['text'] for x in (("domain’s owner", 'manages it', 'cannot change it for you') if en else ('صاحب الدومين', 'يديره', 'ما يكدر يغيّره بدالك'))), f'domain {name}: it says who makes the change, in {lang}')
-                ok(said.startswith('https://wa.me/') and ('need help with the change' in said if en else 'أحتاج مساعدة بالتعديل' in said) and ('WhatsApp' in v['text'] if en else 'واتساب' in v['text']), f'domain {name}: help is on WhatsApp, in {lang}')
-                ok(not re.search('Let Armor|Armor (?:will )?(?:close|fix)|خلّي Armor|يسدّها', v['text']), f'domain {name}: nothing says that Armor makes the change, in {lang}')
+                ok(v['level'] == level and v['shown'] and all(x in v['text'] for x in (("domain’s owner", 'manages it', 'explains what needs to change', 'cannot change it for you') if en else ('صاحب الدومين', 'يديره', 'يشرحلك شنو لازم يتغيّر', 'ما يكدر يغيّره بدالك'))), f'domain {name}: it says who makes the change, in {lang}')
+                ok(said.startswith(NUMBER) and v['apart'] and ('need help with the change' in said if en else 'أحتاج مساعدة بالتعديل' in said) and ('WhatsApp' in v['text'] if en else 'واتساب' in v['text']), f'domain {name}: help is on WhatsApp, in {lang}')
+                ok(not re.search('Let Armor|automatic|(?:Armor|[Oo]ur team|[Ww]e)(?: will| can)? (?:close|fix|change|add|do)|خلّي Armor|يسدّها|تلقائي|لحاله|فريقنا', v['text']), f'domain {name}: nothing says that Armor makes the change, in {lang}')
 
         # the example console teaches the same thing: the owner removes the person, Armor records it
         for en in (False, True):
