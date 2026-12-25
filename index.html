@@ -698,24 +698,24 @@ html{scroll-padding-top:88px}
 @media (max-width:350px){.bar .btn{font-size:.82rem;padding-inline:.7em}}
 
 /* the free test: one question at a time, and the name of Armor as its progress */
-.try-sec{padding-block:clamp(22px,2.4vw,32px) clamp(30px,3.6vw,46px)}
-.try-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 28px;margin-bottom:16px} .try-head .h2{font-size:clamp(1.55rem,2.6vw,2.1rem)} :lang(en) .try-head .h2{font-size:clamp(1.75rem,3vw,2.5rem)} .try-head p{margin:0;font-weight:500;line-height:1.6}
-.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px clamp(28px,5vw,72px);align-items:center;padding:clamp(22px,2.6vw,34px) clamp(20px,3vw,40px);color:#fff}
-.try-main{display:grid;gap:12px;align-content:center;min-height:204px} .try-main h3{font:900 clamp(1.4rem,2.5vw,2rem)/1.35 var(--body);color:#fff;outline:0} .try-main>*{margin:0}
-.try-n{display:flex;gap:16px;align-items:center;color:var(--lime);font:700 1rem/1.4 var(--body)} .try-back{background:none;border:0;color:inherit;font:700 .95rem/1.4 var(--body);text-decoration:underline;text-underline-offset:4px;padding:8px 6px;margin:-8px -6px;cursor:pointer}
+.try-sec{padding-block:20px clamp(30px,3.6vw,46px)} .doors-sec{border-bottom:0}
+.try-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 28px;margin-bottom:14px} .try-head .h2{font-size:clamp(1.55rem,2.6vw,2.1rem)} :lang(en) .try-head .h2{font-size:clamp(1.75rem,3vw,2.5rem)} .try-head p{margin:0;font-weight:500;line-height:1.6}
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px clamp(28px,5vw,72px);align-items:center;padding:clamp(22px,2vw,28px) clamp(20px,3vw,40px);color:#fff}
+.try-main{display:grid;gap:12px;grid-template-rows:auto auto 1fr auto;min-height:236px} .try-main .try-h,.try-main .try-msg{align-self:start} .try-sec[data-done=""] .try-main{min-height:0;grid-template-rows:none;align-content:center} .try-main h3{font:900 clamp(1.4rem,2.3vw,1.85rem)/1.35 var(--body);color:#fff;outline:0} .try-main>*{margin:0}
+.try-n{display:flex;gap:16px;align-items:center;color:var(--lime);font:700 1rem/1.4 var(--body)} .try-back{background:none;border:0;color:inherit;font:700 .95rem/1.4 var(--body);text-decoration:underline;text-underline-offset:4px;padding:12px 8px;margin:-12px -8px;cursor:pointer}
 .try-h{color:#c9c9c2;line-height:1.65}
 .try-msg{background:#f1f1f4;color:#000;padding:12px 16px;border-radius:16px;border-end-start-radius:3px;line-height:1.6;max-width:520px;font-weight:500} .try-msg bdi{color:#0b57d0;text-decoration:underline;overflow-wrap:anywhere}
 .try-a{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin-top:6px} .try-a .btn{justify-content:center;text-align:center;min-height:52px;padding-inline:.4em;font-size:1.08rem;background:transparent;color:var(--lime);border:2px solid var(--lime)} .try-a .btn:hover,.try-a .btn:active{background:var(--lime);color:#000}
 .try .btn:focus-visible,.try a:focus-visible,.try-back:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.try-go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px} .try-go .btn:not(.lime){background:transparent;color:#fff;border-color:#fff} .try-go .btn:not(.lime):hover{background:#fff;color:#000} .try-go .try-back{color:var(--lime);margin-inline-start:4px}
+.try-go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px} .try-go .btn{min-height:44px} .try-go .btn:not(.lime){background:transparent;color:#fff;border-color:#fff} .try-go .btn:not(.lime):hover{background:#fff;color:#000} .try-go .try-back{color:var(--lime);margin-inline-start:4px}
 .try-side{display:grid;gap:14px;justify-items:start} .try-side p{margin:0;color:#fff;line-height:1.6} .try-side a{color:var(--lime);font-weight:700;text-underline-offset:4px;padding-block:6px;margin-block:-6px}
 .try-word{width:100%;height:auto;display:block;direction:ltr;overflow:visible}
 .tl .o{fill:transparent;stroke:rgba(196,255,0,.42);stroke-width:4;transition:stroke .3s,fill .3s} .tl .f{fill:var(--lime);clip-path:inset(100% 0 0 0);transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
 .tl[data-s=now] .o{stroke:var(--lime);stroke-width:6;animation:tl-now 1.6s ease-in-out infinite} .tl[data-s=shut] .f{clip-path:inset(0)} .tl[data-s=open] .o{stroke:var(--signal);stroke-width:6;fill:rgba(255,43,58,.2)} .tl[data-s=check] .o{stroke:#fff;stroke-width:5;stroke-dasharray:14 10}
 @keyframes tl-now{50%{fill:rgba(196,255,0,.28)}}
 .try-list{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 34px} .try-list:empty{display:none}
-.try-list li{border-top:3px solid var(--signal);padding-top:12px} .try-list li[data-s=check]{border-top:3px dashed #fff} .try-list b{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font:900 1.14rem/1.4 var(--body)} .try-list small{font:700 .84rem/1.4 var(--body);color:#000;background:var(--lime);padding:.15em .6em} .try-list small:empty{display:none} .try-list li[data-s=check] small{background:#fff} .try-list p{margin:6px 0 0;color:#dcdcd6;line-height:1.65}
-@media (max-width:820px){.try{grid-template-columns:minmax(0,1fr);gap:20px} .try-side{order:-1;gap:8px} .try-side p{font-size:.95rem} .try-side a{display:none} .try-main{min-height:236px;align-content:start} .try-sec[data-done=""] .try-main{min-height:0} .try-sec .try-head p{font-size:.98rem}}
+.try-list li{border-top:3px solid var(--signal);padding-top:12px} .try-list li[data-s=check]{border-top:3px dashed #fff} .try-list b{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font:900 1.14rem/1.4 var(--body)} .try-list small{font:700 .84rem/1.4 var(--body);color:#000;background:var(--lime);padding:.15em .6em} .try-list small.c{background:#fff} .try-list p{margin:6px 0 0;color:#dcdcd6;line-height:1.65}
+@media (max-width:820px){.try{grid-template-columns:minmax(0,1fr);gap:20px} .try-side{order:-1;gap:8px} .try-side p{font-size:.95rem} .try-side a{display:none} .try-main{min-height:262px} .try-sec .try-head p{font-size:.98rem}}
 @media (prefers-reduced-motion:reduce){.tl .o,.tl .f{transition:none;animation:none!important}}
 </style>
 </head>
@@ -751,7 +751,7 @@ html{scroll-padding-top:88px}
 </section>
 <section class="paper try-sec" id="try" aria-labelledby="try-h">
   <div class="wrap">
-    <div class="try-head"><h2 class="h2" id="try-h" data-en="How easy is your page to steal?">شكد سهلة تنسرق صفحتك؟</h2>
+    <div class="try-head"><h2 class="h2" id="try-h" data-en="How easy is your page to steal?">شكد سهل تنسرق صفحتك؟</h2>
       <p data-en="A free half-minute test, no sign-up.">اختبار مجاني بنص دقيقة، بدون تسجيل.</p></div>
     <div class="try plate is-ink">
       <div class="try-main" id="try-main"></div>
@@ -2050,16 +2050,16 @@ async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&
   renderDomain();box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 
 /* ---------- the free test: five taps, one letter of the name for each. It runs in the browser; the answers are kept nowhere and sent nowhere. ---------- */
-const TRY={i:0,a:[]};
+const TRY={i:0,a:[],w:0};
 /* good: the answer that shuts the door. w: which open door to close first. */
 const TQ=[
   {good:'y',w:5,q:['مفعّل التحقق بخطوتين على صفحتك؟','Is two-step login on for your page?'],h:['رمز إضافي ينطلب بعد كلمة السر.','An extra code, asked for after the password.'],
     n:['التحقق بخطوتين','Two-step login'],fix:['فعّله من إعدادات الأمان بحسابك. بدونه، كلمة سر وحدة مسروقة ممكن تكفي حتى تروح الصفحة.','Turn it on in your account’s security settings. Without it, one stolen password can be enough to lose the page.']},
   {good:'n',w:3,q:['تستخدم كلمة سر الصفحة بمكان ثاني؟','Do you use the page’s password anywhere else?'],h:['جاوب إي أو لا بس. كلمة السر نفسها لا تكولها لأي أحد.','Just yes or no. Never tell anyone the password itself.'],
-    n:['كلمة سر الصفحة','The page’s password'],fix:['خلّيلها كلمة سر ما مستخدمة بأي مكان ثاني. إذا تسرّبت من موقع قديم، أول شي يجربوها على صفحتك.','Give the page a password you use nowhere else. When an old site leaks one, thieves try it on your page too.']},
+    n:['كلمة سر الصفحة','The page’s password'],fix:['خلّيلها كلمة سر ما مستخدمة بأي مكان ثاني. إذا تسرّبت من موقع قديم، الحرامية يجربوها على صفحتك هم.','Give the page a password you use nowhere else. When an old site leaks one, thieves try it on your page too.']},
   {good:'n',w:1,msg:['حسابك ينحذف خلال ٢٤ ساعة. ثبّت ملكيتك:','Your account will be deleted within 24 hours. Prove it is yours:','instagram.com.verify.example'],
-    q:['وصلتك هذي الرسالة. حقيقية لو مزيفة؟','You get this message. Real or fake?'],ans:[['حقيقية','Real'],['مزيفة','Fake']],
-    n:['الرسائل المزيفة','Fake messages'],fix:['اقرا عنوان الموقع من آخره: هذا مال verify.example، مو مال انستغرام. ولا تكتب رمز بصفحة وصلتك برسالة.','Read a site’s address from its end: this one belongs to verify.example, not to Instagram. Never type a code on a page that came in a message.']},
+    q:['هذي الرسالة حقيقية لو مزيفة؟','Is this message real or fake?'],ans:[['حقيقية','Real'],['مزيفة','Fake']],
+    n:['الرسائل المزيفة','Fake messages'],fix:['المهم بالعنوان هو الاسم اللي قبل أول علامة / . هنا هو \u2066verify.example\u2069، يعني الصفحة مو مال انستغرام. ولا تكتب رمز بصفحة وصلتك برسالة.','What counts in an address is the name right before the first / . Here it is verify.example, so the page is not Instagram’s. Never type a code on a page that came in a message.']},
   {good:'n',w:2,q:['أكو أحد ترك الشغل وبعده يكدر يدخل للصفحة؟','Can anyone who left still get into the page?'],h:['موظف سابق، وكالة قديمة، أو صديق ساعدك.','A former employee, an old agency, a friend who helped.'],
     n:['الوصول القديم','Old access'],fix:['شيل وصول كل واحد ترك الشغل، وبدّل كلمة السر إذا كان يعرفها.','Remove everyone who left, and change the password if they knew it.']},
   {good:'y',w:4,q:['الإيميل المربوط بالصفحة، عليه تحقق بخطوتين هم؟','Does the email behind the page have two-step login too?'],h:['اللي ياخذ الإيميل يكدر يبدّل كلمة سر الصفحة.','Whoever takes the email can change the page’s password.'],
@@ -2069,20 +2069,27 @@ function renderTry(){const box=$('#try-main'),i=TRY.i,done=i>=TQ.length,at=k=>TR
   const go=d=>{TRY.i=d;TRY.a.length=Math.min(TRY.a.length,d);step()};
   if(!done){const q=TQ[i],A=q.ans||[['إي','Yes'],['لا','No']];
     $('#try-list').replaceChildren();
-    box.replaceChildren(el('div',{class:'try-n'},el('span',{text:L('سؤال '+(i+1)+' من '+TQ.length,'Question '+(i+1)+' of '+TQ.length)}),i?el('button',{class:'try-back',type:'button','data-try':'back',text:L('رجوع','Back'),onclick:()=>go(i-1)}):null),
-      el('h3',{id:'try-t',tabindex:'-1',text:L(...q.q)}),q.h?el('p',{class:'try-h',text:L(...q.h)}):'',
-      q.msg?el('p',{class:'try-msg'},el('span',{text:L(q.msg[0],q.msg[1])}),' ',el('bdi',{dir:'ltr',text:q.msg[2]})):'',
-      el('div',{class:'try-a'},[['y',A[0]],['n',A[1]],['u',['ما أعرف','Not sure']]].map(([k,t])=>el('button',{class:'btn',type:'button',text:L(...t),onclick:()=>{TRY.a[i]=k;go(i+1);}}))));return}
-  const todo=TQ.map((q,k)=>({q,s:at(k)})).filter(x=>x.s!=='shut').sort((a,b)=>b.q.w-a.q.w),n=todo.length;
-  box.replaceChildren(el('h3',{id:'try-t',tabindex:'-1',text:n?n===1?L('باب واحد لازم ينسد.','One door to close.'):n===2?L('بابين لازم ينسدّون.','2 doors to close.'):L(n+' أبواب لازم تنسد.',n+' doors to close.'):L('الأبواب الخمسة مسدودة. عاشت إيدك.','All five doors are shut. Well done.')}),
+    box.replaceChildren(el('div',{class:'try-n'},el('span',{id:'try-n',text:L('سؤال '+(i+1)+' من '+TQ.length,'Question '+(i+1)+' of '+TQ.length)}),i?el('button',{class:'try-back',type:'button','data-try':'back',text:L('رجوع','Back'),onclick:()=>go(i-1)}):null),
+      el('h3',{id:'try-t',tabindex:'-1','aria-describedby':'try-n try-h1',text:L(...q.q)}),q.h?el('p',{class:'try-h',id:'try-h1',text:L(...q.h)}):'',
+      q.msg?el('p',{class:'try-msg',id:'try-h1'},el('span',{text:L(q.msg[0],q.msg[1])}),' ',el('bdi',{dir:'ltr',text:q.msg[2]})):'',
+      el('div',{class:'try-a',role:'group','aria-labelledby':'try-t'},[['y',A[0]],['n',A[1]],['u',['ما أعرف','Not sure']]].map(([k,t])=>el('button',{class:'btn',type:'button',text:L(...t),onclick:()=>{TRY.a[i]=k;go(i+1);}}))));return}
+  const todo=TQ.map((q,k)=>({q,s:at(k)})).filter(x=>x.s!=='shut').sort((a,b)=>b.q.w-a.q.w),n=todo.length,c=todo.filter(x=>x.s==='check').length,o=n-c;
+  const say=!n?L('الأبواب الخمسة مسدودة. عاشت إيدك.','All five doors are shut. Well done.')
+    :!o?c===1?L('باب واحد لازم تتأكد منه.','One door to check.'):c===2?L('بابين لازم تتأكد منهم.','2 doors to check.'):L(c+' أبواب لازم تتأكد منها.',c+' doors to check.')
+    :(o===1?L('باب واحد لازم ينسد','One door to close'):o===2?L('بابين لازم ينسدّون','2 doors to close'):L(o+' أبواب لازم تنسد',o+' doors to close'))+(!c?'':c===1?L('، وباب تتأكد منه',', 1 to check'):c===2?L('، وبابين تتأكد منهم',', 2 to check'):L('، و'+c+' تتأكد منها',', '+c+' to check'))+'.';
+  const leave=()=>setHash('try'); // Back returns to the result
+  box.replaceChildren(el('h3',{id:'try-t',tabindex:'-1',text:say}),
     el('p',{class:'try-h',text:L('هذا من أجوبتك، مو فحص'+(n?'.':'، وما معناه إن ماكو خطر.'),'This comes from your answers, not a scan'+(n?'.':'. It does not mean there is no risk.'))}),
-    el('div',{class:'try-go'},el('a',{class:'btn lime',href:'#console',text:L('ابدأ مجاناً','Start free')}),el('a',{class:'btn',href:'#check',text:L('افحص مشروعك فعلاً','Run a real check')}),
+    el('div',{class:'try-go'},el('a',{class:'btn lime',href:'#console',onclick:leave,text:L('ابدأ مجاناً','Start free')}),el('a',{class:'btn',href:'#check',onclick:leave,text:L('افحص مشروعك فعلاً','Run a real check')}),
       el('button',{class:'try-back',type:'button','data-try':'again',text:L('عيد الاختبار','Take it again'),onclick:()=>go(0)})));
-  $('#try-list').replaceChildren(...todo.map((x,k)=>el('li',{'data-s':x.s},el('b',{},el('span',{text:L(...x.q.n)}),el('small',{text:k===0&&n>1?L('ابدأ بهذا','Start here'):x.s==='check'?L('تأكد منه','Check this'):''})),el('p',{text:L(...x.q.fix)}))))}
+  $('#try-list').replaceChildren(...todo.map((x,k)=>el('li',{'data-s':x.s},el('b',{},el('span',{text:L(...x.q.n)}),k===0&&n>1?el('small',{text:L('ابدأ بهذا','Start here')}):null,x.s==='check'?el('small',{class:'c',text:L('تأكد منه','Check this')}):null),el('p',{text:L(...x.q.fix)}))))}
 /* the next words take the focus, so that they are read out and the next Tab lands on the answers */
-function step(){renderTry();const t=$('#try-t');t.focus({preventScroll:true});if(!still)for(const x of $('#try-main').children)x.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+function step(){renderTry();const t=$('#try-t'),m=$('#try-main');
+  // the buttons have just changed under the finger: a quick second tap is not an answer
+  m.style.pointerEvents='none';clearTimeout(TRY.w);TRY.w=setTimeout(()=>{m.style.pointerEvents=''},420);
+  t.focus({preventScroll:true});if(!still)for(const x of m.children)x.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
   // the result opens as a whole; a question moves the page only when its words or its answers are out of sight
-  const r=x=>x.getBoundingClientRect(),bar=r($('.bar')).bottom,dock=$('.dock'),end=dock.offsetHeight?r(dock).top:innerHeight,box=r($('#try .try')),low=r($('#try-main').lastElementChild).bottom+14-end;
+  const r=x=>x.getBoundingClientRect(),bar=r($('.bar')).bottom,dock=$('.dock'),end=dock.offsetHeight?r(dock).top:innerHeight,box=r($('#try .try')),low=r(m.lastElementChild).bottom+14-end;
   const by=TRY.i>=TQ.length?(box.top<bar||box.bottom>end?r($('#try')).top-bar:0):r(t).top<bar+10?r(t).top-bar-60:low>0?low:0;
   if(by)scrollBy({top:by,behavior:still?'instant':'smooth'})}
 

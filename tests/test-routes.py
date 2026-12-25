@@ -284,20 +284,45 @@ async def main():
             pg = await page(w=390 if en else 1440, h=780 if en else 900)
             if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
             asked = []
-            pg.on('request', lambda q, asked=asked: asked.append(q.url))
+            pg.on('request', lambda q, asked=asked: asked.append(q.method + ' ' + q.url))
+            KEPT = 'JSON.stringify([{...localStorage},{...sessionStorage},document.cookie])'
+            kept = await pg.evaluate(KEPT)
             async def tap(i): await pg.click(f'#try-main .try-a button:nth-child({i + 1})', timeout=3000)
             WORDS = "document.querySelector('#try').innerText"
             LT = "[...document.querySelectorAll('#try-word .tl')].map(x=>x.dataset.s).join()"
             who = 'English, phone' if en else 'Arabic, computer'
             try:
                 ok(await pg.evaluate("document.querySelectorAll('#try input,#try textarea,#try form').length===0&&document.querySelectorAll('#try-main .try-a button').length===3"), who + ': the test is taps only, there is nothing to type')
-                if not en: ok(await pg.evaluate("document.querySelector('#try .try-a').getBoundingClientRect().bottom<=innerHeight"), 'the first question and its answers are on the first screen of a computer')
-                seen = []
+                if not en:
+                    ok(await pg.evaluate("document.querySelector('#try .try-a').getBoundingClientRect().bottom<=innerHeight"), 'the first question and its answers are on the first screen of a computer')
+                    await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                    ok(await pg.evaluate("document.querySelector('#try .try-a').getBoundingClientRect().bottom<=innerHeight"), 'in English too')
+                    await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                ok(await pg.evaluate("(t=>{const d=(t.getAttribute('aria-describedby')||'').split(' ').map(i=>document.getElementById(i)?.textContent||'');return d.length===2&&/1/.test(d[0])&&/5/.test(d[0])&&d[1].length>9})(document.querySelector('#try-t'))") and await pg.evaluate("(a=>a.getAttribute('role')==='group'&&a.getAttribute('aria-labelledby')==='try-t')(document.querySelector('#try .try-a'))"), who + ': the place in the test and the hint are read out with the question')
+                # a finger that taps twice answers one question, and never the page behind the last one
+                for q in range(5):
+                    box = await pg.locator('#try-main .try-a button').first.bounding_box()
+                    if box['y'] > (780 if en else 900) - 140 or box['y'] < 70:
+                        await pg.evaluate("document.querySelector('#try-main .try-a').scrollIntoView({block:'center',behavior:'instant'})")
+                        box = await pg.locator('#try-main .try-a button').first.bounding_box()
+                    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+                    await pg.mouse.click(x, y)
+                    await pg.wait_for_timeout(110)
+                    await pg.mouse.click(x, y)
+                    await pg.wait_for_timeout(500)
+                    done = await pg.evaluate("[...document.querySelectorAll('#try-word .tl')].filter(x=>['shut','open','check'].includes(x.dataset.s)).length")
+                    if done != q + 1: break
+                ok(done == 5 and await visible(pg, '#try [data-try=again]'), f'{who}: a double tap answers one question only ({done} after {q + 1})')
+                await pg.click('#try [data-try=again]')
+                seen, ys = [], []
                 for i, a in enumerate((0, 1, 1, 1, 0)):   # the good answers
                     seen.append(await pg.evaluate("document.querySelector('#try-t').textContent"))
+                    ys.append(await pg.evaluate("Math.round(document.querySelector('#try .try-a').getBoundingClientRect().top-document.querySelector('#try .try').getBoundingClientRect().top)"))
+                    if i == 2: ok('verify.example' in await pg.evaluate("document.getElementById(document.querySelector('#try-t').getAttribute('aria-describedby').split(' ')[1]).textContent"), who + ': the message to judge is read out with its question')
                     await tap(a)
                     ok(await pg.evaluate("document.activeElement.id==='try-t'") and (await pg.evaluate(LT)).split(',')[i] == 'shut', f'{who}: answer {i + 1} shuts its letter, and the next words are read out')
                 ok(len(set(seen)) == 5, who + ': five different questions')
+                if en: ok(max(ys) - min(ys) < 4, who + ': the answers stay under the finger from one question to the next ' + str(ys))
                 v = await pg.evaluate(WORDS)
                 ok(await pg.evaluate("document.querySelectorAll('#try .try-list li').length") == 0 and ('not a scan' in v if en else 'مو فحص' in v) and ('does not mean' in v if en else 'ما معناه' in v), who + ': all doors shut is still not called safe')
                 await pg.click('#try [data-try=again]')
@@ -305,7 +330,18 @@ async def main():
                 v = await pg.evaluate(WORDS)
                 ok(await pg.evaluate("document.querySelectorAll('#try .try-list li').length") == 5 and 'shut' not in await pg.evaluate(LT), who + ': five open doors, five things to do')
                 ok(await pg.evaluate("document.querySelectorAll('#try .try-list li[data-s=check]').length") == 1, who + ': "not sure" is something to check, not a door called open')
+                v = await pg.evaluate("[document.querySelector('#try-t').textContent,...[...document.querySelectorAll('#try .try-list b')].map(b=>b.textContent)].join('|')")
+                ok(v == ('4 doors to close, 1 to check.|Two-step loginStart here|The page’s email|The page’s passwordCheck this|Old access|Fake messages' if en else '4 أبواب لازم تنسد، وباب تتأكد منه.|التحقق بخطوتينابدأ بهذا|إيميل الصفحة|كلمة سر الصفحةتأكد منه|الوصول القديم|الرسائل المزيفة'), who + ': the most important door comes first ' + v)
+                await pg.click('#try [data-try=again]')
+                for a in (2, 1, 1, 1, 0): await tap(a)
+                v = await pg.evaluate("document.querySelector('#try-t').textContent+'|'+document.querySelector('#try .try-list').textContent")
+                ok(v.startswith('One door to check.|') if en else v.startswith('باب واحد لازم تتأكد منه.|'), who + ': one "not sure" alone is a door to check, not one to close: ' + v[:60])
                 ok(await pg.evaluate("(a=>a.join()==='#console,#check')([...document.querySelectorAll('#try-main a')].map(x=>x.getAttribute('href')))"), who + ': the result leads to a free account or to a real check')
+                await pg.click('#try-main a[href="#check"]')
+                await pg.wait_for_timeout(200)
+                await pg.go_back()
+                await pg.wait_for_timeout(700)
+                ok(await pg.evaluate("(r=>r.top<innerHeight*.5&&r.bottom>60)(document.querySelector('#try').getBoundingClientRect())&&!!document.querySelector('#try [data-try=again]')"), who + ': Back from the check returns to the result')
                 await pg.click('#try [data-try=again]')
                 await tap(1)
                 await pg.click('#try [data-try=back]')
@@ -314,7 +350,7 @@ async def main():
                 await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
                 ok((await pg.evaluate(LT)).startswith('shut,now') and await pg.evaluate("document.querySelector('#try-t').textContent") != seen[1], who + ': a change of language keeps the place in the test')
                 ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, who + ': nothing is wider than the screen ' + str(pg.errs or ''))
-                ok(not [u for u in asked if ':3100' in u], who + ': the answers are sent nowhere')
+                ok(not [u for u in asked if not u.startswith('GET ' + base)] and await pg.evaluate(KEPT) == kept, who + ': the answers are sent nowhere and kept nowhere ' + str([u for u in asked if not u.startswith('GET ' + base)][:3] or ''))
                 await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
                 ok(not en or not re.search('[\u0600-\u06ff]', await pg.evaluate(WORDS)), who + ': no Arabic left in the English test')
             except Exception as x: ok(False, who + ': the free test can be taken to its end (' + str(x).split('\n')[0][:120] + ')')
