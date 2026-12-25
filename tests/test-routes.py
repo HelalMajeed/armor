@@ -521,6 +521,91 @@ async def main():
             v = await pg.evaluate(KIT)
             ok(v['kase'] == (plat in CASES) and bool(v['ask']) == (plat not in CASES), f'{plat}: the same from the answer on the banner')
 
+        # the fake page form: a page from anywhere it does not take gets a clear answer and help on WhatsApp, and is never sent as a case
+        def forms(answer=None, status=201):
+            # the stand-in server keeps what the form sends, and answers as the API does
+            sent = []
+
+            async def api(r):
+                h = {'access-control-allow-origin': base[:-1], 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST'}
+                if r.request.method == 'OPTIONS': return await r.fulfill(status=204, headers=h)
+                sent.append(r.request.post_data_json)
+                await r.fulfill(status=status, json=answer or {'code': 'AR-TESTCASE', 'platform': 'tiktok', 'target': 'dijla', 'seen': None}, headers=h)
+            return sent, api
+        OUT = "(b=>({level:b.dataset.level,text:b.innerText,ask:(b.querySelector('[data-hf=ask]')||{}).href||'',apart:(a=>a.target==='_blank'&&/noopener/.test(a.rel))(b.querySelector('[data-hf=ask]')||{}),imgs:b.querySelectorAll('img,script').length}))(document.querySelector('#hf-result'))"
+
+        async def fill(pg, fake_page, real, en):
+            if en: await pg.evaluate("document.documentElement.lang==='en'||document.querySelector('.bar [data-lang-toggle]').click()")
+            for box, v in (('#hf-fake', fake_page), ('#hf-real', real), ('#hf-phone', '07701234567')): await pg.fill(box, v)
+            await pg.evaluate("document.querySelector('#hf-form').requestSubmit()")
+            await pg.wait_for_timeout(250)
+            return await pg.evaluate(OUT)
+        ELSEWHERE = ('https://t.me/dijla_x', 't.me/dijla_x', 'https://www.youtube.com/@dijla.x', 'https://youtu.be/abc', 'https://www.snapchat.com/add/dijla_x', 'https://linktr.ee/dijla_x', 'https://x.com/dijla_x', 'https://dijla-shop.com/', 'dijla-shop.com/offers',
+                     'https://instagram.com@t.me/dijla_x', 'https://instagram.com.evil.example/dijla_x', 'https://evil.example/<img src=x onerror=alert(1)>')
+        for en in (False, True):
+            lang = 'English' if en else 'Arabic'
+            for box in ('fake', 'real'):
+                sent, api = forms()
+                pg = await page('#help-fake')
+                await pg.route('**/api/help/fake', api)
+                wrong = []
+                for u in ELSEWHERE:
+                    v = await fill(pg, u if box == 'fake' else '@dijla_x', '@dijla' if box == 'fake' else u, en)
+                    told = all(x in v['text'] for x in (('Instagram', 'Facebook', 'TikTok', 'WhatsApp') if en else ('انستغرام', 'فيسبوك', 'تيك توك', 'واتساب')))
+                    if not (told and v['ask'].startswith(NUMBER.split('?')[0]) and v['apart'] and v['level'] == 'idle' and not v['imgs'] and not re.search('Type the fake page|اكتب رابط الصفحة المزيفة|case is open|انفتح البلاغ', v['text'])): wrong.append((u, v['text'][:90]))
+                ok(not wrong, f'the form, {box} page from elsewhere: it says what it takes and offers WhatsApp, in {lang} ' + str(wrong[:2] or ''))
+                ok(not sent and not pg.errs, f'the form, {box} page from elsewhere: nothing is sent as a case, in {lang} {len(sent) or ""}')
+            # what the form does take still goes through as it was typed
+            sent, api = forms()
+            pg = await page('#help-fake')
+            await pg.route('**/api/help/fake', api)
+            for u in ('https://www.instagram.com/dijla_x/', 'instagram.com/dijla_x', 'https://m.facebook.com/dijla.x', 'https://fb.com/dijla.x', 'https://www.facebook.com/profile.php?id=1000123', 'https://www.tiktok.com/@dijla_x?lang=ar', 'https://vm.tiktok.com/ZMabc/', '@dijla_x', 'dijla.x'):
+                v = await fill(pg, u, '@dijla', en)
+            ok(len(sent) == 9 and sent[0] == {'fake': 'https://www.instagram.com/dijla_x/', 'handle': '@dijla', 'phone': '07701234567', 'platform': 'instagram'} and 'AR-TESTCASE' in v['text'], f'the form: pages it takes are sent as they were typed, in {lang} {len(sent)}')
+            # the server's own answers
+            for answer, en_has, ar_has, en_not in (({'error': 'bad_fake'}, 'on Instagram, Facebook or TikTok', 'على انستغرام أو فيسبوك أو تيك توك', None), ({'error': 'same_page', 'reason': 'link'}, 'paste the full link of both pages', 'الصق الرابط الكامل للصفحتين', None), ({'error': 'same_page'}, 'Check both', 'تأكد من', 'full link')):
+                sent, api = forms(answer, 400)
+                pg = await page('#help-fake')
+                await pg.route('**/api/help/fake', api)
+                v = await fill(pg, '@dijla', '@dijla', en)
+                ok((en_has if en else ar_has) in v['text'] and not (en_not and en_not in v['text']), f'the form: {answer} is explained, in {lang}: ' + v['text'][:110])
+
+        # a copycat with exactly the owner's name on another platform: the form gets a full link to each page, and every text says which page is which
+        for en in (False, True):
+            lang = 'English' if en else 'Arabic'
+            sent, api = forms()
+            pg = await page('?scan=' + SID + '#check', result=scan(pages=[{'platform': 'instagram', 'handle': 'dijla', 'how': 'given', 'title': ''}], problems=[{'area': 'copycat', 'level': 'danger', 'about': 'tiktok:@dijla', 'title': T('حساب يقلّدك', 'An account copies you'), 'fix': T('بلّغ عنه', 'Report it')}], counts={'danger': 1, 'warn': 0, 'info': 0}))
+            await pg.route('**/api/help/fake', api)
+            await pg.wait_for_selector('[data-ns=takedown]')
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            await pg.evaluate("document.querySelector('[data-ns=takedown]').click()")
+            v = await pg.evaluate("document.querySelector('dialog[open] [data-kit=report]').innerText")
+            ok('Our only official account is @dijla on Instagram.' in v, f'same name: the report text says where the real page is, in {lang}')
+            await pg.evaluate("document.querySelector('dialog[open] [data-kit=case]').click()")
+            await pg.wait_for_timeout(300)
+            v = await pg.evaluate("['#hf-fake','#hf-real'].map(x=>document.querySelector(x).value)")
+            ok(v == ['https://www.tiktok.com/@dijla', 'https://www.instagram.com/dijla'], f'same name: the form is filled with a full link to each page, in {lang}: {v}')
+            v = await fill(pg, *v, en)
+            ok(len(sent) == 1 and sent[0]['handle'] == 'https://www.instagram.com/dijla' and 'https://www.instagram.com/dijla is the original account' in v['text'], f'same name: the case and its text name both pages, in {lang}')
+        # the team sees on which platform the real page is, and that two pages with one name are only a claim until someone checks
+        row = {'id': 'cs_1', 'code': 'AR-SAMENAME', 'kind': 'fake', 'platform': 'tiktok', 'handle': 'dijla', 'target': 'dijla', 'phone': '9647701234567', 'note': '', 'answers': {'realPlatform': 'instagram'}, 'status': 'new', 'publicNote': '', 'teamNote': '', 'targetSeen': None, 'checkedAt': None, 'createdAt': 1, 'updatedAt': 1}
+        team = {'/api/admin/cases': {'cases': [row, {**row, 'id': 'cs_2', 'code': 'AR-OTHERNAM', 'target': 'dijla_x', 'answers': {}}]}, '/api/admin/registry': {'entries': []}, '/api/admin/reports': {'reports': []}, '/api/admin/businesses': {'businesses': []}}
+        for en in (False, True):
+            pg = await page('#team', apis=team, sent=[])
+            if en: await pg.evaluate("document.querySelector('[data-lang-toggle]').click()")
+            await pg.evaluate("document.querySelector('#tm-token').value='x';document.querySelector('#tm-gate').requestSubmit()")
+            await pg.wait_for_selector('.tm-case')
+            v = await pg.evaluate("[...document.querySelectorAll('.tm-case')].map(x=>x.innerText)")
+            warn = 'confirm which page is real' if en else 'تأكد أي صفحة هي الحقيقية'
+            ok(len(v) == 2 and 'dijla (Instagram)' in v[0] and warn in v[0] and 'Instagram' not in v[1] and warn not in v[1], 'the team sees where the real page is, and to check a same-name claim first, in ' + ('English' if en else 'Arabic') + ('' if len(v) == 2 else str(v)))
+        # a different name keeps the short form it had
+        pg = await page('?scan=' + SID + '#check', result=fake('tiktok'))
+        await pg.wait_for_selector('[data-ns=takedown]')
+        await pg.evaluate("document.querySelector('[data-ns=takedown]').click()")
+        await pg.evaluate("document.querySelector('dialog[open] [data-kit=case]').click()")
+        await pg.wait_for_timeout(300)
+        ok(await pg.evaluate("document.querySelector('#hf-real').value") == '@dijla', 'a different name: the form is filled as before')
+
         # the domain check: the owner makes the change, Armor shows what to change and offers help, and nothing says that Armor does it
         DOM = "(c=>({level:document.querySelector('#dom-result').dataset.level,shown:c.offsetParent!==null,text:c.innerText,href:(c.querySelector('a')||{}).href||'',apart:(a=>a.target==='_blank'&&/noopener/.test(a.rel))(c.querySelector('a')||{})}))(document.querySelector('#dom-cta'))"
         SPF, REJECT, NONE = '"v=spf1 include:_spf.google.com -all"', '"v=DMARC1; p=reject"', '"v=DMARC1; p=none"'

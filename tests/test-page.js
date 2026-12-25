@@ -32,5 +32,7 @@ said(/one tap removes|ضغطة وحدة تشيل|take (?:it|them) down|'Take dow
 said(/Let Armor (?:close|fix|do) it|خلّي Armor (?:يسدّها|يصلّحها|يسوّيها)/i,'nothing promises that Armor changes a domain by itself');
 const caseOn=(script.match(/const CASE_ON=(\[[^\]]*\])/)||[])[1],picks=[...(html.match(/id="hf-plat"[\s\S]*?<\/div>/)||[''])[0].matchAll(/data-v="(\w+)"/g)].map(m=>m[1]);
 ok(!!caseOn&&picks.length>0&&JSON.stringify(JSON.parse(caseOn.replace(/'/g,'"')).sort())===JSON.stringify([...picks].sort()),'a case is offered for the platforms the fake page form takes, and no other ('+picks+')');
+const host=(script.match(/const CASE_HOST=\/(.+?)\/;/)||[])[1],takes=h=>!!host&&new RegExp(host).test(h);
+ok(['www.instagram.com','m.facebook.com','fb.com','www.tiktok.com','vm.tiktok.com'].every(takes)&&!['t.me','youtube.com','youtu.be','snapchat.com','linktr.ee','x.com','instagram.com.evil.example','notinstagram.com','dijla.iq'].some(takes),'the fake page form knows the sites it takes, and no look-alike of them');
 ok(/temporarily unavailable/.test(html)&&/متوقفة مؤقتاً/.test(html),'the leak watch says it is temporarily unavailable, in both languages');
 console.log(n-bad+' passed, '+bad+' failed');process.exit(bad?1:0);
