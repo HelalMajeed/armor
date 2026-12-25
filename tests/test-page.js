@@ -28,6 +28,6 @@ ok(!enless.length,'every Arabic line has its English'+(enless.length?': '+enless
 // what the site promises is what Armor does. Email leak checks are off, and Armor never removes a page, an account or a person itself: the platform or the owner does.
 const said=(re,m)=>{const x=s.match(re);ok(!x,m+(x?': "'+x[0].slice(0,70)+'"':''))};
 said(/weekly watch|check them (?:every|once a) week|leaks? (?:checks?|watch) (?:run|runs) (?:every week|weekly)|نفحصها كل أسبوع|كل أسبوع[^<'"]{0,40}تسريب|تسريب[^<'"]{0,40}كل أسبوع/i,'nothing says email leaks are checked every week');
-said(/one tap removes|ضغطة وحدة تشيل|take (?:it|them) down|'Take down '|'شيله بخطوات|have it removed|L\('شيل وصوله'|L\('شيل '\+fake/i,'nothing promises that Armor removes a page or a person by itself');
+said(/one tap removes|ضغطة وحدة تشيل|take (?:it|them) down|'Take down '|'شيله بخطوات|have it removed|L\('شيل وصوله'|L\('شيل '\+fake|Revoke access|Access revoked|اقطع الوصول|prepares your evidence|يجهّز دليلك/i,'nothing promises that Armor removes a page or a person by itself');
 ok(/temporarily unavailable/.test(html)&&/متوقفة مؤقتاً/.test(html),'the leak watch says it is temporarily unavailable, in both languages');
 console.log(n-bad+' passed, '+bad+' failed');process.exit(bad?1:0);

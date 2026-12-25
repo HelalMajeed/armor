@@ -1,7 +1,7 @@
 """The site's pages, in a real browser: every address, Back and Forward, the scan's wording, tabs by keyboard, and the phone bar.
 Needs Playwright (pip install playwright) and Chrome. The API is a stand-in inside this test; nothing leaves the computer.
 Run: python3 tests/test-routes.py [path to Chrome]"""
-import asyncio, functools, http.server, os, shutil, sys, threading
+import asyncio, functools, http.server, os, re, shutil, sys, threading
 from playwright.async_api import async_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -328,7 +328,7 @@ async def main():
         await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
         await pg.wait_for_timeout(200)
         v = await pg.evaluate(LW)
-        ok('temporarily unavailable' in v['note'] and 'two-step' in v['note'] and 'week' not in v['text'], 'leak watch off: the same in English, with what to do until it is back')
+        ok('temporarily unavailable' in v['note'] and 'other checks keep working' in v['note'] and 'two-step' in v['note'] and 'week' not in v['text'], 'leak watch off: the same in English, with what to do until it is back')
         pg, sent = await owner({'watching': False, 'limit': 0, 'emails': [{'id': 'lw1', 'email': 'a@b.iq', 'total': 0, 'withPasswords': 0, 'level': 'pending', 'checkedAt': None}]})
         v = await pg.evaluate(LW)
         ok(v['rows'] == 1 and not v['form'] and 'متوقفة مؤقتاً' in v['note'] and 'بانتظار' not in v['text'] and '/' not in v['count'], 'leak watch off with an email saved: it is listed, not shown as waiting for a check')
@@ -350,7 +350,22 @@ async def main():
             pg, sent = await owner(None, '#registry', en)
             await pg.evaluate("document.querySelector('[data-cc=takedown]').click()")
             v = await pg.evaluate("document.querySelector('dialog[open]').innerText")
+            title = await pg.evaluate("document.querySelector('dialog[open] .pic-h b').textContent")
+            v = v.replace('\u2066', '').replace('\u2069', '')
             ok(('Report @dijla.x on TikTok' in v and 'made and carried out by TikTok' in v) if en else ('الإبلاغ عن @dijla.x' in v and 'بيد' in v and 'شيل @' not in v), 'the report kit says who removes the page, in ' + ('English' if en else 'Arabic'))
+            ok('\u2066@dijla.x\u2069' in title, 'the account name keeps its @ in front, in ' + ('English' if en else 'Arabic'))
+            ok(not re.search('prepares your evidence|يجهّز دليلك|follows? the report|يتابع', v), 'in the console the kit promises only what is in it: no evidence prepared, no follow-up, in ' + ('English' if en else 'Arabic'))
+        # the example console teaches the same thing: the owner removes the person, Armor records it
+        for en in (False, True):
+            pg = await page('#console')
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            await pg.evaluate("document.querySelector('#gate-demo').click()")
+            await pg.wait_for_timeout(300)
+            before = await pg.evaluate("document.querySelector('#ac-list').textContent")
+            await pg.evaluate("document.querySelector('#ac-list [data-p]').click()")
+            after = await pg.evaluate("document.querySelector('#ac-list').textContent+document.querySelector('#al-list').textContent")
+            ok(('Mark as removed' in before and 'Marked as removed' in after) if en else ('شلته، سجّلها' in before and 'مسجّل إنه انشال' in after), 'example console: removing a person is recorded, in ' + ('English' if en else 'Arabic'))
+            ok(not re.search('Revoke access|Access revoked|Restore access|اقطع الوصول|الوصول مقطوع|انقطع وصول|رجّع الوصول', before + after), 'example console: no tap cuts a person off, in ' + ('English' if en else 'Arabic'))
 
         # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus
         pg = await page(w=390, h=664)
