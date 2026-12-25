@@ -21,7 +21,7 @@ The site has three pages, so a visitor always knows where they are. One bar at t
 
 | Page | Address | What it is for |
 | --- | --- | --- |
-| Home | `#` | What Armor is: the film of an attack with and without Armor, the logos, three doors ("check", "something happened", "a guard every day"), how it works, what Armor guards (by what you own), the three plans, the banner with one box to look for your business, the questions. |
+| Home | `#` | What Armor is: the film of an attack with and without Armor, the logos, the free test, how it works, what Armor guards (by what you own), the three plans, the banner with one box to look for your business, the questions, and three doors ("check", "something happened", "a guard every day"). |
 | Checks | `#check`, or one check: `#check-name`, `#check-dom`, `#check-copy`, `#check-dev`, `#check-leak`, `#check-msg` | Every free check in one place, one open at a time. |
 | Something happened? | `#help`, or `#help-stolen`, `#help-fake`, `#help-track` | A stolen account, a page that copies you, a case number. |
 
@@ -74,6 +74,15 @@ In the console, each site whose ownership is proved has two more parts:
 - **Monitoring** (`#monitor`): one command per system (Ubuntu or Debian, CentOS or Fedora, Windows) sets up a Wazuh agent that names itself. A new machine waits for the owner to choose "Ours" or "Not ours"; then its status and the latest serious alerts show here. When the API has no monitoring server set up, the tab says so plainly.
 
 The console reads the code scan and monitoring only when their tab is open, and a chatbot test's progress only on the overview, because it polls every few seconds while something runs and the API limits requests per address.
+
+## The free test (`#try`)
+
+Five questions about how easily a page could be stolen, one tap each, right under the logos. Each letter of ARMOR is one question: the right answer fills it, a wrong one leaves it red, "not sure" leaves it dashed. The result lists what to close, the most important first, and leads to a free account or to a real check.
+
+- It runs in the browser only: the answers are sent nowhere and kept nowhere.
+- There is nothing to type. The question about a password asks for yes or no and says never to tell anyone the password itself.
+- The result always says that it comes from the answers and is not a scan. With all five right it also says that this does not mean there is no risk.
+- One question shows a fake message. `tests/test-engine.js` makes sure that Armor's own check calls it dangerous too.
 
 ## Scan from the top, pictures to share, report kit
 

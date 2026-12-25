@@ -42,6 +42,9 @@ t('sentence dots are not links','وصلت.شكرا جزيلا','clear');
 for(const k of['m1','m2']){const m=html.match(new RegExp("msg\\('"+k+"',.*?L\\('([^']+)','([^']+)'\\),now\\(\\),L\\('([^']+)','([^']+)'\\),link\\('([^']+)'\\)"));
   if(!m){fail++;console.log('FAIL film message',k,'not found');continue}
   t('film '+k+' in Arabic',[m[1],m[3],m[5]].join('\n'),'danger');t('film '+k+' in English',[m[2],m[4],m[5]].join('\n'),'danger')}
+// the message in the free test is fake, and our own check must say so too
+{const m=html.match(/msg:\['([^']+)','([^']+)','([^']+)'\]/);if(!m){fail++;console.log('FAIL the message of the free test was not found')}
+  else{t('free test message in Arabic',m[1]+'\n'+m[3],'danger');t('free test message in English',m[2]+'\n'+m[3],'danger')}}
 console.log('empty =>',Engine.analyze('   ').level);
 // registry
 const REG=[{h:'dijlacoffee_demo',ph:'07700000101'},{h:'nakhlastudio_demo',ph:'07800000202'}];

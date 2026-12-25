@@ -236,7 +236,7 @@ async def main():
         # the home page opens with the film; the banner comes later, right before the questions
         pg = await page()
         a = await pg.evaluate("[...document.querySelectorAll('#home>section')].map(x=>x.id||x.className.split(' ').pop())")
-        ok(a == ['story', 'trust', 'doors-sec', 'how', 'tools', 'plans', 'hero', 'faq', 'closing'], 'the film is first and the banner stands above the questions: ' + ' '.join(a))
+        ok(a == ['story', 'trust', 'try', 'how', 'tools', 'plans', 'hero', 'faq', 'doors-sec', 'closing'], 'the film is first, the free test is under the names, and the three cards are under the questions: ' + ' '.join(a))
         ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page, for screen readers and search')
         ok(await pg.evaluate("document.querySelector('#stage').getBoundingClientRect().top-document.querySelector('.bar').getBoundingClientRect().bottom") < 2, 'the film starts right under the bar, with no line of words between them')
         # the film stands on pictures: rendered phones, and a real page as it is on their screens
@@ -278,6 +278,46 @@ async def main():
             ok(a[0] <= bar and a[1] <= brand and a[2] <= row and a[3] > 14, f'{w}: a slim bar and small brands (bar {a[0]}, tallest brand {a[1]}, both lines {a[2]} px)')
         ok(await pg.evaluate("[...document.querySelectorAll('.bar .btn,.bar .langbtn')].every(b=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>document.elementFromPoint(x,v)===b)})"), 'the buttons in the slim bar take a finger 42 px high')
         await g2.close()
+
+        # the free test: five taps, no typing, nothing sent, and an honest result
+        for en in (False, True):
+            pg = await page(w=390 if en else 1440, h=780 if en else 900)
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            asked = []
+            pg.on('request', lambda q, asked=asked: asked.append(q.url))
+            async def tap(i): await pg.click(f'#try-main .try-a button:nth-child({i + 1})', timeout=3000)
+            WORDS = "document.querySelector('#try').innerText"
+            LT = "[...document.querySelectorAll('#try-word .tl')].map(x=>x.dataset.s).join()"
+            who = 'English, phone' if en else 'Arabic, computer'
+            try:
+                ok(await pg.evaluate("document.querySelectorAll('#try input,#try textarea,#try form').length===0&&document.querySelectorAll('#try-main .try-a button').length===3"), who + ': the test is taps only, there is nothing to type')
+                if not en: ok(await pg.evaluate("document.querySelector('#try .try-a').getBoundingClientRect().bottom<=innerHeight"), 'the first question and its answers are on the first screen of a computer')
+                seen = []
+                for i, a in enumerate((0, 1, 1, 1, 0)):   # the good answers
+                    seen.append(await pg.evaluate("document.querySelector('#try-t').textContent"))
+                    await tap(a)
+                    ok(await pg.evaluate("document.activeElement.id==='try-t'") and (await pg.evaluate(LT)).split(',')[i] == 'shut', f'{who}: answer {i + 1} shuts its letter, and the next words are read out')
+                ok(len(set(seen)) == 5, who + ': five different questions')
+                v = await pg.evaluate(WORDS)
+                ok(await pg.evaluate("document.querySelectorAll('#try .try-list li').length") == 0 and ('not a scan' in v if en else 'مو فحص' in v) and ('does not mean' in v if en else 'ما معناه' in v), who + ': all doors shut is still not called safe')
+                await pg.click('#try [data-try=again]')
+                for a in (1, 2, 0, 0, 1): await tap(a)   # nothing good
+                v = await pg.evaluate(WORDS)
+                ok(await pg.evaluate("document.querySelectorAll('#try .try-list li').length") == 5 and 'shut' not in await pg.evaluate(LT), who + ': five open doors, five things to do')
+                ok(await pg.evaluate("document.querySelectorAll('#try .try-list li[data-s=check]').length") == 1, who + ': "not sure" is something to check, not a door called open')
+                ok(await pg.evaluate("(a=>a.join()==='#console,#check')([...document.querySelectorAll('#try-main a')].map(x=>x.getAttribute('href')))"), who + ': the result leads to a free account or to a real check')
+                await pg.click('#try [data-try=again]')
+                await tap(1)
+                await pg.click('#try [data-try=back]')
+                ok(await pg.evaluate("document.querySelector('#try-t').textContent") == seen[0] and await pg.evaluate(LT) == 'now,,,,', who + ': one step back opens the first question again')
+                await tap(0)
+                await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                ok((await pg.evaluate(LT)).startswith('shut,now') and await pg.evaluate("document.querySelector('#try-t').textContent") != seen[1], who + ': a change of language keeps the place in the test')
+                ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, who + ': nothing is wider than the screen ' + str(pg.errs or ''))
+                ok(not [u for u in asked if ':3100' in u], who + ': the answers are sent nowhere')
+                await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                ok(not en or not re.search('[\u0600-\u06ff]', await pg.evaluate(WORDS)), who + ': no Arabic left in the English test')
+            except Exception as x: ok(False, who + ': the free test can be taken to its end (' + str(x).split('\n')[0][:120] + ')')
 
         # one way in, and the plans
         pg = await page()
@@ -427,6 +467,7 @@ async def main():
         ok(await pg.evaluate(now) > a, 'the keyboard starts it again')
         ok('محاكاة' in await pg.inner_text('.fm-note') and not await pg.query_selector_all('.steps button') and not pg.errs, 'it says it is a simulation, and has no step buttons ' + str(pg.errs or ''))
         ok(await pg.evaluate("document.querySelector('#story').compareDocumentPosition(document.querySelector('.doors-sec'))&4"), 'the three cards come after the film')
+        ok(await pg.evaluate("document.querySelector('#faq').compareDocumentPosition(document.querySelector('.doors-sec'))&4"), 'and after the questions')
         pg = await page('#story')
         a = await pg.evaluate(now)
         await pg.wait_for_timeout(300)
