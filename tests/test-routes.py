@@ -261,6 +261,16 @@ async def main():
         pg = await page(init="delete Element.prototype.animate")
         ok(not await visible(pg, '#stage') and not await visible(pg, '.fm-note') and not await visible(pg, '#stage-stop'), 'without animations there is no broken film')
 
+        g2 = await p.chromium.launch(executable_path=CHROME, args=['--disable-gpu', '--disable-3d-apis'])
+        # the brands are a quiet line under the film, and the bar is slim, but its buttons are still easy to hit with a finger
+        for w, h, bar, brand, row in ((1440, 900, 58, 38, 132), (390, 780, 54, 34, 112)):
+            pg = await page(w=w, h=h, on=g2)
+            await pg.wait_for_timeout(500)
+            a = await pg.evaluate("[document.querySelector('.bar').offsetHeight,Math.max(...[...document.querySelectorAll('.nm-track canvas')].map(x=>x.offsetHeight)),document.querySelector('#trust').offsetHeight,document.querySelectorAll('.nm-track canvas').length]")
+            ok(a[0] <= bar and a[1] <= brand and a[2] <= row and a[3] > 14, f'{w}: a slim bar and small brands (bar {a[0]}, tallest brand {a[1]}, both lines {a[2]} px)')
+        ok(await pg.evaluate("[...document.querySelectorAll('.bar .btn,.bar .langbtn')].every(b=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>document.elementFromPoint(x,v)===b)})"), 'the buttons in the slim bar take a finger 42 px high')
+        await g2.close()
+
         # one way in, and the plans
         pg = await page()
         ok(await pg.get_attribute('.doors li:last-child a', 'href') == '#plans', 'a guard every day leads to the plans: a free account is not scanned every day')
