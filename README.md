@@ -82,7 +82,7 @@ Three cards right under the logos, from one side of the page to the other: **tes
 
 - The picture fills its card, and a small title and button stand in its lower left corner, in both languages, where they hide nothing. No panels. The photos in `assets/home/` are cropped only, and free for a commercial site: `project.webp` is by @mattyfours (https://unsplash.com/photos/5NM32v14n6M) and `accounts.webp` by Ingmar (https://unsplash.com/photos/R7DxWw7FyH8), both under the Unsplash License; `deal.webp` is by Kampus Production (https://www.pexels.com/photo/businessmen-shaking-hands-8428084/), under the Pexels License.
 - Before a photo goes on the site, make sure that we may use it, and that no one else's phone number can be read in it.
-- `#deals`: what to protect, how many, the company's name and a note. They make a message to the team, shown before it is sent, on WhatsApp or by email (armor@radiant-iraq.com). The page sends nothing to the server and keeps nothing.
+- `#deals`: what to protect, how many, the company's name and a note. They make a message to the team, shown before it is sent, on WhatsApp or by email (armor@radiant-iraq.com). The page sends nothing to the server and keeps nothing. Windows drops a mail link of about 2000 characters without a word, and an Arabic letter takes six of them, so a long note is shortened in the email only, and the page says so; the whole message can be copied.
 
 ## Scan from the top, pictures to share, report kit
 

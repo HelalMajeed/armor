@@ -226,7 +226,7 @@ async def main():
         ok(await pg.evaluate('scrollY') == 0, 'after a scan that failed the logo goes to the top')
         # what has the focus can be seen: the ring is never the colour it stands on
         await pg.keyboard.press('Tab')
-        ring = await pg.evaluate('''(()=>{const bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/^rgba\\(.*, 0\\)$|transparent/.test(c))return c}return ''},out=[];for(const b of document.querySelectorAll('#home .btn,.bar .btn,.site-foot .btn')){if(!b.offsetParent)continue;b.focus({preventScroll:true});const c=getComputedStyle(b),p=bg(b.parentElement);const lime='rgb(196, 255, 0)',ink='rgb(0, 0, 0)';if(c.outlineStyle==='none'||c.outlineColor===p||(c.outlineColor===lime&&p!==ink))out.push(b.textContent+' '+c.outlineColor+' on '+p)}return out})()''')
+        ring = await pg.evaluate('''(()=>{const bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/^rgba\\(.*, 0\\)$|transparent/.test(c))return c}return ''},out=[];for(const b of document.querySelectorAll('#home .btn,.bar .btn,.site-foot .btn')){if(!b.offsetParent)continue;b.focus({preventScroll:true});/* the ring of a photo card stands around the card */const at=b.closest('.path')||b,c=getComputedStyle(at),p=bg(at.parentElement);const lime='rgb(196, 255, 0)',ink='rgb(0, 0, 0)';if(c.outlineStyle==='none'||c.outlineColor===p||(c.outlineColor===lime&&p!==ink))out.push(b.textContent+' '+c.outlineColor+' on '+p)}return out})()''')
         ok(not ring, 'the ring around a button in use stands out from its ground ' + str(ring or ''))
         for w in (824, 860, 921, 985, 1100):
             pg = await page(w=w)
@@ -288,10 +288,10 @@ async def main():
                 await pg.wait_for_timeout(400)
                 q = await pg.evaluate("""(()=>{const f=e=>parseFloat(getComputedStyle(e).fontSize),t=[],S='#paths~section',all=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent);
                   for(const e of all(S+' *,.site-foot *'))if(!e.closest('.sr,svg,.mono,.m-code')&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))t.push(f(e));
-                  return{long:document.documentElement.scrollHeight-scrollY-document.querySelector('#paths').getBoundingClientRect().bottom,tall:Math.max(...all(S+':not(#plans)').map(e=>e.offsetHeight)),h2:Math.max(...all(S+' .h2').map(f)),least:Math.min(...t),box:f(document.querySelector('.hero-scan input')),
-                  hit:all(S+' .btn').filter(e=>!e.closest('.hero')).every(b=>{b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>b.contains(document.elementFromPoint(x,v)))})}})()""")
+                  return{long:document.documentElement.scrollHeight-scrollY-document.querySelector('#paths').getBoundingClientRect().bottom,tall:Math.max(...all(S+':not(#plans)').map(e=>e.offsetHeight)),h2:Math.max(...all(S+' .h2').map(f)),least:Math.min(...t),box:f(document.querySelector('.hero-scan input')),links:Math.min(...all('.foot-map li a,.plans-note a').map(e=>e.offsetHeight)),
+                  hit:all(S+' .btn,.show-tabs button,.foot-map .btn').filter(e=>!e.closest('.hero')).every(b=>{b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>b.contains(document.elementFromPoint(x,v)))})}})()""")
                 ok(q['long'] <= low and q['tall'] <= 640 and q['h2'] <= high, f'{"English" if en else "Arabic"}, {w}: the part under the cards is low {q}')
-                ok(q['least'] >= 13 and q['box'] >= 16 and (w > 900 or q['hit']), f'{"English" if en else "Arabic"}, {w}: its text is not under 13 px, and a finger finds the buttons')
+                ok(q['least'] >= 13 and q['box'] >= 16 and (w > 900 or q['hit'] and q['links'] >= 36), f'{"English" if en else "Arabic"}, {w}: its text is not under 13 px, and a finger finds the buttons')
                 await g3.close()
 
         # the three cards under the names: a free test, the accounts, and a special order for a big project
@@ -315,9 +315,21 @@ async def main():
                 t = await pg.evaluate(CARDS + ".map(x=>x.innerText)")
                 ok(all(a.lower() in b.lower() for a, b in zip(('Test your project for free', 'Secure your accounts', 'Special order for big projects') if en else ('افحص مشروعك مجاناً', 'احمي حساباتك', 'طلب خاص للمشاريع الكبيرة'), t)), who + ': a free test, the accounts, a special order')
                 ok(await pg.evaluate(CARDS + ".map(x=>x.querySelector('a').getAttribute('href')).join()") == '#check-name,#console,#deals', who + ': each leads to its own place')
-                ok(await pg.evaluate("[...document.querySelectorAll('#paths img')].every(i=>i.naturalWidth>700&&i.alt.length>9)") and (('-en' if en else '-ar') in await pg.evaluate("document.querySelectorAll('#paths img')[1].src")), who + ': the pictures load, are described, and the phone speaks the language of the page')
+                ok(await pg.evaluate("[...document.querySelectorAll('#paths img')].every(i=>i.naturalWidth>700&&i.alt.length>9&&/[a-z]/i.test(i.alt)===%s)" % ('true' if en else 'false')), who + ': the pictures load, and are described in the language of the page')
                 BG = "getComputedStyle(x).backgroundColor.match(/[0-9.]+/g).slice(0,3).map(Number)"
-                ok(await pg.evaluate(CARDS + ".every(x=>Math.min(..." + BG + ")>225)"), who + ': no black and no green behind the pictures')
+                ok(await pg.evaluate(CARDS + ".every(c=>[c,...c.querySelectorAll('.path-p,.path-p *')].every(x=>{const v=getComputedStyle(x).backgroundColor.match(/[0-9.]+/g).map(Number);return v[3]===0||Math.min(...v.slice(0,3))>225}))"), who + ': no black and no green panel behind the pictures')
+                # the ring of the keyboard stands around the card, on the grey paper, so no photo can hide it
+                pg = await fresh()
+                await pg.focus('#trust [tabindex],.fm-note a,.bar .btn')
+                for i in range(40):
+                    await pg.keyboard.press('Tab')
+                    if await pg.evaluate("!!document.activeElement.closest('.path')"): break
+                ok(await pg.evaluate("(c=>c&&(z=>z.outlineStyle==='solid'&&parseFloat(z.outlineWidth)>=3&&parseFloat(z.outlineOffset)>=2)(getComputedStyle(c)))(document.activeElement.closest('.path'))"), who + ': the keyboard shows which card it is on')
+                ok(await pg.evaluate("[...document.querySelectorAll('.path a')].every(a=>{const d=document.getElementById(a.getAttribute('aria-describedby'));return d&&d.closest('.path')===a.closest('.path')&&d.innerText.length>5})"), who + ': a screen reader hears what each card is about')
+                here = await pg.evaluate("location.href")
+                await pg.evaluate("document.querySelector('#path-deal a').addEventListener('click',e=>e.preventDefault())")
+                await pg.click('#path-deal a', modifiers=['Control'])
+                ok(await pg.evaluate("location.href") == here, who + ': opening a card in a new tab leaves this one alone')
                 for w, h in ((390, 780), (1440, 900)):
                     for k, to in ((0, '#check .h1'), (1, '#app'), (2, '#deals .h1')):
                         for part in ('img', 'h2'):
@@ -350,7 +362,7 @@ async def main():
                 href = "decodeURIComponent(document.querySelector('#dl-go').href)"
                 mail = "decodeURIComponent(document.querySelector('#dl-mail').href)"
                 ok((await pg.evaluate(href)).startswith('https://wa.me/9647817647634?text=') and (await pg.evaluate(mail)).startswith('mailto:armor@radiant-iraq.com?subject='), who + ': it goes to the WhatsApp or the email of Armor')
-                ok('armor@radiant-iraq.com' in await pg.inner_text('#deals') and await visible(pg, '#dl-go,#dl-mail'), who + ': the address can be read and copied')
+                ok('armor@radiant-iraq.com' in await pg.inner_text('#deals') and await visible(pg, '#dl-go') and await visible(pg, '#dl-mail'), who + ': the address can be read and copied, and both buttons are there')
                 await pg.click('#dl-what [data-v=sites]')
                 await pg.click('#dl-what [data-v=pentest]')
                 await pg.click('#dl-size [data-v=m]')
@@ -368,6 +380,22 @@ async def main():
                 await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
                 ok(not [u for u in asked if ':3100' in u] and await pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, who + ': nothing is sent to the server, and the page fits a phone ' + str(pg.errs or ''))
                 ok(not en or not re.search('[\u0600-\u06ff]', (await pg.evaluate("document.querySelector('#deals').innerText")).replace('شركة', '').replace('دجلة', '')), who + ': no Arabic left on the English page')
+                # a mail link over about 2000 characters is dropped by Windows without a word: every order must stay under it
+                for one in ('sites', 'pages', 'devices', 'pentest'):
+                    if await pg.get_attribute(f'#dl-what [data-v={one}]', 'aria-pressed') != 'true': await pg.click(f'#dl-what [data-v={one}]')
+                await pg.fill('#dl-name', 'ش' * 80)
+                await pg.fill('#dl-note', 'نريد نحمي ' * 30)
+                m, e, l = await pg.evaluate(href), await pg.evaluate(mail), await pg.evaluate("document.querySelector('#dl-mail').href.length")
+                ok(l <= 2000 and 'ش' * 80 in e and '…' in e and await visible(pg, '#dl-cut') and ('نريد نحمي ' * 30).strip() in m, who + f': the longest order still opens in a mail program ({l} characters), and the page says that the note was shortened')
+                await pg.fill('#dl-name', 'شركة')
+                await pg.fill('#dl-note', 'ملاحظة قصيرة')
+                ok('ملاحظة قصيرة' in await pg.evaluate(mail) and not await visible(pg, '#dl-cut'), who + ': a short note goes whole')
+                await pg.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__copied=t}}})")
+                await pg.click('#dl-copy')
+                ok(await pg.evaluate("window.__copied===document.querySelector('#dl-msg').textContent"), who + ': the whole message can be copied')
+                # the browser may put the text back in the boxes by itself, after a visit to another page
+                await pg.evaluate("document.querySelector('#dl-name').value='رجعت';dispatchEvent(new PageTransitionEvent('pageshow'))")
+                ok('رجعت' in await pg.evaluate(href) and 'رجعت' in await pg.evaluate(mail), who + ': text that the browser restores is in the message too')
                 await pg.fill('#dl-note', '\n'.join('x' * 150))
                 ok(await pg.evaluate("document.querySelector('#dl-msg').offsetHeight") < 420, who + ': many short lines do not push the send buttons away')
                 pg = await page('#deals')

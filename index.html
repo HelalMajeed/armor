@@ -707,6 +707,8 @@ html{scroll-padding-top:88px}
 .path-t{position:absolute;left:10px;bottom:10px;max-width:min(58%,158px);text-align:left} .path-t h2{margin:0;font:900 1rem/1.7 var(--body);color:#000;text-wrap:balance} .path-t h2 span{background:#fff;padding:.24em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone} .path-t .btn{margin-top:5px;font-size:.86rem;padding:.42em .85em}
 @media (max-width:1100px){.path-t h2{font-size:.94rem} .path-t .btn{font-size:.82rem}} @media (min-width:640px) and (max-width:899px){.path-t{left:8px;bottom:8px;max-width:72%} .path-t h2{font-size:.86rem}}
 .path .path-t .btn,.path .path-t .btn:hover,.path .path-t .btn:active{transform:none;position:static} .path-t .btn::after{content:"";position:absolute;inset:-400px -900px;z-index:1}
+/* the ring of the keyboard stands around the card, on the grey paper, where no photo can hide it */
+.path:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px} @supports selector(:has(a)){.path .path-t .btn:focus-visible{outline:0}}
 @media (max-width:639px){.paths{grid-template-columns:minmax(0,1fr)}}
 /* the deals page */
 .dl-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start} .dl-form{display:grid;gap:12px} .dl-form .lbl:not(:first-child){margin-top:8px} .dl-chips{display:flex;flex-wrap:wrap;gap:10px} .dl-chips .chipbtn{min-height:44px;font-size:1rem;font-weight:700;padding:.5em 1.1em;border-width:2px} .dl-chips .chipbtn[aria-pressed=true]{background:var(--lime);color:#000;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -735,7 +737,7 @@ html{scroll-padding-top:88px}
 @media (max-width:900px){.how{gap:10px} .doors{gap:10px} .door{gap:8px 13px;padding:15px} .door .ic{width:30px;height:30px}}
 @media (max-width:760px){.how li{grid-template-columns:auto 1fr;gap:2px 12px;padding:13px 14px 14px} .how b{grid-row:1/3;margin:2px 0 0;align-self:start}}
 @media (max-width:760px){.hero-in{min-height:0;padding-block:24px 18px;row-gap:14px} .hero-a{width:100%;height:clamp(190px,30vh,250px)} .hero .h1{font-size:clamp(1.6rem,7vw,2.3rem)} :lang(en) .hero .h1{font-size:clamp(1.9rem,8.6vw,2.8rem)} .hero-tag{font-size:.94rem}}
-@media (max-width:900px){#paths~section .btn{position:relative} #paths~section .btn::after{content:"";position:absolute;inset:-6px -3px}}
+@media (max-width:900px){.show-tabs button{min-height:44px} .foot-map li a{padding-block:7px} .plans-note a{display:inline-block;padding-block:7px} #paths~section .btn,.foot-map .btn{position:relative} #paths~section .btn::after,.foot-map .btn::after{content:"";position:absolute;inset:-6px -3px}}
 </style>
 </head>
 <body>
@@ -771,11 +773,11 @@ html{scroll-padding-top:88px}
 <section class="paper paths-sec" id="paths" aria-label="ثلاث طرق حتى تبدي" data-al-en="Three ways to start">
   <ul class="paths">
     <li class="path" id="path-test"><div class="path-p"><img src="/assets/home/project.webp" width="1140" height="759" alt="لابتوب مفتوح عليه كود مشروع" data-alt-en="An open laptop with the code of a project" decoding="async"></div>
-      <div class="path-t"><h2><span data-en="Test your project for free">افحص مشروعك مجاناً</span></h2><a class="btn lime" href="#check-name" data-en="Start the test">ابدأ الفحص</a></div></li>
+      <div class="path-t"><h2 id="path-test-h"><span data-en="Test your project for free">افحص مشروعك مجاناً</span></h2><a class="btn lime" href="#check-name" aria-describedby="path-test-h" data-en="Start the test">ابدأ الفحص</a></div></li>
     <li class="path" id="path-acc"><div class="path-p"><img src="/assets/home/accounts.webp" width="1140" height="759" alt="موبايل مفتوح على تطبيقات التواصل" data-alt-en="A phone open on the social media apps" decoding="async"></div>
-      <div class="path-t"><h2><span data-en="Secure your accounts">احمي حساباتك</span></h2><a class="btn solid" href="#console" data-en="Start free">ابدأ مجاناً</a></div></li>
+      <div class="path-t"><h2 id="path-acc-h"><span data-en="Secure your accounts">احمي حساباتك</span></h2><a class="btn solid" href="#console" aria-describedby="path-acc-h" data-en="Start free">ابدأ مجاناً</a></div></li>
     <li class="path" id="path-deal"><div class="path-p"><img src="/assets/home/deal.webp" width="1140" height="759" alt="شخصين يتصافحون باجتماع عمل" data-alt-en="Two people shaking hands at a business meeting" decoding="async"></div>
-      <div class="path-t"><h2><span data-en="Special order for big projects">طلب خاص للمشاريع الكبيرة</span></h2><a class="btn solid" href="#deals" data-en="Contact us">تواصل ويانا</a></div></li>
+      <div class="path-t"><h2 id="path-deal-h"><span data-en="Special order for big projects">طلب خاص للمشاريع الكبيرة</span></h2><a class="btn solid" href="#deals" aria-describedby="path-deal-h" data-en="Contact us">تواصل ويانا</a></div></li>
   </ul>
 </section>
 
@@ -1114,7 +1116,9 @@ html{scroll-padding-top:88px}
       <div class="dl-side"><h2 class="h3" data-en="Your message to us">رسالتك إلنا</h2>
         <p class="dl-msg" id="dl-msg" dir="auto"></p>
         <div class="dl-send"><a class="btn solid" id="dl-go" href="https://wa.me/9647817647634" target="_blank" rel="noopener" data-en="Send on WhatsApp">دزها واتساب</a>
-          <a class="btn" id="dl-mail" href="mailto:armor@radiant-iraq.com" data-en="Send by email">دزها إيميل</a></div>
+          <a class="btn" id="dl-mail" href="mailto:armor@radiant-iraq.com" data-en="Send by email">دزها إيميل</a>
+          <button class="chipbtn" type="button" id="dl-copy" aria-live="polite" data-en="Copy the message">انسخ الرسالة</button></div>
+        <small id="dl-cut" role="status" hidden data-en="Your note is too long for an email link, so the email opens with a part of it. WhatsApp takes it whole, or copy the message and paste it.">ملاحظاتك طويلة على رابط الإيميل، فينفتح الإيميل بجزء منها. واتساب ياخذها كاملة، أو انسخ الرسالة والصقها.</small>
         <p class="dl-at"><span data-en="Or write to us yourself:">أو راسلنا انت:</span> <b dir="ltr">armor@radiant-iraq.com</b></p>
         <small data-en="WhatsApp or your email opens with the message ready. It reaches us only when you press send there.">ينفتح واتساب أو إيميلك والرسالة جاهزة. ما توصلنا إلا تضغط إرسال هناك.</small></div>
     </div>
@@ -2095,14 +2099,19 @@ async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&
 /* ---------- the three ways in, and the message of the special order ---------- */
 function pathsStart(){
   // Back returns to the card that was pressed
-  $$('.path a,.doors a').forEach(a=>a.addEventListener('click',()=>{const at=a.closest('.path,.doors-sec').id;setHash(at)}));
+  $$('.path a,.doors a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const at=a.closest('.path,.doors-sec').id;setHash(at)}));
   const press=(box,one)=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(one)box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));renderDeal()});
-  press($('#dl-what'));press($('#dl-size'),true);for(const q of['#dl-name','#dl-note'])$(q).addEventListener('input',renderDeal);$('#dl-form').addEventListener('submit',e=>e.preventDefault())}
-function renderDeal(){const co=$('#dl-name').value.trim(),on=q=>$$(q+' [aria-pressed=true]').map(b=>b.textContent).join(L('، ',', ')),v=q=>$(q).value.trim().replace(/\n{3,}/g,'\n\n'),
-    t=[L('مرحبا، نريد طلب خاص من Armor لمشروع كبير.','Hello, we want a special order from Armor for a big project.'),...[[L('الشركة','Company'),co],[L('نريد نحمي','To protect'),on('#dl-what')],[L('العدد تقريباً','How many, roughly'),on('#dl-size')],[L('ملاحظات','Notes'),v('#dl-note')]].filter(x=>x[1]).map(([k,x])=>k+': '+x)].join('\n');
+  press($('#dl-what'));press($('#dl-size'),true);for(const q of['#dl-name','#dl-note'])$(q).addEventListener('input',renderDeal);$('#dl-form').addEventListener('submit',e=>e.preventDefault());
+  // the browser may put the text back in the boxes by itself, after a visit to another page
+  addEventListener('pageshow',renderDeal);
+  $('#dl-copy').addEventListener('click',async e=>{const b=e.currentTarget,say=(a,n)=>b.textContent=L(a,n);try{await navigator.clipboard.writeText($('#dl-msg').textContent);say('انتسخت','Copied')}catch(x){say('انسخها يدوياً','Copy it by hand')}setTimeout(()=>say('انسخ الرسالة','Copy the message'),2000)})}
+function renderDeal(){const co=$('#dl-name').value.trim(),on=q=>$$(q+' [aria-pressed=true]').map(b=>b.textContent).join(L('، ',', ')),note=$('#dl-note').value.trim().replace(/\n{3,}/g,'\n\n'),
+    msg=n=>[L('مرحبا، نريد طلب خاص من Armor لمشروع كبير.','Hello, we want a special order from Armor for a big project.'),...[[L('الشركة','Company'),co],[L('نريد نحمي','To protect'),on('#dl-what')],[L('العدد تقريباً','How many, roughly'),on('#dl-size')],[L('ملاحظات','Notes'),n]].filter(x=>x[1]).map(([k,x])=>k+': '+x)].join('\n'),
+    mail=n=>'mailto:armor@radiant-iraq.com?subject='+encodeURIComponent(L('طلب خاص لمشروع كبير','Special order for a big project'))+'&body='+encodeURIComponent(msg(n).replace(/\n/g,'\r\n')),t=msg(note);
   $('#dl-msg').textContent=t;$('#dl-go').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-  $('#dl-mail').href='mailto:armor@radiant-iraq.com?subject='+encodeURIComponent(L('طلب خاص لمشروع كبير','Special order for a big project')+(co?': '+co:''))+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}
-
+  // Windows drops a mail link of about 2000 characters without a word, so a long note goes shortened there, and the page says so
+  let c=[...note],m=mail(note);while(m.length>2000&&c.length){c=c.slice(0,-4);m=mail(c.join('').trim()+'…')}
+  $('#dl-mail').href=m;$('#dl-cut').hidden=c.length===[...note].length}
 /* ---------- where Subscribe goes ---------- */
 const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر عن Armor.','Hello, I would like to know more about Armor.'],starter:['مرحبا، أريد أشترك بباقة البداية من Armor.','Hello, I want to subscribe to the Armor Starter plan.'],
   growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
