@@ -17,18 +17,19 @@ Security platform for startups, a Radiant tool. This repo holds the web app serv
 
 ## How the site is organized
 
-The site has three pages, so a visitor always knows where they are. One bar at the top (and four places at the bottom of a phone) leads to them.
+The site has four pages, so a visitor always knows where they are. One bar at the top (and four places at the bottom of a phone) leads to them; the special order opens from its card on the home page.
 
 | Page | Address | What it is for |
 | --- | --- | --- |
-| Home | `#` | What Armor is: the film of an attack with and without Armor, the logos, three doors ("check", "something happened", "a guard every day"), how it works, what Armor guards (by what you own), the three plans, the banner with one box to look for your business, the questions. |
+| Home | `#` | What Armor is: the film of an attack with and without Armor, the logos, the three cards (a free test, your accounts, a special order), how it works, what Armor guards (by what you own), the three plans, the banner with one box to look for your business, the questions, and three doors ("check", "something happened", "a guard every day"). |
 | Checks | `#check`, or one check: `#check-name`, `#check-dom`, `#check-copy`, `#check-dev`, `#check-leak`, `#check-msg` | Every free check in one place, one open at a time. |
 | Something happened? | `#help`, or `#help-stolen`, `#help-fake`, `#help-track` | A stolen account, a page that copies you, a case number. |
+| Special order | `#deals` | A company with a big project writes to the team, on WhatsApp or by email. |
 
 - The colours mean something: **lime** is check or go, **red** is something happened, **black** is your account. The paper grey is the background everywhere.
 - Under the film, two lines of logos move opposite ways, drawn in dots (`belts` in the script): the companies and technology we work with, then what we built. There is no heading on the page; the names are written for screen readers. The lines can be dragged, and stand still when less motion is asked for. Say "trusted by" only over a company that uses Armor and agreed to be named.
 - The home page opens with the film (`story` in the script), right under the bar. It is short, so that the logos under it are on the first screen too. Its title is there for screen readers and search only; the small word "simulation" in its corner stays, because it shows a real page being taken. Two phones, one attack each time, without Armor and with it. First a fake support message on FreeZone's page (ours, and a real screenshot), then a fake update on the phone. The phones are pictures, and the screens are ordinary elements laid on them at the angle the phones were rendered at (the two `matrix3d` in the styles). When the page is taken, only what a thief changes is painted over the screenshot. It plays by itself, a click stops it, and it is marked as a simulation. Its times are written once, in seconds, in `lens` (camera and ground) and `cuts` (everything else), and all of it runs on one clock. What the side with Armor shows must stay true to the product: the card shows the message check's own answer, and `tests/test-engine.js` reads the film's two messages and runs them through that check; the device check (Android) finds an app and tells the owner to remove it, and the owner removes it. The film waits for its pictures, for three seconds at most. `story.seek(seconds)` stops on a moment.
-- The three cards ("What do you need right now?") come after the logos.
+- The three cards come right after the logos, and are kept low, so that they are on the first screen of a computer. The three doors ("What do you need right now?") come after the questions.
 - The button in the bar says "Get started" and opens the sign-in, which opens an account for a new number. The console keeps its name in the footer, for people who have one.
 - **Plans** (`#plans`; the old `#pricing` leads there): Free, Starter and Growth, the three plans the API knows. What each card says follows the limits in the API's `src/config.ts`; change both together. No price is decided yet, so the cards say "price soon" and that all plans are free for now. Subscribe opens WhatsApp with the name of the plan; the team switches it on from the team page.
 - The console menu is grouped by what the business owns: overview and security center, your pages, your site, your devices, for technical teams. On a phone it is one button that says where you are.
@@ -74,6 +75,14 @@ In the console, each site whose ownership is proved has two more parts:
 - **Monitoring** (`#monitor`): one command per system (Ubuntu or Debian, CentOS or Fedora, Windows) sets up a Wazuh agent that names itself. A new machine waits for the owner to choose "Ours" or "Not ours"; then its status and the latest serious alerts show here. When the API has no monitoring server set up, the tab says so plainly.
 
 The console reads the code scan and monitoring only when their tab is open, and a chatbot test's progress only on the overview, because it polls every few seconds while something runs and the API limits requests per address.
+
+## The three cards (`#paths`) and the special order (`#deals`)
+
+Three cards right under the logos, from one side of the page to the other: **test your project for free** (`#check-name`), **secure your accounts** (`#console`) and **special order for big projects** (`#deals`). The whole card is the link. A click leaves the card's own address in the history, so Back returns to it.
+
+- The picture fills its card, and a small title and button stand in its lower left corner, in both languages, where they hide nothing. No panels. The photos in `assets/home/` are cropped only, and free for a commercial site: `project.webp` is by @mattyfours (https://unsplash.com/photos/5NM32v14n6M) and `accounts.webp` by Ingmar (https://unsplash.com/photos/R7DxWw7FyH8), both under the Unsplash License; `deal.webp` is by Kampus Production (https://www.pexels.com/photo/businessmen-shaking-hands-8428084/), under the Pexels License.
+- Before a photo goes on the site, make sure that we may use it, and that no one else's phone number can be read in it.
+- `#deals`: what to protect, how many, the company's name and a note. They make a message to the team, shown before it is sent, on WhatsApp or by email (armor@radiant-iraq.com). The page sends nothing to the server and keeps nothing. Windows drops a mail link of about 2000 characters without a word, and an Arabic letter takes six of them, so a long note is shortened in the email only, and the page says so; the whole message can be copied.
 
 ## Scan from the top, pictures to share, report kit
 

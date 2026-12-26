@@ -33,7 +33,7 @@ def scan(**k):
 
 MINE = {'platform': 'tiktok', 'handle': 'dijla', 'how': 'given', 'title': ''}
 OTHER = {'platform': 'tiktok', 'handle': 'dijla.x', 'how': 'other', 'title': ''}
-SHOWN = "['home','check','help','app','team','legal','vpage'].filter(i=>{const x=document.getElementById(i);return x.offsetParent!==null||x.offsetHeight>0}).join()"
+SHOWN = "['home','check','help','deals','app','team','legal','vpage'].filter(i=>{const x=document.getElementById(i);return x.offsetParent!==null||x.offsetHeight>0}).join()"
 
 
 async def main():
@@ -226,7 +226,7 @@ async def main():
         ok(await pg.evaluate('scrollY') == 0, 'after a scan that failed the logo goes to the top')
         # what has the focus can be seen: the ring is never the colour it stands on
         await pg.keyboard.press('Tab')
-        ring = await pg.evaluate('''(()=>{const bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/^rgba\\(.*, 0\\)$|transparent/.test(c))return c}return ''},out=[];for(const b of document.querySelectorAll('#home .btn,.bar .btn,.site-foot .btn')){if(!b.offsetParent)continue;b.focus({preventScroll:true});const c=getComputedStyle(b),p=bg(b.parentElement);const lime='rgb(196, 255, 0)',ink='rgb(0, 0, 0)';if(c.outlineStyle==='none'||c.outlineColor===p||(c.outlineColor===lime&&p!==ink))out.push(b.textContent+' '+c.outlineColor+' on '+p)}return out})()''')
+        ring = await pg.evaluate('''(()=>{const bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/^rgba\\(.*, 0\\)$|transparent/.test(c))return c}return ''},out=[];for(const b of document.querySelectorAll('#home .btn,.bar .btn,.site-foot .btn')){if(!b.offsetParent)continue;b.focus({preventScroll:true});/* the ring of a photo card stands around the card */const at=b.closest('.path')||b,c=getComputedStyle(at),p=bg(at.parentElement);const lime='rgb(196, 255, 0)',ink='rgb(0, 0, 0)';if(c.outlineStyle==='none'||c.outlineColor===p||(c.outlineColor===lime&&p!==ink))out.push(b.textContent+' '+c.outlineColor+' on '+p)}return out})()''')
         ok(not ring, 'the ring around a button in use stands out from its ground ' + str(ring or ''))
         for w in (824, 860, 921, 985, 1100):
             pg = await page(w=w)
@@ -236,7 +236,7 @@ async def main():
         # the home page opens with the film; the banner comes later, right before the questions
         pg = await page()
         a = await pg.evaluate("[...document.querySelectorAll('#home>section')].map(x=>x.id||x.className.split(' ').pop())")
-        ok(a == ['story', 'trust', 'doors-sec', 'how', 'tools', 'plans', 'hero', 'faq', 'closing'], 'the film is first and the banner stands above the questions: ' + ' '.join(a))
+        ok(a == ['story', 'trust', 'paths', 'how', 'tools', 'plans', 'hero', 'faq', 'doors', 'closing'], 'the film is first, the three ways in are under the names, and the three cards are under the questions: ' + ' '.join(a))
         ok(await pg.evaluate("(h=>h.length===1&&h[0].closest('#story')!==null)([...document.querySelectorAll('#home h1')])"), 'the film holds the title of the page, for screen readers and search')
         ok(await pg.evaluate("document.querySelector('#stage').getBoundingClientRect().top-document.querySelector('.bar').getBoundingClientRect().bottom") < 2, 'the film starts right under the bar, with no line of words between them')
         # the film stands on pictures: rendered phones, and a real page as it is on their screens
@@ -278,6 +278,167 @@ async def main():
             ok(a[0] <= bar and a[1] <= brand and a[2] <= row and a[3] > 14, f'{w}: a slim bar and small brands (bar {a[0]}, tallest brand {a[1]}, both lines {a[2]} px)')
         ok(await pg.evaluate("[...document.querySelectorAll('.bar .btn,.bar .langbtn')].every(b=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>document.elementFromPoint(x,v)===b)})"), 'the buttons in the slim bar take a finger 42 px high')
         await g2.close()
+
+        # everything under the three cards is small and quick to pass, but its text can still be read and its buttons still hit
+        for w, h, low, high in ((1440, 900, 3400, 50), (390, 780, 4800, 40)):
+            for en in (False, True):
+                g3 = await p.chromium.launch(executable_path=CHROME, args=['--disable-gpu', '--disable-3d-apis'])
+                pg = await page(w=w, h=h, on=g3)
+                if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                await pg.wait_for_timeout(400)
+                q = await pg.evaluate("""(()=>{const f=e=>parseFloat(getComputedStyle(e).fontSize),t=[],S='#paths~section',all=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent);
+                  for(const e of all(S+' *,.site-foot *'))if(!e.closest('.sr,svg,.mono,.m-code')&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))t.push(f(e));
+                  return{long:document.documentElement.scrollHeight-scrollY-document.querySelector('#paths').getBoundingClientRect().bottom,tall:Math.max(...all(S+':not(#plans)').map(e=>e.offsetHeight)),h2:Math.max(...all(S+' .h2').map(f)),least:Math.min(...t),box:f(document.querySelector('.hero-scan input')),links:Math.min(...all('.foot-map li a,.plans-note a').map(e=>e.offsetHeight)),
+                  hit:all(S+' .btn,.show-tabs button,.foot-map .btn').filter(e=>!e.closest('.hero')).every(b=>{b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return[y-21,y+21].every(v=>b.contains(document.elementFromPoint(x,v)))})}})()""")
+                ok(q['long'] <= low and q['tall'] <= 640 and q['h2'] <= high, f'{"English" if en else "Arabic"}, {w}: the part under the cards is low {q}')
+                ok(q['least'] >= 13 and q['box'] >= 16 and (w > 900 or q['hit'] and q['links'] >= 36), f'{"English" if en else "Arabic"}, {w}: its text is not under 13 px, and a finger finds the buttons')
+                await g3.close()
+
+        # the three cards under the names: a free test, the accounts, and a special order for a big project
+        for en in (False, True):
+            who = 'English' if en else 'Arabic'
+            async def fresh(path='', **k):
+                pg = await page(path, **k)
+                if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                return pg
+            CARDS = "[...document.querySelectorAll('#paths .path')]"
+            for w in (320, 390, 700, 1024, 1440, 1920):
+                pg = await fresh(w=w, h=900)
+                await pg.evaluate("document.querySelectorAll('#paths img').forEach(i=>{i.loading='eager'})")
+                q = await pg.evaluate("(c=>({n:c.length,l:Math.min(...c.map(r=>r.left)),r:Math.max(...c.map(r=>r.right)),row:new Set(c.map(r=>Math.round(r.top))).size,h:Math.max(...c.map(r=>r.height)),w:document.documentElement.scrollWidth-innerWidth,iw:document.documentElement.clientWidth}))(" + CARDS + ".map(x=>x.getBoundingClientRect()))")
+                ok(q['n'] == 3 and q['l'] <= 30 and q['iw'] - q['r'] <= 30 and q['w'] <= 0, f'{who}, {w}: three cards from one side of the page to the other {q}')
+                ok(q['row'] == (1 if w >= 640 else 3) and q['h'] <= (275 if w == 1920 else 225), f'{who}, {w}: {"in one row" if w >= 640 else "one under the other"}, and low ({q["h"]:.0f} px)')
+                q = await pg.evaluate(CARDS + ".map(x=>{const a=x.getBoundingClientRect(),i=x.querySelector('.path-p').getBoundingClientRect(),t=x.querySelector('.path-t').getBoundingClientRect();return[i.width*i.height/(a.width*a.height),t.width*t.height/(a.width*a.height),t.left>=a.left&&t.right<=a.right&&t.top>=a.top&&t.bottom<=a.bottom]})")
+                ok(all(i > .96 and t < .45 and inside for i, t, inside in q), f'{who}, {w}: the picture fills its card, and the words stay small in its corner {[[round(i, 2), round(t, 2)] for i, t, _ in q]}')
+            try:
+                pg = await fresh()
+                t = await pg.evaluate(CARDS + ".map(x=>x.innerText)")
+                ok(all(a.lower() in b.lower() for a, b in zip(('Test your project for free', 'Secure your accounts', 'Special order for big projects') if en else ('افحص مشروعك مجاناً', 'احمي حساباتك', 'طلب خاص للمشاريع الكبيرة'), t)), who + ': a free test, the accounts, a special order')
+                ok(await pg.evaluate(CARDS + ".map(x=>x.querySelector('a').getAttribute('href')).join()") == '#check-name,#console,#deals', who + ': each leads to its own place')
+                ok(await pg.evaluate("[...document.querySelectorAll('#paths img')].every(i=>i.naturalWidth>700&&i.alt.length>9&&/[a-z]/i.test(i.alt)===%s)" % ('true' if en else 'false')), who + ': the pictures load, and are described in the language of the page')
+                BG = "getComputedStyle(x).backgroundColor.match(/[0-9.]+/g).slice(0,3).map(Number)"
+                ok(await pg.evaluate(CARDS + ".every(c=>[c,...c.querySelectorAll('.path-p,.path-p *')].every(x=>{const v=getComputedStyle(x).backgroundColor.match(/[0-9.]+/g).map(Number);return v[3]===0||Math.min(...v.slice(0,3))>225}))"), who + ': no black and no green panel behind the pictures')
+                # the ring of the keyboard stands around the card, on the grey paper, so no photo can hide it
+                pg = await fresh()
+                await pg.focus('#trust [tabindex],.fm-note a,.bar .btn')
+                for i in range(40):
+                    await pg.keyboard.press('Tab')
+                    if await pg.evaluate("!!document.activeElement.closest('.path')"): break
+                ok(await pg.evaluate("(c=>c&&(z=>z.outlineStyle==='solid'&&parseFloat(z.outlineWidth)>=3&&parseFloat(z.outlineOffset)>=2)(getComputedStyle(c)))(document.activeElement.closest('.path'))"), who + ': the keyboard shows which card it is on')
+                ok(await pg.evaluate("[...document.querySelectorAll('.path a')].every(a=>{const d=document.getElementById(a.getAttribute('aria-describedby'));return d&&d.closest('.path')===a.closest('.path')&&d.innerText.length>5})"), who + ': a screen reader hears what each card is about')
+                here = await pg.evaluate("location.href")
+                await pg.evaluate("document.querySelector('#path-deal a').addEventListener('click',e=>e.preventDefault())")
+                await pg.click('#path-deal a', modifiers=['Control'])
+                ok(await pg.evaluate("location.href") == here, who + ': opening a card in a new tab leaves this one alone')
+                for w, h in ((390, 780), (1440, 900)):
+                    for k, to in ((0, '#check .h1'), (1, '#app'), (2, '#deals .h1')):
+                        for part in ('img', 'h2'):
+                            pg = await fresh(w=w, h=h)
+                            await pg.evaluate("([k,q])=>document.querySelectorAll('.path')[k].querySelector(q).scrollIntoView({block:'center',behavior:'instant'})", [k, part])
+                            q = await pg.evaluate("([k,q])=>{const r=document.querySelectorAll('.path')[k].querySelector(q).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}", [k, part])
+                            await pg.mouse.click(*q)
+                            await pg.wait_for_timeout(250)
+                            ok(await visible(pg, to), f'{who}, {w}: the {"picture" if part == "img" else "title"} of card {k + 1} leads there too')
+                pg = await page('#check-msg')
+                await pg.evaluate("location.hash=''")
+                await pg.wait_for_timeout(200)
+                await pg.click('#paths a')
+                await pg.wait_for_timeout(300)
+                ok(await visible(pg, '#ns-q'), who + ': the free test opens on the business name, whatever was open before')
+                for link in ('#paths a[href="#deals"]', '#paths a[href="#console"]', '.doors li:nth-child(3) a'):
+                    pg = await page(w=390, h=844)
+                    await pg.click(link)
+                    await pg.wait_for_timeout(400)
+                    if 'doors' in link: await pg.evaluate("location.hash='#help'"); await pg.wait_for_timeout(200); await pg.go_back()
+                    await pg.go_back()
+                    await pg.wait_for_timeout(700)
+                    ok(await pg.evaluate("q=>(r=>r.top>=0&&r.bottom<=innerHeight)(document.querySelector(q).getBoundingClientRect())", link), who + ': Back shows the button that was pressed ' + link)
+                pg = await fresh(w=390, h=780)
+                asked = []
+                pg.on('request', lambda q, asked=asked: asked.append(q.url))
+                await pg.click('#paths a[href="#deals"]')
+                await pg.wait_for_timeout(300)
+                ok(await visible(pg, '#deals .h1') and not await visible(pg, '#home') and await pg.evaluate("document.activeElement===document.querySelector('#deals .h1')") and ('Armor' in await pg.title()), who + ': the special order has its page, and that is read out')
+                href = "decodeURIComponent(document.querySelector('#dl-go').href)"
+                mail = "decodeURIComponent(document.querySelector('#dl-mail').href)"
+                ok((await pg.evaluate(href)).startswith('https://wa.me/9647817647634?text=') and (await pg.evaluate(mail)).startswith('mailto:armor@radiant-iraq.com?subject='), who + ': it goes to the WhatsApp or the email of Armor')
+                ok('armor@radiant-iraq.com' in await pg.inner_text('#deals') and await visible(pg, '#dl-go') and await visible(pg, '#dl-mail'), who + ': the address can be read and copied, and both buttons are there')
+                await pg.click('#dl-what [data-v=sites]')
+                await pg.click('#dl-what [data-v=pentest]')
+                await pg.click('#dl-size [data-v=m]')
+                await pg.fill('#dl-name', 'شركة & دجلة #1')
+                await pg.fill('#dl-note', 'a\nb')
+                m, e = await pg.evaluate(href), await pg.evaluate(mail)
+                want = ('شركة & دجلة #1',) + (('Sites and apps, An ethical hacking test', '10 to 50') if en else ('المواقع والتطبيقات، اختبار اختراق أخلاقي', '10 إلى 50'))
+                ok(all(x in m and x in e for x in want) and 'a\nb' in m and 'a\r\nb' in e, who + ': both messages carry what was chosen ' + m[38:])
+                ok(await pg.evaluate("document.querySelector('#dl-msg').innerText") == m.split('?text=')[1], who + ': and it is shown before it is sent')
+                await pg.click('#dl-what [data-v=pentest]')
+                ok(not re.search('ethical|اختراق', await pg.evaluate(href) + await pg.evaluate(mail)), who + ': a choice can be taken back')
+                await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                m2 = await pg.evaluate(href)
+                ok('شركة & دجلة #1' in m2 and ('المواقع' if en else 'Sites and apps') in m2, who + ': a change of language keeps the choices')
+                await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                ok(not [u for u in asked if ':3100' in u] and await pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, who + ': nothing is sent to the server, and the page fits a phone ' + str(pg.errs or ''))
+                ok(not en or not re.search('[\u0600-\u06ff]', (await pg.evaluate("document.querySelector('#deals').innerText")).replace('شركة', '').replace('دجلة', '')), who + ': no Arabic left on the English page')
+                # a mail link over about 2000 characters is dropped by Windows without a word: every order must stay under it
+                for one in ('sites', 'pages', 'devices', 'pentest'):
+                    if await pg.get_attribute(f'#dl-what [data-v={one}]', 'aria-pressed') != 'true': await pg.click(f'#dl-what [data-v={one}]')
+                await pg.fill('#dl-name', 'ش' * 80)
+                await pg.fill('#dl-note', 'نريد نحمي ' * 30)
+                m, e, l = await pg.evaluate(href), await pg.evaluate(mail), await pg.evaluate("document.querySelector('#dl-mail').href.length")
+                ok(l <= 2000 and 'ش' * 80 in e and '…' in e and await visible(pg, '#dl-cut') and ('نريد نحمي ' * 30).strip() in m, who + f': the longest order still opens in a mail program ({l} characters), and the page says that the note was shortened')
+                await pg.fill('#dl-name', 'شركة')
+                await pg.fill('#dl-note', 'ملاحظة قصيرة')
+                ok('ملاحظة قصيرة' in await pg.evaluate(mail) and not await visible(pg, '#dl-cut'), who + ': a short note goes whole')
+                await pg.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__copied=t}}})")
+                await pg.click('#dl-copy')
+                ok(await pg.evaluate("window.__copied===document.querySelector('#dl-msg').textContent"), who + ': the whole message can be copied')
+                # the browser may put the text back in the boxes by itself, after a visit to another page
+                await pg.evaluate("document.querySelector('#dl-name').value='رجعت';dispatchEvent(new PageTransitionEvent('pageshow'))")
+                ok('رجعت' in await pg.evaluate(href) and 'رجعت' in await pg.evaluate(mail), who + ': text that the browser restores is in the message too')
+                await pg.fill('#dl-note', '\n'.join('x' * 150))
+                ok(await pg.evaluate("document.querySelector('#dl-msg').offsetHeight") < 420, who + ': many short lines do not push the send buttons away')
+                pg = await page('#deals')
+                ok(await visible(pg, '#deals .h1') and not await visible(pg, '#home'), who + ': #deals works as an address')
+            except Exception as x: ok(False, who + ': the cards and the special order can be used to their end (' + str(x).split('\n')[0][:140] + ')')
+
+        # the scan on the banner: a lost answer is not a lost scan, and the last one typed is the one shown
+        HD = {'access-control-allow-origin': base[:-1], 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type'}
+        def view(state, r, q): return {**r, 'query': q, 'status': state, 'report': r['report'] if state == 'done' else None}
+        two = scan(pages=[MINE], counts={'danger': 0, 'warn': 4, 'info': 0}, problems=[{'level': 'warn', 'area': 'site', 'about': 'x', 'title': T(f'م{k}', f'P{k}'), 'fix': None} for k in range(4)])
+        try:
+            pg = await page()
+            say = {'v': None}
+            async def polled(r):
+                if say['v'] is None: return await r.abort()
+                await r.fulfill(json=say['v'], headers=HD)
+            await pg.route('**/api/namescan/ns_*', polled)
+            await pg.fill('#hero-q', 'dijla')
+            await pg.press('#hero-q', 'Enter')
+            await pg.wait_for_timeout(1800)
+            say['v'] = view('done', two, 'dijla')
+            await pg.wait_for_timeout(3500)
+            ok('4' in await pg.inner_text('#hero-live'), 'a dropped connection for a moment does not end the scan')
+            pg = await page()
+            first = asyncio.Event()
+            async def started(r):
+                if r.request.method != 'POST': return await r.fallback()
+                q = r.request.post_data
+                if 'first' in q: await first.wait()
+                await r.fulfill(json={'id': 'ns_' + ('1' if 'first' in q else '2') * 24}, headers=HD)
+            async def which(r):
+                one = '1' * 24 in r.request.url
+                await r.fulfill(json=view('done', scan(pages=[MINE]) if one else two, 'first' if one else 'second'), headers=HD)
+            await pg.route('**/api/namescan', started)
+            await pg.route('**/api/namescan/ns_*', which)
+            for v in ('first', 'second'):
+                await pg.evaluate("v=>{const i=document.querySelector('#hero-q');i.value=v;i.form.requestSubmit()}", v)
+                await pg.wait_for_timeout(300)
+            await pg.wait_for_timeout(1500)
+            first.set()
+            await pg.wait_for_timeout(1500)
+            ok('4' in await pg.inner_text('#hero-live') and '222222' in pg.url, 'an older scan that answers late does not replace the newer one')
+        except Exception as x: ok(False, 'the scan on the banner can be checked (' + str(x).split('\n')[0][:140] + ')')
 
         # one way in, and the plans
         pg = await page()
@@ -427,6 +588,7 @@ async def main():
         ok(await pg.evaluate(now) > a, 'the keyboard starts it again')
         ok('محاكاة' in await pg.inner_text('.fm-note') and not await pg.query_selector_all('.steps button') and not pg.errs, 'it says it is a simulation, and has no step buttons ' + str(pg.errs or ''))
         ok(await pg.evaluate("document.querySelector('#story').compareDocumentPosition(document.querySelector('.doors-sec'))&4"), 'the three cards come after the film')
+        ok(await pg.evaluate("document.querySelector('#faq').compareDocumentPosition(document.querySelector('.doors-sec'))&4"), 'and after the questions')
         pg = await page('#story')
         a = await pg.evaluate(now)
         await pg.wait_for_timeout(300)

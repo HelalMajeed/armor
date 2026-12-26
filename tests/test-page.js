@@ -7,7 +7,7 @@ const script=[...s.matchAll(/<script(?![^>]*(?:type="application|src=))[^>]*>([\
 const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]),has=new Set(ids),twice=ids.filter((x,i)=>ids.indexOf(x)!==i);
 ok(!twice.length,'every id is used once'+(twice.length?': '+twice:''));
 // addresses the router knows, beside the ids on the page
-const tabs=JSON.parse(script.match(/const TABS=(\[[^\]]*\])/)[1].replace(/'/g,'"')),known=new Set(['','team','about','privacy','terms','check','help',...tabs]);
+const tabs=JSON.parse(script.match(/const TABS=(\[[^\]]*\])/)[1].replace(/'/g,'"')),known=new Set(['','team','about','privacy','terms','check','help','deals',...tabs]);
 for(const k of['name','dom','msg','leak','dev','copy'])known.add('check-'+k);for(const k of['stolen','fake','track'])known.add('help-'+k);
 // a plain #name only scrolls to something on the home page: an id inside a hidden page is not an address
 const home=html.slice(html.indexOf('<main id="home"'),html.indexOf('</main>',html.indexOf('<main id="home"'))),parts=new Set([...home.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));

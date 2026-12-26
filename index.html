@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armor</title>
-<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), compare the plans, read the questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, an email leak watch (temporarily unavailable), firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
+<meta name="claude:search" content="Armor is a prototype web app for a security service aimed at startups, shown as a tool of Radiant. Visitors watch a simulated page takeover on two phones, one protected and one not, go to the free checks, open an account to secure their pages, or send a special order for a big project over WhatsApp or email, read how the service works and its promises, check their own domain for email spoofing and get the exact DNS record to copy as the fix, paste a suspicious message or upload a screenshot of one for a rule check plus an AI second reading, test a social page without signing in (an AI reading of a screenshot of the devices logged in to the account, and a search for look-alike page names on TikTok, Telegram, YouTube, Snapchat, Linktree and in Armor's registry), get the official recovery steps for a stolen Instagram, Facebook or TikTok page or the steps to report a fake page and open a case the Armor team follows up on WhatsApp, follow a case by its number, see the team's other projects (FreeZone, OORR AI, PayWell, Quantum Minds, Radiant AI), compare the plans, read the questions, subscribe over WhatsApp, and open the console. The console signs in by phone code and shows the business's real score, site scan, a deep scan of a verified site with the open-source Nuclei engine (safe checks only), a form to request an ethical hacking test done by a person, an email leak watch (temporarily unavailable), firewall shield with recent attackers, access list, tripwires and registry entries when the Armor API is reachable; otherwise it shows a labelled example. A business can claim a public "Verified by Armor" link (opened as ?v=name) that lists its verified pages and numbers so customers can compare; a token-protected team page (#team) lists open cases, names waiting for verification and scam reports. Arabic by default with an English switch, in an acid-lime and grainy paper technical style with a rotating ASCII shield.">
 <meta name="description" content="Armor: فريق أمن كامل لمشروعك باشتراك شهري. افحص الرسائل المشبوهة واحمِ موقعك وصفحاتك.">
 <meta name="robots" content="noindex">
 <meta name="armor-api" content="https://armor-api.radiant-iraq.com">
@@ -433,7 +433,7 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .tbl tr.bad td{background:rgba(255,43,58,.12)}.lan-name{width:100%;min-width:9em;border:1px solid rgba(0,0,0,.35);padding:.3em .45em;font:inherit;background:#fff}
 .dev-tools{list-style:none;margin:0;padding:0 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.dev-tools li{display:grid;gap:2px;border:1px solid rgba(0,0,0,.25);padding:8px 10px;background:var(--card)}.dev-tools span{font-size:.85rem;opacity:.8}
 .tm-tools .tbl td:first-child{font-weight:700;width:40%}.tm-tg{padding:0 16px 10px}.tm-tg h3{font-size:1rem;margin:12px 0 4px;border-inline-start:6px solid var(--tgc);padding-inline-start:8px}
-/* ---------- site: one header, three pages (home, #check, #help). Grey paper is the ground everywhere.
+/* ---------- site: one header, four pages (home, #check, #help, #deals). Grey paper is the ground everywhere.
    Colour has one job each: lime = check or go, red = something happened, black = your account. ---------- */
 html{scroll-padding-top:88px}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -667,7 +667,7 @@ html{scroll-padding-top:88px}
 :lang(en) .fm-cap b,:lang(en) .fm-card b,:lang(en) .fm-end b{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.12;padding-block:.14em}
 .fm-card{background:#000;color:var(--lime);display:grid;place-items:center;clip-path:inset(50% 0);z-index:4} .fm-card b{font:900 clamp(2.4rem,min(9.5vw,11.5vh),5.4rem)/1.2 var(--body);font:900 clamp(2.4rem,min(9.5vw,11.5svh),5.4rem)/1.2 var(--body)}
 .fm-end{inset:auto 0 clamp(14px,4.4%,30px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;z-index:3;pointer-events:none} .fm-end b{font:900 clamp(1.15rem,min(4.6vw,4.6vh),2.5rem)/1.3 var(--body);font:900 clamp(1.15rem,min(4.6vw,4.6svh),2.5rem)/1.3 var(--body);background:#fff;color:#000;padding:.1em .5em;opacity:0} .fm-end b+b{background:var(--lime)}
-.nm-names+.doors-sec{border-top:0} .hero+.ruled{border-top:0}
+.hero+.ruled{border-top:0}
 @media (max-width:820px){.fm-stage{height:clamp(270px,39vh,360px);height:clamp(270px,39svh,360px)} .fm-note{top:9px;inset-inline-end:9px;font-size:.7rem} .fm-stage.slim .fm-side{top:9px;inset-inline-start:9px;font-size:.74rem;padding:.3em .6em}}
 /* the plans: three cards, one button each */
 .plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -696,6 +696,48 @@ html{scroll-padding-top:88px}
 @media (min-width:821px) and (max-width:980px){.logo,.bar .logo{font-size:21px} .bar-nav a{font-size:.82rem;padding-inline:.32em} .bar .btn,.bar .langbtn{padding-inline:.65em;font-size:.82rem}}
 @media (max-width:820px){.bar-in{min-height:50px} .logo{font-size:21px} .bar .btn{padding:.48em .85em;font-size:.86rem} html{scroll-padding:64px 0 88px}}
 @media (max-width:350px){.bar .btn{font-size:.82rem;padding-inline:.7em}}
+
+/* three ways in: pictures as they are, on plain cards, from one side of the page to the other. The whole card leads there. */
+.paths-sec{padding:18px clamp(14px,1.8vw,28px) clamp(30px,3.4vw,48px)} .doors-sec{border-bottom:0}
+.paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,18px)}
+.path{position:relative;height:clamp(186px,15.2vw,270px);border:1.5px solid var(--ink);overflow:hidden;background:#eee}
+.path-p,.path-p img{position:absolute;inset:0;display:block;width:100%;height:100%} .path-p{overflow:hidden} .path-p img{object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)} .path:hover .path-p img{transform:scale(1.03)}
+#path-test img{object-position:50% 20%} #path-acc img{object-position:62% 54%} #path-deal img{object-position:50% 66%}
+/* a small title and its button in the lower left corner, in both languages: there the pictures have nothing to hide */
+.path-t{position:absolute;left:10px;bottom:10px;max-width:min(58%,158px);text-align:left} .path-t h2{margin:0;font:900 1rem/1.7 var(--body);color:#000;text-wrap:balance} .path-t h2 span{background:#fff;padding:.24em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone} .path-t .btn{margin-top:5px;font-size:.86rem;padding:.42em .85em}
+@media (max-width:1100px){.path-t h2{font-size:.94rem} .path-t .btn{font-size:.82rem}} @media (min-width:640px) and (max-width:899px){.path-t{left:8px;bottom:8px;max-width:72%} .path-t h2{font-size:.86rem}}
+.path .path-t .btn,.path .path-t .btn:hover,.path .path-t .btn:active{transform:none;position:static} .path-t .btn::after{content:"";position:absolute;inset:-400px -900px;z-index:1}
+/* the ring of the keyboard stands around the card, on the grey paper, where no photo can hide it */
+.path:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px} @supports selector(:has(a)){.path .path-t .btn:focus-visible{outline:0}}
+@media (max-width:639px){.paths{grid-template-columns:minmax(0,1fr)}}
+/* the deals page */
+.dl-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start} .dl-form{display:grid;gap:12px} .dl-form .lbl:not(:first-child){margin-top:8px} .dl-chips{display:flex;flex-wrap:wrap;gap:10px} .dl-chips .chipbtn{min-height:44px;font-size:1rem;font-weight:700;padding:.5em 1.1em;border-width:2px} .dl-chips .chipbtn[aria-pressed=true]{background:var(--lime);color:#000;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:none){.dl-chips .chipbtn:not([aria-pressed=true]):hover{background:transparent;color:inherit;border-color:var(--ink)}}
+.dl-side{display:grid;gap:14px;justify-items:start;position:sticky;top:84px} .dl-side>*{margin:0} .dl-side .btn{font-size:1.06rem;padding:.8em 1.4em} .dl-send{display:flex;flex-wrap:wrap;gap:10px} .dl-at{line-height:1.6} .dl-at b{font:700 1rem/1.5 var(--mono);overflow-wrap:anywhere;user-select:all} .dl-side small{font-size:.94rem;line-height:1.6} .dl-msg{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid var(--ink);border-radius:18px;border-end-start-radius:3px;padding:14px 18px;line-height:1.7;width:100%;max-height:360px;overflow:auto}
+@media (max-width:820px){.dl-grid{grid-template-columns:minmax(0,1fr)} .dl-side{position:static}}
+.dl-form .term-in{font-family:var(--body);font-size:1.06rem}
+
+/* everything under the three cards is one size smaller: headings and heights by about a third, small text by about a tenth so it stays easy to read */
+#paths~.sheet{padding-block:clamp(30px,3.7vw,54px)} #paths~.tools-sec,#paths~#tools{padding-top:0} #paths~section .sheet-head{gap:6px;margin-bottom:clamp(14px,1.6vw,22px)}
+#paths~section .h2{font-size:clamp(1.5rem,2.7vw,2.2rem)} :lang(en) #paths~section .h2{font-size:clamp(1.75rem,3.3vw,2.75rem)} #paths~section .lead{font-size:1rem}
+#paths~section .btn{font-size:.86rem;padding:.58em 1.1em}
+.how{gap:14px} .how li{padding:15px 16px 17px;gap:5px} .how b{font-size:1.6rem;padding:3px 10px 1px;margin-bottom:3px} .how h3{font-size:1.02rem} .how p{font-size:.9rem;line-height:1.6}
+.show-tabs button{padding:.62em 1.15em;font-size:.9rem} .show-tabs .ic{width:18px;height:18px} .show-pane{padding:clamp(16px,1.9vw,26px);gap:clamp(18px,3vw,44px)} .show-pane h3{font-size:clamp(1.14rem,1.8vw,1.42rem)}
+.show-pane ul{margin:9px 0 14px;gap:4px} .show-pane li{font-size:.92rem;line-height:1.6;gap:9px} .show-pane li::before{width:8px;height:8px;margin-top:.52em}
+.mock{box-shadow:6px 6px 0 var(--ink)} .m-band{padding:8px 13px;font-size:.95rem} .m-line{padding:8px 13px;font-size:.86rem} .m-pill{font-size:.8rem} .m-code{font-size:.75rem}
+.plans{gap:14px} .plan{gap:8px;padding:17px 18px 18px} .plan h3{font-size:1.25rem} .plan>p{font-size:.9rem} .plan .amt{height:3.1rem;gap:8px;font-size:.9rem} .plan .amt b{font-size:1.12rem} .plan .amt .num{font-size:2rem}
+.plan ul{margin:3px 0 6px;gap:5px} .plan li{font-size:.9rem;gap:9px} .plan li::before{width:7px;height:7px;margin-top:.56em} .plans-note{font-size:.88rem;margin-top:14px}
+.hero{background-size:auto,68px 68px,68px 68px,auto} .hero-in{min-height:max(340px,min(46vw,540px));padding-block:clamp(20px,2vw,30px) clamp(18px,1.7vw,26px)} .hero-a{width:min(100%,430px)} .hero-word{width:clamp(130px,13vw,190px)} .hero-copy{gap:16px;margin-block:10px 16px}
+.hero .h1{font-size:clamp(1.8rem,3.2vw,2.8rem)} :lang(en) .hero .h1{font-size:clamp(2rem,3.8vw,3.4rem)} .hero-scan .hs-row{border-width:2px} .hero-scan input{font-size:1rem;padding:.8em 1em} #paths~.hero .hero-scan .btn{font-size:.95rem;padding:0 1.4em} .hero-tag{font-size:1rem}
+.faq summary{padding:10px 0;font-size:.98rem} .faq summary::after{font-size:1.5rem} .faq p{font-size:.93rem;padding-bottom:13px}
+.doors-sec{padding-block:clamp(20px,2.2vw,30px) clamp(22px,2.6vw,36px)} .doors-sec .h3{font-size:1.08rem;margin-bottom:11px} .doors{gap:14px} .door{--cut:15px;gap:10px;padding:17px 18px 17px} .door .ic{width:32px;height:32px} .door-t{gap:3px} .door-t b{font-size:1.1rem} .door-t span{font-size:.9rem;line-height:1.6} .door-go{font-size:.86rem}
+.closing{padding-block:clamp(28px,4vw,48px)} .closing .wrap{gap:13px} .closing h2,:lang(ar) .closing h2{font-size:clamp(1.55rem,2.7vw,2.3rem)} :lang(en) .closing h2{font-size:clamp(1.85rem,3.2vw,2.8rem)}
+.site-foot{padding-block:28px 16px} .site-foot .wrap{gap:18px} .foot-map{gap:18px} .foot-map>div{gap:6px} .foot-map h3{font-size:.94rem} .foot-map ul{gap:0} .foot-map a,.foot-map .wa-num{font-size:.9rem} .foot-map .btn{font-size:.84rem;margin-top:4px} .site-foot .say{font-size:.9rem} .foot-lg{width:min(100%,460px)}
+@media (min-width:901px){.closing{padding-block:0;height:264px} .glyph-box{width:330px;width:round(down,46vw,66px)} :lang(en) .closing h2{font-size:clamp(1.9rem,3.2vw,2.8rem)}}
+@media (max-width:900px){.how{gap:10px} .doors{gap:10px} .door{gap:8px 13px;padding:15px} .door .ic{width:30px;height:30px}}
+@media (max-width:760px){.how li{grid-template-columns:auto 1fr;gap:2px 12px;padding:13px 14px 14px} .how b{grid-row:1/3;margin:2px 0 0;align-self:start}}
+@media (max-width:760px){.hero-in{min-height:0;padding-block:24px 18px;row-gap:14px} .hero-a{width:100%;height:clamp(190px,30vh,250px)} .hero .h1{font-size:clamp(1.6rem,7vw,2.3rem)} :lang(en) .hero .h1{font-size:clamp(1.9rem,8.6vw,2.8rem)} .hero-tag{font-size:.94rem}}
+@media (max-width:900px){.show-tabs button{min-height:44px} .foot-map li a{padding-block:7px} .plans-note a{display:inline-block;padding-block:7px} #paths~section .btn,.foot-map .btn{position:relative} #paths~section .btn::after,.foot-map .btn::after{content:"";position:absolute;inset:-6px -3px}}
 </style>
 </head>
 <body>
@@ -728,21 +770,15 @@ html{scroll-padding-top:88px}
   <p class="sr" id="belts-names" lang="en"></p>
   <div class="belts" id="belts" aria-hidden="true"><div class="belt"></div><div class="belt"></div></div>
 </section>
-<section class="paper doors-sec" aria-labelledby="doors-h">
-  <div class="wrap">
-    <h2 class="h3" id="doors-h" data-en="What do you need right now?">شنو تحتاج هسه؟</h2>
-    <ul class="doors">
-      <li><a class="door plate is-lime" href="#check"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
-        <span class="door-t"><b data-en="Check my business">أفحص مشروعي</b><span data-en="Free checks for your page, your site and the messages you get. No sign-up.">فحوصات مجانية لصفحتك وموقعك والرسايل اللي توصلك. بدون تسجيل.</span></span>
-        <span class="door-go" data-en="Start a check">ابدأ الفحص</span></a></li>
-      <li><a class="door plate is-red" href="#help"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg>
-        <span class="door-t"><b data-en="Something happened to my page">صار شي لصفحتي</b><span data-en="Account stolen, or someone copying you? The official steps one by one, and our team follows up with you.">انسرق حسابك، أو أحد يقلّدك؟ الخطوات الرسمية وحدة وحدة، وفريقنا يتابع وياك.</span></span>
-        <span class="door-go" data-en="Help me now">ساعدوني هسه</span></a></li>
-      <li><a class="door plate is-ink" href="#plans"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg>
-        <span class="door-t"><b data-en="I want a guard every day">أريد حارس دائم</b><span data-en="We watch your pages, site and devices, and alert you the moment something happens. Free during the pilot.">نراقب صفحاتك وموقعك وأجهزتك، ويوصلك تنبيه أول ما يصير شي. مجاني بفترة التجربة.</span></span>
-        <span class="door-go" data-en="See the plans">شوف الباقات</span></a></li>
-    </ul>
-  </div>
+<section class="paper paths-sec" id="paths" aria-label="ثلاث طرق حتى تبدي" data-al-en="Three ways to start">
+  <ul class="paths">
+    <li class="path" id="path-test"><div class="path-p"><img src="/assets/home/project.webp" width="1140" height="759" alt="لابتوب مفتوح عليه كود مشروع" data-alt-en="An open laptop with the code of a project" decoding="async"></div>
+      <div class="path-t"><h2 id="path-test-h"><span data-en="Test your project for free">افحص مشروعك مجاناً</span></h2><a class="btn lime" href="#check-name" aria-describedby="path-test-h" data-en="Start the test">ابدأ الفحص</a></div></li>
+    <li class="path" id="path-acc"><div class="path-p"><img src="/assets/home/accounts.webp" width="1140" height="759" alt="موبايل مفتوح على تطبيقات التواصل" data-alt-en="A phone open on the social media apps" decoding="async"></div>
+      <div class="path-t"><h2 id="path-acc-h"><span data-en="Secure your accounts">احمي حساباتك</span></h2><a class="btn solid" href="#console" aria-describedby="path-acc-h" data-en="Start free">ابدأ مجاناً</a></div></li>
+    <li class="path" id="path-deal"><div class="path-p"><img src="/assets/home/deal.webp" width="1140" height="759" alt="شخصين يتصافحون باجتماع عمل" data-alt-en="Two people shaking hands at a business meeting" decoding="async"></div>
+      <div class="path-t"><h2 id="path-deal-h"><span data-en="Special order for big projects">طلب خاص للمشاريع الكبيرة</span></h2><a class="btn solid" href="#deals" aria-describedby="path-deal-h" data-en="Contact us">تواصل ويانا</a></div></li>
+  </ul>
 </section>
 
 <section class="paper sheet ruled" id="how">
@@ -848,6 +884,22 @@ html{scroll-padding-top:88px}
       <details><summary data-en="What do you keep about me, and can I delete it?">شنو تحتفظون عني، وأكدر أمسحه؟</summary><p><span data-en="Only what Armor needs to watch for you: your phone number, the pages and sites you add, and what our checks find. Message us and we delete your account and its data.">بس اللي يحتاجه Armor حتى يراقب لك: رقمك، والصفحات والمواقع اللي تضيفها، واللي تلگاه فحوصاتنا. راسلنا ونمسح حسابك وبياناته.</span> <a href="#privacy" data-en="The privacy page">صفحة الخصوصية</a></p></details>
       <details><summary data-en="Who is behind Armor?">منو ورا Armor؟</summary><p><span data-en="Armor is a service from Radiant (radiant-iraq.com), based in Iraq. You can reach us on WhatsApp:">Armor خدمة من Radiant (radiant-iraq.com) ومقرها العراق. تكدر توصل إلنا على واتساب:</span> <span class="wa-num">+964 781 764 7634</span></p></details>
     </div>
+  </div>
+</section>
+<section class="paper doors-sec" id="doors" aria-labelledby="doors-h">
+  <div class="wrap">
+    <h2 class="h3" id="doors-h" data-en="What do you need right now?">شنو تحتاج هسه؟</h2>
+    <ul class="doors">
+      <li><a class="door plate is-lime" href="#check"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+        <span class="door-t"><b data-en="Check my business">أفحص مشروعي</b><span data-en="Free checks for your page, your site and the messages you get. No sign-up.">فحوصات مجانية لصفحتك وموقعك والرسايل اللي توصلك. بدون تسجيل.</span></span>
+        <span class="door-go" data-en="Start a check">ابدأ الفحص</span></a></li>
+      <li><a class="door plate is-red" href="#help"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg>
+        <span class="door-t"><b data-en="Something happened to my page">صار شي لصفحتي</b><span data-en="Account stolen, or someone copying you? The official steps one by one, and our team follows up with you.">انسرق حسابك، أو أحد يقلّدك؟ الخطوات الرسمية وحدة وحدة، وفريقنا يتابع وياك.</span></span>
+        <span class="door-go" data-en="Help me now">ساعدوني هسه</span></a></li>
+      <li><a class="door plate is-ink" href="#plans"><svg class="ic" aria-hidden="true"><use href="#mk"/></svg>
+        <span class="door-t"><b data-en="I want a guard every day">أريد حارس دائم</b><span data-en="We watch your pages, site and devices, and alert you the moment something happens. Free during the pilot.">نراقب صفحاتك وموقعك وأجهزتك، ويوصلك تنبيه أول ما يصير شي. مجاني بفترة التجربة.</span></span>
+        <span class="door-go" data-en="See the plans">شوف الباقات</span></a></li>
+    </ul>
   </div>
 </section>
 <section class="closing">
@@ -1045,6 +1097,34 @@ html{scroll-padding-top:88px}
   </div>
 </main>
 
+<main class="page paper" id="deals" hidden>
+  <div class="wrap">
+    <div class="pg-head"><h1 class="h1" tabindex="-1" data-en="Special order for big projects">طلب خاص للمشاريع الكبيرة</h1>
+      <p class="lead" data-en="Tell us what you want protected, then send it on WhatsApp or by email. A person answers you.">اكتبلنا شنو تريد نحمي، ودزها واتساب أو إيميل. يرد عليك إنسان.</p></div>
+    <div class="dl-grid">
+      <form class="term dl-form" id="dl-form" novalidate>
+        <span class="lbl" id="dl-wl" data-en="What do you want protected?">شنو تريد نحمي؟</span>
+        <div class="dl-chips" id="dl-what" role="group" aria-labelledby="dl-wl"><button class="chipbtn" type="button" data-v="sites" aria-pressed="false" data-en="Sites and apps">المواقع والتطبيقات</button><button class="chipbtn" type="button" data-v="pages" aria-pressed="false" data-en="Social pages">صفحات السوشيال</button><button class="chipbtn" type="button" data-v="devices" aria-pressed="false" data-en="Company and branch devices">أجهزة الشركة والفروع</button><button class="chipbtn" type="button" data-v="pentest" aria-pressed="false" data-en="An ethical hacking test">اختبار اختراق أخلاقي</button></div>
+        <span class="lbl" id="dl-sl" data-en="How many altogether, roughly?">شكد عددها كلها، تقريباً؟</span>
+        <div class="dl-chips" id="dl-size" role="group" aria-labelledby="dl-sl"><button class="chipbtn" type="button" data-v="s" aria-pressed="false" data-en="Under 10">أقل من 10</button><button class="chipbtn" type="button" data-v="m" aria-pressed="false" data-en="10 to 50">10 إلى 50</button><button class="chipbtn" type="button" data-v="l" aria-pressed="false" data-en="Over 50">أكثر من 50</button></div>
+        <label class="lbl" for="dl-name" data-en="Company name">اسم الشركة</label>
+        <input class="term-in sm" id="dl-name" dir="auto" autocomplete="organization" maxlength="80">
+        <label class="lbl" for="dl-note" data-en="Anything else? (optional)">شي ثاني نعرفه؟ (اختياري)</label>
+        <textarea class="hp-note" id="dl-note" dir="auto" maxlength="300"></textarea>
+        <p class="term-note" data-en="Do not type a password or a code here.">لا تكتب هنا كلمة سر ولا رمز.</p>
+      </form>
+      <div class="dl-side"><h2 class="h3" data-en="Your message to us">رسالتك إلنا</h2>
+        <p class="dl-msg" id="dl-msg" dir="auto"></p>
+        <div class="dl-send"><a class="btn solid" id="dl-go" href="https://wa.me/9647817647634" target="_blank" rel="noopener" data-en="Send on WhatsApp">دزها واتساب</a>
+          <a class="btn" id="dl-mail" href="mailto:armor@radiant-iraq.com" data-en="Send by email">دزها إيميل</a>
+          <button class="chipbtn" type="button" id="dl-copy" aria-live="polite" data-en="Copy the message">انسخ الرسالة</button></div>
+        <small id="dl-cut" role="status" hidden data-en="Your note is too long for an email link, so the email opens with a part of it. WhatsApp takes it whole, or copy the message and paste it.">ملاحظاتك طويلة على رابط الإيميل، فينفتح الإيميل بجزء منها. واتساب ياخذها كاملة، أو انسخ الرسالة والصقها.</small>
+        <p class="dl-at"><span data-en="Or write to us yourself:">أو راسلنا انت:</span> <b dir="ltr">armor@radiant-iraq.com</b></p>
+        <small data-en="WhatsApp or your email opens with the message ready. It reaches us only when you press send there.">ينفتح واتساب أو إيميلك والرسالة جاهزة. ما توصلنا إلا تضغط إرسال هناك.</small></div>
+    </div>
+  </div>
+</main>
+
 <footer class="paper site-foot">
   <div class="wrap">
     <nav class="foot-map" aria-label="خريطة الموقع" data-al-en="Site map">
@@ -1055,7 +1135,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-25.5">build 2026-12-25.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-26.3">build 2026-12-26.3</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1779,6 +1859,7 @@ const banner=(()=>{
 function applyLang(){const en=state.lang==='en';root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';
   $$('[data-en]').forEach(e=>{if(e.dataset.ar==null)e.dataset.ar=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
   $$('[data-ph-en]').forEach(e=>{if(e.dataset.phAr==null)e.dataset.phAr=e.placeholder;e.placeholder=en?e.dataset.phEn:e.dataset.phAr});
+  $$('[data-alt-en]').forEach(e=>{if(e.dataset.altAr==null)e.dataset.altAr=e.alt;e.alt=en?e.dataset.altEn:e.dataset.altAr;});
   $$('[data-al-en]').forEach(e=>{if(e.dataset.alAr==null)e.dataset.alAr=e.getAttribute('aria-label');e.setAttribute('aria-label',en?e.dataset.alEn:e.dataset.alAr)});
   $$('[data-lang-toggle]').forEach(b=>b.textContent=en?'عربي':'EN');
   sayTitle();sayTab();renderAll();redraw()}
@@ -2015,6 +2096,22 @@ async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&
   catch(e){domState.phase='net'}
   renderDomain();box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 
+/* ---------- the three ways in, and the message of the special order ---------- */
+function pathsStart(){
+  // Back returns to the card that was pressed
+  $$('.path a,.doors a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const at=a.closest('.path,.doors-sec').id;setHash(at)}));
+  const press=(box,one)=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(one)box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));renderDeal()});
+  press($('#dl-what'));press($('#dl-size'),true);for(const q of['#dl-name','#dl-note'])$(q).addEventListener('input',renderDeal);$('#dl-form').addEventListener('submit',e=>e.preventDefault());
+  // the browser may put the text back in the boxes by itself, after a visit to another page
+  addEventListener('pageshow',renderDeal);
+  $('#dl-copy').addEventListener('click',async e=>{const b=e.currentTarget,say=(a,n)=>b.textContent=L(a,n);try{await navigator.clipboard.writeText($('#dl-msg').textContent);say('انتسخت','Copied')}catch(x){say('انسخها يدوياً','Copy it by hand')}setTimeout(()=>say('انسخ الرسالة','Copy the message'),2000)})}
+function renderDeal(){const co=$('#dl-name').value.trim(),on=q=>$$(q+' [aria-pressed=true]').map(b=>b.textContent).join(L('، ',', ')),note=$('#dl-note').value.trim().replace(/\n{3,}/g,'\n\n'),
+    msg=n=>[L('مرحبا، نريد طلب خاص من Armor لمشروع كبير.','Hello, we want a special order from Armor for a big project.'),...[[L('الشركة','Company'),co],[L('نريد نحمي','To protect'),on('#dl-what')],[L('العدد تقريباً','How many, roughly'),on('#dl-size')],[L('ملاحظات','Notes'),n]].filter(x=>x[1]).map(([k,x])=>k+': '+x)].join('\n'),
+    mail=n=>'mailto:armor@radiant-iraq.com?subject='+encodeURIComponent(L('طلب خاص لمشروع كبير','Special order for a big project'))+'&body='+encodeURIComponent(msg(n).replace(/\n/g,'\r\n')),t=msg(note);
+  $('#dl-msg').textContent=t;$('#dl-go').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  // Windows drops a mail link of about 2000 characters without a word, so a long note goes shortened there, and the page says so
+  let c=[...note],m=mail(note);while(m.length>2000&&c.length){c=c.slice(0,-4);m=mail(c.join('').trim()+'…')}
+  $('#dl-mail').href=m;$('#dl-cut').hidden=c.length===[...note].length}
 /* ---------- where Subscribe goes ---------- */
 const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر عن Armor.','Hello, I would like to know more about Armor.'],starter:['مرحبا، أريد أشترك بباقة البداية من Armor.','Hello, I want to subscribe to the Armor Starter plan.'],
   growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
@@ -3262,12 +3359,16 @@ const NLIMIT={outside_only:['فحصنا الموقع من برّه بس. أثب�
   arabic_only:['ما كدرنا نكتب الاسم بالإنجليزي. اكتب اسم صفحتك أو موقعك بالإنجليزي حتى نلاقي أكثر.','We could not spell the name in Latin letters. Type your page or site name in English to find more.'],
   platforms_off:['ما كدرنا نسأل المنصات هسه، فالحسابات المقلّدة ما انفحصت.','We could not ask the platforms right now, so copycat accounts were not checked.'],
   time:['الفحص وقف قبل ما يكمل كل الخطوات لأن وقته خلص.','The scan stopped before every step because it ran out of time.']};
-async function runName(v,hero){v=(v||'').trim();clearTimeout(NS.timer);NS.hero=!!hero;NS.q=v;if(!v){NS.phase='err';NS.err='bad_query';return renderName()}
+async function runName(v,hero){v=(v||'').trim();clearTimeout(NS.timer);const me=NS.run=(NS.run||0)+1;NS.hero=!!hero;NS.q=v;NS.left=8;NS.miss=0;if(!v){NS.phase='err';NS.err='bad_query';return renderName()}
   NS.phase='busy';NS.view={status:'running',log:[]};NS.err='';renderName();
-  try{const r=await api('POST','/api/namescan',{q:v});NS.id=r.id;history.replaceState(null,'','?scan='+r.id+(hero&&onPage==='home'?'':location.hash||'#check'));routed=location.hash;pollName()}catch(x){NS.phase='err';NS.err=x.code;renderName()}}
-async function pollName(){try{NS.view=await api('GET','/api/namescan/'+NS.id)}catch(x){NS.phase='err';NS.err=x.code;return renderName()}
+  try{const r=await api('POST','/api/namescan',{q:v});if(me!==NS.run)return;NS.id=r.id;history.replaceState(null,'','?scan='+r.id+(hero&&onPage==='home'?'':location.hash||'#check'));routed=location.hash;pollName()}catch(x){if(me!==NS.run)return;NS.phase='err';NS.err=x.code;renderName()}}
+async function pollName(){const me=NS.run;let v;try{v=await api('GET','/api/namescan/'+NS.id)}catch(x){if(me!==NS.run)return;
+    // the server goes on scanning, and a new scan counts against the visitor
+    if(x.code!=='not_found'&&NS.left-->0){NS.timer=setTimeout(pollName,Math.min(6000,1100*++NS.miss));return}
+    NS.phase='err';NS.err=x.code;return renderName()}
+  if(me!==NS.run)return;NS.view=v;NS.left=8;NS.miss=0;
   NS.phase=NS.view.status==='running'?'busy':'done';renderName();if(NS.phase==='busy')NS.timer=setTimeout(pollName,1100);else ptPop('#ns-result')}
-function openNameReport(id){NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};pickTool('name');renderName();pollName()}
+function openNameReport(id){clearTimeout(NS.timer);NS.run=(NS.run||0)+1;NS.left=2;NS.miss=0;NS.id=id;NS.phase='busy';NS.view={status:'running',log:[]};pickTool('name');renderName();pollName()}
 function nsLog(log,live){return el('ol',{class:'ns-log'},log.map((l,i)=>el('li',{'data-k':l.kind,class:live&&i===log.length-1?'now':''},el('span',{class:'t',dir:'ltr',text:(l.t/1000).toFixed(1)+'s'}),el('span',{text:L(l.ar,l.en)}))))}
 /* One reading of a scan's report, for the hero and the full report alike. A scan that confirmed nothing of yours is never good news, whatever else it saw. */
 const nsOwn=p=>p.how==='given'||p.how==='linked';
@@ -3277,7 +3378,7 @@ function nsSay(r){const c=r.counts,bad=c.danger+c.warn,mine=r.pages.filter(nsOwn
     head:bad?L('لقينا '+bad+' شغلة تحتاج انتباهكم'+(c.danger?'، منها '+c.danger+' خطيرة.':'.'),bad+(bad===1?' thing needs':' things need')+' your attention'+(c.danger?', '+c.danger+' of them serious.':'.'))
       :!none?L('ما لقينا شي خطير بالأشياء اللي نكدر نشوفها من برّه.','Nothing serious in what we can see from outside.')
       :seen?L('لقينا أسماء مثل اسمكم، بس ما نعرف أي وحدة إلكم.','We found names like yours, but cannot tell which are yours.'):L('ما لقينا صفحاتكم بهذا الاسم.','We did not find your pages under this name.'),
-    sub:L('هذا مو معناه إنكم بأمان: ما نكدر نفحص صفحة ما نعرف إنها إلكم. اكتب اسم صفحتك بالإنجليزي مثل ما هو بالرابط، أو عنوان موقعك.','This does not mean you are safe: we cannot check a page we do not know is yours. Type your page name in English the way it is in its link, or your site address.')}}
+    sub:L('هذا مو معناه إنكم بأمان: ما نكدر نفحص صفحة ما نعرف إنها إلكم. الصق رابط صفحتك كامل، أو اكتب عنوان موقعك.','This does not mean you are safe: we cannot check a page we do not know is yours. Paste the full link of your page, or type your site address.')}}
 /* The hero's live view: the same name scan, shown line by line where the visitor typed, then what it means and what to do. */
 function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;banner.mood('idle');return}box.hidden=false;const v=NS.view;
   // the lock on the banner follows the scan
@@ -3604,12 +3705,12 @@ function helpStart(){
   $('#tm-gate').addEventListener('submit',e=>{e.preventDefault();TM.token=$('#tm-token').value.trim();$('#tm-token').value='';teamLoad()});$('#tm-refresh').addEventListener('click',teamLoad);
   if(VP.slug)api('GET','/api/verified/'+encodeURIComponent(VP.slug)).then(j=>{VP.res=j;VP.phase='ok'}).catch(x=>{VP.err=x.code;VP.phase='err'}).finally(renderVerified)}
 
-function renderAll(){story.build();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderWa();runCheck();renderConsole()}
+function renderAll(){story.build();renderDeal();renderDomain();renderName();renderPageTests();renderHelp();renderVerified();renderTeam();renderWa();runCheck();renderConsole()}
 
-/* ---------- views, by plain #name. The site has three pages: home (and its parts: #how, #tools, #plans, #faq...), #check and #help.
+/* ---------- views, by plain #name. The site has four pages: home (and its parts: #how, #tools, #plans, #faq...), #check, #help and #deals.
    #check-msg opens one check and #help-fake one kind of help. Every address the site has ever used still lands in the right place. ---------- */
 const TABS=['console','security','shield','access','tripwires','registry','code','monitor','devices'],OLD={pagetest:'check-dev',tech:'tools',people:'faq',pricing:'plans'};
-const PAGE_TITLE={home:['Armor','Armor'],check:['الفحوصات | Armor','Checks | Armor'],help:['صار شي؟ | Armor','Something happened? | Armor']};
+const PAGE_TITLE={home:['Armor','Armor'],check:['الفحوصات | Armor','Checks | Armor'],help:['صار شي؟ | Armor','Something happened? | Armor'],deals:['طلب خاص | Armor','Special order | Armor']};
 const sayTitle=()=>{const doc=$('.legal-nav [aria-current=page]');document.title=onPage?L(...PAGE_TITLE[onPage]):!$('#app').hidden?L('لوحة التحكم | Armor','Console | Armor'):!$('#team').hidden?L('الفريق | Armor','Team | Armor'):!$('#legal').hidden&&doc?doc.textContent+' | Armor':'Armor'};
 let onPage=null;
 function route(){routed=location.hash;if(VP.slug){$('#site').hidden=$('#app').hidden=$('#team').hidden=$('#legal').hidden=true;$('#vpage').hidden=false;return}
@@ -3621,8 +3722,8 @@ function route(){routed=location.hash;if(VP.slug){$('#site').hidden=$('#app').hi
   if(name!=='devices')devStop();
   if(inApp){$$('.tab').forEach(x=>{if(x.dataset.tab===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('#c-side').classList.remove('open');$('#c-menu').setAttribute('aria-expanded','false');
     $$('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+name});sayTitle();sayTab();top();liveEnter();return}
-  const [,page,part]=/^(check|help)(?:-([a-z]+))?$/.exec(name)||[0,'home',''],moved=onPage!==null&&onPage!==page;onPage=page;
-  for(const p of['home','check','help'])$('#'+p).hidden=p!==page;
+  const [,page,part]=/^(check|help|deals)(?:-([a-z]+))?$/.exec(name)||[0,'home',''],moved=onPage!==null&&onPage!==page;onPage=page;
+  for(const p of['home','check','help','deals'])$('#'+p).hidden=p!==page;
   $$('[data-nav],[data-dock]').forEach(a=>{if((a.dataset.nav||a.dataset.dock)===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   sayTitle();redraw();
   if(page==='check'&&!part&&NS.jump){NS.jump=false;pickTool('name');if(innerWidth<=900)setTimeout(()=>$('#ns-result').scrollIntoView({behavior:'instant',block:'start'}),0)}
@@ -3666,6 +3767,7 @@ function start(saved){
   document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[role=tab]'),l=t&&t.closest('[role=tablist]');if(!l||e.altKey||e.ctrlKey||e.metaKey)return;const all=[...l.querySelectorAll('[role=tab]')].filter(x=>!x.hidden),i=all.indexOf(t),rtl=root.dir==='rtl',
     to={ArrowDown:i+1,ArrowUp:i-1,ArrowRight:rtl?i-1:i+1,ArrowLeft:rtl?i+1:i-1,Home:0,End:all.length-1}[e.key];if(to===undefined)return;e.preventDefault();const x=all[(to+all.length)%all.length];x.focus();x.click()});
   $('#ns-form').addEventListener('submit',e=>{e.preventDefault();runName($('#ns-q').value)});
+  pathsStart();
   if(API){const hf=$('#hero-scan');hf.hidden=false;$('#hero-q').addEventListener('input',banner.tap);
     hf.addEventListener('submit',e=>{e.preventDefault();const v=$('#hero-q').value.trim();if(v.length<2)return;$('#ns-q').value=v;pickTool('name');runName(v,true);if(innerWidth<=900){hf.querySelector('input').blur();hf.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}})}
   else $('#hero-alt').hidden=false;
