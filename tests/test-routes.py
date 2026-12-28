@@ -62,6 +62,9 @@ async def main():
                 if r.request.method == 'OPTIONS': return await r.fulfill(status=204, headers=h)
                 q = u.split(':3100')[1].split('?')[0]
                 if apis is not None and r.request.method != 'GET': sent.append(r.request.method + ' ' + q)
+                if callable(apis):
+                    code, j = apis(r.request.method, q, r.request.post_data_json if r.request.post_data else {})
+                    return await r.fulfill(status=code, json=j, headers=h)
                 if apis and q in apis: return await r.fulfill(status=200 if apis[q] != 'broken' else 500, json=apis[q] if apis[q] != 'broken' else {'error': 'server'}, headers=h)
                 if apis: return await r.fulfill(status=404, json={'error': 'not_found'}, headers=h)
                 if u.endswith('/api/checkup'): return await r.fulfill(json={'leak': leak, 'ai': False}, headers=h)
@@ -658,6 +661,150 @@ async def main():
             after = await pg.evaluate("document.querySelector('#ac-list').textContent+document.querySelector('#al-list').textContent")
             ok(('Mark as removed' in before and 'Marked as removed' in after) if en else ('شلته، سجّلها' in before and 'مسجّل إن وصول وكالة الإعلانات السابقة انشال' in after), 'example console: removing a person is recorded, in ' + ('English' if en else 'Arabic'))
             ok(not re.search('Revoke access|Access revoked|Restore access|اقطع الوصول|الوصول مقطوع|انقطع وصول|رجّع الوصول', before + after), 'example console: no tap cuts a person off, in ' + ('English' if en else 'Arabic'))
+
+        # from a free check to a guarded page: one path, one question at a time
+        class Account:
+            """A stand-in server that remembers: signed in or not, the name, the pages, the sites, the ticks."""
+            def __init__(me, **k):
+                me.inn, me.name, me.pages, me.sites, me.done, me.alerts, me.people, me.scans, me.refuse = False, '', [], [], set(), [], [], 0, ''
+                me.__dict__.update(k)
+            def __call__(me, m, q, b):
+                if q == '/api/checkup': return 200, {'leak': False, 'ai': False}
+                if q == '/api/namescan': me.scans += 1; return 200, {'id': SID}
+                if q.startswith('/api/namescan/'): return 200, scan(pages=[MINE], sites=[{'domain': 'dijla.example', 'final': 'dijla.example', 'title': '', 'how': 'named', 'https': True}])
+                if q == '/api/auth/code': return 200, {'ok': True, 'devCode': '123456'}
+                if q == '/api/auth/verify': me.inn = True; return 200, {'ok': True}
+                if q == '/api/auth/logout': me.inn = False; return 200, {'ok': True}
+                if not me.inn: return 401, {'error': 'signed_out'}
+                CK = [('c1', 22, 'التحقق بخطوتين', 'Two-step login'), ('c2', 18, 'شلنا الموظفين السابقين', 'Former staff are removed')]
+                if q == '/api/business': me.name = b['name']; return 200, {'name': me.name}
+                if q == '/api/checklist': (me.done.add if b['done'] else me.done.discard)(b['id']); return 200, {'ok': True}
+                if q == '/api/overview':
+                    left = [c for c in CK if c[0] not in me.done]
+                    sc = sum(c[1] for c in CK if c[0] in me.done)
+                    return 200, {'business': {'name': me.name, 'phone': '+9647800000000', 'plan': 'free', 'planUntil': None, 'limits': {'sites': 1, 'tripwires': 3, 'watchEmails': 1}}, 'score': sc, 'parts': {'site': None, 'hygiene': sc},
+                                 'next': T(left[0][2], left[0][3]) if left else None, 'checklist': [{'id': c[0], 'w': c[1], 'title': T(c[2], c[3]), 'done': c[0] in me.done} for c in CK], 'alerts': me.alerts, 'counts': {}}
+                if q == '/api/sites' and m == 'POST':
+                    me.sites.append({'id': 's1', 'domain': b['domain'], 'verified': False, 'scan': None, 'proof': {'dnsHost': '_armor', 'dnsName': '_armor.' + b['domain'], 'dnsValue': 'tok-1', 'fileUrl': f"https://{b['domain']}/.well-known/armor-verify.txt", 'fileBody': 'tok-1', 'meta': '<meta name="armor-verify" content="tok-1">'}})
+                    return 200, {'ok': True}
+                if q == '/api/sites': return 200, {'sites': me.sites, 'deepscan': 'off'}
+                if q == '/api/registry' and m == 'POST':
+                    if me.refuse: return 409, {'error': me.refuse}
+                    me.pages.append({'id': f'r{len(me.pages)}', 'kind': 'handle', 'platform': b['platform'], 'value': b['value'].lstrip('@'), 'status': 'pending', 'createdAt': 1})
+                    return 200, me.pages[-1]
+                if q == '/api/registry': return 200, {'entries': me.pages, 'link': None, 'copycats': []}
+                if q == '/api/access': return 200, {'platforms': {}, 'people': me.people}
+                if q == '/api/tripwires': return 200, {'tripwires': []}
+                if q == '/api/leakwatch': return 200, {'watching': False, 'emails': [], 'limit': 0}
+                if q == '/api/summary': return 200, {'weekly': True, 'lastAt': None, 'channels': {'whatsapp': 'not_in_plan', 'push': 0}, 'preview': T('ابدأ باسم مشروعك', 'Start with your name')}
+                return 404, {'error': 'not_found'}
+
+        async def sign_in(pg):
+            await pg.fill('#g-phone', '07800000000')
+            await pg.click('#gate-phone button')
+            await pg.wait_for_timeout(250)
+            await pg.click('#gate-code button')
+            await pg.wait_for_timeout(500)
+        SEEN = "[...document.querySelectorAll('#pane-console>*')].filter(e=>e.offsetParent).map(e=>e.id||e.className).join()"
+        for w, en in ((390, False), (1440, True), (390, True)):
+            who, me, sent = ('English' if en else 'Arabic') + f', {w}', Account(), []
+            pg = await page('#check-name', w=w, h=800, apis=me, sent=sent)
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            await pg.fill('#ns-q', 'dijla')
+            await pg.press('#ns-q', 'Enter')
+            await pg.wait_for_selector('[data-ns=watch]')
+            await pg.click('[data-ns=watch]')
+            await pg.wait_for_timeout(400)
+            ok(await visible(pg, '#gate-phone') and 'dijla' in await pg.inner_text('#gate-from'), who + ': after a free check the button opens the account, which says that the check is kept')
+            ok(await visible(pg, '.gate-see') and await pg.locator('.gate-see li').count() == 3 and ('An example' if en else 'مثال') in await pg.inner_text('.gate-ex'), who + ': and it says what comes after signing in, with an alert marked as an example')
+            await pg.reload()
+            await pg.wait_for_timeout(500)
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            ok('dijla' in await pg.inner_text('#gate-from'), who + ': a reload does not lose it')
+            await sign_in(pg)
+            ok(await pg.evaluate(SEEN) == 'start-panel' and await pg.input_value('#start-q') == 'dijla', who + ': a new account sees one question, with the name already in it')
+            ok(await pg.evaluate("(s=>s.every(x=>x.scrollWidth<=x.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth)([...document.querySelectorAll('#start-panel .btn')])"), who + ': and it fits')
+            await pg.click('#start-panel [type=submit]')
+            await pg.wait_for_timeout(400)
+            ok(me.name == 'dijla' and me.scans == 1, who + ': the name is saved, and the scan is not made twice')
+            ok(await pg.evaluate("document.activeElement.id") == 'start-h', who + ': the next question is read out')
+            k = await pg.get_attribute('[data-add^="page:"]', 'data-add')
+            await pg.click(f'[data-add="{k}"]')
+            await pg.click('[data-add="site:dijla.example"]')
+            await pg.wait_for_timeout(300)
+            ok(len(me.pages) == 1 and len(me.sites) == 1 and await pg.locator('#start-panel [data-added]').count() == 2, who + ': one tap adds a page, one adds a site')
+            me.refuse = 'already_listed'
+            await pg.select_option('#start-plat', 'facebook')
+            await pg.fill('#start-add', '@dijla.cafe')
+            await pg.press('#start-add', 'Enter')
+            await pg.wait_for_timeout(300)
+            ok(await visible(pg, '[data-start=adderr]') and await pg.input_value('#start-add') == '@dijla.cafe' and await pg.input_value('#start-plat') == 'facebook', who + ': a page that could not be added says why, and what was typed stays')
+            me.refuse = ''
+            await pg.press('#start-add', 'Enter')
+            await pg.wait_for_timeout(300)
+            ok(me.pages[-1]['value'] == 'dijla.cafe' and me.pages[-1]['platform'] == 'facebook' and await pg.input_value('#start-add') == '', who + ': a page can be added by hand')
+            await pg.click('[data-start=next]')
+            await pg.wait_for_timeout(200)
+            ok(await visible(pg, '[data-start=alerts]'), who + ': the last question is where alerts go')
+            await pg.click('[data-start=finish]')
+            await pg.wait_for_timeout(500)
+            v = await pg.inner_text('#guard-panel')
+            ok(await pg.evaluate("document.activeElement.id") == 'guard-h' and not await visible(pg, '#start-panel') and '@dijla.cafe' in v and 'dijla.example' in v, who + ': then the overview opens with what Armor watches')
+            ok(('waiting for our team' in v and 'we look every day' not in v) if en else ('بانتظار فريقنا' in v and 'ندوّر كل يوم' not in v), who + ': a page nobody confirmed yet is not called watched')
+            v = await pg.inner_text('.hud')
+            ok(('Not measured yet' in v and 'Weak' not in v) if en else ('ما انقاست بعد' in v and 'ضعيف' not in v), who + ': a score nobody measured is not a zero')
+            await pg.click('[data-next]')
+            await pg.wait_for_timeout(300)
+            ok(me.done == {'c1'} and '22' in await pg.inner_text('.hud') and await pg.get_attribute('[data-next]', 'data-next') == 'c2', who + ': the next step is ticked where it is read, and the one after it comes')
+            href = "decodeURIComponent(document.querySelector('[data-proof=send]').href)"
+            v = await pg.evaluate(href)
+            ok(v.startswith('https://wa.me/?text=') and 'tok-1' in v and 'dijla.example' in v and not await visible(pg, '.proof ol'), who + ': the steps to prove a site can be sent to who built it, and the technical ones are folded')
+            await pg.click('.proof .fold summary')
+            ok(await visible(pg, '.proof ol'), who + ': and they open')
+            ok(not pg.errs and await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), who + ': no errors, nothing sideways ' + str(pg.errs or ''))
+            if en: ok(not re.search('[\u0600-\u06ff]', await pg.inner_text('#pane-console')), who + ': no Arabic left on the English overview')
+            await pg.reload()
+            await pg.wait_for_timeout(600)
+            ok(await visible(pg, '#guard-panel') and not await visible(pg, '#start-panel'), who + ': the start does not come back')
+            # one more page later, from the overview
+            await pg.click('[data-guard-act=more]')
+            await pg.wait_for_timeout(200)
+            await pg.fill('#start-add', 'dijla_iq')
+            await pg.click('[data-start=add] button')
+            await pg.wait_for_timeout(300)
+            await pg.click('[data-start=next]')
+            await pg.wait_for_timeout(500)
+            ok('@dijla_iq' in await pg.inner_text('#guard-panel') and not await visible(pg, '#start-panel'), who + ': one more page can be added later')
+        # the start gives way: to a skip, to something worth seeing, to a sign-out
+        me, sent = Account(), []
+        pg = await page('#console', apis=me, sent=sent)
+        ok(not await visible(pg, '#gate-from'), 'without a check the sign-in claims none')
+        await sign_in(pg)
+        await pg.fill('#start-q', 'my shop')
+        await pg.evaluate("loadAll()") if await pg.evaluate("typeof loadAll==='function'") else await pg.evaluate("dispatchEvent(new Event('pageshow'))")
+        await pg.wait_for_timeout(400)
+        ok(await pg.input_value('#start-q') == 'my shop', 'a refresh in the background does not take away what is being typed')
+        await pg.click('[data-start=skip]')
+        await pg.wait_for_timeout(500)
+        ok(await visible(pg, '#guard-panel') and await visible(pg, '.hud') and await visible(pg, '#c-tabs') and await visible(pg, '#bn-form'), 'who skips it sees the whole overview, and can still give the name')
+        await pg.reload()
+        await pg.wait_for_timeout(500)
+        ok(not await visible(pg, '#start-panel'), 'and is not asked again')
+        for what, me in (('an alert', Account(inn=True, alerts=[{'id': 'a', 'kind': 'x', 'level': 'danger', 'text': T('تنبيه', 'An alert'), 'read': False, 'at': 1}])), ('a person on the access list', Account(inn=True, people=[{'id': 'p1', 'person': 'Ali', 'role': 'editor', 'platform': 'instagram', 'asset': '@d', 'status': 'active', 'stale': False, 'confirmedAt': 1}]))):
+            pg = await page('#console', apis=me, sent=[])
+            await pg.wait_for_timeout(300)
+            ok(await visible(pg, '#start-panel') and await visible(pg, '#al-list') and await visible(pg, '#c-tabs'), f'an account with {what} is never hidden behind the start')
+        me, sent = Account(), []
+        pg = await page('#check-name', apis=me, sent=sent)
+        await pg.fill('#ns-q', 'dijla')
+        await pg.press('#ns-q', 'Enter')
+        await pg.wait_for_selector('[data-ns=watch]')
+        await pg.click('[data-ns=watch]')
+        await pg.wait_for_timeout(300)
+        await sign_in(pg)
+        await pg.click('#c-auth')
+        await pg.wait_for_timeout(400)
+        ok(await visible(pg, '#gate-phone') and not await visible(pg, '#gate-from') and await pg.evaluate("sessionStorage.getItem('armor-from')") is None, 'signing out forgets the check: the next person on this phone does not see it')
 
         # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus
         pg = await page(w=390, h=664)
