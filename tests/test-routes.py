@@ -2,6 +2,7 @@
 Needs Playwright (pip install playwright) and Chrome. The API is a stand-in inside this test; nothing leaves the computer.
 Run: python3 tests/test-routes.py [path to Chrome]"""
 import asyncio, functools, http.server, os, re, shutil, sys, threading, time
+from urllib.parse import parse_qs, urlparse
 from playwright.async_api import async_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -699,6 +700,142 @@ async def main():
         await pg.wait_for_timeout(300)
         ok('not your business domain' in await pg.inner_text('#dom-result') and not re.search('[\u0600-\u06ff]', await pg.inner_text('#dom-result')), 'the same in English')
         ok('Is my email leaked?' in await pg.inner_text('.picker') and 'Fake email in my name' in await pg.inner_text('.picker'), 'the two email checks are told apart by their names')
+
+        # the domain check on what public DNS really answered for these domains on 29 December 2026
+        REAL = {
+            'freezone-iq.com': {'TXT': ['v=spf1 include:_spf.mail.hostinger.com ~all'], 'MX': ['10 mx2.hostinger.com.', '5 mx1.hostinger.com.'], 'D': ['v=DMARC1; p=none']},
+            'radiant-iraq.com': {'TXT': [], 'MX': [], 'D': ['v=DMARC1; p=quarantine']},
+            'qi.iq': {'TXT': ['MS=ms60981222', 'v=spf1 include:%{ir}.%{v}.%{d}.spf.has.pphosted.com include:transmail.net ~all'], 'MX': ['10 mxb-00a95701.gslb.pphosted.com.'], 'D': ['CNAME', 'v=DMARC1; p=reject; sp=reject; fo=1; rua=mailto:dmarc_rua@emaildefense.proofpoint.com;']},
+            'asiacell.com': {'TXT': ['v=spf1 include:spf-00938f01.pphosted.com ip4:91.213.191.18 ~all'], 'MX': ['10 mx.example.'], 'D': ['v=DMARC1;p=none;sp=none;pct=100;rua=mailto:DMARC@asiacell.com;ri=86400;aspf=r;']},
+            'vono.pro': {'TXT': [], 'MX': [], 'D': None},
+            'handed.example': {'TXT': ['v=spf1 redirect=_spf.handed.example'], 'MX': ['5 mail.handed.example.'], 'D': ['v=DMARC1; p=none']},
+            '_spf.handed.example': {'TXT': ['v=spf1 ip4:10.0.0.1 ?all']},
+            'twice.example': {'TXT': ['v=spf1 mx ~all', 'v=spf1 a ~all'], 'MX': ['5 mail.twice.example.'], 'D': None},
+            'mailed.example': {'TXT': [], 'MX': ['5 mx1.hostinger.com.'], 'D': ['v=DMARC1; p=reject']},
+            'wide.example': {'TXT': ['v=spf1 a +all'], 'MX': ['1 smtp.google.com.'], 'D': ['v=DMARC1; p=reject']},
+            'own.example': {'TXT': [], 'MX': ['5 mail.own.example.'], 'D': None},
+            'lost.example': {'TXT': ['v=spf1 mx redirect=_spf.gone.example'], 'MX': ['5 mx1.hostinger.com.'], 'D': None},
+            'farwide.example': {'TXT': ['v=spf1 redirect=_all.farwide.example'], 'MX': ['5 mail.farwide.example.'], 'D': None},
+            '_all.farwide.example': {'TXT': ['v=spf1 +all']},
+            'loop.example': {'TXT': ['v=spf1 redirect=loop.example'], 'MX': ['5 mx1.hostinger.com.'], 'D': None},
+            'oldlist.example': {'TXT': ['v=spf1 a ip4:10.1.2.3 +all'], 'MX': ['5 mail.oldlist.example.'], 'D': None},
+            'nobody.example': {'TXT': ['v=spf1 ?all'], 'MX': ['5 mail.nobody.example.'], 'D': None},
+            'quiet.example': {'TXT': ['v=spf1 a ?all'], 'MX': ['5 mx1.hostinger.com.'], 'D': ['v=DMARC1; p=reject']},
+            'under.example': {'TXT': ['v=spf1 mx ~all'], 'MX': ['5 mail.under.example.'], 'D': ['v=DMARC1; p=reject; sp=none; rua=mailto:d@under.example']},
+        }
+
+        def dns(name, kind):
+            who = name[7:] if name.startswith('_dmarc.') else name
+            if who == 'failing.example': return {'Status': 2, 'Comment': 'DNSSEC validation failure.'}
+            if who not in REAL: return {'Status': 3}
+            v = REAL[who].get('D' if name != who else kind)
+            if v is None: return {'Status': 3}
+            return {'Status': 0, 'Answer': [{'name': name, 'type': 5 if x == 'CNAME' else 16 if kind == 'TXT' else 15, 'data': x} for x in v]} if v else {'Status': 0}
+
+        async def with_dns(pg, google='ok', cloudflare='ok'):
+            pg.asked = []
+
+            async def answer(r):
+                u = r.request.url
+                how = google if 'dns.google' in u else cloudflare
+                pg.asked.append(u)
+                if how == 'down': return await r.abort()
+                if how == 'slow': await asyncio.sleep(5)
+                if how == 'html': return await r.fulfill(body='<html>blocked</html>', headers={'access-control-allow-origin': '*'})
+                q = parse_qs(urlparse(u).query)
+                try: await r.fulfill(json=dns(q['name'][0], q['type'][0]), headers={'access-control-allow-origin': '*'})
+                except Exception: pass
+            await pg.route(re.compile(r'https://(dns\.google|cloudflare-dns\.com|one\.one\.one\.one)/'), answer)
+
+        async def check(pg, d, wait=350):
+            await pg.fill('#dom', d)
+            await pg.press('#dom', 'Enter')
+            await pg.wait_for_timeout(wait)
+            return await pg.get_attribute('#dom-result', 'data-level'), await pg.inner_text('#dom-result')
+        for w, en in ((390, False), (1440, False), (320, True)):
+            who = f'domain check, {w}, {"English" if en else "Arabic"}'
+            pg = await page('#check-dom', w=w, h=800)
+            await with_dns(pg)
+            if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            for d, lvl in (('freezone-iq.com', 'warn'), ('radiant-iraq.com', 'clear'), ('qi.iq', 'clear'), ('asiacell.com', 'warn'), ('vono.pro', 'danger'), ('handed.example', 'danger'), ('twice.example', 'danger'), ('mailed.example', 'clear')):
+                got, said = await check(pg, 'https://www.' + d.upper() + '/about' if d == 'qi.iq' else 'info@' + d if d == 'asiacell.com' else d)
+                ok(got == lvl and d in said, f'{who}: {d} is {lvl}, and the answer names it (got {got})')
+                ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{who}: {d} fits')
+                ok(not re.search('SPF|DMARC|TXT', (await pg.evaluate("[...document.querySelectorAll('#dom-result h3,#dom-result p')].filter(e=>e.offsetParent).map(e=>e.innerText).join(' ')"))), f'{who}: {d}: the answer is in plain words, the records are folded away')
+                if en: ok(not re.search('[\u0600-\u06ff]', said), f'{who}: {d}: no Arabic left')
+                mailless = 'does not receive email' in said or 'ما يستقبل إيميل' in said
+                ok(mailless == (d in ('radiant-iraq.com', 'vono.pro')), f'{who}: {d}: a domain with no mailbox is told so, and only that')
+                ok(await visible(pg, '#dom-fix-b') == (d not in ('radiant-iraq.com', 'qi.iq')), f'{who}: {d}: a fix is offered where there is something to fix')
+            ok(not pg.errs, who + ': no script errors ' + ' '.join(pg.errs))
+        pg = await page('#check-dom', w=390, h=800)
+        await with_dns(pg)
+        await check(pg, 'freezone-iq.com')
+        ok(not await visible(pg, '#dom-fix'), 'domain check: the record to copy waits in a fold')
+        href = await pg.evaluate("decodeURIComponent(document.querySelector('#dom-send').href)")
+        ok(href.startswith('https://wa.me/?text=') and 'freezone-iq.com' in href and 'p=quarantine' in href and '_dmarc' in href and 'DKIM' in href and '#check-dom' in href, 'domain check: the fix can be sent whole to whoever runs the domain')
+        await pg.click('#dom-fix-b summary')
+        ok('p=quarantine' in await pg.inner_text('#dom-fix') and 'SPF' not in await pg.inner_text('#dom-fix [data-fix]'), 'domain check: and it opens, with only the record that is missing')
+        await check(pg, 'twice.example')
+        ok('SPF' in await pg.evaluate("document.querySelector('#dom-tech').textContent") and await pg.evaluate("document.querySelector('#dom-fix').textContent.includes('سجل واحد')"), 'domain check: two SPF records: keep one')
+        # a suggested record must not leave the owner's own mail company out
+        async def fix(d, pick=None):
+            await check(pg, d)
+            if pick: await pg.click('#fix-ask [data-host=' + pick + ']')
+            return await pg.evaluate("[document.querySelector('#dom-result').dataset.level,[...document.querySelectorAll('#dom-fix .fix-rec')].map(r=>r.querySelectorAll('code')[2].textContent).join(' | '),decodeURIComponent(document.querySelector('#dom-send').href),document.querySelector('#dom-fix-b').hidden?'':document.querySelector('#fix-ask').innerText]")
+        v = await fix('wide.example')
+        ok(v[:2] == ['danger', 'v=spf1 a include:_spf.google.com ~all'] and 'DKIM' in v[2], f'domain check: a list open to all is closed around the mail company in use {v[:2]}')
+        v = await fix('lost.example')
+        ok(v[:2] == ['danger', 'v=spf1 mx include:_spf.mail.hostinger.com ~all | v=DMARC1; p=quarantine'], f'domain check: a list that points to nothing is replaced, not doubled {v[:2]}')
+        v = await fix('loop.example')
+        ok(v[:2] == ['danger', 'v=spf1 include:_spf.mail.hostinger.com ~all | v=DMARC1; p=quarantine'], f'domain check: a list that points to itself is a broken one {v[:2]}')
+        ok(await pg.is_hidden('#dom-again'), 'domain check: and that is an answer, not a failure')
+        await check(pg, 'own.example')
+        ok(await pg.is_hidden('#dom-send'), 'domain check: with an unknown mail company it asks before it writes anything')
+        v = await fix('own.example', 'other')
+        ok(v[1] == 'v=DMARC1; p=quarantine' and 'SPF' in v[2] and v[2].index('SPF') < v[2].index('DMARC1') and await pg.is_visible('#dom-send'), 'domain check: another company: the message says to ask it for its SPF record first')
+        v = await fix('oldlist.example', 'other')
+        ok(v[1] == 'v=DMARC1; p=quarantine' and 'بمكان سجل SPF' in v[2] and 'a ip4:10.1.2.3' in v[2] and 'أضفه للدومين' not in v[2], 'domain check: another company, with a list already there: replace it and keep who is on it, never a second one')
+        await check(pg, 'nobody.example')
+        ok(await pg.is_hidden('#dom-send') and await pg.is_visible('#fix-ask [data-host=google]'), 'domain check: a list with nobody on it: it asks where the mail is before it closes it')
+        v = await fix('farwide.example')
+        ok(v[0] == 'danger' and 'جهة ثانية' in v[2] and 'DMARC1' in v[2], 'domain check: when the open list is held by somebody else, the message says so too')
+        v = await fix('quiet.example')
+        ok(v[0] == 'clear' and await pg.is_hidden('#dom-fix-b'), 'domain check: nothing is suggested that would not help')
+        v = await fix('mail.under.example')
+        ok(v[:2] == ['warn', 'v=DMARC1; p=reject; sp=quarantine; rua=mailto:d@under.example'] and 'under.example' in await pg.inner_text('#dom-why') and 'الدومين الرئيسي' in await pg.inner_text('#dom-why-b'), f'domain check: a domain that leaves the names under it open {v[:2]}')
+        v = await fix('asiacell.com')
+        ok('sp=none' not in v[1] and 'rua=mailto:DMARC@asiacell.com' in v[1] and v[1].startswith('v=DMARC1; p=quarantine'), f'domain check: the rest of their record is kept {v[1]}')
+        ok(re.search(r'\n_dmarc\n', v[2]) and not re.search('[\u2066-\u2069\u200e\u200f]', v[2]), 'domain check: names and values stand on their own lines in the message, with nothing hidden in them')
+        v = await fix('vono.pro', 'none')
+        ok(v[1] == 'v=spf1 -all | v=DMARC1; p=reject' and 'متأكد' in v[2] and 'متأكد' in v[3], 'domain check: a domain that sends nothing: refuse all, with the warning in both places')
+        # when DNS cannot be asked, it says that and nothing else
+        for g, c, d, lvl, t in (('down', 'ok', 'freezone-iq.com', 'warn', 500), ('html', 'ok', 'freezone-iq.com', 'warn', 500), ('slow', 'ok', 'radiant-iraq.com', 'clear', 2600), ('down', 'down', 'freezone-iq.com', 'idle', 900), ('ok', 'ok', 'failing.example', 'idle', 900), ('ok', 'ok', 'no-such.example', 'idle', 500)):
+            pg = await page('#check-dom', w=390, h=800)
+            await with_dns(pg, g, c)
+            got, said = await check(pg, d, t)
+            ok(got == lvl and (lvl != 'idle' or 'أي أحد' not in said), f'domain check: first service {g}, second {c}, {d}: {lvl} (got {got}: {said[:60]!r})')
+            if lvl == 'idle':
+                ok(await visible(pg, '#dom-again') == (d != 'no-such.example') and not await visible(pg, '#dom-fix-b'), f'domain check: {g}, {c}, {d}: it can be tried again, and no records are suggested')
+                if g == 'down':
+                    await pg.unroute_all(behavior='ignoreErrors')
+                    await with_dns(pg)
+                    await pg.click('#dom-again')
+                    await pg.wait_for_timeout(500)
+                    ok(await pg.get_attribute('#dom-result', 'data-level') == 'warn' and await pg.evaluate("document.activeElement.id") == 'dom-result', 'domain check: and trying again works, and the keyboard stays with the answer')
+        # a second question while the first is still open: the last one asked is the one answered
+        pg = await page('#check-dom', w=390, h=800)
+        await with_dns(pg, 'slow', 'slow')
+        await check(pg, 'vono.pro', 50)
+        await pg.unroute_all(behavior='ignoreErrors')
+        await with_dns(pg)
+        await check(pg, 'qi.iq', 6500)
+        ok(await pg.get_attribute('#dom-result', 'data-level') == 'clear' and 'qi.iq' in await pg.inner_text('#dom-result'), 'domain check: a late answer about another domain does not take the place of this one')
+        # an address on a platform is not a domain of their own
+        for typed in ('instagram.com/dijlacoffee', 'https://www.tiktok.com/@dijla', 'dijla.netlify.app', 'dijla.myshopify.com', 'facebook.com', 'dijla.webflow.io', 'sites.google.com/view/dijla'):
+            pg = await page('#check-dom', w=390, h=800)
+            await with_dns(pg)
+            got, said = await check(pg, typed)
+            ok(got == 'idle' and not pg.asked and await visible(pg, '#dom-mail a[href="#check-copy"]') and 'منصة' in said, f'domain check: {typed} belongs to a platform, so it is not judged')
 
         # the check of messages was taken out: no trace on any page, and an address people may still have opens the checks
         GONE = re.compile('رسالة مشبوهة|شاك بيها|تشك بيها|تخوّف|الرسائل الاحتيالية|الرسايل اللي توصلك|messages you get|الرسايل المزيفة|fake messages|suspicious message|not sure about|message worries|scam-message', re.I)
