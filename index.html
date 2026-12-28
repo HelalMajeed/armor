@@ -111,6 +111,7 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .seg-wrap{flex-wrap:wrap}.hp-ok{font-weight:800;margin:0}.hs-team{margin-top:6px}.hs-team summary{cursor:pointer;font-weight:800;padding:6px 0}.rs-step{border:2px solid var(--ink);background:#fff;padding:14px 16px;display:grid;gap:10px}.rs-step .n{font-family:var(--mono);font-size:.78rem;opacity:.7}.rs-step p{margin:0;font-size:1.02rem;line-height:1.65}.rs-acts{display:flex;flex-wrap:wrap;gap:8px}.r-block .rs-map li,.rs-map li{display:grid;grid-template-columns:1.6em 1fr;gap:8px;font-size:.9rem;line-height:1.5}.rs-map{list-style:none;margin:0;padding:0;display:grid;gap:4px}.rs-map li[data-o=failed]{opacity:.6}.rs-map li[data-o=now] span{font-weight:800}.rs-map b{font-family:var(--mono)}.r-block .rs-lock li,.rs-lock li{display:block}.rs-lock{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rs-lock label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;line-height:1.55}.rs-lock input{width:20px;height:20px;margin-top:2px;accent-color:#000}.rs-lock li[data-done] span{text-decoration:line-through;opacity:.6}.rs-bar{height:8px;border:1.5px solid var(--ink);background:#fff}.rs-bar i{display:block;height:100%;background:var(--lime)}
 .ns-log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}.r-block .ns-log li,.ns-log li{display:grid;grid-template-columns:3.4em 1fr;gap:10px;align-items:baseline}.ns-log .t{font-family:var(--mono);font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums}.ns-log li[data-k=found] span{font-weight:700}.ns-log li[data-k=note] span{opacity:.75}.ns-log li.now span::after{content:'';display:inline-block;width:.55em;height:.55em;margin-inline-start:.5em;background:var(--ink);animation:nsblink 1s steps(2) infinite}@keyframes nsblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ns-log li.now span::after{animation:none}}.ns-found{display:flex;flex-wrap:wrap;gap:8px}.ns-found a,.ns-found span{border:1.5px solid var(--ink);background:#fff;padding:5px 9px;font-weight:700;font-size:.88rem;text-decoration:none;color:inherit}.ns-found a small,.ns-found span small{display:block;font-weight:500;opacity:.7;margin-top:2px}.ns-list{list-style:none;margin:0;padding:0;border:1.5px solid var(--ink);background:#fff}.r-block .ns-list>li{grid-template-columns:1fr;line-height:1.5}.ns-list>li{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.18);border-inline-start:6px solid var(--sev,#999);display:grid;gap:5px}.ns-list>li:last-child{border-bottom:0}.ns-list .ttl{font-weight:800}.ns-list .fix{font-size:.9rem}.ns-list .acts{display:flex;gap:8px;flex-wrap:wrap}.ns-ig{display:flex;flex-wrap:wrap;gap:6px}.ns-ig a{font-family:var(--mono);font-size:.84rem;border:1px solid var(--ink);padding:3px 7px;background:#fff;color:inherit}#ns-result details summary{cursor:pointer;font-weight:700}
 .r-block:last-child{border-bottom:0}
+#dom-mail .btn{justify-self:start}
 /* the message check: one box, one button, one answer */
 :lang(ar) #msg:placeholder-shown{direction:rtl;text-align:right}
 .ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:clamp(12px,1.2vw,18px);padding:12px 18px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none} .ask b{font:800 clamp(1rem,1.35vw,1.2rem)/1.4 var(--body)} .ask-b{padding:.64em 1.15em;border:1.5px solid var(--ink);font:700 .94rem/1.3 var(--body)} .ask:hover .ask-b{background:var(--ink);color:#fff}
@@ -947,11 +948,11 @@ html{scroll-padding-top:88px}
       <div class="picker" role="tablist" aria-label="الفحوصات" data-al-en="Checks">
         <p class="pk-g" role="presentation" data-en="Your business">مشروعك</p>
         <button type="button" role="tab" id="tool-name" aria-controls="pane-name" aria-selected="true" data-tool="name"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span><b data-en="My business name">اسم مشروعي</b><small data-en="Your pages and sites, and who copies you">نلگى صفحاتك ومواقعك، ومنو يقلّدك</small></span></button>
-        <button type="button" role="tab" id="tool-dom" aria-controls="pane-dom" aria-selected="false" data-tool="dom"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><b data-en="My site’s email">إيميل موقعي</b><small data-en="Can someone send email in your name?">يكدر أحد يرسل إيميل باسمك؟</small></span></button>
+        <button type="button" role="tab" id="tool-dom" aria-controls="pane-dom" aria-selected="false" data-tool="dom"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><b data-en="Fake email in my name">إيميل مزوّر باسمي</b><small data-en="For a domain like yourshop.iq">للي عنده دومين مثل yourshop.iq</small></span></button>
         <p class="pk-g" role="presentation" data-en="Your page">صفحتك</p>
         <button type="button" role="tab" id="tool-copy" aria-controls="pt-copy" aria-selected="false" data-tool="copy"><svg class="ic" aria-hidden="true"><use href="#i-two"/></svg><span><b data-en="Who copies my page">منو يقلّد صفحتي</b><small data-en="Look-alike names on the platforms">أسماء تشبه اسمك على المنصات</small></span></button>
         <button type="button" role="tab" id="tool-dev" aria-controls="pt-dev" aria-selected="false" data-tool="dev"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b data-en="Who is in my account">منو داخل لحسابي</b><small data-en="We read the device list from a screenshot">نقرأ قائمة الأجهزة من لقطة شاشة</small></span></button>
-        <button type="button" role="tab" id="tool-leak" aria-controls="pt-leak" aria-selected="false" data-tool="leak" hidden><svg class="ic" aria-hidden="true"><use href="#i-keyhole"/></svg><span><b data-en="Leaked password">كلمة سر مسرّبة</b><small data-en="Did your email show up in a leak?">هل ظهر إيميلك بتسريب؟</small></span></button>
+        <button type="button" role="tab" id="tool-leak" aria-controls="pt-leak" aria-selected="false" data-tool="leak" hidden><svg class="ic" aria-hidden="true"><use href="#i-keyhole"/></svg><span><b data-en="Is my email leaked?">إيميلي متسرّب؟</b><small data-en="And did its password leak with it?">وهل طلعت كلمة سره وياه؟</small></span></button>
         <p class="pk-g" role="presentation" data-en="Got a message?">وصلتك رسالة؟</p>
         <button type="button" role="tab" id="tool-msg" aria-controls="pane-msg" aria-selected="false" data-tool="msg"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span><b data-en="A suspicious message">رسالة مشبوهة</b><small data-en="Paste it and we tell you if it is a scam">الصقها ونگلك إذا احتيال</small></span></button>
       </div>
@@ -970,7 +971,7 @@ html{scroll-padding-top:88px}
     </div>
     <div class="check-grid" id="pane-dom" aria-labelledby="tool-dom" role="tabpanel" hidden>
       <form class="term" id="dom-form">
-        <label for="dom" data-en="Your business domain">دومين مشروعك</label>
+        <label for="dom" data-en="Your business domain, not a personal email">دومين مشروعك، مو إيميلك الشخصي</label>
         <div class="dom-row">
           <input id="dom" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourshop.iq">
           <button class="btn lime" type="submit" data-en="Check">افحص</button>
@@ -980,6 +981,7 @@ html{scroll-padding-top:88px}
       <div class="result" id="dom-result" data-level="idle" aria-live="polite">
         <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
         <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
+        <div class="r-block" id="dom-mail" hidden></div>
         <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
         <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#plans" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
       </div>
@@ -1175,14 +1177,14 @@ html{scroll-padding-top:88px}
 <footer class="paper site-foot">
   <div class="wrap">
     <nav class="foot-map" aria-label="خريطة الموقع" data-al-en="Site map">
-      <div><h3 data-en="Free checks">الفحوصات</h3><ul><li><a href="#check-name" data-en="My business name">اسم مشروعي</a></li><li><a href="#check-copy" data-en="Who copies my page">منو يقلّد صفحتي</a></li><li><a href="#check-dev" data-en="Who is in my account">منو داخل لحسابي</a></li><li><a href="#check-msg" data-en="A suspicious message">رسالة مشبوهة</a></li><li><a href="#check-dom" data-en="My site’s email">إيميل موقعي</a></li></ul></div>
+      <div><h3 data-en="Free checks">الفحوصات</h3><ul><li><a href="#check-name" data-en="My business name">اسم مشروعي</a></li><li><a href="#check-copy" data-en="Who copies my page">منو يقلّد صفحتي</a></li><li><a href="#check-dev" data-en="Who is in my account">منو داخل لحسابي</a></li><li><a href="#check-msg" data-en="A suspicious message">رسالة مشبوهة</a></li><li><a href="#check-dom" data-en="Fake email in my name">إيميل مزوّر باسمي</a></li></ul></div>
       <div><h3 data-en="Something happened?">صار شي؟</h3><ul><li><a href="#help-stolen" data-en="My account was stolen">انسرق حسابي</a></li><li><a href="#help-fake" data-en="A page is copying me">صفحة تقلّدني</a></li><li><a href="#help-track" data-en="I have a case number">عندي رقم حالة</a></li></ul></div>
       <div><h3 data-en="Armor">Armor</h3><ul><li><a href="#how" data-en="How it works">شلون يشتغل</a></li><li><a href="#plans" data-en="Plans">الباقات</a></li><li><a href="#faq" data-en="Questions">الأسئلة</a></li><li><a href="#about" data-en="Who runs Armor">منو ورا Armor</a></li><li><a href="#privacy" data-en="Privacy">الخصوصية</a></li><li><a href="#terms" data-en="Terms">الشروط</a></li></ul></div>
       <div><h3 data-en="Talk to us">كلّمنا</h3><ul><li><a href="https://wa.me/9647817647634" data-wa="hello" data-en="WhatsApp">واتساب</a></li><li><span class="wa-num">+964 781 764 7634</span></li></ul><a class="btn solid" href="#console" data-en="Console">لوحة التحكم</a></div>
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.3">build 2026-12-28.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.4">build 2026-12-28.4</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -2278,15 +2280,17 @@ const DM={
   title:{idle:['منو يكدر يرسل إيميل باسمك؟ اكتب دومينك واعرف.','Who can send email in your name? Type your domain and find out.'],busy:['نفحص…','Checking…'],
     danger:['أي أحد يكدر يرسل إيميل باسم دومينك.',"Anyone can send email in your domain's name."],warn:['حمايتك ناقصة. الإيميل المزوّر بعده يوصل.','Your protection is partial. Forged mail still gets through.'],
     clear:['دومينك محمي من انتحال الإيميل.','Your domain is protected against email spoofing.'],bad:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
-    none:['ما لقينا هذا الدومين.','We could not find this domain.'],net:['ما كدرنا نوصل لخدمة DNS من هذي الصفحة. الفحص يشتغل على الموقع المباشر.','Could not reach the DNS service from this page. The check works on the live site.']},
-  ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',net:'×'},
+    none:['ما لقينا هذا الدومين.','We could not find this domain.'],mailbox:['هذا إيميل شخصي، مو دومين مشروعك.','This is a personal email, not your business domain.'],net:['ما كدرنا نوصل لخدمة DNS من هذي الصفحة. الفحص يشتغل على الموقع المباشر.','Could not reach the DNS service from this page. The check works on the live site.']},
+  ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',mailbox:'?',net:'×'},
   main:['فحصنا الدومين الرئيسي، لأن قواعد الإيميل تنحط عليه:','We checked the main domain, where the email rules live:'],
   spf:{missing:['ماكو سجل SPF: أي خادم يكدر يدّعي إنه يرسل باسمك.','No SPF record: any server can claim to send for you.'],open:['SPF يسمح للكل (+all)، يعني ما يحمي شي.','SPF allows everyone (+all), so it protects nothing.'],
     neutral:['SPF محايد (?all): ما يرفض المزوّر.','SPF is neutral (?all): it does not reject forgers.'],ok:['SPF موجود: محدّد منو مسموح له يرسل.','SPF is set: it lists who may send.']},
   dmarc:{missing:['ماكو DMARC: الإيميل المزوّر باسمك يوصل للناس عادي.','No DMARC: forged mail in your name is delivered as normal.'],none:['DMARC للمراقبة فقط (p=none): المزوّر بعده يوصل.','DMARC only monitors (p=none): forged mail still arrives.'],
     enforced:['DMARC مفعّل: الإيميل المزوّر ينرفض أو ينعزل.','DMARC is enforced: forged mail is rejected or quarantined.']}
 };
-const domState={phase:'idle',res:null,dom:'',sub:false,txt:null,dtxt:null,mx:null,host:null,pick:null};
+/* Mail everybody can sign up for. Its domain is guarded by its own company: judging it would tell a person to change Google's records. */
+const MAILBOX=/^((gmail|googlemail|ymail|rocketmail|msn|icloud|me|mac|aol|protonmail|gmx|mail|zohomail|tutanota)\.com|proton\.me|pm\.me|gmx\.(net|de)|mail\.ru|yandex\.(ru|com)|(yahoo|hotmail|outlook|live)\.(com|fr|de|it|es|nl|se|ca|co\.uk|co\.in|com\.tr|com\.au))$/;
+const domState={email:'',phase:'idle',res:null,dom:'',sub:false,txt:null,dtxt:null,mx:null,host:null,pick:null};
 /* ---------- domain: the exact record to copy ---------- */
 const MAILHOSTS=[
   {id:'google',re:/(^|\.)(google|googlemail)\.com$/,name:'Google Workspace',spf:'v=spf1 include:_spf.google.com ~all'},
@@ -2339,9 +2343,17 @@ async function dnsTxt(name){let err;const q=encodeURIComponent(name);
 function renderDomain(){const ph=domState.phase,res=domState.res,box=$('#dom-result'),lvl=res&&['danger','warn','clear'].includes(ph);
   box.dataset.level=lvl?ph:'idle';$('#dom-ico').textContent=DM.ico[ph];$('#dom-title').textContent=L(...DM.title[ph]);
   $('#dom-rows').replaceChildren(...(lvl?[...(domState.sub?[['DNS',DM.main.map(t=>t+' \u2066'+domState.dom+'\u2069')]]:[]),['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('span',{text:L(...m)}))));
-  $('#dom-rows-b').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear');renderDomainFix()}
+  $('#dom-rows-b').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear');renderDomainFix();
+  // an address typed here is often a question about leaks: that is another check, and it starts with a tap
+  const mail=domState.email,own1=ph==='mailbox',leak=!!(PT.on&&PT.on.leak===true),box2=$('#dom-mail'),ask=mail&&leak&&!['idle','busy','bad'].includes(ph);box2.hidden=!(own1||ask);
+  box2.replaceChildren(...[own1?el('p',{text:L('هذا الفحص لصاحب دومين مثل \u2066yourshop.iq\u2069. حماية \u2066'+domState.dom+'\u2069 شغل شركة الإيميل نفسها، وما تحتاج تغيّر شي بيه.','This check is for the owner of a domain like yourshop.iq. Guarding '+domState.dom+' is the job of the mail company itself, and there is nothing for you to change.')}):null,
+    ask?el('button',{class:'btn'+(own1?' lime':''),type:'button',id:'dom-leak',text:L('افحص إذا هذا الإيميل متسرّب','Check if this email was leaked'),onclick:()=>{$('#lk-email').value=mail;pickTool('leak');history.replaceState(null,'','#check-leak');runLeak();$('#lk-email').focus({preventScroll:true});$('#pt-leak').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})}}):null,
+    own1&&!leak?el('p',{text:L('فحص تسريب الإيميل متوقف حالياً. لحد ما يرجع: لا تستخدم كلمة سر الإيميل بمكان ثاني، وفعّل التحقق بخطوتين.','The email leak check is off for now. Until it is back: use the password of your email nowhere else, and turn on two-step verification.')}):null,
+    own1&&!leak?el('a',{class:'btn',href:'#check-dev',text:L('شوف منو داخل لحسابك','See who is in your account')}):null].filter(Boolean))}
 async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&Engine.orgDomain(raw),box=$('#dom-result');domState.res=null;domState.dom=d||'';domState.sub=!!d&&d!==raw;
+  {const t=$('#dom').value.trim();domState.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?t:''}
   if(!d){domState.phase='bad';renderDomain();return}
+  if(MAILBOX.test(d)){domState.phase='mailbox';renderDomain();return}
   domState.phase='busy';renderDomain();
   domState.txt=domState.dtxt=domState.mx=domState.host=domState.pick=null;
   try{const[a,b,mx]=await Promise.all([dnsTxt(d),dnsTxt('_dmarc.'+d),dnsMx(d)]);if(a.status===3)domState.phase='none';else{domState.res=Engine.mailAuth(a.txt,b.txt);domState.phase=domState.res.level;
@@ -3663,7 +3675,7 @@ function renderLeak(){const s=PT.leak;
   ptBox('#lk-result',r.level,vd(r.level==='clear'?'✓':'!',title),
     n?rb(L('وين تسرّب وشنو تسرّب','Where it leaked and what leaked'),el('ul',{class:'pt-list'},rows),more>0?el('p',{class:'pt-foot',text:L('و'+more+' تسريبات ثانية.','And '+more+' more.')}):null):null,
     todo?rb(L('شنو تسوي','What to do'),doList(todo)):null,
-    rb(null,el('p',{class:'pt-foot',text:L('المصدر: قاعدة XposedOrNot. تغطي التسريبات العامة المعروفة فقط، مو كل اختراق صار.','Source: the XposedOrNot database. It covers known public leaks only, not every breach that ever happened.')})))}
+    rb(null,el('p',{class:'pt-foot',text:L('هذا يغطي التسريبات العامة المعروفة فقط، مو كل اختراق صار.','This covers known public leaks only, not every breach that ever happened.')})))}
 async function runLeak(){const v=$('#lk-email').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){PT.leak={phase:'err',err:'bad_email'};return renderLeak()}
   PT.leak={phase:'busy'};renderLeak();
