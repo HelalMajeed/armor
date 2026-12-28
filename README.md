@@ -133,7 +133,7 @@ The recovery and reporting steps follow the platforms' own help pages as of Dece
 
 ## Status
 
-The page tests need the Armor API. These run in the browser with no backend: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback; a subdomain is checked at its main domain). The film is a staged simulation on FreeZone's page, which is ours. The console is real when the Armor API is deployed and reachable, and an example with invented data otherwise.
+The page tests need the Armor API. These run in the browser with no backend: the domain check (it reads SPF and DMARC records through public DNS over HTTPS at dns.google, with cloudflare-dns.com as a fallback; a subdomain is checked at its main domain. What decides the answer is DMARC with an order in it, quarantine or reject: a forged email fails it with or without SPF. Only DNS status 0 and 3 count as answers; anything else, or no answer from both services, shows "could not check" and claims nothing about the domain. The second service is asked when the first is slow. The records are folded away for a technical person, and the fix can be sent whole on WhatsApp). The film is a staged simulation on FreeZone's page, which is ours. The console is real when the Armor API is deployed and reachable, and an example with invented data otherwise.
 
 Subscribe and contact buttons open WhatsApp. The number is the `WA` constant in `index.html`, and the prefilled messages are in `WA_MSG` beside it.
 

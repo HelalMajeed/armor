@@ -115,7 +115,10 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .r-block ul,.r-block ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
 .r-block li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.98rem;line-height:1.6}
 #dom-rows li{align-items:start} #dom-rows .chip{background:var(--ink);color:var(--paper);padding:3px 7px;margin-top:3px;min-width:58px;text-align:center}
-#dom-rows li[data-bad]::after{content:""}
+#dom-rows code{display:block;font:500 .8rem/1.5 var(--mono);font-variant-ligatures:none;direction:ltr;unicode-bidi:isolate;text-align:left;overflow-wrap:anywhere;opacity:.75;margin-top:2px}
+#dom-title{overflow-wrap:anywhere} #dom-main,#dom-why,#dom-nomx{margin:0;font-size:1rem;line-height:1.65} #dom-again,#dom-send{justify-self:start}
+#fix-ask,#fix-do{display:grid;gap:12px} #fix-ask:empty,#fix-do[hidden],#dom-why-b [hidden]{display:none}
+.dom-fold>summary{cursor:pointer;font-weight:700;font-size:.94rem;padding:6px 0;width:fit-content} .dom-fold[open]>summary{margin-bottom:8px}
 @media (max-width:900px){.check-grid{grid-template-columns:1fr}}
 
 .term-in{flex:1 1 200px;min-width:0;background:transparent;border:0;border-bottom:2px solid var(--lime);outline:0;color:var(--lime);font:700 clamp(1.1rem,2.3vw,1.5rem)/1.5 var(--mono);padding:.2em 0;text-shadow:0 0 10px rgba(196,255,0,.35)}
@@ -953,12 +956,15 @@ html{scroll-padding-top:88px}
         </div>
         <p class="term-note" data-en="We only ask public DNS for your email records. Your site is not touched.">نسأل DNS عام عن سجلات الإيميل فقط. ما نلمس موقعك.</p>
       </form>
-      <div class="result" id="dom-result" data-level="idle" aria-live="polite">
+      <div class="result" id="dom-result" data-level="idle" aria-live="polite" tabindex="-1" style="outline:0">
         <div class="verdict"><div class="vd-ico" id="dom-ico">?</div><h3 id="dom-title"></h3></div>
-        <div class="r-block" id="dom-rows-b" hidden><ul id="dom-rows"></ul></div>
+        <div class="r-block" id="dom-why-b" hidden><p id="dom-main" hidden></p><p id="dom-why"></p><p id="dom-nomx" hidden></p><button class="btn" type="button" id="dom-again" data-en="Try again" hidden>جرّب مرة ثانية</button></div>
         <div class="r-block" id="dom-mail" hidden></div>
-        <div class="r-block" id="dom-fix-b" hidden><h4 data-en="The fix, ready to copy">الحل، جاهز للنسخ</h4><div id="dom-fix"></div></div>
-        <div class="r-block" id="dom-cta" hidden><a class="btn solid" href="#plans" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+        <div class="r-block" id="dom-fix-b" hidden><h4 id="fix-h"></h4><div id="fix-ask"></div>
+          <div id="fix-do"><p class="fix-say" id="fix-say"></p><a class="btn solid" id="dom-send" target="_blank" rel="noopener"></a>
+          <details class="dom-fold"><summary data-en="I will do it myself">أسويه بنفسي</summary><div id="dom-fix"></div></details></div></div>
+        <div class="r-block" id="dom-cta" hidden><a class="btn" href="#plans" style="justify-self:start" data-en="Let Armor close it">خلّي Armor يسدّها</a></div>
+        <div class="r-block" id="dom-tech" hidden><details class="dom-fold"><summary data-en="For the technical person: the records we read">للتقني: السجلات اللي قريناها</summary><ul id="dom-rows"></ul></details></div>
       </div>
     </div>
     <div class="check-grid" id="pt-leak" aria-labelledby="tool-leak" role="tabpanel" hidden>
@@ -1107,7 +1113,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.5">build 2026-12-28.5</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-29.1">build 2026-12-29.1</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1464,12 +1470,24 @@ const Engine=(()=>{
   const SLD_ANY=new Set(['com','co','net','org','edu','gov','ac','mil','info','biz','gen','web','or','ne','go','sch','ltd','plc','name']);
   function orgDomain(d){const p=String(d||'').split('.');if(p.length<=2)return d;
     const two=SLD2.has(p.slice(-2).join('.'))||(p[p.length-1].length===2&&SLD_ANY.has(p[p.length-2]));return p.slice(two?-3:-2).join('.')}
-  function mailAuth(txt,dmarcTxt){
-    const spf=(txt||[]).map(x=>x.trim()).find(x=>/^v=spf1(\s|$)/i.test(x)),dm=(dmarcTxt||[]).map(x=>x.trim()).find(x=>/^v=dmarc1\s*(;|$)/i.test(x));
-    const sp=!spf?'missing':/\s\+?all\b/i.test(spf)?'open':/\s\?all\b/i.test(spf)?'neutral':'ok';
-    const pol=dm&&(/;\s*p\s*=\s*(none|quarantine|reject)/i.exec(dm)||[])[1],dp=!dm?'missing':!pol||pol.toLowerCase()==='none'?'none':'enforced';
-    return{level:sp==='missing'||sp==='open'||dp==='missing'?'danger':dp==='none'||sp==='neutral'?'warn':'clear',spf:sp,dmarc:dp}}
-  return{lookup,score,lev,cleanDomain,orgDomain,mailAuth};
+  const spfOf=txt=>(txt||[]).map(x=>x.trim()).filter(x=>/^v=spf1(\s|$)/i.test(x)),dmarcOf=txt=>(txt||[]).map(x=>x.trim()).filter(x=>/^v\s*=\s*dmarc1\s*(;|$)/i.test(x));
+  /* a record may hand over to another one; what that one says is what counts */
+  function spfNext(txt){const r=spfOf(txt);if(r.length!==1||/\s[+?~-]?all(?=\s|$)/i.test(r[0]))return null;const m=/\sredirect=([^\s%]+)(?=\s|$)/i.exec(r[0]);return m?m[1].toLowerCase().replace(/\.$/,''):null}
+  function spfState(txt){const r=spfOf(txt);if(!r.length)return'missing';if(r.length>1)return'double';if(/\s\+?(ip4:0\.0\.0\.0\/0|ip6:::\/0)(?=\s|$)/i.test(r[0]))return'open';
+    const all=/\s([+?~-]?)all(?=\s|$)/i.exec(r[0]);if(all)return all[1]==='-'||all[1]==='~'?'ok':all[1]==='?'?'neutral':'open';
+    return/\sredirect=/i.test(r[0])?'ok':'neutral'}
+  function dmarcState(txt){const r=dmarcOf(txt);if(!r.length)return'missing';if(r.length>1)return'double';
+    const tag=Object.fromEntries(r[0].split(';').map(x=>x.split('=').map(y=>y.trim().toLowerCase())).filter(x=>x.length===2)),pct=/^\d+$/.test(tag.pct||'')?+tag.pct:100;
+    // reject for a part of the mail, or in test mode, still sets the rest aside; quarantine for a part lets the rest through
+    const p=tag.p==='reject'?'reject':tag.p==='quarantine'&&pct>0&&tag.t!=='y'?'quarantine':'';
+    return!p?'none':tag.sp==='none'?'sub':p==='quarantine'&&pct<100?'part':'enforced'}
+  /* What stops a forged email is a DMARC record that orders it (quarantine or reject): a forged one fails it with or without SPF.
+     SPF alone only lists who may send, and a list that lets everybody in (+all) lets a forged one pass DMARC too. */
+  function mailAuth(txt,dmarcTxt,end){const own=spfState(txt);let spf=own==='open'?own:spfState(end||txt);const dmarc=dmarcState(dmarcTxt);
+    // a list handed over to a record that is missing, doubled or running in a circle is an error to a mail company
+    if(end&&own!=='open'&&(spf==='missing'||spf==='double'||spfNext(end)))spf='lost';
+    return{level:spf==='open'?'danger':dmarc==='enforced'?'clear':spf==='ok'||dmarc==='sub'?'warn':'danger',spf,dmarc}}
+  return{lookup,score,lev,cleanDomain,orgDomain,mailAuth,spfNext,spfOf,dmarcOf};
 })();
 /*ENGINE-END*/
 </script>
@@ -1887,19 +1905,31 @@ const story=(()=>{
 
 /* ---------- self-check: who can send email in the name of a domain (real lookup over public DNS) ---------- */
 const DM={
-  title:{idle:['منو يكدر يرسل إيميل باسمك؟ اكتب دومينك واعرف.','Who can send email in your name? Type your domain and find out.'],busy:['نفحص…','Checking…'],
-    danger:['أي أحد يكدر يرسل إيميل باسم دومينك.',"Anyone can send email in your domain's name."],warn:['حمايتك ناقصة. الإيميل المزوّر بعده يوصل.','Your protection is partial. Forged mail still gets through.'],
-    clear:['دومينك محمي من انتحال الإيميل.','Your domain is protected against email spoofing.'],bad:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
-    none:['ما لقينا هذا الدومين.','We could not find this domain.'],mailbox:['هذا إيميل شخصي، مو دومين مشروعك.','This is a personal email, not your business domain.'],net:['ما كدرنا نوصل لخدمة DNS من هذي الصفحة. الفحص يشتغل على الموقع المباشر.','Could not reach the DNS service from this page. The check works on the live site.']},
-  ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',mailbox:'?',net:'×'},
+  title:{idle:['منو يكدر يرسل إيميل باسمك؟ اكتب دومينك واعرف.','Who can send email in your name? Type your domain and find out.'],busy:['نفحص {d}…','Checking {d}…'],
+    danger:['أي أحد يكدر يرسل إيميل باسم {d}','Anyone can send email in the name of {d}'],warn:['{d} نص محمي: الإيميل المزوّر بعده يوصل','{d} is half protected: forged email can still arrive'],
+    clear:['{d} محمي من الإيميل المزوّر','{d} is protected from forged email'],bad:['اكتب الدومين بهذا الشكل: yourshop.iq','Type the domain like this: yourshop.iq'],
+    none:['ما لقينا {d}. تأكد من الكتابة.','We could not find {d}. Check the spelling.'],mailbox:['هذا إيميل شخصي، مو دومين مشروعك.','This is a personal email, not your business domain.'],
+    platform:['هذا عنوان على منصة، مو دومين مالتك.','This address is on a platform, it is not a domain of yours.'],net:['ما كدرنا نفحص {d} هسه.','We could not check {d} just now.']},
+  why:{missing:['ماكو شي يكول لشركات الإيميل منو المسموح له يرسل باسمك.','Nothing tells mail companies who is allowed to send in your name.'],double:['عندك قائمتين متضاربات للي يرسل باسمك، فشركات الإيميل تتجاهلهن.','You have two clashing lists of who may send for you, so mail companies ignore both.'],
+    open:['قائمتك تسمح للكل يرسل باسمك.','Your list lets everyone send in your name.'],neutral:['قائمتك ما ترفض أحد.','Your list refuses nobody.'],
+    ok:['قائمة المسموح لهم يرسلون باسمك موجودة، بس ماكو أمر يوقف الباقي.','The list of who may send for you is there, but nothing tells mail companies to stop the rest.'],
+    lost:['قائمة المسموح لهم يرسلون باسمك تأشر على سجل ما موجود، فشركات الإيميل تتجاهلها.','The list of who may send for you points to a record that is not there, so mail companies ignore it.'],
+    sub:['\u2066{d}\u2069 نفسه محمي، بس الأسماء اللي جوّاه مثل \u2066mail.{d}\u2069 بعدها تنتحل.','{d} itself is guarded, but names under it such as mail.{d} can still be forged.'],
+    clear:['شركات الإيميل عندها أمر ترفض المزوّر أو ترميه بالمزعج.','Mail companies are told to refuse a forged email or send it to spam.']},
+  nomx:['وهذا الدومين ما يستقبل إيميل حالياً: رسالة على عنوان ينتهي بـ \u2066@{d}\u2069 غالباً ما توصل.','Also, this domain does not receive email right now: a message to an address ending in @{d} will most likely not arrive.'],
+  net:['خدمة الفحص ما ردّت. هذا ما يعني إن بدومينك مشكلة.','The lookup service did not answer. This does not mean anything is wrong with your domain.'],
+  ico:{idle:'?',busy:'…',danger:'!',warn:'!',clear:'✓',bad:'?',none:'?',mailbox:'?',platform:'?',net:'…'},
   main:['فحصنا الدومين الرئيسي، لأن قواعد الإيميل تنحط عليه:','We checked the main domain, where the email rules live:'],
-  spf:{missing:['ماكو سجل SPF: أي خادم يكدر يدّعي إنه يرسل باسمك.','No SPF record: any server can claim to send for you.'],open:['SPF يسمح للكل (+all)، يعني ما يحمي شي.','SPF allows everyone (+all), so it protects nothing.'],
-    neutral:['SPF محايد (?all): ما يرفض المزوّر.','SPF is neutral (?all): it does not reject forgers.'],ok:['SPF موجود: محدّد منو مسموح له يرسل.','SPF is set: it lists who may send.']},
-  dmarc:{missing:['ماكو DMARC: الإيميل المزوّر باسمك يوصل للناس عادي.','No DMARC: forged mail in your name is delivered as normal.'],none:['DMARC للمراقبة فقط (p=none): المزوّر بعده يوصل.','DMARC only monitors (p=none): forged mail still arrives.'],
-    enforced:['DMARC مفعّل: الإيميل المزوّر ينرفض أو ينعزل.','DMARC is enforced: forged mail is rejected or quarantined.']}
+  spf:{missing:['ماكو سجل SPF.','There is no SPF record.'],double:['أكثر من سجل SPF، ولازم يكون واحد.','There is more than one SPF record; there must be one.'],open:['SPF يسمح للكل (+all).','SPF allows everyone (+all).'],
+    lost:['SPF يأشر على سجل ما موجود أو غلط.','SPF points to a record that is missing or wrong.'],neutral:['SPF ما يرفض أحد (?all أو بدون نهاية).','SPF refuses nobody (?all, or no ending).'],ok:['SPF موجود.','SPF is set.']},
+  dmarc:{missing:['ماكو سجل DMARC.','There is no DMARC record.'],double:['أكثر من سجل DMARC، ولازم يكون واحد.','There is more than one DMARC record; there must be one.'],none:['DMARC للمراقبة فقط، ما يوقف شي.','DMARC only watches; it stops nothing.'],
+    sub:['DMARC مفعّل على الدومين نفسه، بس مو على الأسماء اللي جوّاه (sp=none).','DMARC is enforced on the domain itself but not on the names under it (sp=none).'],
+    part:['DMARC مفعّل على جزء من الإيميل فقط (pct).','DMARC covers only a part of the email (pct).'],enforced:['DMARC مفعّل: المزوّر ينرفض أو ينعزل.','DMARC is enforced: forged email is refused or set aside.']}
 };
 /* Mail everybody can sign up for. Its domain is guarded by its own company: judging it would tell a person to change Google's records. */
-const MAILBOX=/^((gmail|googlemail|ymail|rocketmail|msn|icloud|me|mac|aol|protonmail|gmx|mail|zohomail|tutanota)\.com|proton\.me|pm\.me|gmx\.(net|de)|mail\.ru|yandex\.(ru|com)|(yahoo|hotmail|outlook|live)\.(com|fr|de|it|es|nl|se|ca|co\.uk|co\.in|com\.tr|com\.au))$/;
+const MAILBOX=/^((gmail|googlemail|ymail|rocketmail|msn|icloud|me|mac|aol|protonmail|gmx|mail|zohomail|tutanota)\.com|proton\.me|pm\.me|gmx\.(net|de)|mail\.ru|yandex\.(ru|com)|yahoo\.co\.jp|web\.de|tuta\.com|qq\.com|(yahoo|hotmail|outlook|live)\.(com|fr|de|it|es|nl|se|ca|co\.uk|co\.in|com\.tr|com\.au))$/;
+/* Pages and shops that live on somebody else's domain: the rules of that domain are not in their owner's hands. */
+const PLATFORM=/^(facebook|fb|instagram|tiktok|telegram|whatsapp|youtube|snapchat|twitter|x|linkedin|myshopify|wixsite|wordpress|weebly|wixstudio|google)\.com$|^(blogspot\.(com|[a-z]{2}|com?\.[a-z]{2})|webflow\.io|wixstudio\.io|square\.site|t\.me|wa\.me|fb\.me|m\.me|youtu\.be|threads\.(net|com)|linktr\.ee|bit\.ly|netlify\.app|vercel\.app|web\.app|firebaseapp\.com|github\.io|pages\.dev|workers\.dev|onrender\.com|herokuapp\.com|business\.site|carrd\.co|hostingersite\.com)$/;
 const domState={email:'',phase:'idle',res:null,dom:'',sub:false,txt:null,dtxt:null,mx:null,host:null,pick:null};
 /* ---------- domain: the exact record to copy ---------- */
 const MAILHOSTS=[
@@ -1908,67 +1938,100 @@ const MAILHOSTS=[
   {id:'hostinger',re:/(^|\.)hostinger\.com$/,name:'Hostinger',spf:'v=spf1 include:_spf.mail.hostinger.com ~all'},
   {id:'titan',re:/(^|\.)titan\.email$/,name:'Titan',spf:'v=spf1 include:spf.titan.email ~all'}];
 const FX={
-  seen:['شفنا إيميل هذا الدومين على ','We see this domain\'s email is with '],nomx:['هذا الدومين ما يستقبل إيميل. وين ترسل منه؟','This domain does not receive email. Where do you send from?'],
-  ask:['وين إيميل هذا الدومين؟ اختر حتى نطلّعلك السجل.','Where is this domain\'s email? Pick one and we will write the record.'],
-  none:['ما أرسل إيميل منه','I send no email from it'],other:['شركة ثانية','Another company'],
-  head:{spf:{add:['أضف هذا السجل (SPF)','Add this record (SPF)'],edit:['بدّل سجل SPF الحالي بهذا','Replace your current SPF record with this']},dmarc:{add:['أضف هذا السجل (DMARC)','Add this record (DMARC)'],edit:['بدّل سجل DMARC الحالي بهذا','Replace your current DMARC record with this']}},
+  h:['الحل','The fix'],hOk:['إضافة صغيرة تساعد إيميلك الصحيح يوصل','A small addition that helps your own email arrive'],
+  seen:['إيميل هذا الدومين على ','This domain\'s email is with '],
+  ask:['وين إيميل هذا الدومين؟','Where is this domain\'s email?'],nomx:['ترسل إيميل من هذا الدومين؟','Do you send email from this domain?'],
+  none:['لا، ما أرسل منه','No, I send none'],other:['شركة ثانية','Another company'],
+  say:{one:['سطر واحد بإعدادات الدومين. دزّه للي يدير دومينك، ياخذ منه دقايق.','One line in the domain\'s settings. Send it to whoever runs your domain; it takes them minutes.'],
+    two:['سطرين بإعدادات الدومين. دزّهم للي يدير دومينك، ياخذون منه دقايق.','Two lines in the domain\'s settings. Send them to whoever runs your domain; it takes them minutes.']},
+  send:['دزّ الحل على واتساب','Send the fix on WhatsApp'],
+  msg:['مرحبا، نريد نمنع الإيميل المزوّر باسم {d}. رجاءً سوّوا هذا بإعدادات DNS مال الدومين:','Hello, we want to stop forged email in the name of {d}. Please do this in the domain\'s DNS settings:'],
+  after:['بعدها افحصوا من هنا: ','Then check it here: '],
+  head:{spf:{add:['أضف هذا السجل (SPF)','Add this record (SPF)'],edit:['بدّل سجل SPF الحالي بهذا','Replace your current SPF record with this'],merge:['امسح سجلات SPF الموجودة وخلي سجل واحد، هذا','Delete the SPF records you have and keep one, this one']},
+    dmarc:{add:['أضف هذا السجل (DMARC)','Add this record (DMARC)'],edit:['بدّل سجل DMARC الحالي بهذا','Replace your current DMARC record with this'],merge:['امسح سجلات DMARC الموجودة وخلي سجل واحد، هذا','Delete the DMARC records you have and keep one, this one']}},
   type:['النوع','Type'],name:['الاسم','Name'],value:['القيمة','Value'],
   where:['وين تضيفه: لوحة الدومين (المكان اللي اشتريت منه الدومين)، إعدادات DNS، أضف سجل.','Where to add it: your domain panel (where you bought the domain), DNS settings, add a record.'],
-  one:['سجل SPF واحد فقط لكل دومين. إذا ترسل من خدمة ثانية هم (مثل برنامج نشرات)، لازم تنضاف لنفس السجل.','One SPF record per domain. If another service also sends for you (a newsletter tool, say), it must go into the same record.'],
-  dkim:['قبل DMARC فعّل DKIM من لوحة الإيميل، حتى إيميلك الصحيح يبقى يوصل.','Before DMARC, turn on DKIM in your email panel, so your own mail keeps arriving.'],
+  one:['إذا ترسل من خدمة ثانية هم (مثل برنامج نشرات)، لازم تنضاف لنفس سجل SPF.','If another service also sends for you (a newsletter tool, say), it must go into the same SPF record.'],
+  dkim:['قبل أي تغيير تأكد DKIM شغّال من لوحة الإيميل، حتى إيميلك الصحيح يبقى يوصل.','Before any change, make sure DKIM is on in your email panel, so your own mail keeps arriving.'],
   off:['هذا يرفض كل إيميل باسم الدومين. اختاره فقط إذا متأكد إنك ما ترسل منه.','This rejects every email in the domain\'s name. Pick it only if you are sure you send none.'],
-  otherNote:['اطلب «سجل SPF» من شركة الإيميل مالتك وأضفه بنفس الطريقة.','Ask your email company for its "SPF record" and add it the same way.'],
+  otherNote:['أول شي: اطلب سجل SPF من شركة الإيميل مالتك وأضفه للدومين.','First: ask your email company for its SPF record and add it to the domain.'],
+  otherSwap:['أول شي: اطلب سجل SPF من شركة الإيميل مالتك وحطه بمكان سجل SPF الحالي، مو وياه. لازم يبقى سجل واحد.','First: ask your email company for its SPF record and put it in place of the current SPF record, not beside it. There must be only one.'],
+  keep:['وخلّي بيه هم اللي موجودين هسه:','Keep these from the current one in it too:'],
+  far:['سجل SPF مالتك يحوّل على سجل عند جهة ثانية، وذاك السجل يسمح للكل. كلّم الجهة اللي تديره.','Your SPF record hands over to one held by somebody else, and that one allows everyone. Talk to whoever runs it.'],
   again:['ارجع افحص بعد ساعة. تغييرات DNS تاخذ وقت.','Check again in an hour. DNS changes take time.']};
-async function dnsMx(name){const q=encodeURIComponent(name);
-  for(const u of['https://dns.google/resolve?name='+q+'&type=MX','https://cloudflare-dns.com/dns-query?name='+q+'&type=MX']){
-    try{const r=await fetch(u,{headers:{accept:'application/dns-json'}});if(!r.ok)throw 0;const j=await r.json();
-      return(j.Answer||[]).filter(a=>a.type===15).map(a=>String(a.data).trim().split(/\s+/).pop().replace(/\.$/,'').toLowerCase()).filter(Boolean)}catch(e){}}
-  return null}
-function fixRows(){const res=domState.res,rows=[],H=MAILHOSTS.find(h=>h.id===domState.pick),none=domState.pick==='none',
-    spfCur=(domState.txt||[]).map(x=>x.trim()).find(x=>/^v=spf1(\s|$)/i.test(x)),dmCur=(domState.dtxt||[]).map(x=>x.trim()).find(x=>/^v=dmarc1\s*(;|$)/i.test(x));
-  if(res.spf==='missing'){if(H||none)rows.push({k:'spf',how:'add',name:'@',value:none?'v=spf1 -all':H.spf})}
-  else if(res.spf!=='ok'&&spfCur)rows.push({k:'spf',how:'edit',name:'@',value:spfCur.replace(/\s[+?]?all\b/i,' ~all')});
-  if(res.dmarc==='missing')rows.push({k:'dmarc',how:'add',name:'_dmarc',value:'v=DMARC1; p='+(none&&res.spf==='missing'?'reject':'quarantine')});
-  else if(res.dmarc==='none')rows.push({k:'dmarc',how:'edit',name:'_dmarc',value:dmCur&&/;\s*p\s*=\s*none/i.test(dmCur)?dmCur.replace(/(;\s*p\s*=\s*)none/i,'$1quarantine'):'v=DMARC1; p=quarantine'});
+/* Public DNS over HTTPS. Two services: the second is asked when the first is slow or gives no real answer, and the first real answer is used.
+   Only "here it is" (0) and "no such name" (3) are answers. Anything else says nothing about the domain, so nothing is claimed from it. */
+const DNS=['https://dns.google/resolve','https://cloudflare-dns.com/dns-query'],DNS_NEXT=1200,DNS_MAX=8000;
+function dnsAsk(name,type,max=DNS_MAX){return new Promise((yes,no)=>{const cs=[];let left=DNS.length,next=0,done=false,wait,end;
+  const close=()=>{done=true;clearTimeout(wait);clearTimeout(end);cs.forEach(c=>c.abort())},fail=()=>{if(done)return;if(!--left){close();no(new Error('dns'))}else go()};
+  async function go(){clearTimeout(wait);if(done||next>=DNS.length)return;const u=DNS[next++],c=new AbortController();cs.push(c);if(next<DNS.length)wait=setTimeout(go,DNS_NEXT);
+    try{const r=await fetch(u+'?name='+encodeURIComponent(name)+'&type='+type,{headers:{accept:'application/dns-json'},signal:c.signal});if(!r.ok)throw 0;const j=await r.json();if(j.Status!==0&&j.Status!==3)throw 0;
+      const got={gone:j.Status===3,data:(Array.isArray(j.Answer)?j.Answer:[]).filter(a=>a&&a.type===(type==='MX'?15:16)).map(a=>String(a.data))};if(!done){close();yes(got)}}catch(e){fail()}}
+  end=setTimeout(()=>{if(!done){close();no(new Error('dns'))}},max);go()})}
+const dnsMx=async name=>{try{return(await dnsAsk(name,'MX')).data.map(x=>x.trim().split(/\s+/).pop().replace(/\.$/,'').toLowerCase()).filter(Boolean)}catch(e){return null}};
+const dnsTxt=async(name,max)=>{const r=await dnsAsk(name,'TXT',max);return{gone:r.gone,txt:r.data.map(x=>x.replace(/"\s*"/g,'').replace(/^"|"$/g,'').replace(/\\([;"])/g,'$1'))}};
+const mailless=()=>!!domState.mx&&!domState.mx.length,farOpen=()=>domState.far&&domState.res.spf==='open',
+  // who is on the list now, without what lets everybody in and without a hand-over that leads nowhere
+  spfWho=()=>Engine.spfOf(domState.txt).flatMap(x=>x.split(/\s+/).slice(1)).filter(x=>!/^([+?~-]?all|redirect=.*|\+?ip4:0\.0\.0\.0\/0|\+?ip6:::\/0)$/i.test(x)||(/^redirect=/i.test(x)&&domState.res.spf==='double')).map(x=>x.replace(/^redirect=/i,'include:')),
+  needHost=()=>(['missing','lost','open'].includes(domState.res.spf)||(domState.res.spf==='neutral'&&!domState.far&&domState.res.dmarc!=='enforced'&&!spfWho().length))&&!farOpen()&&!(domState.res.spf!=='open'&&domState.res.dmarc==='enforced'&&mailless());
+/* A row with a value is a record to copy; one without is something to ask somebody for. */
+function fixRows(){const res=domState.res,rows=[],H=MAILHOSTS.find(h=>h.id===domState.pick),ask=needHost(),none=ask&&domState.pick==='none',spf=Engine.spfOf(domState.txt),dm=Engine.dmarcOf(domState.dtxt);
+  if(ask&&!domState.pick)return[];
+  if(farOpen())rows.push({k:'spf',say:FX.far});
+  else if(ask&&domState.pick==='other')rows.push(spf.length?{k:'spf',say:FX.otherSwap,keep:spfWho().join(' ')}:{k:'spf',say:FX.otherNote});
+  else if(ask||res.spf==='double'||(res.spf==='neutral'&&!domState.far&&res.dmarc!=='enforced')){
+    // keep whoever is on the list now, and never leave out the mail company in use
+    const who=none?[]:[...new Set([...spfWho(),...(H?H.spf.split(' ').filter(x=>/^include:/.test(x)):[])])];
+    rows.push({k:'spf',how:spf.length>1?'merge':spf.length?'edit':'add',name:'@',value:['v=spf1',...who,none?'-all':'~all'].join(' ')})}
+  const hard=none?'reject':'quarantine';
+  if(res.dmarc==='missing')rows.push({k:'dmarc',how:'add',name:'_dmarc',value:'v=DMARC1; p='+hard});
+  else if(res.dmarc!=='enforced'){const one=dm.length===1?dm[0]:'',keep=one.split(';').map(x=>x.trim()).filter(x=>x&&!/^(v|p|pct|t)\s*=/i.test(x)).map(x=>/^sp\s*=\s*none$/i.test(x)?'sp='+hard:x),p=/;\s*p\s*=\s*reject/i.test(one)?'reject':hard;
+    rows.push({k:'dmarc',how:dm.length>1?'merge':'edit',name:'_dmarc',value:['v=DMARC1','p='+p,...keep].join('; ')})}
   return rows}
-function renderDomainFix(){const box=$('#dom-fix-b'),res=domState.res,on=res&&['danger','warn'].includes(domState.phase);box.hidden=!on;if(!on){$('#dom-fix').replaceChildren();return}
-  const rows=fixRows(),needHost=res.spf==='missing',H=MAILHOSTS.find(h=>h.id===domState.host),kids=[];
-  if(needHost){kids.push(el('p',{class:'fix-say',id:'fix-say'},...(H?[L(...FX.seen),el('b',{text:H.name}),'.']:[L(...(domState.mx&&!domState.mx.length?FX.nomx:FX.ask))])));
-    kids.push(el('div',{class:'fix-pick'},...[...MAILHOSTS.map(h=>[h.id,h.name]),['other',L(...FX.other)],['none',L(...FX.none)]].map(([id,name])=>el('button',{class:'chipbtn',type:'button','data-host':id,'aria-pressed':String(domState.pick===id),text:name,onclick:()=>{domState.pick=id;renderDomainFix()}}))))}
-  for(const r of rows)kids.push(el('div',{class:'fix-one','data-fix':r.k},el('h4',{text:L(...FX.head[r.k][r.how])}),el('div',{class:'fix-rec'},
-    el('div',{},el('span',{class:'k',text:L(...FX.type)}),el('code',{text:'TXT'})),
-    el('div',{},el('span',{class:'k',text:L(...FX.name)}),el('code',{text:r.name}),copyBtn(r.name)),
-    el('div',{},el('span',{class:'k',text:L(...FX.value)}),el('code',{text:r.value}),copyBtn(r.value)))));
-  const notes=[];if(needHost&&domState.pick==='other')notes.push(FX.otherNote);if(needHost&&domState.pick==='none')notes.push(FX.off);
-  if(rows.length){notes.push(FX.where);if(rows.some(r=>r.k==='spf'&&r.how==='add')&&domState.pick!=='none')notes.push(FX.one);if(rows.some(r=>r.k==='dmarc')&&!(needHost&&domState.pick==='none'))notes.push(FX.dkim);notes.push(FX.again)}
-  if(notes.length)kids.push(el('ul',{class:'fix-notes'},...notes.map(n=>el('li',{},el('span',{text:L(...n)})))));
-  $('#dom-fix').replaceChildren(...kids)}
-
-
-async function dnsTxt(name){let err;const q=encodeURIComponent(name);
-  for(const u of['https://dns.google/resolve?name='+q+'&type=TXT','https://cloudflare-dns.com/dns-query?name='+q+'&type=TXT']){
-    try{const r=await fetch(u,{headers:{accept:'application/dns-json'}});if(!r.ok)throw new Error('dns '+r.status);const j=await r.json();
-      return{status:j.Status,txt:(j.Answer||[]).filter(a=>a.type===16).map(a=>String(a.data).replace(/"\s*"/g,'').replace(/^"|"$/g,''))}}catch(e){err=e}}
-  throw err}
-function renderDomain(){const ph=domState.phase,res=domState.res,box=$('#dom-result'),lvl=res&&['danger','warn','clear'].includes(ph);
-  box.dataset.level=lvl?ph:'idle';$('#dom-ico').textContent=DM.ico[ph];$('#dom-title').textContent=L(...DM.title[ph]);
-  $('#dom-rows').replaceChildren(...(lvl?[...(domState.sub?[['DNS',DM.main.map(t=>t+' \u2066'+domState.dom+'\u2069')]]:[]),['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('span',{text:L(...m)}))));
-  $('#dom-rows-b').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear');renderDomainFix();
+function fixNotes(rows){if(needHost()&&domState.pick==='none')return[FX.off];return[...(rows.some(r=>r.k==='spf'&&r.value)?[FX.one]:[]),FX.dkim]}
+const fixHead=r=>L(...(r.say||FX.head[r.k][r.how]))+(r.keep?' '+L(...FX.keep)+'\n'+r.keep:'');
+// names and values on lines of their own: a line that starts in Arabic would show _dmarc turned round, and hidden marks would be copied into the record
+function fixMessage(rows){return[L(...FX.msg).replace('{d}',domState.dom),...rows.map((r,i)=>(i+1)+') '+fixHead(r)+(r.value?'\n'+L(...FX.type)+': TXT\n'+L(...FX.name)+':\n'+r.name+'\n'+L(...FX.value)+':\n'+r.value:'')),...fixNotes(rows).map(n=>'- '+L(...n)),L(...FX.after)+'https://armor.radiant-iraq.com/#check-dom'].join('\n\n')}
+function renderDomainFix(){const res=domState.res,lvl=domState.phase,ask=res&&needHost(),rows=res?fixRows():[],H=MAILHOSTS.find(h=>h.id===domState.host);
+  const on=!!res&&(ask||rows.length>0);$('#dom-fix-b').hidden=!on;if(!on){$('#dom-fix').replaceChildren();$('#fix-ask').replaceChildren();return}
+  $('#fix-h').textContent=L(...(lvl==='clear'?FX.hOk:FX.h));
+  $('#fix-ask').replaceChildren(...(ask?[el('p',{class:'fix-say'},...(H?[L(...FX.seen),el('b',{text:H.name}),'.']:[L(...(mailless()?FX.nomx:FX.ask))])),
+    el('div',{class:'fix-pick'},...[...(domState.mx&&domState.mx.length?[]:[['none',L(...FX.none)]]),...MAILHOSTS.map(h=>[h.id,h.name]),['other',L(...FX.other)]].map(([id,name])=>el('button',{class:'chipbtn',type:'button','data-host':id,'aria-pressed':String(domState.pick===id),text:name,onclick:()=>{domState.pick=id;renderDomainFix();$('#fix-ask [data-host='+id+']').focus()}}))),
+    domState.pick==='none'?el('p',{class:'fix-say',text:L(...FX.off)}):null].filter(Boolean):[]));
+  $('#fix-do').hidden=!rows.length;if(!rows.length){$('#dom-fix').replaceChildren();return}
+  $('#fix-say').textContent=L(...(rows.length>1?FX.say.two:FX.say.one));$('#dom-send').textContent=L(...FX.send);$('#dom-send').href='https://wa.me/?text='+encodeURIComponent(fixMessage(rows));
+  $('#dom-fix').replaceChildren(...rows.map(r=>el('div',{class:'fix-one','data-fix':r.k},el('h4',{text:fixHead(r)}),!r.value?'':el('div',{class:'fix-rec'},
+      el('div',{},el('span',{class:'k',text:L(...FX.type)}),el('code',{text:'TXT'})),
+      el('div',{},el('span',{class:'k',text:L(...FX.name)}),el('code',{text:r.name}),copyBtn(r.name)),
+      el('div',{},el('span',{class:'k',text:L(...FX.value)}),el('code',{text:r.value}),copyBtn(r.value))))),
+    el('ul',{class:'fix-notes'},...[FX.where,...fixNotes(rows),FX.again].map(n=>el('li',{},el('span',{text:L(...n)})))))}
+function renderDomain(){const ph=domState.phase,res=domState.res,box=$('#dom-result'),lvl=res&&['danger','warn','clear'].includes(ph),D=domState.dom,put=m=>L(...m).replaceAll('{d}',m===DM.nomx||m===DM.why.sub?D:'\u2066'+D+'\u2069');
+  box.dataset.level=lvl?ph:'idle';$('#dom-ico').textContent=DM.ico[ph];$('#dom-title').textContent=put(DM.title[ph]);
+  const why=lvl?DM.why[ph==='clear'?'clear':res.dmarc==='sub'&&res.spf!=='open'?'sub':res.spf]:ph==='net'?DM.net:null;$('#dom-why-b').hidden=!why;$('#dom-why').textContent=why?put(why):'';
+  $('#dom-main').hidden=!(lvl&&domState.sub);$('#dom-main').textContent=lvl&&domState.sub?L(...DM.main)+' \u2066'+D+'\u2069':'';$('#dom-nomx').hidden=!(lvl&&mailless());$('#dom-nomx').textContent=lvl&&mailless()?put(DM.nomx):'';$('#dom-again').hidden=ph!=='net';
+  const raw=lvl?[...Engine.spfOf(domState.txt).map(x=>['SPF',x]),...Engine.dmarcOf(domState.dtxt).map(x=>['DMARC',x])]:[];
+  $('#dom-rows').replaceChildren(...(lvl?[['SPF',DM.spf[res.spf]],['DMARC',DM.dmarc[res.dmarc]]]:[]).map(([k,m])=>el('li',{},el('span',{class:'mono chip',text:k}),el('div',{},el('span',{text:L(...m)}),...raw.filter(r=>r[0]===k).map(r=>el('code',{text:r[1]}))))));
+  $('#dom-tech').hidden=!lvl;$('#dom-cta').hidden=!(lvl&&ph!=='clear');renderDomainFix();
   // an address typed here is often a question about leaks: that is another check, and it starts with a tap
-  const mail=domState.email,own1=ph==='mailbox',leak=!!(PT.on&&PT.on.leak===true),box2=$('#dom-mail'),ask=mail&&leak&&!['idle','busy','bad'].includes(ph);box2.hidden=!(own1||ask);
+  const mail=domState.email,own1=ph==='mailbox',plat=ph==='platform',leak=!!(PT.on&&PT.on.leak===true),box2=$('#dom-mail'),ask=mail&&leak&&!['idle','busy','bad'].includes(ph);box2.hidden=!(own1||plat||ask);
   box2.replaceChildren(...[own1?el('p',{text:L('هذا الفحص لصاحب دومين مثل \u2066yourshop.iq\u2069. حماية \u2066'+domState.dom+'\u2069 شغل شركة الإيميل نفسها، وما تحتاج تغيّر شي بيه.','This check is for the owner of a domain like yourshop.iq. Guarding '+domState.dom+' is the job of the mail company itself, and there is nothing for you to change.')}):null,
+    plat?el('p',{text:L('هذا الفحص لصاحب دومين مثل \u2066yourshop.iq\u2069. صفحتك على المنصة تنحمي بطريقة ثانية: شوف إذا أحد يقلّدها.','This check is for the owner of a domain like yourshop.iq. A page on a platform is guarded another way: see if someone is copying it.')}):null,plat?el('a',{class:'btn',href:'#check-copy',text:L('افحص إذا صفحتك مقلّدة','Check if your page is copied')}):null,
     ask?el('button',{class:'btn'+(own1?' lime':''),type:'button',id:'dom-leak',text:L('افحص إذا هذا الإيميل متسرّب','Check if this email was leaked'),onclick:()=>{$('#lk-email').value=mail;pickTool('leak');history.replaceState(null,'','#check-leak');runLeak();$('#lk-email').focus({preventScroll:true});$('#pt-leak').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})}}):null,
     own1&&!leak?el('p',{text:L('فحص تسريب الإيميل متوقف حالياً. لحد ما يرجع: لا تستخدم كلمة سر الإيميل بمكان ثاني، وفعّل التحقق بخطوتين.','The email leak check is off for now. Until it is back: use the password of your email nowhere else, and turn on two-step verification.')}):null,
     own1&&!leak?el('a',{class:'btn',href:'#check-dev',text:L('شوف منو داخل لحسابك','See who is in your account')}):null].filter(Boolean))}
-async function runDomain(){const raw=Engine.cleanDomain($('#dom').value),d=raw&&Engine.orgDomain(raw),box=$('#dom-result');domState.res=null;domState.dom=d||'';domState.sub=!!d&&d!==raw;
+let domRun=0;
+async function runDomain(){const run=++domRun,raw=Engine.cleanDomain($('#dom').value),d=raw&&Engine.orgDomain(raw),box=$('#dom-result');
+  Object.assign(domState,{res:null,dom:d||'',sub:!!d&&d!==raw,txt:null,dtxt:null,mx:null,host:null,pick:null,far:false});$$('#dom-result details').forEach(x=>x.open=false);
   {const t=$('#dom').value.trim();domState.email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?t:''}
-  if(!d){domState.phase='bad';renderDomain();return}
-  if(MAILBOX.test(d)){domState.phase='mailbox';renderDomain();return}
+  if(!d||MAILBOX.test(d)||PLATFORM.test(d)){domState.phase=!d?'bad':MAILBOX.test(d)?'mailbox':'platform';renderDomain();return}
   domState.phase='busy';renderDomain();
-  domState.txt=domState.dtxt=domState.mx=domState.host=domState.pick=null;
-  try{const[a,b,mx]=await Promise.all([dnsTxt(d),dnsTxt('_dmarc.'+d),dnsMx(d)]);if(a.status===3)domState.phase='none';else{domState.res=Engine.mailAuth(a.txt,b.txt);domState.phase=domState.res.level;
-      domState.txt=a.txt;domState.dtxt=b.txt;domState.mx=mx;const h=mx&&MAILHOSTS.find(h=>mx.some(x=>h.re.test(x)));domState.host=domState.pick=h?h.id:null}}
-  catch(e){domState.phase='net'}
+  let to='net',got={};
+  try{const[a,b,mx]=await Promise.all([dnsTxt(d),dnsTxt('_dmarc.'+d),dnsMx(d)]);
+    if(a.gone)to='none';else{let end,n=Engine.spfNext(a.txt);for(let i=0;i<3&&n;i++){end=(await dnsTxt(n,4000)).txt;n=Engine.spfNext(end)}
+      const res=Engine.mailAuth(a.txt,b.txt,end),h=mx&&MAILHOSTS.find(h=>mx.some(x=>h.re.test(x)));to=res.level;got={res,far:!!end&&Engine.mailAuth(a.txt,[]).spf!=='open',txt:a.txt,dtxt:b.txt,mx,host:h?h.id:null,pick:h?h.id:null}}}
+  catch(e){}
+  // another domain may have been asked about in the meantime
+  if(run!==domRun)return;Object.assign(domState,got);domState.phase=to;
   renderDomain();box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 
 /* ---------- the three ways in, and the message of the special order ---------- */
@@ -3687,7 +3750,7 @@ function start(saved){
   $('#ck-more').open=innerWidth>720;
   $('#lw-form').addEventListener('submit',e=>{e.preventDefault();const v=$('#lw-email').value.trim();watchAct(async()=>{await api('POST','/api/leakwatch',{email:v});$('#lw-email').value=''})});
   $('#dom').value=state.dom;$('#dom').addEventListener('input',e=>{state.dom=e.target.value});
-  $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});
+  $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});$('#dom-again').addEventListener('click',()=>{runDomain();$('#dom-result').focus({preventScroll:true})});
   // Choosing a check keeps its own address, so it can be shared or reopened. On a phone the form comes up to the reader.
   $$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{pickTool(b.dataset.tool);setHash('check-'+b.dataset.tool);if(innerWidth<=900)$('#bench').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}));
   $('#c-menu').addEventListener('click',()=>{const o=$('#c-side').classList.toggle('open');$('#c-menu').setAttribute('aria-expanded',o)});
