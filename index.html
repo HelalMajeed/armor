@@ -111,12 +111,23 @@ a{color:inherit} button{font:inherit;color:inherit;cursor:pointer;border-radius:
 .seg-wrap{flex-wrap:wrap}.hp-ok{font-weight:800;margin:0}.hs-team{margin-top:6px}.hs-team summary{cursor:pointer;font-weight:800;padding:6px 0}.rs-step{border:2px solid var(--ink);background:#fff;padding:14px 16px;display:grid;gap:10px}.rs-step .n{font-family:var(--mono);font-size:.78rem;opacity:.7}.rs-step p{margin:0;font-size:1.02rem;line-height:1.65}.rs-acts{display:flex;flex-wrap:wrap;gap:8px}.r-block .rs-map li,.rs-map li{display:grid;grid-template-columns:1.6em 1fr;gap:8px;font-size:.9rem;line-height:1.5}.rs-map{list-style:none;margin:0;padding:0;display:grid;gap:4px}.rs-map li[data-o=failed]{opacity:.6}.rs-map li[data-o=now] span{font-weight:800}.rs-map b{font-family:var(--mono)}.r-block .rs-lock li,.rs-lock li{display:block}.rs-lock{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rs-lock label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;line-height:1.55}.rs-lock input{width:20px;height:20px;margin-top:2px;accent-color:#000}.rs-lock li[data-done] span{text-decoration:line-through;opacity:.6}.rs-bar{height:8px;border:1.5px solid var(--ink);background:#fff}.rs-bar i{display:block;height:100%;background:var(--lime)}
 .ns-log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}.r-block .ns-log li,.ns-log li{display:grid;grid-template-columns:3.4em 1fr;gap:10px;align-items:baseline}.ns-log .t{font-family:var(--mono);font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums}.ns-log li[data-k=found] span{font-weight:700}.ns-log li[data-k=note] span{opacity:.75}.ns-log li.now span::after{content:'';display:inline-block;width:.55em;height:.55em;margin-inline-start:.5em;background:var(--ink);animation:nsblink 1s steps(2) infinite}@keyframes nsblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ns-log li.now span::after{animation:none}}.ns-found{display:flex;flex-wrap:wrap;gap:8px}.ns-found a,.ns-found span{border:1.5px solid var(--ink);background:#fff;padding:5px 9px;font-weight:700;font-size:.88rem;text-decoration:none;color:inherit}.ns-found a small,.ns-found span small{display:block;font-weight:500;opacity:.7;margin-top:2px}.ns-list{list-style:none;margin:0;padding:0;border:1.5px solid var(--ink);background:#fff}.r-block .ns-list>li{grid-template-columns:1fr;line-height:1.5}.ns-list>li{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.18);border-inline-start:6px solid var(--sev,#999);display:grid;gap:5px}.ns-list>li:last-child{border-bottom:0}.ns-list .ttl{font-weight:800}.ns-list .fix{font-size:.9rem}.ns-list .acts{display:flex;gap:8px;flex-wrap:wrap}.ns-ig{display:flex;flex-wrap:wrap;gap:6px}.ns-ig a{font-family:var(--mono);font-size:.84rem;border:1px solid var(--ink);padding:3px 7px;background:#fff;color:inherit}#ns-result details summary{cursor:pointer;font-weight:700}
 .r-block:last-child{border-bottom:0}
+/* the message check: one box, one button, one answer */
+:lang(ar) #msg:placeholder-shown{direction:rtl;text-align:right}
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:clamp(12px,1.2vw,18px);padding:12px 18px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none} .ask b{font:800 clamp(1rem,1.35vw,1.2rem)/1.4 var(--body)} .ask-b{padding:.64em 1.15em;border:1.5px solid var(--ink);font:700 .94rem/1.3 var(--body)} .ask:hover .ask-b{background:var(--ink);color:#fff}
+.msg-go{display:flex;flex-wrap:wrap;gap:10px} .msg-go .btn.lime{flex:1 1 11em;justify-content:center;font-size:1.05rem;padding:.7em 1.2em} .term .msg-go .btn:not(.lime){background:transparent;color:#fff;border-color:rgba(255,255,255,.55)} .term .msg-go .btn:not(.lime):hover{background:#fff;color:#000}
+.msg-inst{display:grid;gap:10px;justify-items:start;border-top:1px solid rgba(255,255,255,.22);padding-top:12px} .msg-inst p{margin:0;font-size:.92rem;line-height:1.6} #msg-help:empty,#mp-msg:empty{display:none} #mp-row{display:grid;gap:6px} #mp-row[hidden]{display:none}
+.v-mark{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 1.7rem/1 var(--mono)} .result[data-level=clear] .verdict,.result[data-level=empty] .verdict{background:var(--card)} .result[data-level=clear] .v-mark{background:transparent;color:var(--ink);border:2px solid var(--ink)} .result[data-level=empty] .v-mark{display:none} .result[data-level=empty] .verdict{border-bottom:0;grid-template-columns:1fr} .result[data-level=empty] .verdict h3{font-size:1.05rem;font-weight:500;opacity:.65}
+#r-kind{margin:4px 0 0;font-weight:700;font-size:1.02rem;line-height:1.4} #r-how{margin:0;font-size:1.02rem;line-height:1.65} .r-chips{display:flex;flex-wrap:wrap;gap:8px} .r-chips .chipbtn{min-height:44px} .r-chips [aria-pressed=true]{background:var(--ink);color:#fff}
+#r-after-do{display:grid;gap:10px;justify-items:start} #r-after-do:empty{display:none} #r-after-do li::before,.r-more li::before{content:"";width:8px;height:8px;background:var(--ink);margin-top:.6em}
+.r-more{border-bottom:1px solid rgba(0,0,0,.25)} .r-more>summary{cursor:pointer;padding:12px 18px;font-weight:700;font-size:.95rem} .r-more>div{padding:0 18px 14px;display:grid;gap:8px} .r-more h4{font:700 .86rem/1.3 var(--body);opacity:.65} .r-more ul{margin:0;padding:0;list-style:none;display:grid;gap:7px} .r-more li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.98rem;line-height:1.6}
+.r-wrong{padding-block:10px} .r-wrong a{font-size:.9rem;color:inherit;opacity:.75;justify-self:start}
+@media (max-width:900px){.result[data-level=empty]#result{display:none}}
 .r-block h4{font:700 .86rem/1.3 var(--body);opacity:.65}
 .r-block ul,.r-block ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
 .r-block li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.98rem;line-height:1.6}
 #r-why li::before{content:"";width:8px;height:8px;background:var(--ink);margin-top:.6em}
 #r-do{counter-reset:s} #r-do li{counter-increment:s} #r-do li::before{content:counter(s);font:700 .74rem/1.9 var(--mono);width:1.9em;height:1.9em;text-align:center;border:1.5px solid var(--ink);margin-top:.1em}
-#r-links li{grid-template-columns:1fr;gap:4px;direction:ltr;text-align:left}
+#r-links li{grid-template-columns:1fr;gap:4px;direction:ltr;text-align:left} #r-links li::before{content:none!important}
 :lang(ar) #r-links li{text-align:right}
 #r-links .raw{font:400 .76rem/1.5 var(--mono);opacity:.65;overflow-wrap:anywhere}
 #r-links .dest{font:700 1rem/1.6 var(--mono);overflow-wrap:anywhere}
@@ -359,12 +370,6 @@ select,#rg-q{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padd
 .row-btns{display:flex;gap:8px;flex-wrap:wrap}
 #wk-panel .wk-text{margin:0;line-height:1.9;font-size:1rem;white-space:normal}
 #wk-panel .wk-opt{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700}
-#start-panel{margin-bottom:18px;border-width:2.5px}
-#start-panel .st-log{font:500 .82rem/1.6 var(--mono);opacity:.75;margin:6px 0 0;min-height:1.6em}
-#start-panel .st-found{display:grid;gap:10px;margin-top:12px}
-#start-panel .st-item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--ink);padding:10px 12px;background:#fff}
-#start-panel .st-item .who{display:grid;gap:2px;min-width:0} #start-panel .st-item .who b{overflow-wrap:anywhere} #start-panel .st-item .who span{font-size:.85rem;opacity:.75}
-#start-panel .st-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .cbx{justify-self:stretch;display:grid;gap:6px;min-width:0} .cbx-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 .86rem/1.3 var(--body)}
 .cbx pre{margin:0;font:500 .76rem/1.6 var(--mono);font-variant-ligatures:none;background:#fff;border:1.5px solid var(--ink);padding:10px 12px;overflow:auto;max-height:340px;direction:ltr;text-align:left;white-space:pre;tab-size:2}
 .cbx pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -568,7 +573,7 @@ html{scroll-padding-top:88px}
 .ov{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)} .ov .hud{grid-column:1/-1}
 .hud .score-body{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:start;align-items:center;gap:4px clamp(18px,3vw,40px);padding:18px clamp(16px,2.6vw,32px)}
 .hud #s-ring{grid-row:1/span 2} .hud #s-ring svg{display:block;width:148px;height:148px} .hud .grade{align-self:end;font-size:1.9rem} .hud .next{border-top:0;padding-top:0;margin-top:0;align-self:start;font-size:1.08rem}
-.reach{margin-top:0;padding:14px 16px 16px} #wk-panel{margin-top:18px}
+.reach{margin-top:0;padding:0} #wk-panel{margin-top:18px}
 
 @media (max-width:1060px){.ov{grid-template-columns:1fr 1fr}.ov>.panel:last-child{grid-column:auto}.choices{grid-template-columns:1fr 1fr}.bar-nav{margin-inline:10px auto}.bar-nav a{padding-inline:.55em;font-size:.95rem}}
 @media (max-width:900px){.faq-sec .wrap{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:1fr;gap:12px}
@@ -738,6 +743,28 @@ html{scroll-padding-top:88px}
 @media (max-width:760px){.how li{grid-template-columns:auto 1fr;gap:2px 12px;padding:13px 14px 14px} .how b{grid-row:1/3;margin:2px 0 0;align-self:start}}
 @media (max-width:760px){.hero-in{min-height:0;padding-block:24px 18px;row-gap:14px} .hero-a{width:100%;height:clamp(190px,30vh,250px)} .hero .h1{font-size:clamp(1.6rem,7vw,2.3rem)} :lang(en) .hero .h1{font-size:clamp(1.9rem,8.6vw,2.8rem)} .hero-tag{font-size:.94rem}}
 @media (max-width:900px){.show-tabs button{min-height:44px} .foot-map li a{padding-block:7px} .plans-note a{display:inline-block;padding-block:7px} #paths~section .btn,.foot-map .btn{position:relative} #paths~section .btn::after,.foot-map .btn::after{content:"";position:absolute;inset:-6px -3px}}
+
+/* the sign-in: the form, and beside it what happens next */
+.gate-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;max-width:980px;margin-inline:auto;padding-block:clamp(6px,3vw,34px)} .gate-in .gate{max-width:none;width:100%;margin:0}
+.gate .c-form label{flex-basis:100%} .gate .c-form .btn{flex:1 0 auto} .gate .c-form input{font-size:1.1rem} .gate-msg:empty{min-height:0;padding:0} .gate-from{margin:0;padding:11px 16px;font-weight:700;background:rgba(196,255,0,.35);border-bottom:1px solid var(--ink)}
+.gate-see h3{margin:0 0 12px;font:900 1.1rem/1.4 var(--body)} .gate-see ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:g} .gate-see li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;counter-increment:g} .gate-see li::before{content:counter(g);grid-row:1/3;width:30px;height:30px;display:grid;place-content:center;background:var(--ink);color:var(--lime);font:700 .95rem/1 var(--mono)} .gate-see li b{font-weight:900} .gate-see li span{font-size:.95rem;line-height:1.6}
+.gate-ex{position:relative;margin-top:22px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:13px 14px} .gate-ex .ic{width:34px;height:34px;background:var(--lime);border-radius:8px;padding:5px} .gate-ex p{margin:0;display:grid;gap:1px;font-size:.92rem;line-height:1.55} .gate-ex small{position:absolute;top:-11px;inset-inline-end:14px;background:var(--ink);color:#fff;padding:1px 9px;font-size:.78rem}
+/* the start: only the step at hand */
+#pane-console.first>:not(#start-panel){display:none!important} #pane-console.first #start-panel{max-width:660px;margin-inline:auto}
+#start-panel{grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ink);padding:clamp(16px,2.6vw,28px);margin-bottom:18px;display:grid;gap:12px;justify-items:stretch} #start-panel[hidden]{display:none} #start-panel>p{margin:0;line-height:1.7} #start-panel h2{margin:0;font:900 clamp(1.4rem,3.4vw,1.9rem)/1.35 var(--body);outline:0} #start-panel .chipbtn{justify-self:start}
+.st-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap} .st-top:empty{display:none} .st-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px 16px;flex-wrap:wrap} .st-steps li{display:flex;gap:7px;align-items:center;font-size:.88rem;opacity:.6} .st-steps b{width:22px;height:22px;display:grid;place-content:center;border:1.5px solid var(--ink);font:700 .78rem/1 var(--mono)} .st-steps [aria-current]{opacity:1;font-weight:800} .st-steps [aria-current] b,.st-steps .past b{background:var(--ink);color:var(--lime)}
+.st-form{display:flex;gap:10px;flex-wrap:wrap} .st-form input,.st-form select{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;padding:.62em .8em;font:500 1.05rem/1.4 var(--body);min-width:0;flex:1 1 210px} .st-form select{flex:0 1 auto;font-size:1rem} .st-form.add{border-top:1px solid rgba(0,0,0,.2);padding-top:14px;align-items:center} .st-form .lab{flex-basis:100%;font-weight:700;font-size:.95rem} .st-form.add input{flex-basis:150px;font-size:1rem}
+#start-panel .st-found,.g-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-block:1px solid rgba(0,0,0,.2)} .st-found li,.g-list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.14)} .st-found li:last-child,.g-list li:last-child{border-bottom:0} .st-found .who,.g-list .who{display:grid;gap:1px;flex:1 1 170px;min-width:0} .st-found .who b,.g-list .who b{overflow-wrap:anywhere;justify-self:start} .st-found .who span,.g-list .who span{font-size:.9rem;line-height:1.55} .st-ok{font-weight:800;color:#1d6b1d}
+.st-note{font-size:.92rem} .st-foot{display:flex;gap:10px;flex-wrap:wrap}
+.st-form .btn,.st-foot .btn,.gate .btn{text-align:center;justify-content:center} .st-form.add .btn{flex:0 0 auto!important} #start-panel .st-found{border-bottom:0}
+/* parts of the overview that open when asked for */
+.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px} .fold>summary::-webkit-details-marker{display:none} .fold>summary::after{content:"+";font:700 1.2rem/1.2 var(--mono)} .fold[open]>summary::after{content:"–"} .fold[open]>summary{border-bottom:1px solid rgba(0,0,0,.2)} .ch-in{display:grid;gap:8px;padding:12px 16px 16px}
+.proof .fold{border:1px solid rgba(0,0,0,.3);background:#fff;margin-top:12px} .proof .fold>p,.proof .fold>ol{padding-inline:16px 16px} .proof .fold>ol{padding-inline-start:36px} .proof .row-btns{margin-top:10px;align-items:center}
+/* what Armor watches */
+#guard-panel{padding:clamp(16px,2.2vw,24px);margin-bottom:18px;display:grid;gap:14px} #guard-panel[hidden]{display:none} .g-top h2{margin:0;font:900 clamp(1.25rem,2.6vw,1.6rem)/1.35 var(--body);outline:0} .g-top p{margin:5px 0 0;display:flex;gap:9px;align-items:center;font-weight:700} .g-top p::before,.g-list li::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--ink);background:#fff} [data-tone=ok].g-x,.g-top [data-tone=ok]::before,.g-list [data-tone=ok]::before{background:var(--lime)} .g-top [data-tone=wait]::before,.g-list [data-tone=wait]::before{background:#FFB300} .g-top [data-tone=bad]::before,.g-list [data-tone=bad]::before{background:var(--signal)} .g-list .ic{width:22px;height:22px;flex:none}
+/* the next step, done where it is read */
+.s-do{display:grid;gap:10px;justify-items:start;grid-column:2} .s-do[hidden]{display:none} .s-do p{margin:0;font-size:.95rem;line-height:1.65;opacity:.85} .hud .s-do .btn:not(.lime){background:transparent;color:var(--fog);border-color:rgba(255,255,255,.55)} .hud #s-ring{grid-row:1/span 3}
+@media (max-width:760px){.gate-in{grid-template-columns:1fr} .gate .c-form input,.gate .c-form .btn,.st-form .btn,.st-form:not(.add) input{flex:1 0 100%} .st-form.add input{flex:1 1 140px} .st-foot .btn{flex:1 0 auto;text-align:center;justify-content:center} .s-do{grid-column:1/-1} .hud #s-ring{grid-row:1/span 2} .st-steps span{display:none} .st-steps [aria-current] span{display:inline}}
 </style>
 </head>
 <body>
@@ -779,6 +806,7 @@ html{scroll-padding-top:88px}
     <li class="path" id="path-deal"><div class="path-p"><img src="/assets/home/deal.webp" width="1140" height="759" alt="شخصين يتصافحون باجتماع عمل" data-alt-en="Two people shaking hands at a business meeting" decoding="async"></div>
       <div class="path-t"><h2 id="path-deal-h"><span data-en="Special order for big projects">طلب خاص للمشاريع الكبيرة</span></h2><a class="btn solid" href="#deals" aria-describedby="path-deal-h" data-en="Contact us">تواصل ويانا</a></div></li>
   </ul>
+  <a class="ask" id="ask-msg" href="#check-msg"><b data-en="Got a message you are not sure about?">وصلتك رسالة تشك بيها؟</b><span class="ask-b" data-en="Is it a scam? Check it">احتيال لو لا؟ افحصها</span></a>
 </section>
 
 <section class="paper sheet ruled" id="how">
@@ -958,30 +986,49 @@ html{scroll-padding-top:88px}
     </div>
     <div class="check-grid" id="pane-msg" aria-labelledby="tool-msg" role="tabpanel" hidden>
       <form class="term" id="chk-form">
-        <label for="msg" data-en="Message or link">الرسالة أو الرابط</label>
-        <textarea id="msg" dir="auto" spellcheck="false" autocomplete="off"></textarea>
+        <label for="msg" data-en="The message you are not sure about">الرسالة اللي شاك بيها</label>
+        <textarea id="msg" dir="auto" spellcheck="false" autocomplete="off" aria-describedby="msg-help" data-ph="الصق الرسالة أو الرابط هنا" data-ph-en="Paste the message or the link here" placeholder="الصق الرسالة أو الرابط هنا"></textarea>
+        <p class="term-msg" id="msg-help" role="status"></p>
+        <div class="msg-go">
+          <button class="btn lime" type="submit" id="msg-go" data-en="Paste and check">الصق وافحص</button>
+          <button class="btn" type="button" id="mp-pick" hidden data-en="From a screenshot">من لقطة شاشة</button>
+          <button class="btn" type="button" id="mp-send" hidden data-en="Read the picture you shared">اقرأ الصورة اللي شاركتها</button>
+          <input type="file" id="mp-file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
         <div class="term-row">
-          <button class="btn lime" type="submit" data-en="Check">افحص</button>
-          <span class="ex" data-en="Examples:">أمثلة:</span>
-          <button class="chipbtn" type="button" data-ex="0" data-en="Fake verification">توثيق مزيف</button>
-          <button class="chipbtn" type="button" data-ex="1" data-en="Code request">طلب رمز التحقق</button>
-          <button class="chipbtn" type="button" data-ex="2" data-en="Normal message">رسالة عادية</button>
+          <span class="ex" data-en="Try an example:">جرّب مثال:</span>
+          <button class="chipbtn" type="button" data-ex="0" data-en="Traffic fine">غرامة مرور</button>
+          <button class="chipbtn" type="button" data-ex="1" data-en="Code request">طلب رمز</button>
+          <button class="chipbtn" type="button" data-ex="2" data-en="A friend needs money">صديق يريد فلوس</button>
+          <button class="chipbtn" type="button" data-ex="3" data-en="Normal message">رسالة عادية</button>
+        </div>
+        <div class="term-row" id="msg-bots" hidden>
           <a class="chipbtn" id="wa-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on WhatsApp">أو حوّلها لنا على واتساب</a>
           <a class="chipbtn" id="tg-bot" target="_blank" rel="noopener noreferrer" hidden data-en="Or forward it to us on Telegram">أو حوّلها لنا على تيليغرام</a>
         </div>
-        <div class="term-row" id="mp-row" hidden>
-          <button class="chipbtn" type="button" id="mp-pick" data-en="Upload a screenshot of the message">ارفع لقطة شاشة للرسالة</button>
-          <input type="file" id="mp-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="msg-inst" id="msg-inst" hidden>
+          <p data-en="Check without copying: add Armor to your phone, and it shows in the Share menu of your other apps.">افحص بدون نسخ: أضف Armor لتلفونك، ويطلع لك بقائمة "مشاركة" بباقي تطبيقاتك.</p>
+          <button class="chipbtn" type="button" id="msg-install" data-en="Add to my phone">أضفه لتلفوني</button>
+        </div>
+        <p class="term-note" id="msg-priv" data-en="The check runs on your phone. We do not keep the message.">الفحص يصير على تلفونك. ما نحفظ الرسالة.</p>
+        <div id="mp-row" hidden>
           <p class="term-msg" id="mp-msg" role="status"></p>
-          <p class="term-note" data-en="For the second reading, the message text goes to Armor's server and an AI service. We do not keep it.">للقراءة الثانية ينرسل نص الرسالة لخادم Armor ولخدمة ذكاء اصطناعي. ما نحفظه.</p>
+          <p class="term-note" data-en="For a second reading, the text, or the picture you pick, also goes to Armor's server and an AI service. It is not kept there either.">للقراءة الثانية ينرسل النص، أو الصورة اللي تختارها، لخادم Armor ولخدمة ذكاء اصطناعي. وهناك هم ما ينحفظ.</p>
         </div>
       </form>
-      <div class="result" id="result" aria-live="polite">
-        <div class="verdict"><div id="r-ring"></div><h3 id="r-title"></h3></div>
-        <div class="r-block" id="r-links-b"><h4 data-en="Where the link really goes">وين يودّي الرابط فعلاً</h4><ul id="r-links"></ul></div>
-        <div class="r-block" id="r-ai-b" hidden><span id="r-ai"></span></div>
-        <div class="r-block" id="r-why-b"><h4 data-en="Why">ليش</h4><ul id="r-why"></ul></div>
+      <p class="sr" id="r-say" role="status"></p>
+      <div class="result" id="result">
+        <div class="verdict"><span class="v-mark" id="r-mark" aria-hidden="true"></span><div><h3 id="r-title"></h3><p id="r-kind" hidden></p></div></div>
+        <div class="r-block" id="r-how-b" hidden><p id="r-how"></p></div>
         <div class="r-block" id="r-do-b"><h4 data-en="What to do">شنو تسوي</h4><ol id="r-do"></ol></div>
+        <div class="r-block" id="r-ai-b" hidden><span id="r-ai"></span></div>
+        <details class="r-more" id="r-more"><summary data-en="How we know">شلون عرفنا</summary>
+          <div id="r-links-b"><h4 data-en="Where the link really goes">وين يودّي الرابط فعلاً</h4><ul id="r-links"></ul></div>
+          <div id="r-why-b"><h4 data-en="What gave it away">شنو كشفها</h4><ul id="r-why"></ul></div>
+        </details>
+        <div class="r-block" id="r-after-b" hidden><h4 data-en="Did you already do something?">سويت شي قبل ما تفحص؟</h4><div class="r-chips" id="r-after"></div><div id="r-after-do" aria-live="polite"></div></div>
+        <div class="r-block" id="r-share-b" hidden><h4 data-en="Someone else may get the same one">غيرك ممكن توصله نفسها</h4><div class="r-chips"><a class="btn solid" id="r-share" target="_blank" rel="noopener" data-en="Warn others on WhatsApp">نبّه غيرك على واتساب</a><button class="chipbtn" type="button" id="r-copy" data-en="Copy the warning">انسخ التنبيه</button></div></div>
+        <div class="r-block r-wrong" id="r-wrong-b" hidden><a id="r-wrong" target="_blank" rel="noopener" data-en="Wrong answer? Send us the message">الجواب مو صح؟ دزلنا الرسالة</a></div>
         <div class="r-block" id="ai-b" hidden>
           <button class="btn" type="button" id="ai-btn" data-en="Second opinion from Claude (sends the message text)">رأي ثاني من Claude (يرسل نص الرسالة)</button>
           <p id="ai-out" dir="auto"></p>
@@ -1135,7 +1182,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-26.3">build 2026-12-26.3</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.3">build 2026-12-28.3</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -1164,30 +1211,43 @@ html{scroll-padding-top:88px}
   </nav>
   <main>
     <section class="pane" id="pane-gate" hidden>
-      <div class="panel gate">
-        <div class="panel-h"><h2 data-en="Sign in, or open an account">ادخل، أو افتح حساب</h2></div>
-        <form class="c-form" id="gate-phone">
-          <label for="g-phone" data-en="Your phone number">رقم هاتفك</label>
-          <input id="g-phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" required>
-          <button class="btn lime" type="submit" data-en="Send me a code">دزّلي رمز</button>
-        </form>
-        <form class="c-form" id="gate-code" hidden>
-          <label for="g-code" data-en="The 6-digit code">الرمز من ٦ أرقام</label>
-          <input id="g-code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
-          <button class="btn lime" type="submit" data-en="Sign in">دخول</button>
-        </form>
-        <p class="gate-msg" id="gate-msg" role="status"></p>
-        <p class="gate-alt"><span data-en="We send a sign-in code to your number. No password, ever.">نرسل رمز دخول على رقمك. بدون كلمة سر أبداً.</span> <button class="chipbtn" type="button" id="gate-demo" data-en="See the example first">شوف المثال أول</button></p>
+      <div class="gate-in">
+        <div class="panel gate">
+          <div class="panel-h"><h2 data-en="Sign in, or open an account">ادخل، أو افتح حساب</h2></div>
+          <p class="gate-from" id="gate-from" hidden></p>
+          <form class="c-form" id="gate-phone">
+            <label for="g-phone" data-en="Your phone number">رقم هاتفك</label>
+            <input id="g-phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXXX" required>
+            <button class="btn lime" type="submit" data-en="Send me a code">دزّلي رمز</button>
+          </form>
+          <form class="c-form" id="gate-code" hidden>
+            <label for="g-code" data-en="The 6-digit code">الرمز من ٦ أرقام</label>
+            <input id="g-code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+            <button class="btn lime" type="submit" data-en="Sign in">دخول</button>
+          </form>
+          <p class="gate-msg" id="gate-msg" role="status"></p>
+          <p class="gate-alt"><span data-en="Free for now. We send a code to your number. No password, ever.">مجاني هسه. نرسل رمز على رقمك. بدون كلمة سر أبداً.</span> <button class="chipbtn" type="button" id="gate-demo" data-en="See the example first">شوف المثال أول</button></p>
+        </div>
+        <div class="gate-see">
+          <h3 data-en="After you sign in">بعد ما تدخل</h3>
+          <ol>
+            <li><b data-en="We find you">نلقاك</b><span data-en="Type your business name, and we look for your pages and your site.">تكتب اسم مشروعك، وندوّر إحنا على صفحاتك وموقعك.</span></li>
+            <li><b data-en="You pick what is yours">تختار اللي إلك</b><span data-en="One tap for each page. Our team confirms it is really yours.">ضغطة وحدة لكل صفحة. وفريقنا يتأكد إنها فعلاً إلك.</span></li>
+            <li><b data-en="We watch every day">نراقب كل يوم</b><span data-en="When a name like yours appears on a platform that lets us look, you get an alert.">إذا طلع اسم يشبه اسمك على منصة تسمح إلنا ندوّر، يوصلك تنبيه.</span></li>
+          </ol>
+          <div class="gate-ex"><small data-en="An example">مثال</small><svg class="ic" aria-hidden="true"><use href="#mk"/></svg><p><b>Armor</b><span data-en="A name that looks like @dijlacoffee is taken on TikTok. Open it and see whether it poses as your page.">اسم يشبه @dijlacoffee محجوز على TikTok. افتحه وشوف إذا ينتحل صفحتك.</span></p></div>
+        </div>
       </div>
     </section>
     <section class="pane" id="pane-console">
+      <div class="panel live-only" id="start-panel" hidden></div>
+      <div class="panel live-only" id="guard-panel" hidden></div>
       <form class="c-form panel live-only" id="bn-form" hidden>
         <label for="bn-name" data-en="What is your business called?">شنو اسم مشروعك؟</label>
         <input id="bn-name" maxlength="80" autocomplete="organization" required>
         <button class="btn lime" type="submit" data-en="Save">احفظ</button>
         <span class="form-msg" id="bn-msg" role="status"></span>
       </form>
-      <div class="panel live-only" id="start-panel" hidden></div>
       <div class="ov">
         <div class="panel hud">
           <div class="panel-h"><h2 data-en="Security score">درجة الأمان</h2><span class="mono">/ 100</span></div>
@@ -1195,6 +1255,7 @@ html{scroll-padding-top:88px}
             <div id="s-ring"></div>
             <div class="grade" id="s-grade"></div>
             <p class="next"><b data-en="Next step">الخطوة الجاية</b><span id="s-next"></span></p>
+            <div class="s-do live-only" id="s-do" hidden></div>
           </div>
         </div>
         <div class="panel">
@@ -1204,7 +1265,7 @@ html{scroll-padding-top:88px}
         </div>
         <div class="panel">
           <div class="panel-h"><h2 data-en="Hardening checklist">قائمة التحصين</h2><span class="mono" id="ck-count"></span></div>
-          <div id="ck-list"></div>
+          <details class="fold" id="ck-more"><summary data-en="See all of them">شوفها كلها</summary><div id="ck-list"></div></details>
         </div>
       </div>
       <div class="panel live-only" id="sites-panel" hidden>
@@ -1466,9 +1527,13 @@ const Engine=(()=>{
     microsoft:['microsoft.com','live.com','outlook.com','office.com'],
     paypal:['paypal.com','paypal.me'],
     zaincash:['zaincash.iq','zain.com'],
-    asiacell:['asiacell.com']
+    asiacell:['asiacell.com'],
+    qicard:['qi.iq'],
+    superqi:['qi.iq'],
+    fib:['fib.iq'],
+    rafidain:[]
   };
-  const NAMES={instagram:'Instagram',facebook:'Facebook',meta:'Meta',whatsapp:'WhatsApp',tiktok:'TikTok',telegram:'Telegram',snapchat:'Snapchat',google:'Google',apple:'Apple',microsoft:'Microsoft',paypal:'PayPal',zaincash:'ZainCash',asiacell:'Asiacell'};
+  const NAMES={instagram:'Instagram',facebook:'Facebook',meta:'Meta',whatsapp:'WhatsApp',tiktok:'TikTok',telegram:'Telegram',snapchat:'Snapchat',google:'Google',apple:'Apple',microsoft:'Microsoft',paypal:'PayPal',zaincash:'ZainCash',asiacell:'Asiacell',qicard:'Qi Card',superqi:'SuperQi',fib:'FIB',rafidain:'مصرف الرافدين'};
   const OFFICIAL={};for(const b in BRANDS)for(const d of BRANDS[b])OFFICIAL[d]=b;
   const SHORT=new Set(['bit.ly','tinyurl.com','cutt.ly','is.gd','rb.gy','shorturl.at','ow.ly','rebrand.ly','t.ly','tiny.cc','s.id','v.gd','buff.ly']);
   const BADTLD=['xyz','top','click','live','icu','cfd','tk','ml','ga','cf','gq','zip','mov','rest','buzz','monster','cam','quest','sbs','cyou','work','loan'];
@@ -1495,8 +1560,76 @@ const Engine=(()=>{
     urgent:['يستعجلك أو يهدد بإغلاق الحساب.','Pressures you or threatens to close the account.'],
     bait:['يستخدم طُعم معروف: جائزة، توثيق، أو مخالفة حقوق نشر.','Uses a familiar hook: a prize, verification, or a copyright strike.'],
     money:['يطلب تحويل أو رسوم.','Asks for a transfer or a fee.'],
-    support:['ينتحل صفة فريق دعم.','Poses as a support team.']
+    support:['ينتحل صفة فريق دعم.','Poses as a support team.'],
+    gov:['العنوان يقلّد موقع حكومي، بس مواقع الحكومة العراقية تنتهي بـ gov.iq.','The address imitates a government site, but Iraqi government sites end in gov.iq.'],
+    card:['يطلب رقم بطاقتك أو رقمها السري أو صورتها.','Asks for your card number, its PIN or a photo of it.'],
+    idpic:['يطلب صورة هويتك أو جوازك.','Asks for a photo of your ID or passport.'],
+    spread:['يطلب تنشرها لغيرك. هيج تنتشر هذي الرسائل.','Asks you to pass it on. That is how these messages spread.'],
+    payfirst:['يريدك تدفع أول.','Wants you to pay first.'],
+    golink:['يريدك تفتح رابط بالرسالة بدل ما تدخل للموقع بنفسك.','Wants you to open a link in the message instead of going to the site yourself.'],
+    nocall:['ما يريدك تتصل وتتأكد.','Does not want you to call and check.'],
+    elsewhere:['الفلوس تروح لرقم أو اسم غير اللي تعرفه.','The money goes to a number or a name you do not know.'],
+    remote:['يريد يتحكم بتلفونك من بعيد.','Wants to control your phone from a distance.'],
+    pass:['يطلب كلمة سرك أو صلاحية على صفحتك.','Asks for your password, or for access to your page.'],
+    toogood:['عرض أحسن من اللازم.','The offer is too good.'],
+    threat:['يهددك.','Threatens you.'],
+    poses:['يحچي باسم جهة تثق بيها.','Speaks for somebody you would trust.'],
+    hurry:['يستعجلك حتى ما تلحق تفكر.','Rushes you so that you have no time to think.']
   };
+
+  /* The tricks people in Iraq are warned about, each with its name, how it works and what to do.
+     The site, the WhatsApp number and the Telegram bot all read them from here. */
+  const KINDS={
+    code:{n:['سرقة حساب بالرمز','Account theft by code'],how:['الرمز اللي وصلك هو مفتاح حسابك إنت. اللي ياخذه يدخل بمكانك.','The code you received is the key to your own account. Whoever gets it signs in as you.'],
+      act:[['لا تنطي الرمز لأي أحد، حتى لو صديقك.','Give the code to nobody, not even a friend.'],['إذا انطيته، غيّر كلمة السر هسه واطلع من كل الأجهزة.','If you gave it, change your password now and sign out of every device.']]},
+    bank:{n:['انتحال مصرف أو بطاقة','Someone posing as a bank'],how:['يكولون بطاقتك أو محفظتك توقفت، حتى تنطيهم معلوماتها.','They say your card or wallet has stopped, so that you hand over its details.'],
+      act:[['لا تنطي رقم البطاقة ولا الرقم السري ولا أي رمز.','Do not give the card number, the PIN or any code.'],['اتصل بالرقم المكتوب على ظهر بطاقتك، مو بالرقم اللي بالرسالة.','Call the number on the back of your card, not the one in the message.']]},
+    fine:{n:['غرامة مرور مزيفة','Fake traffic fine'],how:['يخوفوك بغرامة حتى تفتح رابطهم وتدخل بطاقتك.','They scare you with a fine so that you open their link and enter your card.'],
+      act:[['لا تدفع من الرابط.','Do not pay through the link.'],['الغرامات الحقيقية تشوفها بمنصة أور الحكومية: اكتب ur.gov.iq بنفسك.','Real fines are on the government portal: type ur.gov.iq yourself.']]},
+    grant:{n:['منحة وهمية','Fake grant'],how:['يوعدوك بمبلغ حتى تنطي معلوماتك أو تنشر الرابط لغيرك.','They promise money so that you give your details or pass the link on.'],
+      act:[['لا تسجل بيها ولا تنشرها.','Do not sign up, and do not pass it on.'],['تأكد من موقع الوزارة نفسها. مواقع الحكومة تنتهي بـ gov.iq.','Check the ministry\'s own site. Government sites end in gov.iq.']]},
+    loan:{n:['سلفة أو قرض وهمي','Fake loan'],how:['تدفع «رسوم» أول، وبعدها يختفون.','You pay "fees" first, and then they disappear.'],
+      act:[['لا تدفع أي شي قبل ما تستلم.','Pay nothing before you receive anything.'],['السلف تنطلب من فرع المصرف أو من تطبيقه الرسمي بس.','Loans are asked for at the bank\'s branch or in its official app only.']]},
+    job:{n:['وظيفة وهمية','Fake job'],how:['راتب عالي لشغل سهل، وبعدها يطلبون رسوم أو صورة هويتك.','High pay for easy work, then they ask for fees or a photo of your ID.'],
+      act:[['لا تدفع حتى تتوظف، ولا ترسل صورة هويتك.','Do not pay to get a job, and do not send a photo of your ID.'],['اسأل الشركة أو الوزارة نفسها من موقعها.','Ask the company or the ministry through its own site.']]},
+    prize:{n:['جائزة وهمية','Fake prize'],how:['جائزة ما شاركت بيها، حتى تفتح الرابط أو تدفع «رسوم استلام».','A prize you never entered for, so that you open the link or pay a "fee".'],
+      act:[['الجائزة الحقيقية ما تطلب فلوس ولا رمز ولا بطاقة.','A real prize never asks for money, a code or a card.'],['تأكد من الصفحة الرسمية للشركة.','Check the company\'s official page.']]},
+    credit:{n:['رصيد أو إنترنت مجاني وهمي','Fake free credit'],how:['ماكو رصيد. يريدون تفتح الرابط وتنشره.','There is no credit. They want you to open the link and spread it.'],
+      act:[['لا تفتح الرابط ولا تدزه للكروبات.','Do not open the link or send it to your groups.'],['عروض شركتك تلقاها بتطبيقها الرسمي.','Your operator\'s real offers are in its official app.']]},
+    friend:{n:['أحد ينتحل صديق أو قريب','Someone posing as a friend'],how:['حساب مسروق أو رقم جديد يطلب فلوس مستعجلة باسم شخص تعرفه.','A stolen account or a new number asks for urgent money in the name of someone you know.'],
+      act:[['لا تحوّل قبل ما تتصل بالشخص على رقمه القديم وتسمع صوته.','Send nothing before you call the person on their old number and hear their voice.'],['إذا طلع حسابه مسروق، نبّه الباقين.','If their account was stolen, warn the others.']]},
+    dollar:{n:['دولار رخيص وهمي','Fake cheap dollars'],how:['سعر أقل من السوق حتى تحوّل عربون، وبعدها يختفون.','A price below the market so that you send a deposit, and then they disappear.'],
+      act:[['لا تحوّل عربون لشخص ما تعرفه.','Do not send a deposit to someone you do not know.'],['اشتري من مكان مجاز، والفلوس يد بيد.','Buy from a licensed place, hand to hand.']]},
+    invest:{n:['استثمار وهمي','Fake investment'],how:['ماكو ربح مضمون وسريع. يربّحوك شوية أول مرة حتى تحوّل أكثر.','There is no fast guaranteed profit. They let you win a little first so that you send more.'],
+      act:[['لا تحوّل، واطلع من الكروب.','Send nothing, and leave the group.'],['إذا حوّلت، بلّغ مصرفك أو محفظتك هسه.','If you already paid, tell your bank or wallet now.']]},
+    parcel:{n:['توصيل وهمي','Fake delivery'],how:['مبلغ صغير على رابط، والهدف معلومات بطاقتك.','A small amount through a link. What they want is your card.'],
+      act:[['ادفع للمندوب من يوصل الطلب، مو على رابط.','Pay the driver when the order arrives, not through a link.'],['اسأل المحل اللي طلبت منه.','Ask the shop you ordered from.']]},
+    shop:{n:['عربون مستعجل','A rushed deposit'],how:['سعر مغري وعجلة، حتى تحوّل قبل ما تشوف البضاعة.','A tempting price and a rush, so that you pay before you see the goods.'],
+      act:[['اطلب الدفع عند الاستلام.','Ask to pay on delivery.'],['افحص اسم الصفحة أول، مجاني: armor.radiant-iraq.com','Check the page name first, free: armor.radiant-iraq.com']]},
+    page:{n:['تهديد مزيف بإغلاق الحساب','Fake threat to close your account'],how:['يخوفوك على صفحتك حتى تدخل كلمة السر بموقعهم.','They scare you about your page so that you type your password on their site.'],
+      act:[['افتح التطبيق نفسه وشوف الإشعارات. إذا ماكو شي هناك، فالرسالة كذب.','Open the app itself and look at your notifications. If nothing is there, the message is a lie.'],['لا تدخل كلمة سرك من رابط بالرسالة.','Never type your password from a link in a message.']]},
+    recover:{n:['مسترجع أو موثّق حسابات وهمي','Fake account recovery or badge seller'],how:['ماكو أحد عنده طريق خاص. ياخذ الفلوس أو ياخذ الحساب.','Nobody has a private way in. They take the money, or the account.'],
+      act:[['لا تدفع ولا تنطي الإيميل أو كلمة السر أو الرمز.','Do not pay, and do not give the email, the password or a code.'],['استرجاع الحساب من التطبيق نفسه، ومجاني.','Recovering an account is done in the app itself, and it is free.']]},
+    app:{n:['تطبيق مفخخ','A harmful app'],how:['تطبيق من رابط يكدر يقرأ رسائلك ورموزك.','An app from a link can read your messages and your codes.'],
+      act:[['نزّل التطبيقات من Google Play أو App Store بس.','Get apps from Google Play or the App Store only.'],['إذا نزلته، احذفه وغيّر كلمات السر من جهاز ثاني.','If you installed it, remove it and change your passwords from another device.']]},
+    officer:{n:['أحد ينتحل ضابط أو جهة رسمية','Someone posing as an officer'],how:['يخوفوك بشكوى أو حجز حتى تدفع بسرعة وبالسر.','They scare you with a complaint or a seizure so that you pay fast and in secret.'],
+      act:[['لا تدفع. ماكو جهة رسمية تاخذ فلوس أو رصيد برسالة.','Do not pay. No official body takes money or phone credit by message.'],['راجع الدائرة بنفسك، أو اتصل برقمها المعلن.','Go to the office yourself, or call its published number.']]},
+    wrongpay:{n:['حوالة بالغلط وهمية','Fake "sent by mistake" transfer'],how:['يكولون حوّلوا لك بالغلط، ويريدون الفلوس على رقم ثاني.','They say they sent you money by mistake and want it back on another number.'],
+      act:[['شوف رصيدك من التطبيق نفسه، مو من الرسالة.','Look at your balance in the app itself, not in the message.'],['لا ترجع شي بنفسك. خلّي خدمة زبائن المحفظة ترجعها.','Send nothing back yourself. Let the wallet\'s customer service return it.']]},
+    first:{n:['ادفع أول، وبعدين يختفون','Pay first, then they vanish'],how:['يوعدوك بشي مضمون وسري، والدفع قبل ما تستلم أي شي.','They promise something sure and secret, and the payment comes before you get anything.'],
+      act:[['لا تدفع مقدم لشخص ما تعرفه.','Do not pay up front to someone you do not know.'],['ماكو أحد يضمن فيزا أو تعيين أو أسئلة امتحان.','Nobody can guarantee a visa, a government job or exam questions.']]},
+    charity:{n:['نداء تبرع ما ينعرف صاحبه','A donation call from nobody you know'],how:['يمكن حقيقي ويمكن لا. المحتالين ياخذون صور أطفال مرضى من غير صفحات.','It may be real or not. Scammers take photos of sick children from other pages.'],
+      act:[['لا تحوّل على رقم برسالة منقولة.','Do not send money to a number in a forwarded message.'],['اسأل المستشفى أو منظمة تعرفها، وتبرع عن طريقهم.','Ask the hospital or a charity you know, and give through them.']]},
+    gift:{n:['غريب يوعدك بهدية أو ورث','A stranger promising a gift or a fortune'],how:['ماكو صندوق ولا ذهب. كل شوية يطلبون «رسوم» جديدة.','There is no box and no gold. They keep asking for one more "fee".'],
+      act:[['لا تدفع، ولا ترد بعد.','Do not pay, and stop replying.'],['لا ترسل صورة هويتك أو جوازك.','Do not send a photo of your ID or passport.']]},
+    blackmail:{n:['ابتزاز','Blackmail'],how:['هذا مو ذنبك. اللي يدفع مرة، يطلبون منه مرة ثانية.','This is not your fault. Whoever pays once is asked again.'],
+      act:[['لا تدفع، ولا تمسح المحادثة. صوّرها شاشة.','Do not pay, and do not delete the chat. Take screenshots.'],['اتصل بالشرطة المجتمعية: 497.','Call the community police in Iraq: 497.'],['احچي لشخص تثق بيه. لا تبقى وحدك.','Tell someone you trust. Do not face it alone.']]}
+  };
+  /* Nothing was found, but the message asks for something. That is said, with the one thing that always helps: ask the person yourself. */
+  const ASK={say:['مو متأكدين. الرسالة تطلب {x}.','We are not sure. The message asks for {x}.'],
+    what:{code:['رمز','a code'],card:['معلومات بطاقة','card details'],pass:['كلمة سر أو صلاحية','a password or access'],remote:['تحكم بتلفونك','control of your phone'],id:['صورة مستمسك','a photo of an ID'],money:['فلوس','money']},
+    act:[['قبل ما تسوي شي، اتصل بالشخص أو المحل على رقم تعرفه إنت، مو الرقم اللي بالرسالة.','Before you do anything, call the person or the shop on a number you already know, not the one in the message.'],['إذا صدگ، ما راح يزعل من سؤالك.','If it is honest, they will not mind you asking.']]};
+  for(const k in KINDS)MSG['k_'+k]=KINDS[k].how;
   const say=(f,lang)=>MSG[f.k][lang==='en'?1:0].replace(/\{(\w)\}/g,(_,x)=>(f.v||{})[x]||'');
 
   const norm=s=>s.toLowerCase().replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/rn/g,'m').replace(/vv/g,'w');
@@ -1507,19 +1640,21 @@ const Engine=(()=>{
   function checkLink(raw){
     const explicit=/^https?:\/\//i.test(raw);let u;try{u=new URL(explicit?raw:'https://'+raw)}catch(e){return null}
     const host=u.hostname.toLowerCase().replace(/^www\./,'');if(!host.includes('.'))return null;
-    const isIP=/^\d{1,3}(\.\d{1,3}){3}$/.test(host),reg=isIP?host:regDomain(host),off=OFFICIAL[reg]||null,f=[],add=(k,w,v)=>f.push({k,w,v});
+    const isIP=/^\d{1,3}(\.\d{1,3}){3}$/.test(host),reg=isIP?host:regDomain(host),gov=/(^|\.)gov\.iq$/.test(host),off=OFFICIAL[reg]||(gov?'gov':null),f=[],add=(k,w,v)=>f.push({k,w,v});
     if(u.username)add('userinfo',45);
     if(isIP)add('ip',45);
     if(host.includes('xn--'))add('puny',35);
     if(!off&&!isIP){
       const parts=host.split(/[.-]/).filter(Boolean),nh=norm(host);let hit=null;
       for(const b in BRANDS){
-        const found=b.length>=7?(host.includes(b)||nh.includes(b)):parts.some(p=>{const n=norm(p);return n===b||(b.length>=6&&n.startsWith(b))});
+        const found=b==='rafidain'?parts.includes(b):b.length>=7?(host.includes(b)||nh.includes(b)):parts.some(p=>{const n=norm(p);return n===b||(b.length>=6&&n.startsWith(b))});
         if(found){hit={k:'brand',w:b.length>=7?60:50,b};break}
       }
       if(!hit)scan:for(const p of parts){if(p.length<5)continue;const n=norm(p);
         for(const b in BRANDS){if(b.length<6)continue;const d=lev(n,b);if(d>0&&d<=(b.length>=9?2:1)){hit={k:'typo',w:55,b};break scan}}}
-      if(hit)add(hit.k,hit.w,{b:NAMES[hit.b]});
+      // a .iq address with nothing but the name in it may be the company's own: ask, do not accuse
+      if(hit)add(hit.k,hit.k==='brand'&&reg===hit.b+'.iq'?30:hit.w,{b:NAMES[hit.b]});
+      if(!hit&&!/(^|\.)gov(\.([a-z]{2}|krd))?$/.test(host)&&parts.some(p=>['gov','moi','muroor','itp'].includes(p)))add('gov',50);
       const tld=host.split('.').pop();
       if(SHORT.has(reg))add('short',25);
       if(BADTLD.includes(tld))add('tld',20,{t:tld});
@@ -1527,11 +1662,11 @@ const Engine=(()=>{
     }
     if(!off&&/(log-?in|sign-?in|verif|secure|account|appeal|copyright|badge|recover|password|confirm|wallet|gift|prize|bonus|unlock|support|help-?cent)/i.test(host+u.pathname+u.search))add('path',15);
     if(explicit&&u.protocol==='http:')add('http',10);
-    if(/\.(apk|exe|scr|msi|bat|cmd|dmg|zip|rar)$/i.test(u.pathname))add('file',30);
-    return{raw,host,reg,official:off?NAMES[off]:null,f,score:f.reduce((s,x)=>s+x.w,0)};
+    if(/\.(apk|exe|scr|msi|bat|cmd|dmg|zip|rar)$/i.test(u.pathname))add('file',/apk$/i.test(u.pathname)?45:30);
+    return{raw,host,reg,official:gov?'gov.iq':off?NAMES[off]:null,f,score:f.reduce((s,x)=>s+x.w,0)};
   }
 
-  const normText=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const normText=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g,'').replace(/[گک]/g,'ك').replace(/ی/g,'ي').replace(/چ/g,'ج').replace(/ھ/g,'ه').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   const T={
     code:/(رمز|كود)\s*(ال)?(تحقق|تاكيد|تفعيل|سري|دخول)|الرمز السري|كلمه\s*(السر|المرور)|الباسورد|\botp\b|verification code|security code|login code|one[- ]time code|pass(word|code)|\bpin\b|\b2fa\b/,
     ask:/ارسل|دز|ابعث|اكتب|ادخل|شارك|انطيني|عطني|\bsend\b|\bshare\b|\benter\b|reply with|\bgive\b|tell me|\bforward\b/,
@@ -1542,8 +1677,89 @@ const Engine=(()=>{
     support:/فريق\s*(ال)?(دعم|امان)|دعم\s*(انستغرام|انستكرام|ميتا|تيك توك|فيسبوك|واتساب)|الدعم الفني|مركز المساعده|(meta|instagram|tiktok|facebook|whatsapp)\s*(support|security|team|help|business)|support team|help cent(er|re)|security team/
   };
 
+  /* What the message asks for, whatever the story. Written for text that went through normText. */
+  const A={
+    link:/رابط|لينك|لنك|اضغط|كليك|\bclick\b|\blink\b|\btap\b/,
+    pay:/(^|\s)و?(ادفع|تدفع|ندفع|سدد|حول|حولي|حوللي|حوليلي|حولنا|تحولي|تحوللي|تحوليلي|حولولي|حولوا)(\s|$)|للتسديد|لتسديد|تسديد|تحول\s*\d|رسوم|العربون|تامين|الدفع\s*usdt|بيتكوين|\bbitcoin\b|\bpay (a |an |the |now|to |us |me |only )|(ال)?(مبلغ|فلوس)\s*مقدم|(^|\s)و?(حولها|حولهن|حولهم|حوله|تحولين|تحولون|نحول|تسدد|تسددين|تدفعين|تدفعون|ادفعي|ادفعوا|سددي|دفعت?\s*مقدم)(\s|$)|(^|\s)و?(دز|دزي|دزيلي|دزلي|ابعث|ابعثي|ارسل|ارسلي)\s*(ال)?(مبلغ|فلوس|\d+\s*(الف|دولار|دينار))|(الدفع|التحويل|المبلغ|العربون)\s*(كامل\s*)?(مقدم|اول|قبل|نص)|رجعها|(هەزار|دينار|دۆلار|باڵانس|باج|پارە)[^.!؟]{0,30}(بنێر|بدە)|\$?\d+ ?(\$|usd|dollars?)? (fee|deposit)\b/,
+    first:/(الدفع|التحويل|المبلغ|الفلوس)\s*(كامل\s*)?(مقدم|اول|قبل|نص)|ورا\s*(ال)?عربون|دفع\s*مقدم|مقدما|(تدفع|ادفع|تسديد|سدد|حول|حولي)\S{0,12}\s[^.!؟]{0,30}(حجز|تامين|رسوم|تسجيل|فتح\s*(ملف|معامله))|(ال)?دفعه\s*(ال)?اولي|نص\s*(هسه|قبل|الان)|(up ?front|in advance|before (delivery|shipping))/,
+    here:/(على|عله|ع|ل)\s*(هال|هذا\s*(ال)?|نفس\s*هذا\s*(ال)?)رقم|(^|\D)(\+?964|0)7\d{2}\s?\d{3}\s?\d{4}(\D|$)|بۆ\s*ئەم\s*ژمارە/,
+    card:/(ژمارەي\s*كارت|نهێني)[^.!؟]{0,40}(بنووس|بنێر|بدە|نوێ\s*بكە)|(رقم|معلومات|بيانات|صوره|تفاصيل)\s*(ال)?(بطاق(?!ه?\s*(ال)?(وطني|سكن|تموين))|ماستر|كارد|كارت)|من الوجهين|(رقم|رقمها|رقمك)\s*(ال)?سري|\bcvv\b|(bank |credit )?card (number|details|info)/,
+    idpic:/صوره?\s*(ال)?(بطاقه الوطنيه|هويه|هويتك|جواز|جوازك|مستمسك)|(ارسل|دز|ابعث)\S{0,12}\s*(جواز|هويت|مستمسك)/,
+    spread:/(شارك|ارسل|انشر|دز|ابعث)\S{0,8}[^.!؟]{0,30}(كروب|اصدقا|جروب|مجموع|لغيرك)|share (it |this )?with \d+/,
+    hurry:/قبل\s*(انتهاء|ما\s*يغلق|يغلق|ما\s*ينتهي)|باقي\s*\S{1,15}\s*\S{0,15}\s*فقط|لاول\s*\d+|راح\s*يخلص|لا\s*يفوتك|(^|\s)(هسه|حالا|اليوم فقط|الان)(\s|$)|خلال\s*\d+\s*(ساع|دقيق)|بعد\s*\d+\s*ساع|\d+\s*ساعه?\s*(تدفع|والا)|claim (today|now)|(^|\s)(لليل|للعصر|للظهر)(\s|$)|قبل\s*الساع|ضروري|ظروري|مستعجل|كميه\s*محدود|\b(today|right now|asap)\b/,
+    nocall:/لا\s*(تتصل|تخابر|تدك)|ما\s*اكدر\s*(احجي|اتصل|ارد)|(ال)?تلفون(ي)?\s*(خربان|مكسور)|لا\s*(تكول|تحجي|تخبر)\S{0,12}\s*(ل|بيه?|احد|اي)|الموضوع\s*سري|can'?t (talk|call)|don'?t (tell|call)/,
+    give:/(^|\s)(انطيني|انطينا|انطني|اعطيني|عطني|دزلي|دزيلي|دزلنا|دزيلياه|ابعثلي|ابعثيلي|ابعتلي|ارسلي|ارسللي|ارسلي ?لي|ترسلي|كولي|خبرني|تدزلي\S{0,12})(\s|$)/
+  };
+  const CODEASK=[/(اكتب|اكتبلنا|زودنا|نحتاج)\s+(لنا\s+|الي\s+)?(ال)?(رمز|كود)\s*(ال)?(مكون|تحقق|الي|اللي)/,/(امسح|scan)\S{0,6}\s*(ال)?(باركود|كيو\s*ار|qr)[^.!]{0,40}(ربط|جائزه|prize|link your)/,/بالغلط[^.!]{0,40}(كود|رمز)|(كود|رمز)[^.!]{0,40}بالغلط|بە\s*هەڵە[^.!]{0,40}كۆد|code[^.!]{0,40}by mistake|by mistake[^.!]{0,40}code/,/(^|[^\u0621-\u064A])[وف]?(دز(?!يت)|انط|اعط|ابعث|ابعت|ارسل(?!نا|ت)|راسل|خبرني|كولي)\S{0,12}\s+(\S{1,20}\s+){0,2}(ال)?(كود|رمز|رموز|otp)/,/(كود|رمز|ارقام|الرقم المكون)[^.!]{0,60}\s[تا]?(دز|انط|ابعث|ابعت|ارسل)(لي|يلي|ني|يني|لياه|نا|ينا|يها|ها)\S{0,12}/,/وصل(ك|ج|كم)\s*(رقم|كود|رمز)[^.!]{0,50}\s(دز|انط|ابعث|ابعت|ارسل)\S{0,12}/,/(شنو|كم)\s*(ال)?(رمز|كود)\s*(الي|اللي|الذي|يجي|وصل)/,/(ارسل|دز|ابعث)\s*الرقم\s*المكون/,/(كۆد|وشەي نهێني)[^.!]{0,90}[^م](بنێر|بنووس|بدە|پێم)/,/(اكتب|ادخل|دخلي|تدخل|تكتب|حط|سجل)\S{0,12}\s+[^.!؟]{0,30}(كود|رمز)\s*(الي|اللي|الذي)?\s*(راح\s*)?(يجي|يوصل|وصل)/,/(ايميل|حساب|رقم)\S{0,12}\s+و?(ال)?(باسورد|كلمه السر)/,/(send|tell|give) (me|us)[^.!]{0,20}(code|otp)/];
+  /* The story. Each line: its name, its weight, and what has to be in the text. */
+  const STORY=[
+    ['blackmail',70,t=>!/(عرس|زفاف|خطوب|حفل|تخرج|عيد\s*ميلاد|سفرتنا)/.test(t)&&(/(صور[كج]|صورت[كج]|صوركم|محادثات[كج]|محادثه|فيديو[كج]|فيديوهات[كج]|صور\s*مالت[كج]|كل\s*شي\s*مسجل|your (photos|video|pictures))/.test(t)&&/(انشر|ادز|اوصل|ابعثها|افضح|انفضح|راح\s*(تنتشر|توصل)|\bleak|publish|send (it|them) to)/.test(t)&&/(دولار|الف|فلوس|تدفع|ادفع|تحول|بيتكوين|رصيد|\bpay\b|\$)/.test(t)||/(صور|فيديو|محادث|مسجل)/.test(t)&&/(اذا|لو)\s*(ما|رفضت|بلغت|خبرت)|والا/.test(t)&&/(انشر|افضح|انفضح|(ادز|اوصل|ابعث)\S{0,12}\s*ل(اهل|ابو|اخو|زوج|اصدقا|ربع|عمام|خطيب|كل|لناس))/.test(t)||/(صور|فيديو|محادث|مسجل)/.test(t)&&/(لو|والا|راح)\s*(انشر|افضح)/.test(t)||/\b(photos?|videos?|pictures|chats?)\b/.test(t)&&/\b(unless|or else|or i|if you (don'?t|do not|refuse))\b/.test(t)&&/\b(sent? to|post|publish|leak|your (family|friends|husband|father))\b/.test(t))],
+    ['officer',60,(t,x)=>/(ضابط|المرور|الامن|الاستخبارات|الشرطه|المحكمه|محكمه|الجرائم|قاضي|\b(police|court|officer)\b)/.test(t)&&/(حجز|شكو[يى]|قضيه|امر\s*قبض|مذكره|مطلوب|\b(warrant|complaint|case)\b)/.test(t)&&(x.pay||/(رصيد|كارت|تسويه)/.test(t))],
+    ['wrongpay',40,(t,x)=>/(بالغلط|غلط|بالخط[اأ]|by mistake)/.test(t)&&/(حولت|دزيت|ارسلت|وصلك|وصلج|انحولت|\bsent\b)/.test(t)&&/(رجع|ارجع|send (it )?back|return)/.test(t)&&/(الف|دينار|مبلغ|فلوس|زين\s*كاش|حواله|\$|dollar|money)/.test(t)],
+    ['gift',60,(t,x)=>/(\b(box|package|parcel|gold|inheritance|fund|million)\b|ميراث|ورث|صندوق|طرد\s*بي)/.test(t)&&/(\b(clearance|customs|release|transfer|agent|shipping|delivery)\b|كمرك|تخليص|رسوم)/.test(t)&&x.pay&&/(\b(army|doctor|soldier|widow|dear|inheritance|gold)\b|ذهب|ورث|ميراث|جندي|دكتور|ارمل)/.test(t)],
+    ['app',45,(t,x)=>x.apk||/واتساب\s*(ال)?(ذهبي|ازرق|بلس|عمر)|(منو|من)\s*زار\s*(بروفايل|حساب|صفح)/.test(t)&&(x.link||/(نزل|حمل)/.test(t))],
+    ['recover',60,(t,x)=>(/(ارجع|نرجع|استرجاع|استرجع|ارجاع|رجع)\S{0,12}\s*(\S{1,20}\s+)?(ال)?(حساب|صفح|انستا)|(حساب|صفح)\S{0,12}\s*(ال)?(مسروك|مسروق|مهكر|متهكر|موقوف)\S{0,12}\s[^.!؟]{0,20}(ارجع|نرجع|افتح)/.test(t)||/(نوثق|اوثق|توثيق)\S{0,12}\s*(لك\s*)?(ال)?(حساب|صفح)/.test(t)&&/(ايميل|باسورد|كلمه السر)/.test(t))&&(x.pay||x.code||/(باسورد|كلمه السر|دولار|\$)/.test(t))],
+    ['fine',45,(t,x)=>/(^|\s)(و|ب|ل)?(ال|لل)?(غرام(ه|ات|ت[كج])|مخالف(ه|ات|ت[كج]))|غەرامە/.test(t)&&/(مرور|مركب|سيار|(^|\s)(ال)?غرام(ه|ات|ت)|رادار|غەرامە|شرطه)/.test(t)&&(x.link||x.pay||/ادخل/.test(t))],
+    ['bank',40,(t,x)=>/(بطاقتك|بطاقتج|لبطاقتك|محفظتك|راتبك|حسابك المصرفي|مصرف|كي\s*كارد|زين\s*كاش|كارتەكەت|بانكي)/.test(t)&&/(ايقاف|توقف|تتوقف|تنقفل|ينقفل|حجز|تحديث|حدث|احدث|لتفعيل|تفعيل|رفع\s*سقف|ڕاگير|راگير|چالاك|جالاك)/.test(t)&&(x.link||x.card||x.code||/(ادخل|ادخال|نهێني)/.test(t))],
+    ['loan',40,(t,x)=>/(^|\s)(ال)?(سلف|سلفه|قرض|قرضك|قرضج|قروض|قەرز\S{0,12}|loan)(\s|$|[؟?!.,،])/.test(t)&&/(الموافقه|approved|بدون\s*كفيل|فوري|سريع|بدون\s*فوائد|موافقه|راسل|للتقديم|خلال\s*ساع|ارسل|بنفس اليوم)/.test(t)],
+    ['invest',60,(t,x)=>/(استثمر|استثمار|تداول|منصه|منصتنا|شغل\s*فلوس|راس\s*(ال)?مال|عملات\s*(ال)?رقميه|\bcrypto\b|\bforex\b|فوركس|usdt)/.test(t)&&/(ارباح|اربح|تربح|ربح|تصير|مضمون|بيومين|خلال\s*اسبوع|انضم|ابد[يا]\s*بمبلغ|اشتريت\s*(بيت|سياره)|profit|guarantee|double)/.test(t)],
+    ['dollar',45,(t,x)=>/دولار/.test(t)&&/(بسعر\s*(ال)?(بنك|مركزي|رسمي)|(ال)?سعر\s*(ال)?رسمي|بدون\s*سفر|مجمد|اقل\s*من\s*(ال)?(سوك|سوق|سعر)|الورقه\s*ب)/.test(t)&&(x.pay||x.idpic||/(مقدما|عربون|استلم|ارسل)/.test(t))],
+    ['grant',40,(t,x)=>/(^|\s)(ال)?(منحه|منح|معونه|اعانه)(\s|$)|الرعايه\s*الاجتماعيه|شمول\S{0,12}|توزيع\s*(قطع|اراضي|سله|مبالغ|منح)|(^|\s)(ال)?رعايه(\s|$|!)/.test(t)&&(x.link||x.card||x.spread||x.pay||/(سجل|املا|استمار|قدم|ادخل)/.test(t))],
+    ['job',35,(t,x)=>/(هەلي\s*كار|كار\s*لە\s*ما[ڵل]|كاري\s*ما[ڵل]|تعيين|وظيف|وظا[ئي]ف|توظيف|تم\s*قبولك\s*(ب|في|لدى)|مطلوب\s*موظف|شغل|للعمل|فرصه\s*عمل|\bjob\b)/.test(t)&&(/(من\s*(البيت|موبايل)|تليكرام|تلكرام|تيليجرام|تيليغرام|telegram|يوميا|باليوم|ڕۆژانە|ساعتين|لايك|بدون\s*واسطه|مضمون)/.test(t)&&(x.link||AMTRE.test(t)||/(راسل|سجل|تواصل|انضم|للتقديم|قدم|ارسل|تحب)/.test(t))||x.pay||x.idpic)],
+    ['credit',45,(t,x)=>/(رصيد|انترنت|كيكا|باقه|\bgb\b|\bnet\b)/.test(t)&&/(مجان|هديه|تهديكم|تهديك)/.test(t)&&(x.link||x.spread)],
+    ['prize',25,(t,x)=>/(ربحت|رقمك\s*ربح|واربح|اربح|فزت|جائزه|جوائز|هديه|هدايا|تم\s*اختيارك|سحب\s*نهايه|خەڵات|بردەوە|بردووە|you(?:'ve| have)? won|was selected|\bprize\b)/.test(t)&&(x.link||x.pay||x.card||x.spread||x.hurry&&!/(زورونا|للمحل|بالمحل|بفرع|مري|تابع)/.test(t))],
+    ['first',45,(t,x)=>(x.first||x.pay&&/(حجز|عربون|رسوم)/.test(t))&&/(فيزا|اقامه|لجوء|تسريب|اسئله|تعيين|معارف|واسطه|شهاده|درجات|نجاح|مضمون|بدون\s*مقابله|visa|guaranteed)/.test(t)],
+    ['parcel',45,(t,x)=>/(شحن|طرد|طلبك|المندوب|كمرك|التوصيل|\bparcel\b|\bpackage\b|\bdelivery\b)/.test(t)&&x.pay&&(x.link||x.hurry||x.url)],
+    ['friend',35,(t,x)=>/(ايتونز|itunes|كوكل\s*بلاي|جوجل\s*بلاي|google play|gift card|كارت\s*(شحن\s*)?امازون)/.test(t)&&/(دزلي|دزيلي|ارقام|رقمه|ابعث|send)/.test(t)||/(موقف|محرج|ضروري|ظروري|محتاج|مستعجل|ارجعهن|ارجعلك|ارجعه|وارجع|ناقصني|طارئ|رقمي\s*(ال)?جديد|new number)/.test(t)&&!/(دين|قسط|راتب)\s*(مالي|مالك)/.test(t)&&(x.told&&!/(^|\s)(دزلي|ابعثلي)\s*(رقم|اسم|صوره|لوكيشن)/.test(t)||/(محتاج|محتاجه|اريد|احتاج|ناقصني)\s*(\S{1,20}\s+)?(مبلغ|فلوس|\d+\s*(الف|ورقه|دولار)?)/.test(t)&&/(زين\s*كاش|رصيد|حول|كارت|تحويل|رقمي)/.test(t)||/\b(need|borrow|send)\b[^.!]{0,30}(\$|\d+|money)/.test(t))],
+    ['charity',30,(t,x)=>/(تبرع|ساعدوا|ساعدونا|صدقه|زكاه|donat)/.test(t)&&/(عمليه|مريض|مرض|طفل|يتيم|ايتام|علاج|child|surgery)/.test(t)&&(x.here||x.url||x.spread)],
+    ['shop',30,(t,x)=>/(عربون|حول|الدفع|ايجار|deposit)/.test(t)&&x.pay&&/(راح\s*يخلص|عليه\s*طلب|لاول\s*\d|باقي\s*\S{0,12}\s*(قطع|واحد)|(رايدين|طالبين|يردو)\S{0,12}|ماكو\s*(فحص|ترجيع)|بدون\s*فحص|نص\s*السعر|قبل\s*(ال)?شحن|(ماكو|بدون)\s*معاينه|خارج\s*(ال)?(عرا[قك]|البلد)|abroad)/.test(t)],
+    ['page',40,(t,x)=>/(صفحتك|حسابك|بحسابك|الحساب|لحسابك)/.test(t)&&/(تنحذف|ينحذف|ينقفل|تنقفل|تنغلق|ينغلق|خالفت|معايير\s*المجتمع|شكاوي|شكوي|حقوق)/.test(t)||/\byour (page|account|profile)\b[^.!]{0,60}(violat|disabled|removed|copyright|suspend|limited)/.test(t)&&(x.url||x.link||x.code)]
+  ];
+  /* A new story uses new words, but in the end it asks for one of a few things. ASKS is what it asks for; SIGNS is what an honest
+     request rarely needs. Something private asked for by a message is enough on its own; money needs two signs more. */
+  const AMT='(\\d[\\d,.]{0,14}\\s*(الف|الاف|ملايين|مليون|دولار|دينار|دۆلار|هەزار|ملیۆن|مليۆن|ورقه|دفتر|دفاتر|usdt|usd|dollars?|\\$|gbp|euros?)|\\$\\s?\\d|(^|\\s)(الف|الفين|مليون|مليونين|ملايين)(\\s|$)|فلوس|مبلغ|رصيد|كارت(ين|ات)?\\s*(ابو|شحن|اسيا|زين|كورك)|\\bmoney\\b|پارە)',
+    AMTRE=new RegExp(AMT),
+    GIVEV='(^|\\s)(و|ف|حتي\\s)?(حول|تحول|تتحول|نحول|دز|تدز|ارسل|ترسل|ادفع|تدفع|بدفعه|دفع|الدفع|سدد|تسدد|تسديد|التسديد|انطي|تنطي|نستلم|جهز|جيب|تجيب|تشحن|اشحن|يدبر|دبر|تشتري|اشتري|اشترو|بنێر|send|pay|transfer|deposit|بنێرە)\\S{0,5}',
+    pay2=new RegExp(GIVEV+'(\\s[^.!؟?\\n]{0,45}?)?\\s?'+AMT+'|'+AMT+'[^.!؟?\\n]{0,45}'+GIVEV+'(\\s|$)|(المبلغ|السعر|(ال)?دفعه|العربون)\\s[^.!؟?\\n]{0,15}'+AMT+'|(عموله|ضريبه|طابع|رسوم|نسبتنا|تامين|اجور|حجز|ثمن)\\s[^.!؟?\\n]{0,25}'+AMT+'|'+AMT+'\\s*(حجز|رسوم|ثمن|تامين|عموله)|\\b(fee|certificate|deposit) (of|is)\\b');
+  const ASKS={
+    code:/(اقر[اأ]|تقر[اأ]|اقرال|انطين|تنطين|كولي|خبر|صور|ابعث|دز|اكتب)\S{0,12}\s[^.!؟?\n]{0,45}(ارقام\S{0,12}|(ال)?كود|(ال)?رمز|otp)|(ارقام|كود|رمز)\s[^.!؟?\n]{0,40}(اقرا|انطين|تنطين|دزي?ل|كولي)\S{0,12}|\b(need|send|give|tell|read|reply)\b[^.!?\n]{0,30}\bcode\b/,
+    codefrom:/(راح\s*)?(يجي|تجي|وصل|جاك|جاج|وصلن|يوصل|توصل|تطلع|يطلع|ينزل|دزينا|انرسل)\S{0,12}|بالرسا[يئ]ل|بالشاشه|\b(sent|received|get|got)\b/,
+    card:/(فيزا|بطاقت|بطاق(?!ه?\s*(ال)?وطني)|ماستر|كارد|صراف)\S{0,6}\s[^.!؟?\n]{0,30}(رمز|رقم|بن\s*كود|تاريخ|سري)|(رمز|رقم|ارقام|بن\s*كود|الستطعش)\s[^.!؟?\n]{0,20}(فيزا|بطاق|ماستر|كارد|صراف|تموينيه)|نهێني\s*كارت|(back of|number of|numbers on) (your|the) card|\bbank account\b/,
+    cardv:/(^|\s)و?(اكتب|دز|انطي|اربط|ادخل|كول|سجل|ابعث|ارسل|صور|بڵێ|بنێر|بنووس)\S{0,12}|\b(reply|send|need|enter|give)\b/,
+    pass:/(اكتب|دز|انطي|ابعث|ادخل)\S{0,12}\s[^.!؟?\n]{0,25}(باسورد|كلمه\s*(ال)?(سر|مرور))|ادمن\s*مؤقت|سووني\s*ادمن/,
+    id:/(صوره?|صور)\s*(ال)?(جواز|هوي|تموينيه|بطاقه|مستمسك|وجه)|\byour (passport|id)\b/,
+    remote:/تحكم\s*عن\s*بعد|رقم\s*(ال)?جلسه|anydesk|teamviewer|remote (control|access)|شارك\S{0,12}\s*(ال)?شاشه/
+  };
+  const SIGNS={
+    // it does not want you to look or to ask
+    nocall:[25,/لا\s*(تتصل|تخابر|تدك|تخبر|تكول|تحجي|تسال|تجيب|تلمس|ترد)|(لحد|محد|ما\s*احد|ولا\s*احد)\s*(يسال|يدري|يعرف)|ما\s*(تحتاج|لازم)\s*(تعرف|تدري)|وحدك|وحدج|بالسر|(^|\s)سري|علني|نسكت|تسكت|ممنوع\s*(زياره|تجي)|ما\s*تنشاف|(ماكو|بدون)\s*(معاينه|فحص|ترجيع)|ما\s*اكدر\s*(احجي|ارد|اتصل)|ما\s*عنده\s*عنوان|(المايك|المايكرفون|التلفون|تلفوني)\s*(خربان|مكسور|ماخذ)|ماخذين\s*تلفوني|don'?t (call|tell|ask)|(mic|phone|speaker) is broken|can'?t talk|keep (it|this) (secret|between)/],
+    // the money goes to somebody other than the one who is writing
+    elsewhere:[20,/(رقم|حساب|محفظه)\s*(ثاني|صاحبي|صديقي|الاستاذ|الشخصي)|حسابي\s*الشخصي|من\s*(رقمه|رقمها|حساب\s*ثاني)|رقمي\s*(ال)?(جديد|اصلي)|(friend|cousin|colleague)'?s? (number|name|account)|to (his|her) name|new number|lost my phone/],
+    // you pay before there is anything to see
+    payfirst:[15,/(^|\s)(اول|اولا|مقدم|مقدما)(\s|$|[.,،])|اول\s*شي|(قبل|كبل)\s*(ما\s*(نقدم|نبدي|يطلع|ينزل|تستلم)|(ال)?دفع|(ال)?استلام|چاوپێكەوتن)|پێش|سەرەتا|حتي\s*(ينفتح|ننزل|ينزل|تستلم|يطلع|نثبت|نذيع|نكمل)|ما\s*ترجع|كامل|تامين|ضريبه|طابع|(up ?front|certificate|in advance)|before (i|we) (come|send)/],
+    // too good
+    toogood:[15,/ببلاش|بلاش|مجان|بربع|بنص|نص\s*السعر|مدى\s*الحياه|مدي\s*الحياه|ما\s*خسر|(تاخذ|تربح|يجيبلك|يوصلك|تبيضلك|ارباح)[^.!؟\n]{0,30}(كل\s*(يوم|شهر)|باليوم|بالشهر|بالاسبوع)|بدون\s*(خبره|شروط|كفيل)|بلا\s*خبره|ئەزموون\s*نا|بەبێ\s*ئەزموون|تلقائي|انسحب\s*(اسمك|اسمج)|فزت|ربح|قسيمه|تعويض|توز[يع]\S{0,12}|هديه|دیاري|دياري|بخمس\s*دقايق|ملايين|مليونين|قازانج|مسۆگەر|\b(won|lottery|winner|guaranteed|profit)\b|يقلب|وكل\s*كارت/],
+    // or else
+    threat:[25,/والا|وإلا|(ا?ننشر|انشر)|راح\s*(ينكطع|ينقطع|تنمسح|ينمسح|تطير|ينكلب|تنحذف)|ينكلب|(تروح|تروحين|نحولك|احولك|نرفعها)\s*لل?محكمه|بدون\s*محكمه|ممنوع(ه|ات)\s|مسجل(ه|ين)?\s*عندي|بلاغ\S{0,12}\s*على|قفلنا|امسح\s*التسجيل|بۆ\s*خێزان|دەنێرم|or else|will be (cut|published|deleted)/],
+    // it speaks for somebody you would trust
+    poses:[15,/(خدمه\s*(ال)?زبائن|زبائن|لجنه|دائره|مديريه|وزاره|الحكومه|مصرف|(من|بـ?)\s*(شركه|فريق)|(من|شركه|فريق|وكيل|دعم)\s*(زين\s*كاش|كي\s*كارد)|^\s*(زين\s*كاش|كي\s*كارد)|فيسبوك|المدير|المخلص|موظف(نا|\s)|برنامج\s*المسابقات|courier|كۆمپاني|بانك)/],
+    hurry:[10,/قبل\s*لا|باقي\s*(مقعد|قطع|يوم|ساع|كم)\S{0,12}|لو\s*اشيل|(^|\s)(هسه|اليوم|حالا|فورا)(\s|$)|الساعه\s*\d+|today|before (tonight|midnight)/]
+  };
+  /* Paid at a counter, with a receipt, or by a contract both know: an honest payment names a place. */
+  const PLACE=/موعد\s*(ال)?مقابله|نتلاك|من\s*اشوف[كج]|ب(ال)?(سفاره|مكتب|محل|دائره|مصرف|بنك|مدرسه|كليه|جامعه|مستشفي|صندوق|محكمه|عياده|فرع|عقد)|(ال)?وصل(\s|$|[.,،])|محاسب|عند\s*الاستلام/;
+  /* A bank or a ministry warning people about these messages tells the same story. */
+  const WARNS=/(تحذر|تحذير|يحذر|نحذر|احذر|روابط\s*وهميه|رسائل\s*وهميه|عدم\s*(الضغط|التفاعل|فتح)|لا\s*(تضغط|تعطي|تنطي|تشارك|تفتح))|\bbeware\b|scam alert/;
+
+  /* "We never ask for your card" is not asking for it: what follows a no is left out until the sentence ends or asks again. */
+  /* The home Wi-Fi code or a film account, asked for by somebody in the family. */
+  const OWN=/واي\s*فاي|wi-?fi|نتفلكس|netflix|شاهد\s*vip/;
+  const GIVEN=/(ال)?(رمز|كود)\s*(ال)?(استلام|حجز|خصم|طلب|طلبيه|شبكه)\s*:?\s*[a-z]*\d+/g;
+  const NOT=/(رسائل|روابط|صفحات|جهات|اشخاص|مواقع)\s*(وهمي|مزيف|مشبوه|احتيالي)[^.!؟\n]*|(^|\s)(و?لا|ما|لن|لم|عدم|ماكو|بدون|never|not|don'?t)\s+(راح\s+)?(اي\s+)?(نطلب|يطلب|تطلب|تشارك|مشارك|تنطي|تعطي|تعط|تفصح|ارسال|طلب|ask|share)[^.!؟?\n،]*?(?=[.!؟?\n،]|$|\s(بس|لكن|و?(دز|دزلي|ارسل|حول|ادفع|اكتب|ادخل))\S{0,12}\s)|هەرگيز[^.!؟\n]*/g;
+
+  const hasStory=f=>f.some(y=>y.k.startsWith('k_'));
+
   function analyze(text){
-    text=(text||'').trim();if(!text)return{level:'empty',score:0,links:[],f:[]};
+    text=(text||'').trim();if(!text)return{level:'empty',score:0,links:[],f:[],kind:null,weak:false,asks:[]};
     const links=[],seen=new Set();
     for(const m of text.matchAll(URLRE)){
       let raw=m[0];const i=m.index;
@@ -1555,13 +1771,48 @@ const Engine=(()=>{
       const r=checkLink(raw);if(r)links.push(r);
     }
     const t=normText(text),f=[],add=(k,w)=>f.push({k,w});
-    if(T.code.test(t)){const keep=T.keep.test(t);if(T.ask.test(t)&&!keep)add('code',60);else if(!keep)add('codeinfo',20)}
+    if(T.code.test(t)){const keep=T.keep.test(t);if(T.ask.test(t)&&!keep&&!OWN.test(t))add('code',60);else if(!keep)add('codeinfo',20)}
     if(T.urgent.test(t))add('urgent',20);
     if(T.bait.test(t))add('bait',15);
     if(T.money.test(t))add('money',10);
     if(T.support.test(t))add('support',15);
-    const top=links.reduce((m,l)=>Math.max(m,l.score),0),score=Math.min(100,top+f.reduce((s,x)=>s+x.w,0));
-    return{level:score>=60?'danger':score>=25?'warn':'clear',score,links,f};
+    const q=t.replace(NOT,' ').replace(GIVEN,' '),strange=links.filter(l=>!l.official),x={url:strange.length>0,apk:links.some(l=>/\.apk$/i.test(l.raw)),code:false};
+    for(const k in A)x[k]=A[k].test(k==='nocall'?t:q);x.told=x.pay;x.pay=x.pay||pay2.test(q);x.link=x.link||x.url;
+    const askcode=CODEASK.some(re=>re.test(q))&&!OWN.test(q),warns=WARNS.test(t)&&!x.url&&!askcode&&!x.card&&!(x.here&&x.pay);
+    if(!f.some(y=>y.k==='code')&&askcode){f.splice(0,f.length,...f.filter(y=>y.k!=='codeinfo'));add('code',60)}
+    x.code=f.some(y=>y.k==='code');
+    let kind=null;
+    if(!warns||x.card||x.code){
+      if(x.card)add('card',45);
+      const honest=PLACE.test(t)&&!x.here&&!x.url&&!x.nocall&&!SIGNS.nocall[1].test(t)&&!/رصيد|usdt|تسويه|مضمون|معارف/.test(t),hit=STORY.filter(([k,w,on])=>on(t,x)&&!(honest&&['officer','first','job','shop','loan','wrongpay'].includes(k)));
+      if(hit.length&&!warns){const[k,w]=hit[0];kind=k;add('k_'+k,w);
+        const had=n=>f.some(y=>y.k===n);
+        if(x.link&&!['blackmail','app','friend'].includes(k))add('golink',links.length&&!x.url?0:20);
+        if(x.pay&&!['blackmail','recover','parcel','shop','officer','gift','wrongpay','charity','friend'].includes(k)){const m=f.find(y=>y.k==='money');if(m)m.k='payfirst',m.w=k==='job'?25:20;else add('payfirst',k==='job'?25:20)}
+        if(k==='friend'&&x.pay)add('payfirst',x.here||x.nocall?20:0);if(x.here&&['wrongpay','prize','shop'].includes(k))add('elsewhere',25);
+        if(x.idpic)add('idpic',25);
+        if(x.spread)add('spread',25);
+        if(k==='friend'&&(x.nocall||/(رقمي\s*(ال)?جديد|القديم\s*(ضاع|انكسر|انسرق)|عندي\s*اجتماع|مو\s*رقمي|new number)/.test(t)))add('nocall',30);
+        if(k==='friend'&&/(ايتونز|itunes|بلاي|google play|gift card|امازون)/.test(t))add('payfirst',30);
+        if(k==='job'&&(t.match(/من\s*(البيت|موبايل)|تليكرام|تلكرام|telegram|يوميا|باليوم|ڕۆژانە|ساعتين|لايك|بدون\s*واسطه|مضمون/g)||[]).length>1)add('hurry',0),f[f.length-1].w=25;
+        if(x.hurry&&!had('urgent')&&!had('hurry'))add('hurry',10)}
+      if(!kind)kind=x.code?'code':x.card?'bank':null;
+      if(x.code&&kind!=='recover'&&kind!=='bank')kind='code'}
+    // no story known: go by what it asks for
+    const asks=[],on=k=>ASKS[k].test(q),had=n=>f.some(y=>y.k===n);
+    if(!warns){const wifi=/واي\s*فاي|wi-?fi|خصم|كوبون|discount|coupon/.test(q),code=!wifi&&on('code')&&on('codefrom'),card=on('card')&&on('cardv'),pay=x.pay||pay2.test(q);
+      if(code||x.code)asks.push('code');if(card||x.card)asks.push('card');if(on('pass'))asks.push('pass');if(on('remote'))asks.push('remote');if(on('id')||x.idpic)asks.push('id');if(pay)asks.push('money');
+      if(!hasStory(f)&&!x.code){const signs=Object.keys(SIGNS).filter(k=>SIGNS[k][1].test(k==='nocall'||k==='threat'?t:q)),sum=signs.reduce((a,k)=>a+(k==='hurry'?0:SIGNS[k][0]),0)+(x.url?15:0),put=(k,w)=>{if(!had(k))add(k,w)};
+        if(code)put('code',60),kind='code';else if(on('remote'))put('remote',60),kind='app';else if(card)put('card',had('card')?0:45),kind=kind||'bank';
+        if(on('pass'))put('pass',40);
+        if((pay||asks.includes('id')||asks.includes('pass')||x.card||card)&&(sum>=25||(asks.length>1&&sum>=15))){for(const k of signs)put(k,SIGNS[k][0]);if(x.url)put('golink',15);if(asks.includes('id'))put('idpic',15);if(pay)put('money',10);
+          if(!kind)kind=signs.includes('threat')&&/صور|مسجل|ننشر|انشر|اسماء|خێزان|التسجيل/.test(t)?'blackmail':signs.includes('elsewhere')&&signs.includes('nocall')?'friend':null}}}
+    for(let i=f.length-1;i>=0;i--)if(!f[i].w)f.splice(i,1);
+    if(f.some(y=>y.k==='money')&&f.some(y=>y.k==='payfirst'))f.splice(f.findIndex(y=>y.k==='money'),1);
+    // The story of a fake notice is already told by its kind: one reason is not given twice.
+    const top=links.reduce((m,l)=>Math.max(m,l.score),0),score=Math.min(100,top+f.reduce((s,y)=>s+y.w,0)),level=score>=60?'danger':score>=25?'warn':'clear';
+    // Kurdish: the rules know a few words of it, so finding nothing there says little.
+    return{level,score,links,f,asks,kind:level==='clear'?null:kind,weak:level==='clear'&&/[ەێۆڕڵ]/.test(text)};
   }
 
   /* Registry: exact match is verified, a near match of a verified handle is a likely copycat. */
@@ -1588,7 +1839,7 @@ const Engine=(()=>{
     const sp=!spf?'missing':/\s\+?all\b/i.test(spf)?'open':/\s\?all\b/i.test(spf)?'neutral':'ok';
     const pol=dm&&(/;\s*p\s*=\s*(none|quarantine|reject)/i.exec(dm)||[])[1],dp=!dm?'missing':!pol||pol.toLowerCase()==='none'?'none':'enforced';
     return{level:sp==='missing'||sp==='open'||dp==='missing'?'danger':dp==='none'||sp==='neutral'?'warn':'clear',spf:sp,dmarc:dp}}
-  return{analyze,checkLink,lookup,score,say,lev,cleanDomain,orgDomain,mailAuth};
+  return{analyze,checkLink,lookup,score,say,lev,cleanDomain,orgDomain,mailAuth,KINDS,ASK};
 })();
 /*ENGINE-END*/
 </script>
@@ -1604,20 +1855,21 @@ const C={danger:'#FF2B3A',warn:'#FFB300',clear:'#C4FF00',empty:'#C4FF00'};
 
 /* ---------- sample content (all invented) ---------- */
 const EX=[
-  'فريق دعم إنستغرام: رصدنا انتهاك لحقوق النشر بحسابك، وسيتم حذف حسابك خلال 24 ساعة. قدّم اعتراضك من هنا: https://instagram.com.appeal-center.example/verify',
+  'مديرية المرور: عليك غرامة 150 ألف دينار. سددها خلال 24 ساعة حتى لا تتضاعف: https://muroor-iq.example.top/pay',
   'هلو، دزيتلك رمز تحقق بالغلط على رقمك، ممكن تدزلياه؟ ٦ أرقام',
+  'خالة هذا رقمي الجديد، القديم ضاع. اني بموقف محرج، حوليلي 200 ألف زين كاش هسه ولا تتصلين، تلفوني خربان',
   'مرحبا، طلبك جاهز للاستلام باجر من الفرع. شكراً لتعاملكم ويانا.'
 ];
 const VERDICT={
   danger:['خطر. لا تضغط ولا ترد.','Danger. Do not tap and do not reply.'],
   warn:['مشبوه. تأكد قبل أي شي.','Suspicious. Verify before anything else.'],
-  clear:['ما لقينا علامات خطر.','No warning signs found.'],
-  empty:['الصق رسالة أو رابط حتى نفحصه.','Paste a message or a link to check it.']
+  clear:['ما لقينا علامة احتيال نعرفها.','We found no sign of a scam that we know.'],
+  empty:['الجواب يطلع هنا.','The answer shows here.']
 };
 const ADVICE={
   danger:[['لا تضغط الرابط ولا تشارك أي رمز أو كلمة سر.','Do not tap the link, and do not share any code or password.'],['افتح التطبيق الرسمي مباشرة وشوف إذا أكو تنبيه حقيقي.','Open the official app directly and see if a real notice is there.']],
   warn:[['لا تضغط قبل ما تتأكد من المرسل بطريقة ثانية.','Do not tap until you confirm the sender another way.'],['إذا الموضوع يخص حسابك، افتحه من التطبيق الرسمي.','If it is about your account, open it from the official app.']],
-  clear:[['خلّيك حذر ويّا أي طلب فلوس أو رموز.','Stay careful with any request for money or codes.']],
+  clear:[['هذا مو ضمان. إذا يطلبون فلوس أو رمز، اتصل بالشخص نفسه وتأكد.','This is no guarantee. If they ask for money or a code, call the person themselves and check.']],
   empty:[]
 };
 const ITEMS=[
@@ -1651,8 +1903,9 @@ const REG=[
 ];
 
 /* ---------- small drawing helpers ---------- */
-function ring(v,col,size){const r=44,c=2*Math.PI*r;
-  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${v} / 100" direction="ltr"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="5"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}" transform="rotate(-90 60 60)"/><path d="M60 0v13M60 107v13M0 60h13M107 60h13" stroke="currentColor" stroke-opacity=".6" stroke-width=".8"/><path d="M26 26l5 5M94 26l-5 5M26 94l5-5M94 94l-5-5" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/><text x="60" y="62" text-anchor="middle" dominant-baseline="middle" font-family="Anton,Impact,sans-serif" font-size="36" fill="${col}">${v}</text></svg>`}
+/* `none`: nothing was measured yet, which is not the same as zero. */
+function ring(v,col,size,none){const r=44,c=2*Math.PI*r;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="${none?L('ما انقاست بعد','Not measured yet'):v+' / 100'}" direction="ltr"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="5"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}" transform="rotate(-90 60 60)"/><path d="M60 0v13M60 107v13M0 60h13M107 60h13" stroke="currentColor" stroke-opacity=".6" stroke-width=".8"/><path d="M26 26l5 5M94 26l-5 5M26 94l5-5M94 94l-5-5" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/><text x="60" y="62" text-anchor="middle" dominant-baseline="middle" font-family="Anton,Impact,sans-serif" font-size="36" fill="${col}">${none?'–':v}</text></svg>`}
 const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
 function fit(cv){const r=cv.getBoundingClientRect();if(!r.width)return null;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,r.width,r.height);return{c,W:r.width,H:r.height}}
 
@@ -2117,18 +2370,63 @@ const WA='9647817647634',WA_MSG={hello:['مرحبا، أريد أعرف أكثر
   growth:['مرحبا، أريد أشترك بباقة النمو من Armor.','Hello, I want to subscribe to the Armor Growth plan.'],bulk:['مرحبا، أريد سعر جملة من Armor لمشاريعنا.','Hello, I would like a bulk rate from Armor for our startups.']};
 function renderWa(){$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L(...WA_MSG[a.dataset.wa]))})}
 
+/* ---------- a message sent to Armor from the phone's own Share menu ----------
+   The phone hands it to sw.js, which keeps it on the phone for the moment the page needs to open. The page takes it and deletes it.
+   It is never part of an address, and it never leaves the phone on the way. */
+const SHARED='armor-shared',KEEP=5*60*1000;let INST=null,aiKnown=Promise.resolve();
+async function shareReady(){try{if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;await navigator.serviceWorker.register('/sw.js',{scope:'/'});await navigator.serviceWorker.ready}catch(e){}}
+async function takeShared(){const want=new URLSearchParams(location.search).get('shared')==='1';if(want)history.replaceState(null,'',location.pathname+(location.hash||'#check-msg'));
+  if(!('caches' in window))return;let text=null,pic=null,at=0;
+  try{if(!await caches.has(SHARED))return;const c=await caches.open(SHARED),t=await c.match('/shared/text'),p=await c.match('/shared/picture');
+    if(t){const j=await t.json();text=String(j.text||'');at=+j.at||0}if(p)pic=await p.blob();await caches.delete(SHARED)}catch(e){try{await caches.delete(SHARED)}catch(x){}}
+  if(!want||Math.abs(Date.now()-at)>KEEP)return;
+  if(pic&&pic.size){if(text&&text.trim()){$('#msg').value=text.slice(0,4000);state.after=null;runCheck(true)}
+    help('وصلت الصورة. لحظة…','The picture arrived. One moment…');await aiKnown;help();
+    if(!PT.on){help('ما كدرنا نوصل لخادمنا. انسخ نص الرسالة والصقه هنا.','We could not reach our server. Copy the text of the message and paste it here.');return}
+    if(!PT.on.ai){help('قراءة الصور بعدها ما مفعّلة. انسخ نص الرسالة والصقه هنا.','Picture reading is not switched on yet. Copy the text of the message and paste it here.');return}
+    // reading it means sending it to the server, so that waits for a tap
+    const b=$('#mp-send');b.hidden=false;b.onclick=async()=>{b.hidden=true;await runMsgPicture(new File([pic],'shared',{type:pic.type}));if(MP.phase==='err')b.hidden=false};b.focus({preventScroll:true});return}
+  if(!text||!text.trim())return;text=text.slice(0,4000);$('#msg').value=text;state.after=null;runCheck(true);toResult();await aiKnown;if(PT.on&&PT.on.ai&&$('#msg').value===text&&AIX.phase==='off'){AIX.key=null;runCheck(true)}}
 /* ---------- checker ---------- */
-function runCheck(ask){const text=$('#msg').value;state.msg=text;const r=Engine.analyze(text),box=$('#result');
+const SITE_MSG='https://armor.radiant-iraq.com/#check-msg',MARK={danger:'✕',warn:'!',clear:'–',empty:''};
+/* What to do for someone who already opened the link, gave a code, paid or typed a card. */
+const AFTER=[
+  ['link','فتحت الرابط','I opened the link',[['إذا بس فتحته وما كتبت شي: سدّه. هذا يكفي بأغلب الحالات.','If you only opened it and typed nothing: close it. That is enough in most cases.'],['إذا نزّلت ملف أو تطبيق منه: احذفه، وحدّث تلفونك.','If you downloaded a file or an app from it: delete it, and update your phone.'],['إذا كتبت كلمة سرك: غيّرها هسه من التطبيق نفسه.','If you typed your password: change it now, in the app itself.']]],
+  ['code','انطيت رمز أو كلمة سر','I gave a code or a password',[['لا تنتظر. افتح "انسرق حسابي" ونمشي وياك خطوة خطوة.','Do not wait. Open "My account was stolen" and we go through it step by step.']]],
+  ['money','حوّلت فلوس','I sent money',[['اتصل بمصرفك أو بمحفظتك هسه، واطلب منهم يوقفون التحويل. كل دقيقة تفرق.','Call your bank or wallet now and ask them to stop the transfer. Every minute counts.'],['صوّر المحادثة ووصل التحويل، ولا تمسح شي.','Take screenshots of the chat and the receipt, and delete nothing.'],['بلّغ أقرب مركز شرطة، وخذ وياك لقطات الشاشة والوصل.','Report it at the nearest police station, and bring the screenshots and the receipt.']]],
+  ['card','انطيت معلومات بطاقتي','I gave my card details',[['وقّف البطاقة هسه من تطبيق مصرفك، أو اتصل بالرقم المكتوب على ظهرها.','Stop the card now in your bank\'s app, or call the number on the back of it.'],['راقب حسابك، وأي سحب ما تعرفه بلّغ عنه بنفس اليوم.','Watch your account, and report any withdrawal you do not know the same day.']]]];
+let lastWarn='';
+const warnText=(k,lvl)=>(k?L('⚠️ انتبهوا: '+k.n[0],'⚠️ Watch out: '+k.n[1]):L('⚠️ انتبهوا من رسالة مشبوهة تنتشر هسه','⚠️ Watch out for a suspicious message going around'))+'\n'+(k?L(...k.how)+'\n':'')+(k?k.act:ADVICE[lvl]).map(a=>'• '+L(...a)).join('\n')+'\n\n'+L('افحص أي رسالة تشك بيها، مجاني: ','Check any message you are not sure about, free: ')+SITE_MSG;
+function renderAfter(){const on=state.after,box=$('#r-after');box.replaceChildren(...AFTER.map(([k,ar,en])=>el('button',{class:'chipbtn',type:'button','data-after':k,'aria-pressed':String(on===k),text:L(ar,en),onclick:()=>{state.after=on===k?null:k;renderAfter();const b=$('[data-after='+k+']');b&&b.focus({preventScroll:true})}})));
+  const x=AFTER.find(a=>a[0]===on);$('#r-after-do').replaceChildren(...(x?[el('ol',{},x[3].map(a=>el('li',{},el('span',{text:L(...a)})))),on==='code'?el('a',{class:'btn solid',href:'#help-stolen',text:L('انسرق حسابي','My account was stolen')}):''].filter(Boolean):[]))}
+let helpNow=null;function help(ar,en){helpNow=ar?[ar,en]:null;$('#msg-help').textContent=ar?L(ar,en):''}
+function msgButton(){$('#msg-go').textContent=$('#msg').value.trim()?L('افحص','Check'):L('الصق وافحص','Paste and check')}
+/* One tap: takes what was copied, and checks it. The browser may ask first, or say no; then the box is ready for a paste by hand. */
+async function pasteCheck(){const m=$('#msg');help();
+  if(!m.value.trim()){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+    if(!t.trim()){help('انسخ الرسالة أول، وبعدها اضغط مطوّل هنا والصقها.','Copy the message first, then press and hold here to paste it.');m.focus();return}
+    m.value=t;state.msg=m.value;msgButton()}
+  state.after=null;runCheck(true);toResult()}
+function toResult(){$('#result').scrollIntoView({behavior:still?'auto':'smooth',block:innerWidth<=900?'start':'nearest'})}
+/* The engine reads 4000 characters at a time; a longer message is read in pieces that overlap, and its worst piece is the answer. */
+function readAll(text){let r=Engine.analyze(text.slice(0,4000));for(let i=3700;i<Math.min(text.length,40000);i+=3700){const x=Engine.analyze(text.slice(i,i+4000));if(x.score>r.score||x.score===r.score&&!r.asks.length&&x.asks.length)r=x}return r}
+let oldAsk=false;
+function runCheck(ask){if(ask===true)oldAsk=false;const text=oldAsk?'':$('#msg').value;if(!oldAsk)state.msg=text;const r=readAll(text),box=$('#result');msgButton();if(helpNow)help(...helpNow);
   if(ask===true&&AIX.key!==text)aiSecond(text,r);
   const mine=AIX.key===text,ai=mine&&AIX.phase==='done'?AIX.res:null,lvl=ai&&RANK[ai.level]>RANK[r.level]?ai.level:r.level,raised=lvl!==r.level;box.dataset.level=lvl;
-  $('#r-ring').innerHTML=ring(raised?Math.max(r.score,lvl==='danger'?60:25):r.score,'#000',84);$('#r-title').textContent=L(...VERDICT[lvl]);
+  const k=own(Engine.KINDS,r.kind||(raised?ai.kind:null)),risky=lvl==='danger'||lvl==='warn';
+  const ask1=lvl==='clear'&&Engine.ASK.what[r.asks[0]];$('#r-mark').textContent=ask1?'?':MARK[lvl];$('#r-title').textContent=ask1?L(...Engine.ASK.say).replace('{x}',L(...ask1)):L(...VERDICT[lvl]);$('#r-kind').hidden=!k;$('#r-kind').textContent=k?L(...k.n):'';
+  const how=k?L(...k.how):r.weak?L('نفهم الكردي شوية بس، فهذا الجواب ضعيف. خلّي شخص تثق بيه يشوفها.','We understand only a little Kurdish, so this answer is weak. Let someone you trust look at it.'):text.length>40000?L('الرسالة طويلة كلش. قرينا أول 40 ألف حرف بس.','The message is very long. We read only its first 40,000 characters.'):'';$('#r-how').textContent=how;$('#r-how-b').hidden=!how;
   $('#r-links').replaceChildren(...r.links.map(l=>el('li',{},el('span',{class:'raw',text:l.raw.length>110?l.raw.slice(0,110)+'…':l.raw}),
     el('span',{class:'dest'},'→ ',el('b',{text:l.reg,style:l.official?'background:#C4FF00':null}),l.official?el('small',{text:L('دومين رسمي لـ ','Official domain of ')+l.official}):null))));
-  $('#r-links-b').hidden=!r.links.length;
-  const why=[],seen=new Set();for(const f of[...r.links.flatMap(l=>l.f),...r.f].sort((a,b)=>b.w-a.w)){const s=Engine.say(f,state.lang);if(!seen.has(s)&&why.length<4){seen.add(s);why.push(s)}}
+  $('#r-links-b').hidden=!r.links.length;$('#r-more').open=false;
+  const why=[],seen=new Set(how?[how]:[]);for(const f of[...r.links.flatMap(l=>l.f),...r.f].sort((a,b)=>b.w-a.w)){const s=Engine.say(f,state.lang);if(!seen.has(s)&&why.length<4){seen.add(s);why.push(s)}}
   if(ai)for(const x of ai.reasons){const t=L(x.ar,x.en);if(!seen.has(t)&&why.length<5){seen.add(t);why.push(t)}}
-  $('#r-why').replaceChildren(...why.map(s=>el('li',{text:s})));$('#r-why-b').hidden=!why.length;
-  $('#r-do').replaceChildren(...ADVICE[lvl].map(a=>el('li',{},el('span',{text:L(...a)}))));$('#r-do-b').hidden=!ADVICE[lvl].length;renderAi(mine,raised);
+  $('#r-why').replaceChildren(...why.map(s=>el('li',{text:s})));$('#r-why-b').hidden=!why.length;$('#r-more').hidden=!why.length&&!r.links.length;
+  const act=k?k.act:ask1?Engine.ASK.act:ADVICE[lvl];$('#r-do').replaceChildren(...act.map(a=>el('li',{},el('span',{text:L(...a)}))));$('#r-do-b').hidden=!act.length;renderAi(mine,raised);
+  $('#r-after-b').hidden=!risky;/* whoever is blackmailed is never asked to pass it on */$('#r-share-b').hidden=!risky||k===Engine.KINDS.blackmail;if(risky){renderAfter();lastWarn=warnText(k,lvl);$('#r-share').href='https://wa.me/?text='+encodeURIComponent(lastWarn)}
+  $('#r-wrong-b').hidden=lvl==='empty'||k===Engine.KINDS.blackmail;$('#r-wrong').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L('فحص الرسائل جاوبني: ','The message check told me: ')+L(...VERDICT[lvl])+(k?' ('+L(...k.n)+')':'')+'\n'+L('وأعتقد الجواب مو صح. الرسالة:','I think that is wrong. The message:')+'\n'+text.slice(0,600).replace(/[0-9٠-٩۰-۹](?:[\s-]?[0-9٠-٩۰-۹]){3,}/g,m=>'•'.repeat(m.length)));
+  $('#r-say').textContent=lvl==='empty'?'':[$('#r-title').textContent,$('#r-kind').textContent].filter(Boolean).join(' ');
   $('#ai-out').textContent='';box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 /* ---------- checker: an AI second reading, and reading a screenshot of a message ---------- */
 const RANK={empty:0,clear:1,warn:2,danger:3},AIX={key:null,phase:'off',res:null},MP={phase:'idle',err:''};
@@ -2141,11 +2439,11 @@ async function aiSecond(text,r){AIX.key=text;AIX.res=null;
   if(AIX.key!==text)return;
   if(j&&j.ai){AIX.res=j;AIX.phase='done';runCheck()}else{AIX.phase='none';renderAi(true)}}
 function renderMp(){const m=$('#mp-msg'),bad=MP.phase==='err';$('#mp-pick').disabled=MP.phase==='busy';if(bad)m.dataset.bad='';else delete m.dataset.bad;
-  m.textContent=MP.phase==='busy'?L('نقرأ الصورة…','Reading the picture…'):MP.phase==='done'?L('قرينا النص من الصورة. الصورة ما انحفظت.','We read the text from the picture. The picture was not kept.'):bad?(MP.err==='ai_off'?L('قراءة الصور بعدها ما مفعّلة.','Picture reading is not switched on yet.'):errText(MP.err)):''}
+  m.textContent=MP.phase==='busy'?L('نقرأ الصورة…','Reading the picture…'):MP.phase==='done'?L('قرينا النص من الصورة. الصورة ما انحفظت.','We read the text from the picture. The picture was not kept.'):bad?(MP.err==='ai_off'?L('قراءة الصور بعدها ما مفعّلة. انسخ نص الرسالة والصقه هنا.','Picture reading is not switched on yet. Copy the text of the message and paste it here.'):errText(MP.err)):''}
 async function runMsgPicture(file){if(!file)return;MP.phase='busy';renderMp();let blob;
   try{blob=await shrinkPicture(file)}catch(e){blob=/^image\/(png|jpeg|webp)$/.test(file.type)&&file.size<=1400*1024?file:null}
   if(!blob){MP.phase='err';MP.err=file.size>1400*1024&&/^image\//.test(file.type)?'too_large':'bad_image';renderMp();return}
-  try{const j=await sendPicture('/api/checkup/message-picture',blob);$('#msg').value=j.text;AIX.key=j.text;AIX.res=j;AIX.phase=j.ai?'done':'off';MP.phase='done';runCheck()}
+  try{const j=await sendPicture('/api/checkup/message-picture',blob);$('#msg').value=j.text;AIX.key=j.text;AIX.res=j;AIX.phase=j.ai?'done':'off';MP.phase='done';oldAsk=false;state.after=null;runCheck();toResult()}
   catch(x){MP.phase='err';MP.err=x.code}
   renderMp()}
 
@@ -2191,10 +2489,10 @@ function renderRegistry(){const out=$('#rg-out'),r=Engine.lookup(state.regq,REG)
    Until someone signs in, or when the API cannot be reached, the console shows the labelled example. ---------- */
 const myOsEarly=()=>{const u=navigator.userAgent;return /Android/i.test(u)?'android':/iPhone|iPad|iPod/i.test(u)?'iphone':/Mac OS X|Macintosh/i.test(u)?'mac':/Linux/i.test(u)&&!/Windows/i.test(u)?'linux':'windows'};
 const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h==='localhost'||h==='127.0.0.1'?'http://'+h+':3100':((m&&m.content)||'').replace(/\/+$/,'')})();
-const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
+const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,from:undefined,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
-const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,sec:S0()});
+const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,ready:false,sec:S0()});
 const ERR={
   name_changed:['المشروع غيّر اسمه بعد ما انفتحت القائمة. شوف الاسم الجديد قبل لا توثّق.','The business changed its name after this list loaded. Check the new name before you verify.'],
   not_backed:['ماكو إثبات لهذا الموقع، فما ينوثّق.','No proof backs this website, so it cannot be verified.'],
@@ -2267,7 +2565,7 @@ const errText=c=>L(...(own(ERR,c)||ERR.server_error));
 async function api(method,path,body){let r;
   try{r=await fetch(API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
   let j=null;try{j=await r.json()}catch(e){}
-  if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;forgetAccount();renderConsole()}
+  if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;forgetAccount();dropScan();renderConsole()}
   if(!r.ok)throw{code:(j&&j.error)||'server_error',data:j||{}};return j}
 /* ---------- console: security center. Everything here is read from the API; a part the server does not have is not shown. ---------- */
 const S_STATUS={open:['مفتوح','Open'],investigating:['قيد التحقيق','Being looked at'],mitigated:['انحلت مشاكله','Fixed, not closed'],resolved:['مغلق','Closed'],false_alarm:['إنذار كاذب','False alarm']};
@@ -2412,7 +2710,7 @@ const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
 async function loadAll(){live.loading=performance.now()||1;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>undefined)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
-    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
+    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;live.ready=true;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
       api('GET','/api/sites/'+s.id+'/shield').then(r=>{live.shields[s.id]=r},()=>{live.shields[s.id]=null}),
       api('GET','/api/sites/'+s.id+'/deepscan').then(r=>{live.deeps[s.id]=r},()=>{live.deeps[s.id]=null}),
@@ -2503,30 +2801,47 @@ function renderConsole(){
   $('#c-status').textContent=inn?'\u2066'+live.ov.business.phone+'\u2069 / '+live.ov.business.plan.toUpperCase():wait?'…':live.mode==='out'?'Example data':'Demo data / backend not connected';
   const a=$('#c-auth');a.hidden=!(inn||live.mode==='out'&&live.example);a.textContent=inn?L('خروج','Sign out'):L('تسجيل الدخول','Sign in');
   $$('.live-only').forEach(x=>{x.hidden=!inn});$$('.demo-only').forEach(x=>{x.hidden=!!inn});
-  if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait;$('.c-grid').classList.toggle('solo',gate||wait);$('#app .c-ws').hidden=gate}
-  if(inn){$('#bn-form').hidden=!!live.ov.business.name;liveOverview();liveBegin();liveReach();liveWeek();liveSites();liveWatch();liveSec();liveShield();liveAccess();liveWires();liveRegistry();liveCode();liveMonitor();liveDevices()}
+  if(TABS.includes(name)){$$('.pane').forEach(p=>{p.hidden=wait||(gate?p.id!=='pane-gate':p.id!=='pane-'+name)});$('.tabs').hidden=gate||wait;$('.c-grid').classList.toggle('solo',gate||wait||name==='console'&&!!inn&&startAlone());$('#app .c-ws').hidden=gate}
+  {const f=gate&&fromScan(),g=$('#gate-from');g.hidden=!f;g.textContent=f?L('فحص «'+f.q+'» محفوظ. ادخل ونكمل منه.','Your check of "'+f.q+'" is kept. Sign in and we go on from it.'):''}
+  if(inn){liveBegin();liveGuard();$('#bn-form').hidden=!!live.ov.business.name||startWanted();liveOverview();liveReach();liveWeek();liveSites();liveWatch();liveSec();liveShield();liveAccess();liveWires();liveRegistry();liveCode();liveMonitor();liveDevices()}
   else if(!wait){renderScore();renderChecklist();renderAlerts();demoShield();renderAccess();renderWires();renderRegistry()}
 }
 
-function liveOverview(){const o=live.ov,s=o.score,lv=s<40?'danger':s<70?'warn':'clear';
-  $('#s-ring').innerHTML=ring(s,C[lv],184);const g=$('#s-grade');g.style.color=C[lv];g.textContent=s<40?L('ضعيف','Weak'):s<70?L('متوسط','Fair'):s<90?L('جيد','Good'):L('قوي','Strong');
+/* How to do each thing of the checklist, and where in the console it is done. */
+const HOW={c1:['من إعدادات كل حساب: الأمان، وبعدها التحقق بخطوتين. ابدأ بالإيميل، لأن منه ترجع باقي الحسابات.','In the settings of each account: security, then two-step login. Start with your email, because the other accounts are recovered through it.'],
+  c2:['افتح إعدادات كل صفحة، شوف منو عنده دخول، وشيل اللي ما عاد يشتغل وياك.','Open the settings of each page, see who has access, and remove whoever no longer works with you.','access','قائمة الصلاحيات','The access list'],
+  c3:['لا تتشاركون كلمة سر وحدة. أضف كل شخص بحسابه هو من إعدادات الصفحة.','Do not share one password. Add each person with their own account from the page settings.','access','قائمة الصلاحيات','The access list'],
+  c4:['إذا عندك موقع: أضفه، أثبت إنه إلك، وبعدها ركّب الدرع.','If you have a website: add it, prove it is yours, then set up the shield.','shield','الدرع','The shield'],
+  c5:['من لوحة موقعك: حدّث النظام والإضافات، وشغّل التحديث التلقائي إذا موجود.','In the admin of your site: update the system and the plugins, and turn on automatic updates if there are any.'],
+  c7:['خذ نسخة من موقعك وبياناتك بمكان ثاني، وجرّب ترجعها مرة وحدة.','Keep a copy of your site and data somewhere else, and try restoring it once.']};
+async function checkDone(id,done){try{await api('POST','/api/checklist',{id,done});live.ov=await api('GET','/api/overview')}catch(x){}liveOverview()}
+function liveOverview(){const o=live.ov,s=o.score,lv=s<40?'danger':s<70?'warn':'clear',none=!!o.checklist.length&&!o.checklist.some(i=>i.done)&&!(o.parts&&o.parts.site!=null);
+  $('#s-ring').innerHTML=ring(s,none?'#ECECE7':C[lv],184,none);const g=$('#s-grade');g.style.color=none?'#ECECE7':C[lv];g.textContent=none?L('ما انقاست بعد','Not measured yet'):s<40?L('ضعيف','Weak'):s<70?L('متوسط','Fair'):s<90?L('جيد','Good'):L('قوي','Strong');
   $('#s-next').textContent=o.next?B(o.next):L('كل شي بمكانه.','Everything is in place.');
+  {const it=o.next&&o.checklist.find(i=>!i.done&&i.title.ar===o.next.ar),h=it&&own(HOW,it.id),box=$('#s-do');box.hidden=!it;
+    box.replaceChildren(...(it?[h?el('p',{text:L(h[0],h[1])}):'',el('div',{class:'row-btns'},el('button',{class:'btn lime',type:'button','data-next':it.id,text:L('سوّيتها','Done'),onclick:e=>{e.currentTarget.disabled=true;checkDone(it.id,true)}}),h&&h[2]?el('a',{class:'btn',href:'#'+h[2],text:L(h[3],h[4])}):null)]:[]))}
   $('#ck-count').textContent=o.checklist.filter(i=>i.done).length+' / '+o.checklist.length;
   $('#ck-list').replaceChildren(...o.checklist.map(i=>el('label',{class:'ck'},
-    el('input',{type:'checkbox',checked:i.done,onchange:async e=>{try{await api('POST','/api/checklist',{id:i.id,done:e.target.checked});live.ov=await api('GET','/api/overview')}catch(x){}liveOverview()}}),
+    el('input',{type:'checkbox',checked:i.done,onchange:e=>checkDone(i.id,e.target.checked)}),
     el('span',{text:B(i.title)}),el('span',{class:'w',text:'+'+i.w}))));
   $('#al-list').replaceChildren(...(o.alerts.length?o.alerts.map(a=>{const k=sevOf(a.level);return el('li',{class:'al',style:sevStyle(k)},
     el('div',{class:'meta'},el('span',{class:'sev',text:SEV[k][2]}),el('span',{text:ago(a.at)})),el('p',{text:B(a.text)}))})
     :[el('li',{class:'al',style:'--sev:#C4FF00'},el('p',{text:L('ماكو تنبيهات. هذا شي زين.','No alerts. That is a good thing.')}))]))}
 
 const fxItem=f=>{const k=sevOf(f.level);return el('li',{class:'al',style:sevStyle(k)},el('div',{class:'meta'},el('span',{class:'sev',text:SEV[k][2]})),el('p',{text:B(f.title)}),f.fix?el('p',{text:L('الحل: ','Fix: ')+B(f.fix)}):null)};
+/* Most owners did not build their site: one message, ready to send, for whoever did. It holds no secret: the code only
+   proves something once it is put on the site itself. */
+const proofMsg=s=>L('مرحبا، أحتاج مساعدتك بموقعنا '+s.domain+'. نريد نثبت لـArmor إنه إلنا حتى يفحصه. سوّي وحدة بس من هذي:\n\n1) أضف هذا السطر داخل head بالصفحة الرئيسية:\n'+s.proof.meta+'\n\n2) أو سوّي ملف بهذا العنوان:\n'+s.proof.fileUrl+'\nومحتواه:\n'+s.proof.fileBody+'\n\n3) أو أضف سجل DNS من نوع TXT:\nالاسم: '+(s.proof.dnsHost||s.proof.dnsName)+'\nالقيمة: '+s.proof.dnsValue+'\n\nبلّغني من تخلص.',
+  'Hello, I need your help with our site '+s.domain+'. We want to prove to Armor that it is ours, so that it can be checked. Please do just one of these:\n\n1) Add this line inside the head of the home page:\n'+s.proof.meta+'\n\n2) Or make a file at this address:\n'+s.proof.fileUrl+'\nwith this content:\n'+s.proof.fileBody+'\n\n3) Or add a DNS record of type TXT:\nName: '+(s.proof.dnsHost||s.proof.dnsName)+'\nValue: '+s.proof.dnsValue+'\n\nTell me when it is done.');
 const proofBlock=s=>el('div',{class:'proof'},
-  el('p',{text:L('أثبت إن الموقع إلك بواحدة من هذي الطرق، وبعدها اضغط "تأكد هسه". ما نفحص أي موقع قبل الإثبات.','Prove the site is yours in one of these ways, then press "Check now". We scan nothing before that proof.')}),
+  el('p',{text:L('لازم نتأكد إن الموقع إلك قبل ما نفحصه. الأسهل: دز الخطوات للشخص اللي سوّى موقعك، ومن يخلص اضغط "تأكد هسه".','We have to know the site is yours before we scan it. The easy way: send the steps to whoever built your site, and when it is done press "Check now".')}),
+  el('div',{class:'row-btns'},el('a',{class:'btn lime','data-proof':'send',href:'https://wa.me/?text='+encodeURIComponent(proofMsg(s)),target:'_blank',rel:'noopener',text:L('دزها واتساب للي سوّى الموقع','Send it on WhatsApp to who built it')}),el('span',{class:'pf-copy'},copyBtn(proofMsg(s)))),
+  el('details',{class:'fold',open:!!(live.proofOpen||{})[s.id],ontoggle:e=>{(live.proofOpen=live.proofOpen||{})[s.id]=e.target.open}},el('summary',{text:L('أسويها بنفسي','I will do it myself')}),el('p',{text:L('وحدة بس من هذي الطرق تكفي:','One of these ways is enough:')}),
   el('ol',{},
     el('li',{},el('b',{text:L('سجل DNS من نوع TXT','A DNS record of type TXT')}),kv(L('الاسم','Name'),s.proof.dnsHost||s.proof.dnsName),kv(L('القيمة','Value'),s.proof.dnsValue),
       s.proof.dnsHost&&s.proof.dnsHost!==s.proof.dnsName?el('p',{class:'dp-note'},L('إذا لوحة الدومين تطلب الاسم الكامل، اكتب ','If your DNS panel asks for the full name, type '),el('bdi',{dir:'ltr',text:s.proof.dnsName}),L('. الطريقتين تشتغلن. اكتب القيمة بدون علامات اقتباس.','. Either works. Type the value without quotes.')):null),
     el('li',{},el('b',{text:L('ملف على الموقع','A file on the site')}),kv(L('العنوان','Address'),s.proof.fileUrl),kv(L('المحتوى','Content'),s.proof.fileBody)),
-    el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta))));
+    el('li',{},el('b',{text:L('وسم بالصفحة الرئيسية','A tag in the home page')}),kv('head',s.proof.meta)))));
 function liveSites(){const lim=live.ov.business.limits.sites;$('#st-count').textContent=live.sites.length+' / '+lim;$('#st-form').hidden=live.sites.length>=lim;
   $('#st-list').replaceChildren(...live.sites.map(s=>{const rep=live.reports[s.id],sc=s.scan,run=runningNow(sc),cut=!!sc&&sc.status==='running'&&!!live.gaveUp[sc.id],fs=(rep&&rep.findings)||[],bad=fs.filter(f=>f.level!=='ok'),okn=fs.length-bad.length;
     const head=el('div',{class:'row'},
@@ -2946,7 +3261,8 @@ function liveReach(){const box=$('#reach'),c=live.ch,d=live.dev;if(!c){box.repla
   const wa=c.whatsapp==='on'?[L('شغّال','On'),'on']:c.whatsapp==='not_in_plan'?[L('مو ضمن باقتك','Not in your plan'),'off']:[L('بعده ما مربوط من جهتنا','Not connected on our side yet'),'off'];
   const dv=({on:[L('شغّال','On'),'on'],off:[L('مطفي','Off'),'off'],blocked:[L('محجوب بالمتصفح','Blocked in the browser'),'off'],ios:[L('يحتاج إضافة للشاشة الرئيسية','Needs adding to the Home Screen'),'off'],unsupported:[L('المتصفح ما يدعمه','Not supported by this browser'),'off']})[d.state]||['…','off'];
   const others=c.push-(d.state==='on'?1:0);
-  box.replaceChildren(...[el('b',{text:L('شلون توصلك التنبيهات','How alerts reach you')}),
+  const was=$('details',box);
+  box.replaceChildren(el('details',{class:'fold',open:was?was.open:!!live.msg.reach},el('summary',{text:L('شلون توصلك التنبيهات','How alerts reach you')}),el('div',{class:'ch-in'},...[
     el('div',{class:'ch','data-reach':'whatsapp'},el('b',{text:'WhatsApp'}),el('span',{class:'st '+wa[1],text:wa[0]})),
     el('div',{class:'ch','data-reach':'device','data-state':d.state},el('b',{text:L('هذا الجهاز','This device')}),el('span',{class:'st '+dv[1],text:dv[0]}),others>0?el('span',{text:L('+ '+others+' جهاز ثاني','+ '+others+' other device'+(others>1?'s':''))}):null),
     d.state==='ios'?el('p',{class:'dp-note',text:L('بالآيفون: من سفاري اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية". افتح Armor من الأيقونة الجديدة وفعّل التنبيهات من هنا.','On iPhone: in Safari tap the Share button, then "Add to Home Screen". Open Armor from the new icon and turn alerts on here.')}):null,
@@ -2955,56 +3271,138 @@ function liveReach(){const box=$('#reach'),c=live.ch,d=live.dev;if(!c){box.repla
       d.state==='off'?el('button',{class:'btn lime',type:'button','data-reach':'on',text:L('فعّل التنبيهات على هذا الجهاز','Turn on alerts on this device'),onclick:reachOn}):null,
       d.state==='on'?el('button',{class:'chipbtn',type:'button','data-reach':'off',text:L('طفّيها على هذا الجهاز','Turn off on this device'),onclick:reachOff}):null,
       el('button',{class:'btn',type:'button','data-reach':'test',text:L('أرسل لي تنبيه تجريبي','Send me a test alert'),onclick:reachTest})),
-    live.msg.reach?el('p',{class:'form-msg',role:'status','data-reach':'msg',text:live.msg.reach}):null].filter(Boolean));
+    live.msg.reach?el('p',{class:'form-msg',role:'status','data-reach':'msg',text:live.msg.reach}):null].filter(Boolean))));
   box.hidden=false}
 
 /* ---------- the weekly summary: a preview of this week, and whether to send it ---------- */
 function liveWeek(){const box=$('#wk-panel'),w=live.wk;if(!w){box.replaceChildren();box.hidden=true;return}
   box.replaceChildren(el('div',{class:'panel-h'},el('h2',{text:L('ملخص أسبوعك','Your week')}),el('span',{class:'mono',text:w.lastAt?L('آخر واحد ','Last one ')+ago(w.lastAt):L('أول واحد بعد أسبوع من التسجيل','First one a week after you joined')})),
-    el('p',{class:'dp-note',text:L('هذا اللي راح يوصلك لو انبعث هسه:','This is what you would get if it went out now:')}),
-    el('p',{class:'wk-text','data-wk':'preview',text:B(w.preview)}),
+    // before anything is confirmed the server's text still says "start with your name", which was done already
+    ...(live.sites.some(s=>s.verified)||live.entries.some(e=>e.status==='verified')?[el('p',{class:'dp-note',text:L('هذا اللي راح يوصلك لو انبعث هسه:','This is what you would get if it went out now:')}),
+      el('p',{class:'wk-text','data-wk':'preview',text:B(w.preview)})]:[el('p',{class:'wk-text','data-wk':'none',text:L('يبدأ بعد ما نبدأ نراقب شي إلك.','It starts once we watch something of yours.')})]),
     el('label',{class:'wk-opt'},el('input',{type:'checkbox',checked:w.weekly,'data-wk':'toggle',onchange:async e=>{try{live.wk.weekly=(await api('POST','/api/summary',{weekly:e.target.checked})).weekly}catch(x){}liveWeek()}}),
       el('span',{text:L('أرسله لي كل أسبوع، لكل مكان توصلني بيه التنبيهات.','Send it to me every week, everywhere my alerts reach me.')})));
   box.hidden=false}
 
-/* ---------- the start: the business name, a name scan, and one tap for each thing to watch ---------- */
-const startKey=()=>'armor-start-done:'+(live.ov&&live.ov.business?live.ov.business.phone:'');
-function startWanted(){const o=live.ov;if(!o||!o.business||!o.business.name)return false;if(live.start)return true;
-  let done=false;try{done=localStorage.getItem(startKey())==='1'}catch(e){}return !done&&!live.sites.length&&!live.entries.length}
-function startDone(){try{localStorage.setItem(startKey(),'1')}catch(e){}live.start=null;liveBegin()}
-async function startRun(q){const st=live.start={q,status:'running',log:'',report:null,id:'',added:{},err:''};liveBegin();
-  try{st.id=(await api('POST','/api/namescan',{q})).id}catch(e){st.status='failed';st.err=errText(e.code);return liveBegin()}
-  for(let i=0;i<300&&live.start===st;i++){await new Promise(r=>setTimeout(r,1200));
-    let v;try{v=await api('GET','/api/namescan/'+st.id)}catch(e){continue}
-    const last=v.log&&v.log[v.log.length-1];st.log=last?B(last):'';
-    if(v.status!=='running'){st.status=v.status;st.report=v.report;break}
-    liveBegin()}
-  liveBegin()}
-async function startAdd(kind,item){const st=live.start,k=kind+':'+(item.domain||item.platform+':'+item.handle);st.added[k]='busy';liveBegin();
-  try{if(kind==='site')await api('POST','/api/sites',{domain:item.domain});else await api('POST','/api/registry',{value:'@'+item.handle,platform:item.platform});st.added[k]='done'}
-  catch(e){st.added[k]=errText(e.code)}
-  liveBegin()}
-function liveBegin(){const box=$('#start-panel');if(!startWanted()){box.replaceChildren();box.hidden=true;return}
-  const st=live.start,name=live.ov.business.name;
-  const head=el('div',{class:'panel-h'},el('h2',{text:L('ابدأ من هنا','Start here')}),el('button',{class:'chipbtn',type:'button','data-start':'skip',text:L('تخطّى','Skip'),onclick:startDone}));
-  if(!st){const q=el('input',{id:'start-q',maxlength:'120',dir:'auto',value:name,'aria-describedby':'start-help'});
-    box.replaceChildren(head,el('p',{class:'panel-sum',id:'start-help',text:L('اكتب اسم مشروعك، أو صفحتك (@اسم) أو موقعك. ندوّر عليكم بالإنترنت، وتختار شنو نراقب بضغطة وحدة.','Type your business name, or your page (@name) or site. We look for you online, and you pick what to watch with one tap.')}),
-      el('form',{class:'c-form','data-start':'form',onsubmit:e=>{e.preventDefault();const v=q.value.trim();if(v.length>=2)startRun(v)}},el('label',{for:'start-q',text:L('اسم المشروع أو الصفحة أو الموقع','Business name, page or site')}),q,
-        el('button',{class:'btn lime',type:'submit',text:L('دوّر علينا','Find us')})));
-    box.hidden=false;return}
-  const kids=[head];
-  if(st.status==='running')kids.push(el('p',{class:'panel-sum','data-start':'running',text:L('ندوّر على «'+st.q+'»…','Looking for "'+st.q+'"…')}),el('p',{class:'st-log',dir:'auto',text:st.log}));
-  else if(st.status!=='done'||!st.report)kids.push(el('p',{class:'form-msg','data-start':'failed',text:st.err||L('البحث ما كمل. جرّب مرة ثانية.','The search did not finish. Try again.')}),el('button',{class:'btn',type:'button',text:L('جرّب مرة ثانية','Try again'),onclick:()=>startRun(st.q)}));
-  else{const r=st.report,sites=r.sites.filter(x=>['given','linked','named'].includes(x.how)),pages=r.pages.filter(x=>['given','linked','named'].includes(x.how));
-    const btn=(kind,item,label)=>{const k=kind+':'+(item.domain||item.platform+':'+item.handle),v=st.added[k];
-      return v==='done'?el('span',{class:'tag','data-added':'1',text:L('انضاف','Added')}):v==='busy'?el('span',{class:'tag',text:'…'}):[v?el('span',{class:'form-msg',text:v}):null,el('button',{class:'btn solid',type:'button','data-add':k,text:label,onclick:()=>startAdd(kind,item)})]};
-    kids.push(el('p',{class:'panel-sum','data-start':'done',style:'--sumc:'+(sites.length||pages.length?C.clear:C.warn),text:sites.length||pages.length?L('لقينا هذي. اختار اللي إلكم:','We found these. Pick the ones that are yours:'):L('ما لقينا موقع أو صفحة باسمكم. جرّب تكتب صفحتكم (@اسم) أو موقعكم.','We found no site or page under that name. Try your page (@name) or site.')}));
-    const items=[...sites.map(x=>el('div',{class:'st-item','data-found':x.domain},el('div',{class:'who'},el('b',{dir:'ltr',text:x.domain}),el('span',{text:L('موقع. نفحصه بعد ما تثبت إنه إلكم.','A site. We check it once you prove it is yours.')})),btn('site',x,L('أضفه','Add it')))),
-      ...pages.map(x=>el('div',{class:'st-item','data-found':x.platform+':'+x.handle},el('div',{class:'who'},el('b',{dir:'ltr',text:'@'+x.handle}),el('span',{text:(PNAME[x.platform]||x.platform)+(x.how==='named'?L(' — لقيناها بالاسم، تأكد إنها إلكم',' — found by the name: make sure it is yours'):'')+L('. فريقنا يتأكد منها، وبعدها نراقب الصفحات المقلدة كل يوم.','. Our team confirms it, then we watch for copycats every day.')})),btn('page',x,L('هذي صفحتنا','This is ours'))))];
-    if(items.length)kids.push(el('div',{class:'st-found'},items));
-    kids.push(el('div',{class:'st-foot'},r.counts&&(r.counts.danger||r.counts.warn)?el('a',{class:'chipbtn',href:'?scan='+encodeURIComponent(st.id)+'#check',text:L('شوف التقرير الكامل ('+(r.counts.danger+r.counts.warn)+' ملاحظة)','See the full report ('+(r.counts.danger+r.counts.warn)+' notes)')}):null,
-      el('button',{class:'btn lime',type:'button','data-start':'done-btn',text:L('خلصت','Done'),onclick:async()=>{startDone();await loadAll()}})))}
-  box.replaceChildren(...kids);box.hidden=false}
+/* ---------- the start: three steps, one at a time: the business, its pages and site, and where alerts go ----------
+   A new account sees only this (startAlone), not eight empty boxes. A free check made before signing in comes along
+   (keepScan), so nobody types the name or waits for the same scan twice. Kept for this tab only. */
+const ico=n=>{const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),u=document.createElementNS(N,'use');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+n);s.append(u);return s};
+const startKey=()=>'armor-start-done:'+(live.ov&&live.ov.business?live.ov.business.phone:''),FROM='armor-from';
+function keepScan(id,q){if(!id||!q)return;live.from={id,q:String(q.input).slice(0,120),kind:q.kind};try{sessionStorage.setItem(FROM,JSON.stringify(live.from))}catch(e){}}
+function fromScan(){if(live.from===undefined){live.from=null;
+  try{const f=JSON.parse(sessionStorage.getItem(FROM)||'null');if(f&&/^ns_[0-9a-f]{24}$/.test(f.id)&&typeof f.q==='string')live.from={id:f.id,q:f.q.slice(0,120),kind:String(f.kind)}}catch(e){}}
+  return live.from}
+function dropScan(){live.from=null;try{sessionStorage.removeItem(FROM)}catch(e){}}
+const startFresh=()=>!live.sites.length&&!live.entries.length;
+/* live.ready: everything of the account was read at least once. Before that, "nothing here" only means "not read yet". */
+function startWanted(){const o=live.ov;if(!o||!o.business||!live.ready)return false;if(live.start||fromScan())return true;
+  let done=live.started===startKey();try{done=done||localStorage.getItem(startKey())==='1'}catch(e){}return !done&&startFresh()}
+/* Nothing of the account is hidden behind the start once there is something to see: a name, a page, a site, an alert, a person,
+   an email, a decoy or a ticked step. */
+const startAlone=()=>startWanted()&&(live.start?live.start.alone:startFresh()&&!live.ov.business.name&&!live.ov.alerts.length&&!(live.ov.checklist||[]).some(c=>c.done)&&!(live.wires||[]).length&&!((live.access||{}).people||[]).length&&!((live.watch||{}).emails||[]).length);
+function startDone(){live.started=startKey();try{localStorage.setItem(startKey(),'1')}catch(e){}live.start=null;dropScan();renderConsole()}
+function startStep(n){const st=live.start;if(!st)return;st.step=n;st.addErr='';liveBegin();scrollTo({top:0,behavior:'instant'});const h=$('#start-h');if(h)h.focus({preventScroll:true})}
+/* Adding one more page or site later: the second step alone. */
+function startMore(){live.start={step:2,more:true,alone:false,status:'none',added:{},mine:[],q:'',name:'',run:0};renderConsole();const h=$('#start-h');if(h){h.focus({preventScroll:true});$('#start-panel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}}
+/* Follows a scan until it ends. `make` starts one, or names the one already made. */
+async function startWatch(make){const st=live.start,me=++st.run,on=()=>live.start===st&&st.run===me;st.status='running';st.log='';st.report=null;st.err='';liveBegin();
+  let id;try{id=await make()}catch(e){if(on()){st.status='failed';st.err=errText(e.code);liveBegin()}return}
+  if(!on())return;st.id=id;
+  for(let i=0;i<300&&on();i++){if(i)await new Promise(r=>setTimeout(r,1200));if(!on())return;
+    let v;try{v=await api('GET','/api/namescan/'+id)}catch(e){if(e.code==='not_found'){st.status='failed';st.err=L('ما لقينا نتيجة الفحص. دوّر من جديد.','That result is gone. Search again.');break}continue}
+    if(!on())return;const last=v.log&&v.log[v.log.length-1];st.log=last?B(last):'';
+    if(v.status!=='running'){st.status=v.status==='done'&&v.report?'done':'failed';st.report=v.report;break}
+    // only the line of news changes: the field under it may be in use
+    const l=$('#start-panel .st-log');if(l)l.textContent=st.log||'…'}
+  if(on()){if(st.status==='running')st.status='failed';if(st.ime)st.redo=true;else liveBegin()}}
+const startScan=q=>startWatch(async()=>(await api('POST','/api/namescan',{q})).id);
+async function startName(name){const st=live.start;st.err1='';st.busy=true;liveBegin();
+  try{if(name!==live.ov.business.name){await api('PATCH','/api/business',{name});live.ov.business.name=name;$('#c-name').textContent=name}}
+  catch(e){if(live.start===st){st.busy=false;st.err1=errText(e.code);liveBegin()}return}
+  if(live.start!==st)return;st.busy=false;startStep(2);const f=fromScan();
+  if(f){st.q=f.q;startWatch(async()=>f.id)}else{st.q=name;startScan(name)}}
+const startId=(kind,x)=>kind==='site'?'site:'+x.domain:'page:'+x.platform+':'+x.handle;
+async function startAdd(kind,x){const st=live.start,k=startId(kind,x);if(st.added[k]==='busy'||st.added[k]==='done')return true;st.added[k]='busy';liveBegin();
+  try{if(kind==='site'){const r=await api('POST','/api/sites',{domain:x.domain});if(!r)throw{}}
+    else await api('POST','/api/registry',{value:/\//.test(x.handle)?x.handle:'@'+x.handle,platform:x.platform});
+    st.added[k]='done';st.mine.push({k,kind,label:kind==='site'?x.domain:/\//.test(x.handle)?x.handle:'@'+x.handle,platform:x.platform})}
+  catch(e){st.added[k]=errText(e&&e.code)}
+  if(live.start===st)liveBegin();return st.added[k]==='done'}
+const PLAT_PICK=['instagram','tiktok','facebook','telegram','snapchat','x','youtube'];
+function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'',at=had?document.activeElement.selectionStart:null,off=()=>{box.replaceChildren();box.hidden=true;$('#pane-console').classList.remove('first')};
+  if(live.start&&live.start.step===1&&!fromScan()&&!startFresh())live.start=null;
+  if(!startWanted())return off();
+  const name=live.ov.business.name||'',from=fromScan();
+  if(!live.start){live.start={step:1,alone:startAlone(),status:'none',added:{},mine:[],run:0,q:'',id:'',log:'',report:null,err:'',name:name||(from&&from.kind==='name'?from.q:'')};
+    // someone who already has a name goes straight to what the free check found
+    if(name&&from){live.start.step=2;live.start.q=from.q;startWatch(async()=>from.id);return}}
+  const st=live.start;$('#pane-console').classList.toggle('first',!!st.alone);
+  const steps=[L('مشروعك','Your business'),L('صفحاتك وموقعك','Your pages and site'),L('التنبيهات','Alerts')];
+  const title=[L('شنو اسم مشروعك؟','What is your business called?'),st.more?L('أضف صفحة أو موقع','Add a page or a site'):L('شنو نراقب إلك؟','What should we watch for you?'),L('وين نخبرك؟','Where do we tell you?')][st.step-1];
+  const kids=[el('div',{class:'st-top'},st.more?null:el('ol',{class:'st-steps','aria-label':L('الخطوات','Steps')},steps.map((t,i)=>el('li',{class:i+1<st.step?'past':'','aria-current':i+1===st.step?'step':null},el('b',{text:String(i+1)}),el('span',{text:t})))),
+      st.more?null:el('button',{class:'chipbtn',type:'button','data-start':'skip',text:L('تخطّى الكل','Skip it all'),onclick:async e=>{e.currentTarget.disabled=true;await loadAll();startDone()}})),
+    el('h2',{id:'start-h',tabindex:'-1',text:title})];
+  if(st.step===1){const q=el('input',{id:'start-q',maxlength:'80',dir:'auto',autocomplete:'organization',value:st.name,required:true,'aria-labelledby':'start-h','aria-describedby':'start-help',oninput:()=>{st.name=q.value}});
+    kids.push(el('p',{id:'start-help',text:from?L('عندنا نتيجة فحصك «'+from.q+'»، فما نفحص مرة ثانية.','We have the result of your check "'+from.q+'", so we do not scan again.'):L('ندوّر على صفحاتك وموقعك بالإنترنت، وتختار اللي إلك.','We look for your pages and your site online, and you pick what is yours.')}),
+      el('form',{class:'st-form','data-start':'form',onsubmit:e=>{e.preventDefault();const v=q.value.trim();if(v.length>=2&&!st.busy)startName(v)}},q,el('button',{class:'btn lime',type:'submit',disabled:!!st.busy,text:L('التالي','Next')})),
+      st.err1?el('p',{class:'form-msg',role:'status',text:st.err1}):'')}
+  else if(st.step===2){const r=st.status==='done'?st.report:null,mineHow=x=>['given','linked','named'].includes(x.how),have=new Set([...live.sites.map(s=>startId('site',{domain:s.domain})),...live.entries.map(e=>startId('page',{platform:e.platform,handle:e.value}))]);
+    const btn=(kind,x,label)=>{const k=startId(kind,x),v=have.has(k)&&!st.added[k]?'done':st.added[k];
+      return v==='done'?el('span',{class:'st-ok',tabindex:'-1','data-added':k,text:L('انضافت ✓','Added ✓')}):[v&&v!=='busy'?el('span',{class:'form-msg',role:'status',text:v}):null,el('button',{class:'btn',type:'button',disabled:v==='busy','data-add':k,text:label,onclick:()=>{st.focusK=k;startAdd(kind,x)}})]};
+    const line=(kind,x,label,sub,b)=>el('li',{'data-found':startId(kind,x)},el('div',{class:'who'},el('b',{dir:'ltr',text:label}),el('span',{text:sub})),b);
+    const pages=r?r.pages.filter(mineHow):[],sites=r?r.sites.filter(mineHow):[],shown=new Set([...pages.map(x=>startId('page',x)),...sites.map(x=>startId('site',x))]);
+    if(st.status==='running')kids.push(el('p',{'data-start':'running',text:L('ندوّر على «'+st.q+'»… ياخذ دقيقة أو دقيقتين.','Looking for "'+st.q+'"… It takes a minute or two.')}),el('p',{class:'st-log',dir:'auto',text:st.log||'…'}));
+    else if(st.status==='failed')kids.push(el('p',{class:'form-msg',role:'status','data-start':'failed',text:st.err||L('البحث ما كمل.','The search did not finish.')}),st.q?el('button',{class:'chipbtn',type:'button',text:L('دوّر مرة ثانية','Search again'),onclick:()=>startScan(st.q)}):'');
+    else if(r)kids.push(el('p',{'data-start':'done',text:pages.length||sites.length?L('لقينا هذي. اضغط على اللي إلك بس.','We found these. Tap only what is yours.'):L('ما لقينا صفحة أو موقع بهذا الاسم. أضفها بيدك:','We found no page or site under this name. Add yours by hand:')}));
+    const items=[...pages.map(x=>line('page',x,'@'+x.handle,(own(PNAME,x.platform)||x.platform)+(x.how==='named'?L(' · لقيناها بالاسم، تأكد إنها إلك',' · found by name, make sure it is yours'):''),btn('page',x,L('هذي إلي','This is mine')))),
+      ...sites.map(x=>line('site',x,x.domain,L('موقع · تثبت إنه إلك بعدين، من لوحتك','Site · you prove it is yours later, in your console'),btn('site',x,L('هذا إلي','This is mine')))),
+      ...st.mine.filter(m=>!shown.has(m.k)).map(m=>el('li',{'data-found':m.k},el('div',{class:'who'},el('b',{dir:'ltr',text:m.label}),el('span',{text:m.kind==='site'?L('موقع','Site'):own(PNAME,m.platform)||m.platform})),el('span',{class:'st-ok','data-added':m.k,text:L('انضافت ✓','Added ✓')})))];
+    if(items.length)kids.push(el('ul',{class:'st-found'},items));
+    const v=el('input',{id:'start-add',dir:'ltr',maxlength:'200',autocomplete:'off',autocapitalize:'off',spellcheck:'false',placeholder:st.plat==='site'?'yourshop.iq':'@yourpage',value:st.typed||'','aria-label':L('اسم الصفحة أو الموقع','Page name or site'),oninput:()=>{st.typed=v.value},oncompositionstart:()=>{st.ime=true},oncompositionend:()=>{st.ime=false;st.typed=v.value;if(st.redo){st.redo=false;setTimeout(()=>{if(live.start===st)liveBegin()})}}});
+    const pl=el('select',{id:'start-plat','aria-label':L('وين','Where'),onchange:()=>{st.plat=pl.value;v.placeholder=pl.value==='site'?'yourshop.iq':'@yourpage'}},PLAT_PICK.map(x=>el('option',{value:x,selected:st.plat===x,text:PNAME[x]})),el('option',{value:'site',selected:st.plat==='site',text:L('موقع','Website')}));
+    kids.push(el('form',{class:'st-form add','data-start':'add',onsubmit:async e=>{e.preventDefault();const t=v.value.trim(),p=pl.value;if(t.length<2)return;const x=p==='site'?{domain:t.replace(/^https?:\/\//i,'').replace(/\/.*$/,'').toLowerCase()}:{platform:p,handle:t.replace(/^@+/,'')},kind=p==='site'?'site':'page',k=startId(kind,x);
+        st.plat=p;st.addErr='';if(await startAdd(kind,x))st.typed='';else{st.addErr=st.added[k]==='busy'?'':st.added[k];delete st.added[k]}if(live.start===st)liveBegin()}},
+      el('span',{class:'lab',text:items.length||st.status==='running'?L('أو أضف بيدك:','Or add one by hand:'):L('أضف بيدك:','Add by hand:')}),pl,v,el('button',{class:'btn',type:'submit',text:L('أضف','Add')})),
+      st.addErr?el('p',{class:'form-msg',role:'status','data-start':'adderr',text:st.addErr}):'');
+    const any=st.mine.length>0;
+    kids.push(any?el('p',{class:'st-note',text:st.mine.some(m=>m.kind==='page')?L('فريقنا يتأكد إن الصفحة إلك، وبعدها نبدأ ندوّر كل يوم على أسماء تقلّدها.','Our team confirms the page is yours, and then we look every day for names that copy it.'):L('أثبت إن الموقع إلك من لوحتك، وبعدها نفحصه.','Prove the site is yours in your console, and then we scan it.')}):'',
+      el('div',{class:'st-foot'},el('button',{class:'btn'+(any?' lime':''),type:'button','data-start':'next',text:st.more?L('خلصت','Done'):any||!startFresh()?L('التالي','Next'):L('أكمل بدون صفحة','Go on without a page'),onclick:async e=>{if(st.more){e.currentTarget.disabled=true;await loadAll();startDone()}else startStep(3)}})))}
+  else{const d=live.dev.state,wa=live.ch&&live.ch.whatsapp==='on';
+    kids.push(el('p',{'data-start':'alerts','data-state':d,text:d==='on'?L('التنبيهات شغّالة على هذا الجهاز.','Alerts are on for this device.')
+        :d==='ios'?L('بالآيفون: من سفاري اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية". افتح Armor من الأيقونة الجديدة وفعّل التنبيهات من هناك.','On iPhone: in Safari tap the Share button, then "Add to Home Screen". Open Armor from the new icon and turn alerts on there.')
+        :d==='blocked'?L('الإشعارات محجوبة بهذا المتصفح. اسمح بيها من إعداداته، أو تابع التنبيهات من لوحتك.','Notifications are blocked in this browser. Allow them in its settings, or follow your alerts in your console.')
+        :d==='off'?L('إذا صار شي، يوصلك إشعار على هذا الجهاز، حتى لو الصفحة مسدودة.','If something happens, this device gets a notification, even with the page closed.')
+        :L('هذا المتصفح ما يدعم الإشعارات. تلقى تنبيهاتك بلوحتك.','This browser does not support notifications. You find your alerts in your console.')}),
+      wa?el('p',{text:L('وتوصلك على واتساب هم.','They reach you on WhatsApp too.')}):'',
+      live.msg.reach?el('p',{class:'form-msg',role:'status',text:live.msg.reach}):'',
+      el('div',{class:'st-foot'},d==='off'?el('button',{class:'btn lime',type:'button','data-start':'alerts-on',text:L('فعّل التنبيهات','Turn on alerts'),onclick:async e=>{e.currentTarget.disabled=true;await reachOn();liveBegin()}}):null,
+        el('button',{class:'btn'+(d==='off'?'':' lime'),type:'button','data-start':'finish',text:d==='off'?L('مو هسه، ورّيني لوحتي','Not now, show my console'):L('ورّيني لوحتي','Show my console'),onclick:async e=>{e.currentTarget.disabled=true;live.msg.reach='';await loadAll();startDone();const h=$('#guard-h');if(h)h.focus({preventScroll:true})}})))}
+  box.replaceChildren(...kids.filter(Boolean));box.hidden=false;
+  if(had){const x=document.getElementById(had);if(x){x.focus({preventScroll:true});if(x.setSelectionRange&&x.tagName==='INPUT')x.setSelectionRange(at??x.value.length,at??x.value.length)}}
+  // after "This is mine" the button is gone: the focus stays at that line
+  const k=live.start&&live.start.focusK;if(k&&(st.added[k]!=='busy')){st.focusK='';const x=$$('#start-panel [data-added],#start-panel [data-add]').find(e=>(e.dataset.added||e.dataset.add)===k);if(x&&(document.activeElement===document.body||!document.activeElement)){x.tabIndex=x.tabIndex<0?-1:x.tabIndex;x.focus({preventScroll:true})}}}
+
+/* ---------- the first thing on the overview: what Armor watches for this business, and what each thing still waits for ---------- */
+function liveGuard(){const box=$('#guard-panel'),o=live.ov;if(!live.ready||startWanted()&&!(live.start&&live.start.more)){box.replaceChildren();box.hidden=true;return}
+  const pages=live.entries.filter(e=>e.kind==='handle'),sites=live.sites,ok=[...pages.filter(p=>p.status==='verified'),...sites.filter(s=>s.verified)].length,all=pages.length+sites.length,
+    bad=o.alerts.filter(a=>(a.level==='danger'||a.level==='warn')&&Date.now()-a.at<7*864e5).length,d=live.dev.state,wa=live.ch&&live.ch.whatsapp==='on',
+    // a watched site is only fine once a scan of it has ended well
+    sTone=s=>{const c=s.scan;return !c||c.status!=='done'?'wait':c.score<60?'bad':'ok'},weak=sites.filter(s=>s.verified&&sTone(s)==='bad').length,unread=sites.some(s=>s.verified&&sTone(s)==='wait');
+  const row=(k,icon,name,text,tone,act,ltr)=>el('li',{'data-guard':k,'data-tone':tone},ico(icon),el('div',{class:'who'},el('b',{dir:ltr?'ltr':null,text:name}),el('span',{text})),act||null);
+  const say=!all?L('بعدها ما نراقب شي إلك. أضف صفحتك أو موقعك.','Nothing of yours is watched yet. Add your page or your site.')
+    :bad?L(bad===1?'أكو تنبيه واحد يستاهل تشوفه.':'أكو '+bad+' تنبيهات تستاهل تشوفها.',bad===1?'One alert is worth a look.':bad+' alerts are worth a look.')
+    :weak?L('موقعك يحتاج شغل. شوف نتيجة فحصه جوه.','Your site needs work. See the result of its scan below.')
+    :ok?L('ماكو تنبيه خطر بآخر 7 أيام.','No serious alert in the last 7 days.'):L('سجّلناها. المراقبة تبدأ بعد ما تتأكد.','They are listed. The watch starts once they are confirmed.');
+  const list=[...pages.map(p=>row('page','two','@'+p.value,(own(PNAME,p.platform)||p.platform)+' · '+(p.status==='verified'?L('ندوّر كل يوم على أسماء تقلّدها، بالمنصات اللي تسمح','we look every day for names that copy it, on the platforms that allow it'):p.status==='rejected'?L('ما كدرنا نتأكد إنها إلك. كلّمنا.','we could not confirm it is yours. Talk to us.'):L('بانتظار فريقنا يتأكد إنها إلك','waiting for our team to confirm it is yours')),p.status==='verified'?'ok':p.status==='rejected'?'bad':'wait',null,true)),
+    ...sites.map(s=>{const c=s.scan,run=runningNow(c);return s.verified?row('site','site',s.domain,run?L('الفحص شغّال…','scanning…'):c&&c.status==='done'?L('آخر فحص ','last scan ')+ago(c.finishedAt)+' · '+c.score+' / 100':c&&c.status==='failed'?L('آخر فحص ما كمل','the last scan did not finish'):L('ما انفحص بعد','not scanned yet'),sTone(s),run?null:el('button',{class:'chipbtn',type:'button','data-guard-act':'scan',text:L('افحصه','Scan it'),onclick:()=>siteAct(s,'scan')}),true)
+      :row('site','site',s.domain,L('باقي خطوة: أثبت إنه إلك','one step left: prove it is yours'),'wait',el('button',{class:'btn',type:'button','data-guard-act':'prove',text:L('كمّل','Finish'),onclick:()=>$('#sites-panel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}),true)}),
+    d==='unknown'&&!live.ch?null:row('alerts','bell',L('التنبيهات','Alerts'),d==='on'?L('توصل على هذا الجهاز','reach this device')+(wa?L(' وعلى واتساب',' and WhatsApp'):''):wa?L('توصل على واتساب','reach you on WhatsApp'):L('تطلع بهذي الصفحة بس','show on this page only'),d==='on'||wa?'ok':'wait',
+      d==='off'?el('button',{class:'btn',type:'button','data-guard-act':'alerts',text:L('فعّلها هنا','Turn on here'),onclick:async e=>{e.currentTarget.disabled=true;await reachOn();liveGuard()}}):null)].filter(Boolean);
+  box.replaceChildren(el('div',{class:'g-top'},el('h2',{id:'guard-h',tabindex:'-1',text:L('شنو يراقب Armor إلك','What Armor watches for you')}),el('p',{'data-guard':'say','data-tone':!all?'wait':bad||weak?'bad':ok&&!unread?'ok':'wait',text:say})),
+    el('ul',{class:'g-list'},list),
+    el('div',{class:'st-foot'},el('button',{class:'btn'+(all?'':' lime'),type:'button','data-guard-act':'more',text:L('+ صفحة أو موقع','+ Page or site'),onclick:startMore}),el('a',{class:'btn',href:'#devices',text:L('+ جهاز','+ Device')})));
+  box.hidden=false}
 
 /* ---------- console: code scan (Trivy in the customer's own GitHub) ---------- */
 const codeBox=(title,text,wrap)=>el('div',{class:'cbx'},el('div',{class:'cbx-h'},el('span',{text:title}),copyBtn(text)),el('pre',{class:wrap?'wrap':'',text:text}));
@@ -3225,7 +3623,7 @@ function liveStart(){
     try{await api('POST','/api/auth/verify',{phone:live.phone,code:$('#g-code').value});live.mode='in';live.example=false;$('#gate-code').hidden=true;$('#g-code').value='';m.textContent='';await loadAll()}
     catch(x){m.textContent=errText(x.code)+(x.data.left!=null?' '+L('باقي '+x.data.left+' محاولات.','Tries left: '+x.data.left+'.'):'')}});
   $('#gate-demo').addEventListener('click',()=>{live.example=true;renderConsole()});
-  $('#c-auth').addEventListener('click',async()=>{if(live.mode==='in'){try{await api('POST','/api/auth/logout')}catch(e){}live.mode='out';live.ov=null;forgetAccount();clearTimeout(live.timer)}live.example=false;renderConsole()});
+  $('#c-auth').addEventListener('click',async()=>{if(live.mode==='in'){try{await api('POST','/api/auth/logout')}catch(e){}live.mode='out';live.ov=null;forgetAccount();dropScan();clearTimeout(live.timer)}live.example=false;renderConsole()});
   liveForm('#bn-form','#bn-msg',()=>api('PATCH','/api/business',{name:$('#bn-name').value}));
   liveForm('#st-form','#st-msg',()=>api('POST','/api/sites',{domain:$('#st-domain').value}));
   liveForm('#ac-form','#ac-msg',()=>api('POST','/api/access',{person:$('#ac-person').value,role:$('#ac-role').value,platform:$('#ac-platform').value,asset:$('#ac-asset').value}));
@@ -3399,7 +3797,7 @@ function heroLive(){const box=$('#hero-live');if(!NS.hero){box.hidden=true;banne
     cp?el('div',{class:'hl-copy','data-hl':'copycat'},el('p',{dir:'auto',text:L(cp.title.ar,cp.title.en)}),el('button',{class:'btn lime',type:'button','data-hl':'takedown',text:L('بلّغ عنه خطوة بخطوة','Report it, step by step'),
       onclick:()=>takeDown({platform:cplat,fake:cat,real,name:r.query.input,url:nsLink(cplat,cat)})})):'',
     ...missed,
-    el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),
+    el('div',{class:'row-btns'},el('a',{class:'btn lime',href:'#check','data-hl':'report',text:L('التقرير الكامل','The full report'),onclick:()=>{NS.jump=true}}),el('a',{class:'btn',href:'#console','data-hl':'watch',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day'),onclick:()=>keepScan(NS.id,r.query)}),
       el('button',{class:'btn',type:'button','data-hl':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,NS.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))})))}
 /* A fake-page report on the help form, filled in from the report: the copycat's link and the business's own page. */
 function reportFake(platform,handle,real){goPage('help-fake');
@@ -3432,7 +3830,7 @@ function renderName(){heroLive();const s=NS,v=s.view;
     r.instagram?rb(L('انستغرام','Instagram'),el('p',{text:L('انستغرام ما يسمح لأحد يسأله من برّه. افتح هذي الأسماء وشوف إذا أحد ينتحل @'+r.instagram.handle+':','Instagram lets nobody ask it from outside. Open these names and see whether anyone poses as @'+r.instagram.handle+':')}),
       el('div',{class:'ns-ig'},r.instagram.names.map(n=>el('a',{href:'https://www.instagram.com/'+n+'/',target:'_blank',rel:'noopener noreferrer',dir:'ltr',text:'@'+n})))):null,
     limits.length?rb(L('اللي ما شفناه','What we could not see'),doList(limits.map(k=>L(...NLIMIT[k])))):null,
-    rb(L('الخطوة الجاية','Next'),el('div',{class:'kv'},el('a',{class:'btn solid',href:'#plans',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day')}),none?null:el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
+    rb(L('الخطوة الجاية','Next'),el('p',{text:L('افتح حساب مجاني برقم هاتفك، وتختار من هذي النتيجة شنو نراقب إلك.','Open a free account with your phone number, and pick from this result what we watch for you.')}),el('div',{class:'kv'},el('a',{class:'btn lime',href:'#console','data-ns':'watch',text:L('خلّي Armor يراقبكم كل يوم','Let Armor watch you every day'),onclick:()=>keepScan(s.id,r.query)}),none?null:el('button',{class:'btn',type:'button','data-ns':'card',text:L('بطاقة للمشاركة','A card to share'),onclick:async()=>picShow(await picScan(r,s.id),'armor-check.png',L('بطاقة فحص Armor','Your Armor card'))}),
       copyBtn(location.origin+location.pathname+'?scan='+s.id+'#check'),el('span',{class:'term-note',text:L('انسخ رابط التقرير وشاركه','Copy the report link to share it')}))),
     rb(null,el('details',{},el('summary',{text:L('شلون اشتغل الفحص ('+v.log.length+' خطوة، '+Math.round(r.took/1000)+' ثانية)','How the scan worked ('+v.log.length+' steps, '+Math.round(r.took/1000)+' seconds)')}),nsLog(v.log,false))))}
 function pageTestsStart(){
@@ -3441,8 +3839,8 @@ function pageTestsStart(){
   $('#dv-pick').addEventListener('click',()=>$('#dv-file').click());
   $('#dv-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runDevices(f)});
   $('#cc-form').addEventListener('submit',e=>{e.preventDefault();runCopycat()});
-  if(API)api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();/* the leak test is offered only while it is switched on */$('[data-tool=leak]').hidden=j.leak!==true;if(j.leak===true&&location.hash==='#check-leak')pickTool('leak');if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
-    if(j.telegram){const a=$('#tg-bot');a.href='https://t.me/'+j.telegram;a.hidden=false}$('#mp-row').hidden=!j.ai;if(AIX.phase==='off')AIX.key=null}).catch(()=>{})}
+  if(API)aiKnown=api('GET','/api/checkup').then(j=>{PT.on=j;renderDev();/* the leak test is offered only while it is switched on */$('[data-tool=leak]').hidden=j.leak!==true;if(j.leak===true&&location.hash==='#check-leak')pickTool('leak');$('#msg-bots').hidden=!j.bot&&!j.telegram;if(j.bot){const a=$('#wa-bot');a.href='https://wa.me/'+j.bot;a.hidden=false}
+    if(j.telegram){const a=$('#tg-bot');a.href='https://t.me/'+j.telegram;a.hidden=false}$('#mp-row').hidden=$('#mp-pick').hidden=!j.ai;if(AIX.phase==='off')AIX.key=null}).catch(()=>{})}
 
 /* ---------- help: a stolen page, a fake page, following a case. The steps are the platforms' own; Armor's team follows up on WhatsApp. ---------- */
 const HP={stolen:{plat:'instagram',login:'no',i:0,steps:{},back:false,secured:[],made:null,handle:'',err:''},fake:{plat:'instagram',res:null,err:''},track:{phase:'idle'}};
@@ -3735,7 +4133,7 @@ function sayTab(){const t=$('.tab[aria-current=page] span');$('#c-here').textCon
 
 /* A browser may keep showing an old copy of this page for ten minutes after a release. Ask which build is current
    (never from the cache) and, when it is not this one, load a fresh copy once. */
-function freshCopy(){const b0=$('#build'),mine=b0&&b0.dataset.build;if(!mine||!/^https?:$/.test(location.protocol))return;
+function freshCopy(){/* a message that is just arriving from the Share menu would be lost by a reload */if(/[?&]shared=1/.test(location.search))return;const b0=$('#build'),mine=b0&&b0.dataset.build;if(!mine||!/^https?:$/.test(location.protocol))return;
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const b=j&&typeof j.build==='string'&&/^[\w.-]{1,40}$/.test(j.build)?j.build:null;
     if(!b||b===mine)return;let seen;try{seen=sessionStorage.getItem('armor_build');sessionStorage.setItem('armor_build',b)}catch(e){return}
     if(seen===b)return;const u=new URL(location.href);u.searchParams.set('b',b);location.replace(u.href)}).catch(()=>{})}
@@ -3743,15 +4141,22 @@ function start(saved){
   freshCopy();
   if(saved&&typeof saved==='object')for(const k of['lang','checks','revoked','wires','msg','regq','dom'])if(saved[k]!=null)state[k]=saved[k];
   state.wires=state.wires.filter(w=>WTYPE[w.type]);
-  if(state.msg==null)state.msg=EX[0];$('#msg').value=state.msg;$('#rg-q').value=state.regq;
+  if(state.msg==null)state.msg='';$('#msg').value=state.msg;$('#rg-q').value=state.regq;
   $$('[data-lang-toggle]').forEach(b=>b.addEventListener('click',()=>{const at=$$('#home>section').find(x=>x.offsetParent&&x.getBoundingClientRect().bottom>innerHeight*.4),y=at&&at.getBoundingClientRect().top;state.lang=state.lang==='en'?'ar':'en';applyLang();
     // the browser's own correction would come on top of this one, so it waits a moment
     if(at&&scrollY>0){root.style.overflowAnchor='none';const keep=()=>scrollBy({top:at.getBoundingClientRect().top-y,behavior:'instant'});keep();requestAnimationFrame(()=>{keep();setTimeout(()=>{root.style.overflowAnchor=''},200)})}}));
-  $('#chk-form').addEventListener('submit',e=>{e.preventDefault();runCheck(true)});
+  $('#chk-form').addEventListener('submit',e=>{e.preventDefault();pasteCheck()});
+  $('#r-copy').addEventListener('click',async e=>{const b=e.currentTarget,say=(a,n)=>b.textContent=L(a,n);try{await navigator.clipboard.writeText(lastWarn);say('انتسخ','Copied')}catch(x){say('ما انتسخ','Not copied')}setTimeout(()=>say('انسخ التنبيه','Copy the warning'),2000)});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;$('#msg-inst').hidden=false});
+  addEventListener('appinstalled',()=>{shareReady();INST=null;$('#msg-inst').hidden=true});
+  $('#msg-install').addEventListener('click',async()=>{if(!INST)return;await shareReady();INST.prompt();try{await INST.userChoice}catch(e){}INST=null;$('#msg-inst').hidden=true});
+  if(matchMedia('(display-mode:standalone)').matches)shareReady();
+  takeShared();
   $('#mp-pick').addEventListener('click',()=>$('#mp-file').click());$('#mp-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';runMsgPicture(f)});
+  $('#ck-more').open=innerWidth>720;
   $('#lw-form').addEventListener('submit',e=>{e.preventDefault();const v=$('#lw-email').value.trim();watchAct(async()=>{await api('POST','/api/leakwatch',{email:v});$('#lw-email').value=''})});
-  $('#msg').addEventListener('input',e=>{state.msg=e.target.value});
-  $$('[data-ex]').forEach(b=>b.addEventListener('click',()=>{$('#msg').value=EX[+b.dataset.ex];runCheck(true)}));
+  $('#msg').addEventListener('input',e=>{state.msg=e.target.value;help();if(!oldAsk){oldAsk=true;runCheck()}else msgButton()});
+  $$('[data-ex]').forEach(b=>b.addEventListener('click',()=>{$('#msg').value=EX[+b.dataset.ex];state.after=null;help();runCheck(true);toResult()}));
   $('#ai-btn').addEventListener('click',askClaude);
   $('#dom').value=state.dom;$('#dom').addEventListener('input',e=>{state.dom=e.target.value});
   $('#dom-form').addEventListener('submit',e=>{e.preventDefault();runDomain()});
