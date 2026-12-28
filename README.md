@@ -116,7 +116,8 @@ Three cards right under the logos, from one side of the page to the other: **tes
 
 Three of the checks (`#check-leak`, `#check-dev`, `#check-copy`) also talk to the Armor API, and need no sign-in:
 
-- **Leaks** (off for now: the tab shows only while the API says the test is on, and the console's leak watch says it is temporarily unavailable): the visitor types an email address; the API asks a public breach database and the page shows which leaks held it and whether a password leaked.
+- **Leaks** ("Is my email leaked?"; off for now: the tab shows only while the API says the test is on, which needs `LEAK_API_KEY` there; the console's leak watch says it is temporarily unavailable): the visitor types an email address; the API asks a public breach database and the page shows which leaks held it and whether a password leaked. The database is not named to visitors.
+- **An email address typed into the domain check** (`#check-dom`, "Fake email in my name"): the address of a mail provider such as Gmail is never judged as if the visitor owned gmail.com, and nothing is asked anywhere. The page says so and offers the leak check for that same address, one tap away, when it is on (`MAILBOX`, `#dom-mail`).
 - **Devices**: the visitor uploads a screenshot of their own "where you're logged in" screen. The page shrinks it to a JPEG under 900 KB in the browser, the API has an AI model read it, and the page lists the devices and marks the ones worth a look.
 - **Copycats**: the visitor types a page name; the page shows look-alike names found taken on TikTok, Telegram, YouTube, Snapchat or Linktree (each only when that platform answered the server clearly; otherwise it is named as not checked) or known to Armor's registry, and a list of names to open on Instagram, which no outside tool can search.
 

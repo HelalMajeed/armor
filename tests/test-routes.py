@@ -662,6 +662,44 @@ async def main():
             ok(('Mark as removed' in before and 'Marked as removed' in after) if en else ('شلته، سجّلها' in before and 'مسجّل إن وصول وكالة الإعلانات السابقة انشال' in after), 'example console: removing a person is recorded, in ' + ('English' if en else 'Arabic'))
             ok(not re.search('Revoke access|Access revoked|Restore access|اقطع الوصول|الوصول مقطوع|انقطع وصول|رجّع الوصول', before + after), 'example console: no tap cuts a person off, in ' + ('English' if en else 'Arabic'))
 
+        # an email address in the domain check: a personal one is not the domain of a business, and the leak check is one tap away
+        LEAKED = {'level': 'danger', 'total': 1, 'withPasswords': 1, 'breaches': [{'name': 'ShopDump', 'year': 2023, 'data': ['passwords', 'emails'], 'password': 'plain'}], 'source': 'XposedOrNot'}
+        for on in (True, False):
+            for w in (390, 1440):
+                who, sent, asked = f'email in the domain check, {w}, leak check {"on" if on else "off"}', [], []
+                pg = await page('#check-dom', w=w, h=800, apis={'/api/checkup': {'leak': on, 'ai': False}, '/api/checkup/leak': LEAKED}, sent=sent)
+                pg.on('request', lambda q, asked=asked: asked.append(q.url))
+                await pg.fill('#dom', 'Someone.Here@Gmail.com')
+                await pg.press('#dom', 'Enter')
+                await pg.wait_for_timeout(300)
+                said = await pg.inner_text('#dom-result')
+                ok('مو دومين' in said and 'DMARC' not in said and not await visible(pg, '#dom-fix') and not await visible(pg, '#dom-cta'), who + ': a Gmail address is not judged as if gmail.com were the business')
+                ok(not [u for u in asked if 'dns' in u or 'omeone' in u.lower()] and not sent, who + ': and nothing is asked anywhere, nor is the address sent')
+                ok(await visible(pg, '#dom-leak') == on and ('متوقف' in said) == (not on) and await visible(pg, '#dom-mail a[href="#check-dev"]') == (not on), who + ': it offers the leak check when there is one, and says so when there is not')
+                ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), who + ': it fits')
+                if on:
+                    await pg.click('#dom-leak')
+                    await pg.wait_for_timeout(400)
+                    v = await pg.inner_text('#lk-result')
+                    ok(await visible(pg, '#pt-leak') and await pg.input_value('#lk-email') == 'Someone.Here@Gmail.com' and sent == ['POST /api/checkup/leak'] and 'ShopDump' in v, who + ': one tap checks that same address for leaks')
+                    ok('posedOrNot' not in await pg.inner_text('body') and 'omeone' not in pg.url, who + ': the database is not named, and the address is in no address bar')
+                ok(not pg.errs, who + ': no script errors ' + ' '.join(pg.errs))
+            for typed, judged in (('gmail.com', False), ('me@hotmail.com', False), ('me@yahoo.co.uk', False), ('info@yourshop.iq', True), ('yourshop.iq', True), ('live.iq', True), ('mail.iq', True)):
+                asked = []
+                pg = await page('#check-dom', w=390, h=800, apis={'/api/checkup': {'leak': on, 'ai': False}}, sent=[])
+                pg.on('request', lambda q, asked=asked: asked.append(q.url))
+                await pg.fill('#dom', typed)
+                await pg.press('#dom', 'Enter')
+                await pg.wait_for_timeout(300)
+                ok(bool([u for u in asked if 'dns' in u]) == judged and await visible(pg, '#dom-leak') == (on and '@' in typed), f'{typed}, leak check {"on" if on else "off"}: {"a domain of a business is checked" if judged else "a mail provider is not"}, and an address can go on to the leak check')
+        pg = await page('#check-dom', w=390, h=800, leak=True)
+        await pg.click('.bar [data-lang-toggle]')
+        await pg.fill('#dom', 'me@gmail.com')
+        await pg.press('#dom', 'Enter')
+        await pg.wait_for_timeout(300)
+        ok('not your business domain' in await pg.inner_text('#dom-result') and not re.search('[\u0600-\u06ff]', await pg.inner_text('#dom-result')), 'the same in English')
+        ok('Is my email leaked?' in await pg.inner_text('.picker') and 'Fake email in my name' in await pg.inner_text('.picker'), 'the two email checks are told apart by their names')
+
         # a message someone is not sure about: paste, one answer, what to do
         SCAM = 'هلو، دزيتلك رمز تحقق بالغلط على رقمك، ممكن تدزلياه؟ https://code-iq.example.top/x'
         q = "s=>document.querySelector(s).textContent.trim()"
