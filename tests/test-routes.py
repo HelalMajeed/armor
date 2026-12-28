@@ -1,7 +1,7 @@
 """The site's pages, in a real browser: every address, Back and Forward, the scan's wording, tabs by keyboard, and the phone bar.
 Needs Playwright (pip install playwright) and Chrome. The API is a stand-in inside this test; nothing leaves the computer.
 Run: python3 tests/test-routes.py [path to Chrome]"""
-import asyncio, functools, http.server, os, re, shutil, sys, threading
+import asyncio, functools, http.server, os, re, shutil, sys, threading, time
 from playwright.async_api import async_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -63,7 +63,7 @@ async def main():
                 q = u.split(':3100')[1].split('?')[0]
                 if apis is not None and r.request.method != 'GET': sent.append(r.request.method + ' ' + q)
                 if callable(apis):
-                    code, j = apis(r.request.method, q, r.request.post_data_json if r.request.post_data else {})
+                    code, j = apis(r.request.method, q, {} if 'picture' in q or not r.request.post_data else r.request.post_data_json)
                     return await r.fulfill(status=code, json=j, headers=h)
                 if apis and q in apis: return await r.fulfill(status=200 if apis[q] != 'broken' else 500, json=apis[q] if apis[q] != 'broken' else {'error': 'server'}, headers=h)
                 if apis: return await r.fulfill(status=404, json={'error': 'not_found'}, headers=h)
@@ -716,6 +716,15 @@ async def main():
         await pg.fill('#msg', 'كلام عادي هنا. ' * 500 + SCAM)
         await pg.click('#msg-go')
         ok(await pg.evaluate("document.querySelector('#result').dataset.level") == 'danger', 'message check: a long message is read to its end')
+        await pg.fill('#msg', 'كلام عادي هنا. ' * 400 + 'Send me a photo of your ID')
+        await pg.click('#msg-go')
+        ok('مو متأكدين' in await pg.evaluate(q, '#r-title'), 'message check: a request at the end of a long message is seen')
+        await pg.fill('#msg', 'كلام عادي هنا. ' * 3000)
+        await pg.click('#msg-go')
+        ok('أول 40' in await pg.evaluate(q, '#r-how') and await visible(pg, '#r-how'), 'message check: a message too long to read whole says so')
+        await pg.fill('#msg', 'صورج كلها يمي إذا ما تحولين 500 ألف لليل أنشرها لأهلج')
+        await pg.click('#msg-go')
+        ok(not await visible(pg, '#r-wrong'), 'message check: blackmail offers no way to send the message on')
         ok(await pg.evaluate("(e=>!e.closest('[aria-live]:not([role=status])')&&e.offsetParent!==null&&e.textContent.length>5)(document.querySelector('#r-say'))") and not await pg.evaluate("document.querySelector('#result').hasAttribute('aria-live')"), 'message check: a screen reader hears the verdict once')
         # the AI second reading may name the trick, from the page's own list only
         said = {'level': 'danger', 'reasons': [], 'links': [], 'ai': True, 'kind': 'job'}
@@ -780,6 +789,15 @@ async def main():
                 await pg.click('#mp-send')
                 await pg.wait_for_timeout(700)
                 ok([x for x in sent if 'picture' in x] and await pg.input_value('#msg') == SCAM and await pg.evaluate(q, '#r-kind') == 'سرقة حساب بالرمز', 'share menu: one tap reads the picture and checks it')
+                pg = await page('', w=390, h=844, apis=lambda m, u, b: (429, {'error': 'too_many'}) if 'picture' in u else (200, {'leak': False, 'ai': True}) if u == '/api/checkup' else (404, {}), sent=[])
+                await pg.evaluate(PIC.replace("text:''", "text:'دزلي رمز التحقق اللي وصلك'"))
+                await pg.goto('about:blank')
+                await pg.goto(base + '?shared=1#check-msg')
+                await pg.wait_for_timeout(900)
+                ok(await pg.input_value('#msg') == 'دزلي رمز التحقق اللي وصلك' and await visible(pg, '#mp-send'), 'share menu: words that came with a picture are checked too')
+                await pg.click('#mp-send')
+                await pg.wait_for_timeout(700)
+                ok(await visible(pg, '#mp-send') and await visible(pg, '#mp-msg'), 'share menu: when the picture could not be read, it can be tried again')
             else: ok('انسخ' in await pg.evaluate(q, '#msg-help') and await visible(pg, '#msg-help'), 'share menu: with picture reading off, it says to copy the text')
         PUT = "at=>caches.open('armor-shared').then(c=>c.put('/shared/text',new Response(JSON.stringify({text:'قديمة',at}))))"
         for where, at in (('/?shared=1#check-msg', "Date.now()-9e5"), ('/#check-msg', 'Date.now()')):
@@ -793,16 +811,18 @@ async def main():
         class Account:
             """A stand-in server that remembers: signed in or not, the name, the pages, the sites, the ticks."""
             def __init__(me, **k):
-                me.inn, me.name, me.pages, me.sites, me.done, me.alerts, me.people, me.scans, me.refuse = False, '', [], [], set(), [], [], 0, ''
+                me.inn, me.name, me.pages, me.sites, me.done, me.alerts, me.people, me.scans, me.refuse, me.wires, me.fail, me.running = False, '', [], [], set(), [], [], 0, '', [], (), False
                 me.__dict__.update(k)
             def __call__(me, m, q, b):
                 if q == '/api/checkup': return 200, {'leak': False, 'ai': False}
                 if q == '/api/namescan': me.scans += 1; return 200, {'id': SID}
+                if q.startswith('/api/namescan/') and me.running: me.tick = getattr(me, 'tick', 0) + 1; return 200, {'status': 'running', 'log': [T(f'خطوة {me.tick}', f'step {me.tick}')]}
                 if q.startswith('/api/namescan/'): return 200, scan(pages=[MINE], sites=[{'domain': 'dijla.example', 'final': 'dijla.example', 'title': '', 'how': 'named', 'https': True}])
                 if q == '/api/auth/code': return 200, {'ok': True, 'devCode': '123456'}
                 if q == '/api/auth/verify': me.inn = True; return 200, {'ok': True}
                 if q == '/api/auth/logout': me.inn = False; return 200, {'ok': True}
                 if not me.inn: return 401, {'error': 'signed_out'}
+                if q in me.fail: return 500, {'error': 'server_error'}
                 CK = [('c1', 22, 'التحقق بخطوتين', 'Two-step login'), ('c2', 18, 'شلنا الموظفين السابقين', 'Former staff are removed')]
                 if q == '/api/business': me.name = b['name']; return 200, {'name': me.name}
                 if q == '/api/checklist': (me.done.add if b['done'] else me.done.discard)(b['id']); return 200, {'ok': True}
@@ -821,7 +841,7 @@ async def main():
                     return 200, me.pages[-1]
                 if q == '/api/registry': return 200, {'entries': me.pages, 'link': None, 'copycats': []}
                 if q == '/api/access': return 200, {'platforms': {}, 'people': me.people}
-                if q == '/api/tripwires': return 200, {'tripwires': []}
+                if q == '/api/tripwires': return 200, {'tripwires': me.wires}
                 if q == '/api/leakwatch': return 200, {'watching': False, 'emails': [], 'limit': 0}
                 if q == '/api/summary': return 200, {'weekly': True, 'lastAt': None, 'channels': {'whatsapp': 'not_in_plan', 'push': 0}, 'preview': T('ابدأ باسم مشروعك', 'Start with your name')}
                 return 404, {'error': 'not_found'}
@@ -921,6 +941,73 @@ async def main():
             pg = await page('#console', apis=me, sent=[])
             await pg.wait_for_timeout(300)
             ok(await visible(pg, '#start-panel') and await visible(pg, '#al-list') and await visible(pg, '#c-tabs'), f'an account with {what} is never hidden behind the start')
+        # an account that already has something: a server hiccup, or data of another kind, never puts the start in its way
+        PAGE1 = {'id': 'r1', 'kind': 'handle', 'platform': 'instagram', 'value': 'dijla', 'status': 'verified', 'createdAt': 1}
+        for down in ('/api/sites', '/api/registry', '/api/access', '/api/tripwires'):
+            me = Account(inn=True, name='Dijla', pages=[PAGE1], fail=(down,))
+            pg = await page('#console', apis=me, sent=[])
+            await pg.wait_for_timeout(300)
+            ok(not await visible(pg, '#start-panel') and await visible(pg, '#c-tabs') and await visible(pg, '#c-sync') and 'بعدها ما نراقب' not in await pg.inner_text('#pane-console'), f'{down} fails on opening: the account is not taken for a new one, and nothing untrue is said about it')
+            me.fail = ()
+            await pg.evaluate("window.dispatchEvent(new Event('pageshow'))")
+            await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+            await pg.wait_for_timeout(300)
+            ok(not await visible(pg, '#start-panel') and await visible(pg, '#c-tabs'), f'{down} fails, then a language switch: still the whole console')
+        for what, me in (('ticked steps', Account(inn=True, done={'c1'})), ('a decoy', Account(inn=True, wires=[{'id': 'w1', 'kind': 'email', 'label': 'x', 'value': 'a@b.example', 'hits': 1, 'lastHit': 1, 'createdAt': 1}])), ('a name', Account(inn=True, name='Dijla'))):
+            pg = await page('#console', apis=me, sent=[])
+            await pg.wait_for_timeout(300)
+            ok(await visible(pg, '#c-tabs') and await visible(pg, '.hud'), f'an account with only {what} is never hidden behind the start')
+        old = {'id': 'a', 'kind': 'x', 'level': 'danger', 'text': T('تنبيه', 'An alert'), 'read': False, 'at': int(time.time() * 1000) - 8 * 864 * 10 ** 5}
+        SITE = lambda n: {'id': 's1', 'domain': 'dijla.example', 'verified': True, 'scan': {'id': 'k', 'status': 'done' if n else 'failed', 'score': n, 'finishedAt': 1}, 'proof': {}}
+        for what, me, tone, has in (('an old alert', Account(inn=True, name='D', pages=[PAGE1], alerts=[old]), 'ok', 'آخر 7 أيام'), ('a site that scored 12', Account(inn=True, name='D', sites=[SITE(12)]), 'bad', 'يحتاج شغل'), ('a site whose scan failed', Account(inn=True, name='D', sites=[SITE(0)]), 'wait', 'ما كمل')):
+            pg = await page('#console', apis=me, sent=[])
+            await pg.wait_for_timeout(400)
+            ok(await pg.get_attribute('[data-guard=say]', 'data-tone') == tone and has in await pg.inner_text('#guard-panel'), f'what Armor watches, {what}: it promises no more than it knows ({await pg.inner_text("[data-guard=say]") if await visible(pg, "[data-guard=say]") else "nothing"})')
+        # a phone keyboard at work in the hand field while the scan runs
+        me = Account(inn=True, running=True)
+        pg = await page('#console', w=320, h=700, apis=me, sent=[])
+        await pg.wait_for_timeout(300)
+        ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), 'the start fits a phone 320 wide, question 1')
+        await pg.fill('#start-q', 'dijla')
+        await pg.click('#start-panel [type=submit]')
+        await pg.wait_for_timeout(500)
+        ok(await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), 'the start fits a phone 320 wide, question 2')
+        await pg.fill('#start-add', '@dijla')
+        await pg.evaluate("(e=>{e.focus();e.setSelectionRange(2,2);window.field=e;window.log1=document.querySelector('.st-log').textContent})(document.querySelector('#start-add'))")
+        await pg.wait_for_timeout(1700)
+        ok(await pg.evaluate("[window.field.isConnected,window.field.selectionStart,document.activeElement===window.field,document.querySelector('.st-log').textContent!==window.log1]") == [True, 2, True, True], 'while the scan runs its news changes, and the field being typed in is left alone')
+        await pg.evaluate("window.field.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}))")
+        me.running = False
+        await pg.wait_for_timeout(1700)
+        ok(await pg.evaluate("window.field.isConnected"), 'and a word half typed on a phone keyboard is not broken off when the scan ends')
+        await pg.evaluate("window.field.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}))")
+        await pg.wait_for_timeout(300)
+        k = await pg.get_attribute('[data-add^="page:"]', 'data-add')
+        ok(bool(k), 'the results show as soon as the word is finished')
+        await pg.focus(f'[data-add="{k}"]')
+        await pg.keyboard.press('Enter')
+        await pg.wait_for_timeout(400)
+        ok(await pg.evaluate("document.activeElement.dataset.added") == k, 'after "This is mine" the focus stays at that page')
+        # the browser keeps nothing: the start can still be ended
+        pg = await page('#console', apis=Account(inn=True), sent=[])
+        await pg.evaluate("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
+        await pg.wait_for_timeout(200)
+        await pg.click('[data-start=skip]')
+        await pg.wait_for_timeout(500)
+        ok(not await visible(pg, '#start-panel') and await visible(pg, '#c-tabs'), 'with the browser storage blocked, a skip is still a skip')
+        # signed out elsewhere: the check made here does not wait for the next person
+        me = Account()
+        pg = await page('#check-name', apis=me, sent=[])
+        await pg.fill('#ns-q', 'dijla')
+        await pg.press('#ns-q', 'Enter')
+        await pg.wait_for_selector('[data-ns=watch]')
+        await pg.click('[data-ns=watch]')
+        await pg.wait_for_timeout(300)
+        await sign_in(pg)
+        me.inn = False
+        await pg.click('#start-panel [type=submit]')
+        await pg.wait_for_timeout(400)
+        ok(await visible(pg, '#gate-phone') and not await visible(pg, '#gate-from') and await pg.evaluate("sessionStorage.getItem('armor-from')") is None, 'signed out from elsewhere: the check is forgotten too')
         me, sent = Account(), []
         pg = await page('#check-name', apis=me, sent=sent)
         await pg.fill('#ns-q', 'dijla')

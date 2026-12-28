@@ -751,7 +751,7 @@ html{scroll-padding-top:88px}
 .gate-ex{position:relative;margin-top:22px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:13px 14px} .gate-ex .ic{width:34px;height:34px;background:var(--lime);border-radius:8px;padding:5px} .gate-ex p{margin:0;display:grid;gap:1px;font-size:.92rem;line-height:1.55} .gate-ex small{position:absolute;top:-11px;inset-inline-end:14px;background:var(--ink);color:#fff;padding:1px 9px;font-size:.78rem}
 /* the start: only the step at hand */
 #pane-console.first>:not(#start-panel){display:none!important} #pane-console.first #start-panel{max-width:660px;margin-inline:auto}
-#start-panel{border:1.5px solid var(--ink);padding:clamp(16px,2.6vw,28px);margin-bottom:18px;display:grid;gap:12px;justify-items:stretch} #start-panel[hidden]{display:none} #start-panel>p{margin:0;line-height:1.7} #start-panel h2{margin:0;font:900 clamp(1.4rem,3.4vw,1.9rem)/1.35 var(--body);outline:0} #start-panel .chipbtn{justify-self:start}
+#start-panel{grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ink);padding:clamp(16px,2.6vw,28px);margin-bottom:18px;display:grid;gap:12px;justify-items:stretch} #start-panel[hidden]{display:none} #start-panel>p{margin:0;line-height:1.7} #start-panel h2{margin:0;font:900 clamp(1.4rem,3.4vw,1.9rem)/1.35 var(--body);outline:0} #start-panel .chipbtn{justify-self:start}
 .st-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap} .st-top:empty{display:none} .st-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px 16px;flex-wrap:wrap} .st-steps li{display:flex;gap:7px;align-items:center;font-size:.88rem;opacity:.6} .st-steps b{width:22px;height:22px;display:grid;place-content:center;border:1.5px solid var(--ink);font:700 .78rem/1 var(--mono)} .st-steps [aria-current]{opacity:1;font-weight:800} .st-steps [aria-current] b,.st-steps .past b{background:var(--ink);color:var(--lime)}
 .st-form{display:flex;gap:10px;flex-wrap:wrap} .st-form input,.st-form select{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;padding:.62em .8em;font:500 1.05rem/1.4 var(--body);min-width:0;flex:1 1 210px} .st-form select{flex:0 1 auto;font-size:1rem} .st-form.add{border-top:1px solid rgba(0,0,0,.2);padding-top:14px;align-items:center} .st-form .lab{flex-basis:100%;font-weight:700;font-size:.95rem} .st-form.add input{flex-basis:150px;font-size:1rem}
 #start-panel .st-found,.g-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-block:1px solid rgba(0,0,0,.2)} .st-found li,.g-list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.14)} .st-found li:last-child,.g-list li:last-child{border-bottom:0} .st-found .who,.g-list .who{display:grid;gap:1px;flex:1 1 170px;min-width:0} .st-found .who b,.g-list .who b{overflow-wrap:anywhere;justify-self:start} .st-found .who span,.g-list .who span{font-size:.9rem;line-height:1.55} .st-ok{font-weight:800;color:#1d6b1d}
@@ -1182,7 +1182,7 @@ html{scroll-padding-top:88px}
     </nav>
     <p class="say" data-en="Nothing is unhackable. We make it hard, and we catch it fast.">ماكو نظام ما ينخترق. نخلّيه صعب، ونكشفه بسرعة.</p>
     <svg class="foot-lg" role="img" aria-label="Armor" viewBox="0 0 1130.4 240"><use href="#lg"/></svg>
-    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.2">build 2026-12-28.2</span>
+    <span class="mono" id="build" dir="ltr" data-build="2026-12-28.3">build 2026-12-28.3</span>
   </div>
 </footer>
 <nav class="dock" aria-label="روابط سريعة" data-al-en="Quick links">
@@ -2380,10 +2380,12 @@ async function takeShared(){const want=new URLSearchParams(location.search).get(
   try{if(!await caches.has(SHARED))return;const c=await caches.open(SHARED),t=await c.match('/shared/text'),p=await c.match('/shared/picture');
     if(t){const j=await t.json();text=String(j.text||'');at=+j.at||0}if(p)pic=await p.blob();await caches.delete(SHARED)}catch(e){try{await caches.delete(SHARED)}catch(x){}}
   if(!want||Math.abs(Date.now()-at)>KEEP)return;
-  if(pic&&pic.size){await aiKnown;
-    if(!(PT.on&&PT.on.ai)){help('قراءة الصور بعدها ما مفعّلة. انسخ نص الرسالة والصقه هنا.','Picture reading is not switched on yet. Copy the text of the message and paste it here.');return}
+  if(pic&&pic.size){if(text&&text.trim()){$('#msg').value=text.slice(0,4000);state.after=null;runCheck(true)}
+    help('وصلت الصورة. لحظة…','The picture arrived. One moment…');await aiKnown;help();
+    if(!PT.on){help('ما كدرنا نوصل لخادمنا. انسخ نص الرسالة والصقه هنا.','We could not reach our server. Copy the text of the message and paste it here.');return}
+    if(!PT.on.ai){help('قراءة الصور بعدها ما مفعّلة. انسخ نص الرسالة والصقه هنا.','Picture reading is not switched on yet. Copy the text of the message and paste it here.');return}
     // reading it means sending it to the server, so that waits for a tap
-    const b=$('#mp-send');b.hidden=false;b.onclick=()=>{b.hidden=true;runMsgPicture(new File([pic],'shared',{type:pic.type}))};b.focus({preventScroll:true});return}
+    const b=$('#mp-send');b.hidden=false;b.onclick=async()=>{b.hidden=true;await runMsgPicture(new File([pic],'shared',{type:pic.type}));if(MP.phase==='err')b.hidden=false};b.focus({preventScroll:true});return}
   if(!text||!text.trim())return;text=text.slice(0,4000);$('#msg').value=text;state.after=null;runCheck(true);toResult();await aiKnown;if(PT.on&&PT.on.ai&&$('#msg').value===text&&AIX.phase==='off'){AIX.key=null;runCheck(true)}}
 /* ---------- checker ---------- */
 const SITE_MSG='https://armor.radiant-iraq.com/#check-msg',MARK={danger:'✕',warn:'!',clear:'–',empty:''};
@@ -2407,14 +2409,14 @@ async function pasteCheck(){const m=$('#msg');help();
   state.after=null;runCheck(true);toResult()}
 function toResult(){$('#result').scrollIntoView({behavior:still?'auto':'smooth',block:innerWidth<=900?'start':'nearest'})}
 /* The engine reads 4000 characters at a time; a longer message is read in pieces that overlap, and its worst piece is the answer. */
-function readAll(text){let r=Engine.analyze(text.slice(0,4000));for(let i=3700;i<Math.min(text.length,40000);i+=3700){const x=Engine.analyze(text.slice(i,i+4000));if(x.score>r.score)r=x}return r}
+function readAll(text){let r=Engine.analyze(text.slice(0,4000));for(let i=3700;i<Math.min(text.length,40000);i+=3700){const x=Engine.analyze(text.slice(i,i+4000));if(x.score>r.score||x.score===r.score&&!r.asks.length&&x.asks.length)r=x}return r}
 let oldAsk=false;
 function runCheck(ask){if(ask===true)oldAsk=false;const text=oldAsk?'':$('#msg').value;if(!oldAsk)state.msg=text;const r=readAll(text),box=$('#result');msgButton();if(helpNow)help(...helpNow);
   if(ask===true&&AIX.key!==text)aiSecond(text,r);
   const mine=AIX.key===text,ai=mine&&AIX.phase==='done'?AIX.res:null,lvl=ai&&RANK[ai.level]>RANK[r.level]?ai.level:r.level,raised=lvl!==r.level;box.dataset.level=lvl;
   const k=own(Engine.KINDS,r.kind||(raised?ai.kind:null)),risky=lvl==='danger'||lvl==='warn';
   const ask1=lvl==='clear'&&Engine.ASK.what[r.asks[0]];$('#r-mark').textContent=ask1?'?':MARK[lvl];$('#r-title').textContent=ask1?L(...Engine.ASK.say).replace('{x}',L(...ask1)):L(...VERDICT[lvl]);$('#r-kind').hidden=!k;$('#r-kind').textContent=k?L(...k.n):'';
-  const how=k?L(...k.how):r.weak?L('نفهم الكردي شوية بس، فهذا الجواب ضعيف. خلّي شخص تثق بيه يشوفها.','We understand only a little Kurdish, so this answer is weak. Let someone you trust look at it.'):'';$('#r-how').textContent=how;$('#r-how-b').hidden=!how;
+  const how=k?L(...k.how):r.weak?L('نفهم الكردي شوية بس، فهذا الجواب ضعيف. خلّي شخص تثق بيه يشوفها.','We understand only a little Kurdish, so this answer is weak. Let someone you trust look at it.'):text.length>40000?L('الرسالة طويلة كلش. قرينا أول 40 ألف حرف بس.','The message is very long. We read only its first 40,000 characters.'):'';$('#r-how').textContent=how;$('#r-how-b').hidden=!how;
   $('#r-links').replaceChildren(...r.links.map(l=>el('li',{},el('span',{class:'raw',text:l.raw.length>110?l.raw.slice(0,110)+'…':l.raw}),
     el('span',{class:'dest'},'→ ',el('b',{text:l.reg,style:l.official?'background:#C4FF00':null}),l.official?el('small',{text:L('دومين رسمي لـ ','Official domain of ')+l.official}):null))));
   $('#r-links-b').hidden=!r.links.length;$('#r-more').open=false;
@@ -2423,7 +2425,7 @@ function runCheck(ask){if(ask===true)oldAsk=false;const text=oldAsk?'':$('#msg')
   $('#r-why').replaceChildren(...why.map(s=>el('li',{text:s})));$('#r-why-b').hidden=!why.length;$('#r-more').hidden=!why.length&&!r.links.length;
   const act=k?k.act:ask1?Engine.ASK.act:ADVICE[lvl];$('#r-do').replaceChildren(...act.map(a=>el('li',{},el('span',{text:L(...a)}))));$('#r-do-b').hidden=!act.length;renderAi(mine,raised);
   $('#r-after-b').hidden=!risky;/* whoever is blackmailed is never asked to pass it on */$('#r-share-b').hidden=!risky||k===Engine.KINDS.blackmail;if(risky){renderAfter();lastWarn=warnText(k,lvl);$('#r-share').href='https://wa.me/?text='+encodeURIComponent(lastWarn)}
-  $('#r-wrong-b').hidden=lvl==='empty';$('#r-wrong').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L('فحص الرسائل جاوبني: ','The message check told me: ')+L(...VERDICT[lvl])+(k?' ('+L(...k.n)+')':'')+'\n'+L('وأعتقد الجواب مو صح. الرسالة:','I think that is wrong. The message:')+'\n'+text.slice(0,600).replace(/[0-9٠-٩۰-۹](?:[\s-]?[0-9٠-٩۰-۹]){3,}/g,m=>'•'.repeat(m.length)));
+  $('#r-wrong-b').hidden=lvl==='empty'||k===Engine.KINDS.blackmail;$('#r-wrong').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L('فحص الرسائل جاوبني: ','The message check told me: ')+L(...VERDICT[lvl])+(k?' ('+L(...k.n)+')':'')+'\n'+L('وأعتقد الجواب مو صح. الرسالة:','I think that is wrong. The message:')+'\n'+text.slice(0,600).replace(/[0-9٠-٩۰-۹](?:[\s-]?[0-9٠-٩۰-۹]){3,}/g,m=>'•'.repeat(m.length)));
   $('#r-say').textContent=lvl==='empty'?'':[$('#r-title').textContent,$('#r-kind').textContent].filter(Boolean).join(' ');
   $('#ai-out').textContent='';box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
 /* ---------- checker: an AI second reading, and reading a screenshot of a message ---------- */
@@ -2490,7 +2492,7 @@ const API=(()=>{const m=$('meta[name="armor-api"]'),h=location.hostname;return h
 const live={mode:API?'wait':'demo',example:false,probed:false,ov:null,sites:[],reports:{},deeps:{},deepState:'off',deepAll:{},pt:{},ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,monOs:'deb',helper:null,devOs:myOsEarly(),devMode:'once',devSudo:false,devPair:null,devSel:null,devRep:null,devTimer:null,seen:{},ch:null,wk:null,dev:{state:'unknown'},start:null,from:undefined,at:{},access:{people:[],platforms:{}},wires:[],hits:{},entries:[],copycats:[],shields:{},keys:{},reg:null,reported:false,openSteps:null,openHits:null,phone:'',msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,timer:0};
 const B=x=>x?(state.lang==='en'?x.en:x.ar):'';
 /* After signing out, nothing of that account stays on the page for the next one. */
-const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,sec:S0()});
+const forgetAccount=()=>Object.assign(live,{ai:{},aif:{},code:null,codeKey:'',codeAll:{},mon:null,helper:null,devPair:null,devSel:null,devRep:null,seen:{},keys:{},ch:null,wk:null,dev:{state:'unknown'},start:null,at:{},msg:{},why:{},runSeen:{},gaveUp:{},syncErr:'',pollFailed:false,ready:false,sec:S0()});
 const ERR={
   name_changed:['المشروع غيّر اسمه بعد ما انفتحت القائمة. شوف الاسم الجديد قبل لا توثّق.','The business changed its name after this list loaded. Check the new name before you verify.'],
   not_backed:['ماكو إثبات لهذا الموقع، فما ينوثّق.','No proof backs this website, so it cannot be verified.'],
@@ -2563,7 +2565,7 @@ const errText=c=>L(...(own(ERR,c)||ERR.server_error));
 async function api(method,path,body){let r;
   try{r=await fetch(API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'network'}}
   let j=null;try{j=await r.json()}catch(e){}
-  if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;forgetAccount();renderConsole()}
+  if(r.status===401&&live.mode==='in'){live.mode='out';live.ov=null;forgetAccount();dropScan();renderConsole()}
   if(!r.ok)throw{code:(j&&j.error)||'server_error',data:j||{}};return j}
 /* ---------- console: security center. Everything here is read from the API; a part the server does not have is not shown. ---------- */
 const S_STATUS={open:['مفتوح','Open'],investigating:['قيد التحقيق','Being looked at'],mitigated:['انحلت مشاكله','Fixed, not closed'],resolved:['مغلق','Closed'],false_alarm:['إنذار كاذب','False alarm']};
@@ -2708,7 +2710,7 @@ const stale=(k,ms)=>!(k in live.at)||Date.now()-live.at[k]>ms;
 async function loadAll(){live.loading=performance.now()||1;live.loaded=performance.now();live.loadedAt=Date.now();const tab=location.hash.slice(1),aiWas=Object.keys(live.ai).filter(k=>live.ai[k]&&live.ai[k].test&&live.ai[k].test.status==='running'),waiting=Object.keys(live.deeps).filter(k=>live.deeps[k]&&live.deeps[k].scan&&live.deeps[k].scan.status==='queued');
   try{const[ov,si,ac,tw,rg,lw]=await Promise.all([api('GET','/api/overview'),api('GET','/api/sites'),api('GET','/api/access'),api('GET','/api/tripwires'),api('GET','/api/registry'),api('GET','/api/leakwatch').catch(()=>undefined)]);
     live.syncErr='';live.ov=ov;live.watch=lw;live.sites=si.sites;
-    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;
+    {const ids=new Set(si.sites.map(s=>String(s.id)));for(const m of [live.ai,live.deeps,live.reports])for(const k of Object.keys(m))if(!ids.has(k))delete m[k]}live.deepState=si.deepscan||'off';live.access=ac;live.wires=tw.tripwires;live.entries=rg.entries;live.copycats=rg.copycats||[];live.link=rg.link||null;live.ready=true;
     await Promise.all(si.sites.filter(s=>s.verified).flatMap(s=>[api('GET','/api/sites/'+s.id+'/scan').then(r=>{live.reports[s.id]=r}),
       api('GET','/api/sites/'+s.id+'/shield').then(r=>{live.shields[s.id]=r},()=>{live.shields[s.id]=null}),
       api('GET','/api/sites/'+s.id+'/deepscan').then(r=>{live.deeps[s.id]=r},()=>{live.deeps[s.id]=null}),
@@ -3293,11 +3295,13 @@ function fromScan(){if(live.from===undefined){live.from=null;
   return live.from}
 function dropScan(){live.from=null;try{sessionStorage.removeItem(FROM)}catch(e){}}
 const startFresh=()=>!live.sites.length&&!live.entries.length;
-function startWanted(){const o=live.ov;if(!o||!o.business)return false;if(live.start||fromScan())return true;
-  let done=false;try{done=localStorage.getItem(startKey())==='1'}catch(e){}return !done&&startFresh()}
-/* Nothing of the account is hidden behind the start once there is something to see: a page, a site, an alert, a person or an email. */
-const startAlone=()=>startWanted()&&(live.start?live.start.alone:startFresh()&&!live.ov.alerts.length&&!((live.access||{}).people||[]).length&&!((live.watch||{}).emails||[]).length);
-function startDone(){try{localStorage.setItem(startKey(),'1')}catch(e){}live.start=null;dropScan();renderConsole()}
+/* live.ready: everything of the account was read at least once. Before that, "nothing here" only means "not read yet". */
+function startWanted(){const o=live.ov;if(!o||!o.business||!live.ready)return false;if(live.start||fromScan())return true;
+  let done=live.started===startKey();try{done=done||localStorage.getItem(startKey())==='1'}catch(e){}return !done&&startFresh()}
+/* Nothing of the account is hidden behind the start once there is something to see: a name, a page, a site, an alert, a person,
+   an email, a decoy or a ticked step. */
+const startAlone=()=>startWanted()&&(live.start?live.start.alone:startFresh()&&!live.ov.business.name&&!live.ov.alerts.length&&!(live.ov.checklist||[]).some(c=>c.done)&&!(live.wires||[]).length&&!((live.access||{}).people||[]).length&&!((live.watch||{}).emails||[]).length);
+function startDone(){live.started=startKey();try{localStorage.setItem(startKey(),'1')}catch(e){}live.start=null;dropScan();renderConsole()}
 function startStep(n){const st=live.start;if(!st)return;st.step=n;st.addErr='';liveBegin();scrollTo({top:0,behavior:'instant'});const h=$('#start-h');if(h)h.focus({preventScroll:true})}
 /* Adding one more page or site later: the second step alone. */
 function startMore(){live.start={step:2,more:true,alone:false,status:'none',added:{},mine:[],q:'',name:'',run:0};renderConsole();const h=$('#start-h');if(h){h.focus({preventScroll:true});$('#start-panel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}}
@@ -3309,8 +3313,9 @@ async function startWatch(make){const st=live.start,me=++st.run,on=()=>live.star
     let v;try{v=await api('GET','/api/namescan/'+id)}catch(e){if(e.code==='not_found'){st.status='failed';st.err=L('ما لقينا نتيجة الفحص. دوّر من جديد.','That result is gone. Search again.');break}continue}
     if(!on())return;const last=v.log&&v.log[v.log.length-1];st.log=last?B(last):'';
     if(v.status!=='running'){st.status=v.status==='done'&&v.report?'done':'failed';st.report=v.report;break}
-    liveBegin()}
-  if(on()){if(st.status==='running')st.status='failed';liveBegin()}}
+    // only the line of news changes: the field under it may be in use
+    const l=$('#start-panel .st-log');if(l)l.textContent=st.log||'…'}
+  if(on()){if(st.status==='running')st.status='failed';if(st.ime)st.redo=true;else liveBegin()}}
 const startScan=q=>startWatch(async()=>(await api('POST','/api/namescan',{q})).id);
 async function startName(name){const st=live.start;st.err1='';st.busy=true;liveBegin();
   try{if(name!==live.ov.business.name){await api('PATCH','/api/business',{name});live.ov.business.name=name;$('#c-name').textContent=name}}
@@ -3325,7 +3330,7 @@ async function startAdd(kind,x){const st=live.start,k=startId(kind,x);if(st.adde
   catch(e){st.added[k]=errText(e&&e.code)}
   if(live.start===st)liveBegin();return st.added[k]==='done'}
 const PLAT_PICK=['instagram','tiktok','facebook','telegram','snapchat','x','youtube'];
-function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'',off=()=>{box.replaceChildren();box.hidden=true;$('#pane-console').classList.remove('first')};
+function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'',at=had?document.activeElement.selectionStart:null,off=()=>{box.replaceChildren();box.hidden=true;$('#pane-console').classList.remove('first')};
   if(live.start&&live.start.step===1&&!fromScan()&&!startFresh())live.start=null;
   if(!startWanted())return off();
   const name=live.ov.business.name||'',from=fromScan();
@@ -3336,7 +3341,7 @@ function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box
   const steps=[L('مشروعك','Your business'),L('صفحاتك وموقعك','Your pages and site'),L('التنبيهات','Alerts')];
   const title=[L('شنو اسم مشروعك؟','What is your business called?'),st.more?L('أضف صفحة أو موقع','Add a page or a site'):L('شنو نراقب إلك؟','What should we watch for you?'),L('وين نخبرك؟','Where do we tell you?')][st.step-1];
   const kids=[el('div',{class:'st-top'},st.more?null:el('ol',{class:'st-steps','aria-label':L('الخطوات','Steps')},steps.map((t,i)=>el('li',{class:i+1<st.step?'past':'','aria-current':i+1===st.step?'step':null},el('b',{text:String(i+1)}),el('span',{text:t})))),
-      st.more?null:el('button',{class:'chipbtn',type:'button','data-start':'skip',text:L('تخطّى الكل','Skip it all'),onclick:async()=>{startDone();await loadAll()}})),
+      st.more?null:el('button',{class:'chipbtn',type:'button','data-start':'skip',text:L('تخطّى الكل','Skip it all'),onclick:async e=>{e.currentTarget.disabled=true;await loadAll();startDone()}})),
     el('h2',{id:'start-h',tabindex:'-1',text:title})];
   if(st.step===1){const q=el('input',{id:'start-q',maxlength:'80',dir:'auto',autocomplete:'organization',value:st.name,required:true,'aria-labelledby':'start-h','aria-describedby':'start-help',oninput:()=>{st.name=q.value}});
     kids.push(el('p',{id:'start-help',text:from?L('عندنا نتيجة فحصك «'+from.q+'»، فما نفحص مرة ثانية.','We have the result of your check "'+from.q+'", so we do not scan again.'):L('ندوّر على صفحاتك وموقعك بالإنترنت، وتختار اللي إلك.','We look for your pages and your site online, and you pick what is yours.')}),
@@ -3344,7 +3349,7 @@ function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box
       st.err1?el('p',{class:'form-msg',role:'status',text:st.err1}):'')}
   else if(st.step===2){const r=st.status==='done'?st.report:null,mineHow=x=>['given','linked','named'].includes(x.how),have=new Set([...live.sites.map(s=>startId('site',{domain:s.domain})),...live.entries.map(e=>startId('page',{platform:e.platform,handle:e.value}))]);
     const btn=(kind,x,label)=>{const k=startId(kind,x),v=have.has(k)&&!st.added[k]?'done':st.added[k];
-      return v==='done'?el('span',{class:'st-ok','data-added':k,text:L('انضافت ✓','Added ✓')}):[v&&v!=='busy'?el('span',{class:'form-msg',role:'status',text:v}):null,el('button',{class:'btn',type:'button',disabled:v==='busy','data-add':k,text:label,onclick:()=>startAdd(kind,x)})]};
+      return v==='done'?el('span',{class:'st-ok',tabindex:'-1','data-added':k,text:L('انضافت ✓','Added ✓')}):[v&&v!=='busy'?el('span',{class:'form-msg',role:'status',text:v}):null,el('button',{class:'btn',type:'button',disabled:v==='busy','data-add':k,text:label,onclick:()=>{st.focusK=k;startAdd(kind,x)}})]};
     const line=(kind,x,label,sub,b)=>el('li',{'data-found':startId(kind,x)},el('div',{class:'who'},el('b',{dir:'ltr',text:label}),el('span',{text:sub})),b);
     const pages=r?r.pages.filter(mineHow):[],sites=r?r.sites.filter(mineHow):[],shown=new Set([...pages.map(x=>startId('page',x)),...sites.map(x=>startId('site',x))]);
     if(st.status==='running')kids.push(el('p',{'data-start':'running',text:L('ندوّر على «'+st.q+'»… ياخذ دقيقة أو دقيقتين.','Looking for "'+st.q+'"… It takes a minute or two.')}),el('p',{class:'st-log',dir:'auto',text:st.log||'…'}));
@@ -3354,7 +3359,7 @@ function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box
       ...sites.map(x=>line('site',x,x.domain,L('موقع · تثبت إنه إلك بعدين، من لوحتك','Site · you prove it is yours later, in your console'),btn('site',x,L('هذا إلي','This is mine')))),
       ...st.mine.filter(m=>!shown.has(m.k)).map(m=>el('li',{'data-found':m.k},el('div',{class:'who'},el('b',{dir:'ltr',text:m.label}),el('span',{text:m.kind==='site'?L('موقع','Site'):own(PNAME,m.platform)||m.platform})),el('span',{class:'st-ok','data-added':m.k,text:L('انضافت ✓','Added ✓')})))];
     if(items.length)kids.push(el('ul',{class:'st-found'},items));
-    const v=el('input',{id:'start-add',dir:'ltr',maxlength:'200',autocomplete:'off',autocapitalize:'off',spellcheck:'false',placeholder:st.plat==='site'?'yourshop.iq':'@yourpage',value:st.typed||'','aria-label':L('اسم الصفحة أو الموقع','Page name or site'),oninput:()=>{st.typed=v.value}});
+    const v=el('input',{id:'start-add',dir:'ltr',maxlength:'200',autocomplete:'off',autocapitalize:'off',spellcheck:'false',placeholder:st.plat==='site'?'yourshop.iq':'@yourpage',value:st.typed||'','aria-label':L('اسم الصفحة أو الموقع','Page name or site'),oninput:()=>{st.typed=v.value},oncompositionstart:()=>{st.ime=true},oncompositionend:()=>{st.ime=false;st.typed=v.value;if(st.redo){st.redo=false;setTimeout(()=>{if(live.start===st)liveBegin()})}}});
     const pl=el('select',{id:'start-plat','aria-label':L('وين','Where'),onchange:()=>{st.plat=pl.value;v.placeholder=pl.value==='site'?'yourshop.iq':'@yourpage'}},PLAT_PICK.map(x=>el('option',{value:x,selected:st.plat===x,text:PNAME[x]})),el('option',{value:'site',selected:st.plat==='site',text:L('موقع','Website')}));
     kids.push(el('form',{class:'st-form add','data-start':'add',onsubmit:async e=>{e.preventDefault();const t=v.value.trim(),p=pl.value;if(t.length<2)return;const x=p==='site'?{domain:t.replace(/^https?:\/\//i,'').replace(/\/.*$/,'').toLowerCase()}:{platform:p,handle:t.replace(/^@+/,'')},kind=p==='site'?'site':'page',k=startId(kind,x);
         st.plat=p;st.addErr='';if(await startAdd(kind,x))st.typed='';else{st.addErr=st.added[k]==='busy'?'':st.added[k];delete st.added[k]}if(live.start===st)liveBegin()}},
@@ -3362,7 +3367,7 @@ function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box
       st.addErr?el('p',{class:'form-msg',role:'status','data-start':'adderr',text:st.addErr}):'');
     const any=st.mine.length>0;
     kids.push(any?el('p',{class:'st-note',text:st.mine.some(m=>m.kind==='page')?L('فريقنا يتأكد إن الصفحة إلك، وبعدها نبدأ ندوّر كل يوم على أسماء تقلّدها.','Our team confirms the page is yours, and then we look every day for names that copy it.'):L('أثبت إن الموقع إلك من لوحتك، وبعدها نفحصه.','Prove the site is yours in your console, and then we scan it.')}):'',
-      el('div',{class:'st-foot'},el('button',{class:'btn'+(any?' lime':''),type:'button','data-start':'next',text:st.more?L('خلصت','Done'):any?L('التالي','Next'):L('أكمل بدون صفحة','Go on without a page'),onclick:async()=>{if(st.more){startDone();await loadAll()}else startStep(3)}})))}
+      el('div',{class:'st-foot'},el('button',{class:'btn'+(any?' lime':''),type:'button','data-start':'next',text:st.more?L('خلصت','Done'):any||!startFresh()?L('التالي','Next'):L('أكمل بدون صفحة','Go on without a page'),onclick:async e=>{if(st.more){e.currentTarget.disabled=true;await loadAll();startDone()}else startStep(3)}})))}
   else{const d=live.dev.state,wa=live.ch&&live.ch.whatsapp==='on';
     kids.push(el('p',{'data-start':'alerts','data-state':d,text:d==='on'?L('التنبيهات شغّالة على هذا الجهاز.','Alerts are on for this device.')
         :d==='ios'?L('بالآيفون: من سفاري اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية". افتح Armor من الأيقونة الجديدة وفعّل التنبيهات من هناك.','On iPhone: in Safari tap the Share button, then "Add to Home Screen". Open Armor from the new icon and turn alerts on there.')
@@ -3372,24 +3377,29 @@ function liveBegin(){const box=$('#start-panel'),had=document.activeElement&&box
       wa?el('p',{text:L('وتوصلك على واتساب هم.','They reach you on WhatsApp too.')}):'',
       live.msg.reach?el('p',{class:'form-msg',role:'status',text:live.msg.reach}):'',
       el('div',{class:'st-foot'},d==='off'?el('button',{class:'btn lime',type:'button','data-start':'alerts-on',text:L('فعّل التنبيهات','Turn on alerts'),onclick:async e=>{e.currentTarget.disabled=true;await reachOn();liveBegin()}}):null,
-        el('button',{class:'btn'+(d==='off'?'':' lime'),type:'button','data-start':'finish',text:d==='off'?L('مو هسه، ورّيني لوحتي','Not now, show my console'):L('ورّيني لوحتي','Show my console'),onclick:async()=>{live.msg.reach='';startDone();await loadAll();const h=$('#guard-h');if(h)h.focus({preventScroll:true})}})))}
+        el('button',{class:'btn'+(d==='off'?'':' lime'),type:'button','data-start':'finish',text:d==='off'?L('مو هسه، ورّيني لوحتي','Not now, show my console'):L('ورّيني لوحتي','Show my console'),onclick:async e=>{e.currentTarget.disabled=true;live.msg.reach='';await loadAll();startDone();const h=$('#guard-h');if(h)h.focus({preventScroll:true})}})))}
   box.replaceChildren(...kids.filter(Boolean));box.hidden=false;
-  if(had){const x=document.getElementById(had);if(x){x.focus({preventScroll:true});if(x.setSelectionRange&&x.tagName==='INPUT')x.setSelectionRange(x.value.length,x.value.length)}}}
+  if(had){const x=document.getElementById(had);if(x){x.focus({preventScroll:true});if(x.setSelectionRange&&x.tagName==='INPUT')x.setSelectionRange(at??x.value.length,at??x.value.length)}}
+  // after "This is mine" the button is gone: the focus stays at that line
+  const k=live.start&&live.start.focusK;if(k&&(st.added[k]!=='busy')){st.focusK='';const x=$$('#start-panel [data-added],#start-panel [data-add]').find(e=>(e.dataset.added||e.dataset.add)===k);if(x&&(document.activeElement===document.body||!document.activeElement)){x.tabIndex=x.tabIndex<0?-1:x.tabIndex;x.focus({preventScroll:true})}}}
 
 /* ---------- the first thing on the overview: what Armor watches for this business, and what each thing still waits for ---------- */
-function liveGuard(){const box=$('#guard-panel'),o=live.ov;if(startWanted()&&!(live.start&&live.start.more)){box.replaceChildren();box.hidden=true;return}
+function liveGuard(){const box=$('#guard-panel'),o=live.ov;if(!live.ready||startWanted()&&!(live.start&&live.start.more)){box.replaceChildren();box.hidden=true;return}
   const pages=live.entries.filter(e=>e.kind==='handle'),sites=live.sites,ok=[...pages.filter(p=>p.status==='verified'),...sites.filter(s=>s.verified)].length,all=pages.length+sites.length,
-    bad=o.alerts.filter(a=>(a.level==='danger'||a.level==='warn')&&Date.now()-a.at<7*864e5).length,d=live.dev.state,wa=live.ch&&live.ch.whatsapp==='on';
+    bad=o.alerts.filter(a=>(a.level==='danger'||a.level==='warn')&&Date.now()-a.at<7*864e5).length,d=live.dev.state,wa=live.ch&&live.ch.whatsapp==='on',
+    // a watched site is only fine once a scan of it has ended well
+    sTone=s=>{const c=s.scan;return !c||c.status!=='done'?'wait':c.score<60?'bad':'ok'},weak=sites.filter(s=>s.verified&&sTone(s)==='bad').length,unread=sites.some(s=>s.verified&&sTone(s)==='wait');
   const row=(k,icon,name,text,tone,act,ltr)=>el('li',{'data-guard':k,'data-tone':tone},ico(icon),el('div',{class:'who'},el('b',{dir:ltr?'ltr':null,text:name}),el('span',{text})),act||null);
   const say=!all?L('بعدها ما نراقب شي إلك. أضف صفحتك أو موقعك.','Nothing of yours is watched yet. Add your page or your site.')
     :bad?L(bad===1?'أكو تنبيه واحد يستاهل تشوفه.':'أكو '+bad+' تنبيهات تستاهل تشوفها.',bad===1?'One alert is worth a look.':bad+' alerts are worth a look.')
-    :ok?L('ماكو شي خطر بآخر التنبيهات.','Nothing serious in the latest alerts.'):L('سجّلناها. المراقبة تبدأ بعد ما تتأكد.','They are listed. The watch starts once they are confirmed.');
+    :weak?L('موقعك يحتاج شغل. شوف نتيجة فحصه جوه.','Your site needs work. See the result of its scan below.')
+    :ok?L('ماكو تنبيه خطر بآخر 7 أيام.','No serious alert in the last 7 days.'):L('سجّلناها. المراقبة تبدأ بعد ما تتأكد.','They are listed. The watch starts once they are confirmed.');
   const list=[...pages.map(p=>row('page','two','@'+p.value,(own(PNAME,p.platform)||p.platform)+' · '+(p.status==='verified'?L('ندوّر كل يوم على أسماء تقلّدها، بالمنصات اللي تسمح','we look every day for names that copy it, on the platforms that allow it'):p.status==='rejected'?L('ما كدرنا نتأكد إنها إلك. كلّمنا.','we could not confirm it is yours. Talk to us.'):L('بانتظار فريقنا يتأكد إنها إلك','waiting for our team to confirm it is yours')),p.status==='verified'?'ok':p.status==='rejected'?'bad':'wait',null,true)),
-    ...sites.map(s=>{const c=s.scan,run=runningNow(c);return s.verified?row('site','site',s.domain,run?L('الفحص شغّال…','scanning…'):c&&c.status==='done'?L('آخر فحص ','last scan ')+ago(c.finishedAt)+' · '+c.score+' / 100':L('ما انفحص بعد','not scanned yet'),run?'wait':'ok',run?null:el('button',{class:'chipbtn',type:'button','data-guard-act':'scan',text:L('افحصه','Scan it'),onclick:()=>siteAct(s,'scan')}),true)
+    ...sites.map(s=>{const c=s.scan,run=runningNow(c);return s.verified?row('site','site',s.domain,run?L('الفحص شغّال…','scanning…'):c&&c.status==='done'?L('آخر فحص ','last scan ')+ago(c.finishedAt)+' · '+c.score+' / 100':c&&c.status==='failed'?L('آخر فحص ما كمل','the last scan did not finish'):L('ما انفحص بعد','not scanned yet'),sTone(s),run?null:el('button',{class:'chipbtn',type:'button','data-guard-act':'scan',text:L('افحصه','Scan it'),onclick:()=>siteAct(s,'scan')}),true)
       :row('site','site',s.domain,L('باقي خطوة: أثبت إنه إلك','one step left: prove it is yours'),'wait',el('button',{class:'btn',type:'button','data-guard-act':'prove',text:L('كمّل','Finish'),onclick:()=>$('#sites-panel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}),true)}),
     d==='unknown'&&!live.ch?null:row('alerts','bell',L('التنبيهات','Alerts'),d==='on'?L('توصل على هذا الجهاز','reach this device')+(wa?L(' وعلى واتساب',' and WhatsApp'):''):wa?L('توصل على واتساب','reach you on WhatsApp'):L('تطلع بهذي الصفحة بس','show on this page only'),d==='on'||wa?'ok':'wait',
       d==='off'?el('button',{class:'btn',type:'button','data-guard-act':'alerts',text:L('فعّلها هنا','Turn on here'),onclick:async e=>{e.currentTarget.disabled=true;await reachOn();liveGuard()}}):null)].filter(Boolean);
-  box.replaceChildren(el('div',{class:'g-top'},el('h2',{id:'guard-h',tabindex:'-1',text:L('شنو يراقب Armor إلك','What Armor watches for you')}),el('p',{'data-guard':'say','data-tone':!all?'wait':bad?'bad':ok?'ok':'wait',text:say})),
+  box.replaceChildren(el('div',{class:'g-top'},el('h2',{id:'guard-h',tabindex:'-1',text:L('شنو يراقب Armor إلك','What Armor watches for you')}),el('p',{'data-guard':'say','data-tone':!all?'wait':bad||weak?'bad':ok&&!unread?'ok':'wait',text:say})),
     el('ul',{class:'g-list'},list),
     el('div',{class:'st-foot'},el('button',{class:'btn'+(all?'':' lime'),type:'button','data-guard-act':'more',text:L('+ صفحة أو موقع','+ Page or site'),onclick:startMore}),el('a',{class:'btn',href:'#devices',text:L('+ جهاز','+ Device')})));
   box.hidden=false}
