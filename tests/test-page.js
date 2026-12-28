@@ -8,7 +8,7 @@ const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]),has=new Set(ids),tw
 ok(!twice.length,'every id is used once'+(twice.length?': '+twice:''));
 // addresses the router knows, beside the ids on the page
 const tabs=JSON.parse(script.match(/const TABS=(\[[^\]]*\])/)[1].replace(/'/g,'"')),known=new Set(['','team','about','privacy','terms','check','help','deals',...tabs]);
-for(const k of['name','dom','msg','leak','dev','copy'])known.add('check-'+k);for(const k of['stolen','fake','track'])known.add('help-'+k);
+for(const k of['name','dom','leak','dev','copy'])known.add('check-'+k);for(const k of['stolen','fake','track'])known.add('help-'+k);
 // a plain #name only scrolls to something on the home page: an id inside a hidden page is not an address
 const home=html.slice(html.indexOf('<main id="home"'),html.indexOf('</main>',html.indexOf('<main id="home"'))),parts=new Set([...home.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
 const links=[...new Set([...[...html.matchAll(/<a\b[^>]*\shref="#([^"]*)"/g)].map(m=>m[1]),...[...script.matchAll(/(?:href:|goPage\(|setHash\(|location\.hash=)'#?([\w-]*)'/g)].map(m=>m[1])])].filter(h=>h!=='check-'&&h!=='help-'),dead=links.filter(h=>!known.has(h)&&!parts.has(h));
@@ -17,7 +17,7 @@ const made=new Set([...[...s.matchAll(/<script[^>]*\sid="([^"]+)"/g)].map(m=>m[1
 ok(asked.length>50&&!lost.length,'every element the script looks up exists ('+asked.length+')'+(lost.length?': '+lost:''));
 const used=[...new Set([...s.matchAll(/<use href="#([\w-]+)"/g)].map(m=>m[1]))],none=used.filter(x=>!has.has(x));
 ok(used.length>10&&!none.length,'every icon exists ('+used.length+')'+(none.length?': '+none:''));
-for(const [a,p,k] of[['data-tool',['name','dom','msg','leak','dev','copy'],'check'],['data-hp',['stolen','fake','track'],'kind of help']])for(const x of p)ok(html.includes(a+'="'+x+'"'),k+' "'+x+'" has its button');
+for(const [a,p,k] of[['data-tool',['name','dom','leak','dev','copy'],'check'],['data-hp',['stolen','fake','track'],'kind of help']])for(const x of p)ok(html.includes(a+'="'+x+'"'),k+' "'+x+'" has its button');
 for(const t of tabs)ok(html.includes('data-tab="'+t+'"')&&has.has('pane-'+t),'console page "'+t+'" has its button and its pane');
 const secret=/type="password"|autocomplete="(?:current-password|new-password|cc-)|(?:name|id|placeholder|data-ph-en)="[^"]*(?:passw|passcode|secret|api.?key|card.?num|كلمة السر|كلمة سر)/i;
 const pw=[...html.matchAll(/<(?:input|textarea)[^>]*>/g)].map(m=>m[0]).filter(x=>secret.test(x)&&!x.includes('id="tm-token"')),pl=[...html.matchAll(/<label[^>]*>([^<]*)</g)].map(m=>m[1]).filter(x=>/كلمة (?:ال)?سر|password/i.test(x));
