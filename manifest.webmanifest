@@ -7,6 +7,17 @@
   "start_url": "/#console",
   "scope": "/",
   "display": "standalone",
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{ "name": "picture", "accept": ["image/png", "image/jpeg", "image/webp"] }]
+    }
+  },
   "background_color": "#C4FF00",
   "theme_color": "#C4FF00",
   "icons": [
