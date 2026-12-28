@@ -88,7 +88,7 @@ async def main():
 
         # every address
         pg = await page()
-        for a, want, el in [('check', 'check', '#pane-name'), ('check-name', 'check', '#pane-name'), ('check-dom', 'check', '#pane-dom'), ('check-msg', 'check', '#pane-msg'), ('check-dev', 'check', '#pt-dev'),
+        for a, want, el in [('check', 'check', '#pane-name'), ('check-name', 'check', '#pane-name'), ('check-dom', 'check', '#pane-dom'), ('check-msg', 'check', '#pane-name'), ('check-dev', 'check', '#pt-dev'),
                             ('check-copy', 'check', '#pt-copy'), ('help', 'help', '#hp-stolen'), ('help-fake', 'help', '#hp-fake'), ('help-track', 'help', '#hp-track'), ('pagetest', 'check', '#pt-dev'),
                             ('tech', 'home', '#show-tech'), ('tools', 'home', '#tools'), ('plans', 'home', '#plans'), ('pricing', 'home', '#plans'), ('faq', 'home', '#faq'), ('about', 'legal', '#doc-about'), ('privacy', 'legal', '#doc-privacy'),
                             ('terms', 'legal', '#doc-terms'), ('team', 'team', '#tm-gate'), ('console', 'app', '#pane-gate'), ('devices', 'app', '#pane-gate'), ('nothing-here', 'home', '#hero-scan')]:
@@ -133,12 +133,12 @@ async def main():
 
         # the same check twice from the menu, after picking another tool
         pg = await page('#check')
-        await pg.click('[data-tool=msg]')
+        await pg.click('[data-tool=copy]')
         await pg.click('.bar-nav [data-nav=help]')
         await pg.wait_for_timeout(150)
         await pg.go_back()
         await pg.wait_for_timeout(200)
-        ok(await visible(pg, '#pane-msg'), 'Back returns to the check that was open')
+        ok(await visible(pg, '#pt-copy'), 'Back returns to the check that was open')
 
         # the scan's result under the hero
         async def hero(**k):
@@ -342,7 +342,7 @@ async def main():
                             await pg.mouse.click(*q)
                             await pg.wait_for_timeout(250)
                             ok(await visible(pg, to), f'{who}, {w}: the {"picture" if part == "img" else "title"} of card {k + 1} leads there too')
-                pg = await page('#check-msg')
+                pg = await page('#check-dev')
                 await pg.evaluate("location.hash=''")
                 await pg.wait_for_timeout(200)
                 await pg.click('#paths a')
@@ -482,7 +482,7 @@ async def main():
             black = black or (a == 'robot' and d == 3)
             if len(seen) == 8: break
         ok(seen == ['lock', 'phone', 'laptop', 'shield', 'server', 'robot', 'lock', 'phone'], 'the banner shows what is guarded, one after another: ' + ' '.join(map(str, seen)))
-        ok(words.get('laptop', set()) >= {'نفحص أجهزتك'} and words.get('shield', set()) >= {'نكشف الرسايل المزيفة'} and words.get('lock', set()) >= {'انصدّ الهجوم'}, 'each has its own line of words')
+        ok(words.get('laptop', set()) >= {'نفحص أجهزتك'} and words.get('shield', set()) >= {'نكشف الصفحات المزيفة'} and words.get('lock', set()) >= {'انصدّ الهجوم'}, 'each has its own line of words')
         ok(black, 'the words turn light while the banner is black')
         ok(await pg.evaluate(dim) == 0, 'and dark again when the lime is back')
         await pg.focus('#hero-q')
@@ -700,150 +700,29 @@ async def main():
         ok('not your business domain' in await pg.inner_text('#dom-result') and not re.search('[\u0600-\u06ff]', await pg.inner_text('#dom-result')), 'the same in English')
         ok('Is my email leaked?' in await pg.inner_text('.picker') and 'Fake email in my name' in await pg.inner_text('.picker'), 'the two email checks are told apart by their names')
 
-        # a message someone is not sure about: paste, one answer, what to do
-        SCAM = 'هلو، دزيتلك رمز تحقق بالغلط على رقمك، ممكن تدزلياه؟ https://code-iq.example.top/x'
-        q = "s=>document.querySelector(s).textContent.trim()"
-        for w, h in ((1440, 900), (390, 844)):
-            who = f'message check, {w}'
-            pg = await page('#check-msg', w=w, h=h)
-            asked = []
-            pg.on('request', lambda r: asked.append(r.url + ' ' + (r.post_data or '')))
-            ok(await pg.input_value('#msg') == '' and await pg.evaluate(q, '#msg-go') == 'الصق وافحص', who + ': the box starts empty, with one button that pastes and checks')
-            ok(await pg.evaluate("document.querySelector('#result').dataset.level") == 'empty' and (w > 900 or not await visible(pg, '#result')), who + ': nothing is claimed before there is a message')
-            for i, (lvl, name) in enumerate((('danger', 'غرامة مرور مزيفة'), ('danger', 'سرقة حساب بالرمز'), ('danger', 'أحد ينتحل صديق أو قريب'), ('clear', ''))):
-                await pg.click(f'[data-ex="{i}"]')
-                await pg.wait_for_timeout(200)
-                ok(await pg.evaluate("[document.querySelector('#result').dataset.level,document.querySelector('#r-kind').hidden?'':document.querySelector('#r-kind').textContent]") == [lvl, name], f'{who}: example {i + 1} gives {lvl} and names the trick')
-                ok(await visible(pg, '#r-share') == (lvl != 'clear') and await visible(pg, '#r-after') == (lvl != 'clear'), f'{who}: example {i + 1}: help and warning others are offered only when there is something to warn about')
-            said = await pg.evaluate("document.querySelector('#result').innerText")
-            ok('هذا مو ضمان' in said and not re.search('آمن|سليمة|secure|safe', said), who + ': finding nothing is never called safe')
-            await pg.fill('#msg', SCAM + ' <img src=x onerror="window.hit=1">')
-            await pg.click('#msg-go')
-            await pg.wait_for_timeout(400)
-            ok(await pg.evaluate("(r=>r.top>=0&&r.top<innerHeight*.75)(document.querySelector('#r-title').getBoundingClientRect())"), who + ': the answer is in sight after the check')
-            ok(await pg.evaluate("window.hit===undefined&&!document.querySelector('#result img')"), who + ': the message is shown as text and runs nothing')
-            ok(not await pg.evaluate("document.querySelector('#r-more').open") and await pg.locator('#r-do li').count() >= 2, who + ': what to do comes first, the proof is folded away')
-            share = await pg.evaluate("decodeURIComponent(document.querySelector('#r-share').href)")
-            ok('سرقة حساب بالرمز' in share and '#check-msg' in share and 'لا تنطي الرمز' in share and 'code-iq' not in share and 'دزيتلك' not in share, who + ': the warning for others names the trick and leaves the message out')
-            await pg.click('[data-after=code]')
-            ok(await visible(pg, '#r-after-do a[href="#help-stolen"]') and await pg.evaluate("document.activeElement.dataset.after") == 'code', who + ': whoever gave a code is led to the help for a stolen account')
-            await pg.click('[data-after=money]')
-            ok('المصرف' in await pg.evaluate(q, '#r-after-do') or 'مصرفك' in await pg.evaluate(q, '#r-after-do'), who + ': whoever paid is told to call the bank or wallet')
-            await pg.click('.bar [data-lang-toggle]')
-            await pg.wait_for_timeout(300)
-            ok(await pg.evaluate("[document.querySelector('#r-kind').textContent,document.querySelector('#msg-go').textContent,document.querySelector('[data-after=money]').getAttribute('aria-pressed')]") == ['Account theft by code', 'Check', 'true'], who + ': the answer changes language and keeps its place')
-            ok(not [u for u in asked if 'code-iq' in u or '%D8%AF%D8%B2%D9%8A' in u or 'دزيتلك' in u] and 'code-iq' not in pg.url, who + ': the message is in no request and in no address')
-            ok(not pg.errs, who + ': no script errors ' + ' '.join(pg.errs))
-        pg = await page('#check-msg', w=390, h=844)
-        await pg.fill('#msg', 'ننزلك المواد للبيت وتعبيها، بس لازم تشتري أول وجبة منا بـ 65 ألف')
-        await pg.click('#msg-go')
-        ok(await pg.evaluate(q, '#r-title') == 'مو متأكدين. الرسالة تطلب فلوس.' and 'على رقم تعرفه إنت' in await pg.evaluate(q, '#r-do') and not await visible(pg, '#r-share'), 'message check: nothing known but it asks for money: it says so, and to call first')
-        # what an outside reader found
-        await pg.fill('#msg', 'صورج كلها يمي إذا ما تحولين 500 ألف لليل أنشرها لأهلج')
-        await pg.click('#msg-go')
-        await pg.wait_for_timeout(200)
-        ok(await pg.evaluate(q, '#r-kind') == 'ابتزاز' and not await visible(pg, '#r-share') and await visible(pg, '#r-after'), 'message check: whoever is blackmailed is not asked to pass it on')
-        await pg.click('[data-after=money]')
-        ok('لقطات الشاشة' in await pg.evaluate(q, '#r-after-do'), 'message check: the police need the screenshots, and it says that word')
-        ok(await pg.evaluate("[...document.querySelectorAll('#r-after button')].every(b=>b.getBoundingClientRect().height>=43)"), 'message check: the four answers are big enough for a finger')
-        await pg.fill('#msg', 'صورج كلها')
-        ok(await pg.evaluate("document.querySelector('#result').dataset.level") == 'empty', 'message check: a changed message does not keep the old answer')
-        await pg.fill('#msg', 'رمز التحقق الخاص بك هو 482913 أو 731-204 أو ٤٥٦٧٨')
-        await pg.click('#msg-go')
-        ok(await pg.evaluate("(u=>!/482913|731-204|٤٥٦٧٨/.test(u)&&u.includes('رمز التحقق'))(decodeURIComponent(document.querySelector('#r-wrong').href))"), 'message check: a code in the message is covered before it is sent to the team')
-        await pg.fill('#msg', 'كلام عادي هنا. ' * 500 + SCAM)
-        await pg.click('#msg-go')
-        ok(await pg.evaluate("document.querySelector('#result').dataset.level") == 'danger', 'message check: a long message is read to its end')
-        await pg.fill('#msg', 'كلام عادي هنا. ' * 400 + 'Send me a photo of your ID')
-        await pg.click('#msg-go')
-        ok('مو متأكدين' in await pg.evaluate(q, '#r-title'), 'message check: a request at the end of a long message is seen')
-        await pg.fill('#msg', 'كلام عادي هنا. ' * 3000)
-        await pg.click('#msg-go')
-        ok('أول 40' in await pg.evaluate(q, '#r-how') and await visible(pg, '#r-how'), 'message check: a message too long to read whole says so')
-        await pg.fill('#msg', 'صورج كلها يمي إذا ما تحولين 500 ألف لليل أنشرها لأهلج')
-        await pg.click('#msg-go')
-        ok(not await visible(pg, '#r-wrong'), 'message check: blackmail offers no way to send the message on')
-        ok(await pg.evaluate("(e=>!e.closest('[aria-live]:not([role=status])')&&e.offsetParent!==null&&e.textContent.length>5)(document.querySelector('#r-say'))") and not await pg.evaluate("document.querySelector('#result').hasAttribute('aria-live')"), 'message check: a screen reader hears the verdict once')
-        # the AI second reading may name the trick, from the page's own list only
-        said = {'level': 'danger', 'reasons': [], 'links': [], 'ai': True, 'kind': 'job'}
-        AI = {'/api/checkup': {'leak': False, 'ai': True}, '/api/checkup/message': said, '/api/checkup/message-picture': {'text': SCAM, 'level': 'danger', 'reasons': [], 'links': [], 'ai': False, 'kind': 'code'}}
-        for kind, name in (('job', 'وظيفة وهمية'), ('constructor', '')):
-            said['kind'] = kind
-            pg = await page('#check-msg', w=390, h=844, apis=AI, sent=[])
-            await pg.wait_for_timeout(300)
-            ok(await visible(pg, '#mp-pick') and await visible(pg, '#mp-row'), 'message check: with the AI on, a screenshot can be read, and the page says where the text goes')
-            await pg.fill('#msg', 'ننزلك المواد للبيت وتعبيها، بس لازم تشتري أول وجبة منا بـ 65 ألف')
-            await pg.click('#msg-go')
-            await pg.wait_for_timeout(400)
-            ok(await pg.evaluate("[document.querySelector('#result').dataset.level,document.querySelector('#r-kind').textContent]") == ['danger', name] and not pg.errs, f'message check: the AI raises it to danger and calls it {name or "nothing it does not know"}')
-        pg = await page('#check-msg', w=390, h=844)
-        await pg.click('#msg-go')
-        await pg.wait_for_timeout(300)
-        ok('انسخ الرسالة' in await pg.evaluate(q, '#msg-help') and await pg.evaluate("document.activeElement.id") == 'msg', 'message check: when the browser does not hand over what was copied, it says how and waits in the box')
-        await pg.click('.bar [data-lang-toggle]')
-        await pg.wait_for_timeout(200)
-        ok('Copy the message' in await pg.evaluate(q, '#msg-help'), 'message check: that help changes language too')
-        await pg.click('.bar [data-lang-toggle]')
-        await pg.wait_for_timeout(200)
-        await pg.context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=base[:-1])
-        await pg.evaluate("t=>navigator.clipboard.writeText(t)", SCAM)
-        await pg.click('#msg-go')
-        await pg.wait_for_timeout(500)
-        ok(await pg.input_value('#msg') == SCAM and await pg.evaluate("document.querySelector('#result').dataset.level") == 'danger', 'message check: one tap pastes what was copied and checks it')
-        await pg.click('#r-copy')
-        await pg.wait_for_timeout(200)
-        ok(await pg.evaluate("navigator.clipboard.readText().then(t=>t.includes('سرقة حساب بالرمز')&&!t.includes('code-iq'))"), 'message check: the warning can be copied, without the message')
-        pg = await page(w=390, h=844)
-        await pg.click('#ask-msg')
-        await pg.wait_for_timeout(300)
-        ok(await visible(pg, '#msg'), 'home: the line under the cards leads to the message check')
-        # sent from the phone's own Share menu: sw.js answers on the phone, the page takes it and deletes it
-        POST = """v=>{const f=document.createElement('form');f.method='POST';f.action='/share';f.enctype='multipart/form-data';for(const k in v){const i=document.createElement('textarea');i.name=k;i.value=v[k];f.append(i)}document.body.append(f);f.submit()}"""
-        pg = await page(w=390, h=844)
-        ok(await pg.evaluate("navigator.serviceWorker.getRegistrations().then(r=>r.length)") == 0, 'share menu: a plain visit installs nothing')
-        await pg.evaluate("navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>navigator.serviceWorker.ready).then(()=>1)")
-        await pg.wait_for_timeout(300)
-        asked = []
-        pg.on('request', lambda r: asked.append(r.url + ' ' + (r.post_data or '')))
-        await pg.evaluate(POST, {'title': '', 'text': SCAM, 'url': ''})
-        await pg.wait_for_timeout(1500)
-        ok(await visible(pg, '#msg') and await pg.input_value('#msg') == SCAM and await pg.evaluate("document.querySelector('#result').dataset.level") == 'danger', 'share menu: a message sent from another app opens here, already checked')
-        ok(await pg.evaluate("location.search") == '' and 'code-iq' not in pg.url and not [u for u in asked if 'code-iq' in u and '/share' not in u], 'share menu: the message is in no address')
-        ok(await pg.evaluate("caches.keys()") == [], 'share menu: the phone keeps nothing once the page has it')
+        # the check of messages was taken out: no trace on any page, and an address people may still have opens the checks
+        GONE = re.compile('رسالة مشبوهة|شاك بيها|تشك بيها|تخوّف|الرسائل الاحتيالية|الرسايل اللي توصلك|messages you get|الرسايل المزيفة|fake messages|suspicious message|not sure about|message worries|scam-message', re.I)
+        for w in (390, 1440):
+            for en in (False, True):
+                who = f'message check gone, {w}, {"English" if en else "Arabic"}'
+                pg = await page(w=w, h=850)
+                if en: await pg.evaluate("document.querySelector('.bar [data-lang-toggle]').click()")
+                ok(not GONE.search(await pg.evaluate("document.body.textContent.replace(document.querySelector('script')?.textContent||'','')+[...document.querySelectorAll('meta[content]')].map(m=>m.content).join()")), who + ': nothing on the site speaks of it')
+                ok(await pg.locator('[href="#check-msg"],[data-tool=msg],#msg,#pane-msg,#ask-msg,textarea:not(#dl-note):not(.hp-note)').count() == 0, who + ': no link, no box')
+                ok(not pg.errs and await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), who + ': no errors, nothing sideways ' + ' '.join(pg.errs))
+        pg = await page('#check-msg', w=390, h=850)
+        ok(await visible(pg, '#pane-name') and not pg.errs, 'an old link to it opens the checks')
+        await pg.evaluate("caches.open('armor-shared').then(c=>c.put('/shared/text',new Response('x')))")
         await pg.reload()
         await pg.wait_for_timeout(500)
-        ok(await pg.input_value('#msg') == '', 'share menu: it does not come back on a reload')
-        # a picture from the Share menu: nothing is uploaded until the person says so, and with the AI off it says what to do instead
-        PIC = "caches.open('armor-shared').then(async c=>{await c.put('/shared/text',new Response(JSON.stringify({text:'',at:Date.now()})));await c.put('/shared/picture',new Response(new Blob([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='),x=>x.charCodeAt(0))],{type:'image/png'}),{headers:{'content-type':'image/png'}}))})"
-        for on in (False, True):
-            sent = []
-            pg = await page('', w=390, h=844, apis={**AI, '/api/checkup': {'leak': False, 'ai': on}}, sent=sent)
-            await pg.evaluate(PIC)
-            await pg.goto('about:blank')
-            await pg.goto(base + '?shared=1#check-msg')
-            await pg.wait_for_timeout(900)
-            ok(not [x for x in sent if 'picture' in x] and await pg.evaluate("caches.keys()") == [], f'share menu: a picture is not sent anywhere by itself, AI {"on" if on else "off"}')
-            if on:
-                await pg.click('#mp-send')
-                await pg.wait_for_timeout(700)
-                ok([x for x in sent if 'picture' in x] and await pg.input_value('#msg') == SCAM and await pg.evaluate(q, '#r-kind') == 'سرقة حساب بالرمز', 'share menu: one tap reads the picture and checks it')
-                pg = await page('', w=390, h=844, apis=lambda m, u, b: (429, {'error': 'too_many'}) if 'picture' in u else (200, {'leak': False, 'ai': True}) if u == '/api/checkup' else (404, {}), sent=[])
-                await pg.evaluate(PIC.replace("text:''", "text:'دزلي رمز التحقق اللي وصلك'"))
-                await pg.goto('about:blank')
-                await pg.goto(base + '?shared=1#check-msg')
-                await pg.wait_for_timeout(900)
-                ok(await pg.input_value('#msg') == 'دزلي رمز التحقق اللي وصلك' and await visible(pg, '#mp-send'), 'share menu: words that came with a picture are checked too')
-                await pg.click('#mp-send')
-                await pg.wait_for_timeout(700)
-                ok(await visible(pg, '#mp-send') and await visible(pg, '#mp-msg'), 'share menu: when the picture could not be read, it can be tried again')
-            else: ok('انسخ' in await pg.evaluate(q, '#msg-help') and await visible(pg, '#msg-help'), 'share menu: with picture reading off, it says to copy the text')
-        PUT = "at=>caches.open('armor-shared').then(c=>c.put('/shared/text',new Response(JSON.stringify({text:'قديمة',at}))))"
-        for where, at in (('/?shared=1#check-msg', "Date.now()-9e5"), ('/#check-msg', 'Date.now()')):
-            await pg.evaluate('(' + PUT + ')(' + at + ')')
-            await pg.goto('about:blank')
-            await pg.goto(base[:-1] + where)
-            await pg.wait_for_timeout(600)
-            ok(await pg.input_value('#msg') == '' and await pg.evaluate("caches.keys()") == [], 'share menu: a leftover is deleted and not shown ' + where)
+        ok(await pg.evaluate("caches.keys()") == [], 'a message left on the phone by the old version is deleted')
+        ok(await pg.evaluate("navigator.serviceWorker.getRegistrations().then(r=>r.length)") == 0, 'a plain visit installs nothing')
+        # a phone that still shows Armor in its Share menu: dropped on the phone, and home
+        await pg.evaluate("navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>navigator.serviceWorker.ready).then(()=>1)")
+        await pg.wait_for_timeout(300)
+        await pg.evaluate("(()=>{const f=document.createElement('form');f.method='POST';f.action='/share';f.enctype='multipart/form-data';const i=document.createElement('input');i.name='text';i.value='SECRET-TEXT';f.append(i);document.body.append(f);f.submit()})()")
+        await pg.wait_for_timeout(1200)
+        ok(await visible(pg, '#hero-scan') and 'SECRET' not in pg.url and await pg.evaluate("caches.keys()") == [] and 'SECRET' not in await pg.evaluate("document.body.textContent"), 'something shared from an old copy is dropped and the home page opens')
 
         # from a free check to a guarded page: one path, one question at a time
         class Account:
@@ -1061,7 +940,7 @@ async def main():
         # a phone: the way to a check is always in reach, and the bar covers nothing that has the focus
         pg = await page(w=390, h=664)
         ok(await visible(pg, '.dock [data-dock=check]'), 'a phone has the way to the checks on the first screen')
-        for a in ('#help-stolen', '#check-msg', '#help-fake', ''):
+        for a in ('#help-stolen', '#check-dom', '#help-fake', ''):
             pg = await page(a, w=390, h=780)
             hid = []
             for i in range(45):
